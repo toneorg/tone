@@ -1,0 +1,13 @@
+{
+  "name": "@tone/engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor de Recomendação: puro, sem I/O (ADR 0002)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  }
+}
