@@ -1,6 +1,6 @@
 // Prepara uma Linha importada para a Curadoria de cor (RF-903): Profundidade e Subtom pelo código,
 // Cor de referência pela imagem (opcional, porque baixa imagens) e alerta de L* fora da ordem.
-import type { Subtom } from "@tone/contracts";
+import type { Subtom } from "@tone/engine";
 import { leitorDaMarca, normalizarCodigos } from "./codigo.ts";
 import { foraDaOrdem, TOLERANCIA_L } from "./cor/coerencia.ts";
 import { type CorDeReferencia, corDoTom, type OpcoesDeCor } from "./cor/referencia.ts";

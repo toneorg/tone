@@ -146,10 +146,11 @@ export function deltaE2000(x: Lab, y: Lab): number {
 export const ESCURECIMENTO_SWATCH_PADRAO = 9;
 
 /**
- * A cor que a base deve ter na pele, a partir da Cor de referência. Só a cor de swatch é escurecida;
- * uma cor medida já é a da base. Assim, Tons de origens diferentes ficam comparáveis.
+ * A cor que a base deve ter na pele, a partir da Cor de referência. Toda cor tirada de imagem
+ * publicada (swatch, hex do catálogo, coleta manual) é escurecida; só a cor medida já é a da base.
+ * Assim, Tons de origens diferentes ficam comparáveis.
  */
 export function corNaPele(cor: CorDeReferencia, escurecimentoSwatch = ESCURECIMENTO_SWATCH_PADRAO): Lab {
-  if (cor.origem !== "swatch") return cor.lab;
+  if (cor.origem === "medicao") return cor.lab;
   return { ...cor.lab, l: Math.max(0, cor.lab.l - escurecimentoSwatch) };
 }

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
+    "@tone/engine": "workspace:*",
     "zod": "^4.1.0"
   }
 }
