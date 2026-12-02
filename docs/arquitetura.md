@@ -7,7 +7,7 @@ Componentes, fluxos e modelo de dados. Requisitos em `docs/spec/mvp.md`; decisõ
 ```
  Loja (Shopify ou qualquer plataforma)                     tone
  ┌──────────────────────────────────────┐        ┌──────────────────────────────┐
- │ PDP ── loader (≤15 KB) ── Botão/Selo │──────▶ │ CDN: /l/{loja}.js, widget/*  │
+ │ PDP ── loader (≤15 KB) ── Botão/Selo │──────▶ │ API por ora: /l/{loja}.js /w/│
  │        │            └─ cartão acerto │        └──────────────────────────────┘
  │        └── iframe Widget (Preact) ───┼──────▶ ┌──────────────────────────────┐
  │ checkout ── webhooks (app Shopify) ──┼──────▶ │ apps/api (Hono, Fly)         │
@@ -38,6 +38,7 @@ Componentes, fluxos e modelo de dados. Requisitos em `docs/spec/mvp.md`; decisõ
 ## Rotas da API
 
 **Runtime público** (CORS pelo domínio da Loja, limite por IP + Loja). A Loja vai na URL (`/v1/lojas/{loja}/…` ou `?loja=`), para que a guarda (`apps/api/src/rotas/guarda-loja.ts`) confira o domínio até no preflight. Erros sempre como `{ erro, request_id }` (`RespostaErro` em `packages/contracts`):
+- `GET /w/` → Widget (`index.html` com CSP por Loja de `?loja=`; `assets/*` imutáveis). Ver "Infra", Estáticos.
 - `GET /l/{loja}.js` → loader com a config da Loja embutida (`ConfigDoLoader` em `packages/contracts/src/loader.ts`: `api`, `widget`, `loja` (slug), `loja_id` (uuid, entra no sorteio), `plataforma`, `controle_pct`, `tema` (de `lojas.aparencia`), `seletores`), `public, max-age=300`, gzip. Sem `URL_WIDGET` na API, sai um script que não faz nada.
 Formas exatas (zod) em `packages/contracts/src/runtime.ts`; todas as respostas são `no-store`, menos produto (60 s) e âncoras (5 min).
 - `GET /v1/lojas/{loja}/produto?handle=|id=` → `{linha, tons[{…, variantes[{id, sku, em_estoque}]}]}`, ou 404 `produto_nao_encontrado` (sem Botão).
@@ -114,9 +115,17 @@ Migrations em `supabase/migrations`. Isolamento por Loja com RLS em todas as tab
 
 - **API**: Fly, app `tone-api` na região `gru`, migrations no `release_command`, Sentry, deploy pelo GitHub Actions a cada merge em `main` (`apps/api/fly.toml`; detalhes em `docs/decisoes.md`, "Infra no ar").
 - **Banco**: projeto Supabase `tone` em `sa-east-1` (Postgres + Auth do painel).
-- **Estáticos**: loader e Widget com hash no nome, atrás de CDN (a definir); `/l/{loja}.js` com cache curto.
+- **Estáticos** (issue #19): por enquanto a própria API serve tudo, em `tone-api.fly.dev`:
+  - `/l/{loja}.js`: `public, max-age=300`. Aparência salva vale em até 5 min (mais 1 min do cache de Lojas da API). Ainda não há rota que salve Aparência; quando o painel (`PUT /v1/painel/aparencia`) existir e houver CDN, salvar purga `/l/{loja}.js` nela.
+  - `/w/`: o build do Widget (`apps/widget/dist`, entra na imagem pelo `build` da API). `assets/*` com hash: `public, max-age=31536000, immutable`. `index.html`: `public, max-age=60`, com `<meta name="tone-config">` (URL da API e erros do Sentry) e CSP por resposta: `frame-ancestors` só dos `lojas.dominios` da Loja de `?loja=` (Loja desconhecida: `'none'`), `script-src`/`style-src 'self'`, `connect-src` da API e do Sentry, `img-src https:` (swatch). Sem `X-Frame-Options` em `/w/*`.
+  - Config: `URL_WIDGET` (embutida no loader) e `ORIGENS_TONE` (a origem do Widget, para o POST/DELETE dele passar na guarda) no `fly.toml`.
+  - **CDN depois** (subdomínio, ex.: `cdn.heytone.app`): pôr a CDN (Cloudflare) na frente da API e trocar `URL_WIDGET` e `ORIGENS_TONE` (e o `src` do script instalado nas Lojas). Os `Cache-Control` acima já dizem à CDN o que guardar; o `index.html` continua vindo da API por causa do CSP por Loja (cache de 60 s por URL, que inclui `?loja=`). Uma CDN só de arquivos (sem a API atrás) não consegue o `frame-ancestors` por Loja sem função na borda.
+  - Deploy: o `index.html` em cache (até 60 s) pode apontar para assets do deploy anterior, que a imagem nova não tem. Aceito no MVP (o Widget mostra erro e a Cliente reabre); com CDN, manter os assets antigos.
 - **Painel**: Vercel, domínio próprio (ex.: `painel.heytone.app`).
-- **Observabilidade**: Sentry (org tone-hq, projetos novos), PostHog.
+- **Observabilidade**: Sentry (org tone-hq, região US).
+  - API: `@sentry/node` com `SENTRY_DSN` (segredo do Fly).
+  - Loader e Widget (issue #19): sem SDK, um POST de envelope (`packages/contracts/src/erros.ts`) para o DSN de `SENTRY_DSN_NAVEGADOR` (público; vazio = desligado), com amostra `SENTRY_AMOSTRA_NAVEGADOR` (padrão 0,1) e no máximo 5 por página. A API embute a config no `/l/{loja}.js` (`erros`) e no `index.html` do Widget. O loader relata só o que ele mesmo pega (`protegido`, `iniciar`), nunca `window.onerror` da Loja; o Widget relata `error` (arquivos da própria origem) e `unhandledrejection`. Vai: tipo, mensagem sem valores (aspas, cores, uuids e números trocados por `…`), quadros da pilha só de arquivos da tone, sem query, `origem`, `onde`, slug da Loja, versão. Não vai: Visitante, URL da página, Referer, IP (`infer_ip: "never"`), cor ou Perfil.
+  - PostHog: ainda não (sem projeto nem decisão de eventos; os eventos de produto vão para a API).
 - **CI**: GitHub Actions: lint (Biome), typecheck, vitest, Playwright, orçamento de tamanho do loader, casos fixos do motor.
 
 ## Riscos técnicos

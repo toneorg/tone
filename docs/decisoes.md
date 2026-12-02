@@ -89,5 +89,6 @@ Região: `gru` em vez de `iad` porque Clientes e banco estão no Brasil; a Recom
 - Subdomínios do loader e da API (sugestão: `cdn.heytone.app`, `api.heytone.app`). Por enquanto a API responde em `tone-api.fly.dev`.
 - Projeto Sentry da API (org tone-hq): a API já manda erros quando `SENTRY_DSN` estiver nos segredos do Fly.
 - Valores das Faixas (o mercado vai de R$273 a R$2.222/mês nos apps Shopify; ver `docs/pesquisa/concorrentes.md`).
-- CDN dos estáticos (sugestão: Cloudflare na frente do Fly, ou o próprio Fly com cache).
+- CDN dos estáticos (sugestão: Cloudflare na frente do Fly). Até lá a API serve `/l/{loja}.js` e o Widget em `/w/` (issue #19); a troca é só config (`docs/arquitetura.md`, "Infra").
+- Projeto Sentry do navegador (loader e Widget, org tone-hq): os dois relatam quando `SENTRY_DSN_NAVEGADOR` estiver no `fly.toml`.
 - 1ª marca-alvo do Piloto (a Vivian escolhe).
