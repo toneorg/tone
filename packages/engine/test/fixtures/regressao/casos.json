@@ -1,0 +1,1309 @@
+[
+  {
+    "id": "identidade-01",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "110F"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "110F",
+      "alternativas": [
+        "120N",
+        "140Q"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-02",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "210Q"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "210Q",
+      "alternativas": [
+        "215N",
+        "220Q"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-03",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "270Q"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "270Q",
+      "alternativas": [
+        "260N",
+        "275N"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-04",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "330Q"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "330Q",
+      "alternativas": [
+        "325F"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-05",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "0N1 Alabaster"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "0N1 Alabaster",
+      "alternativas": [
+        "1N0 Porcelain",
+        "1N1 Ivory Nude"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-06",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "2N2 Buff"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "2N2 Buff",
+      "alternativas": [
+        "2W1 Dawn",
+        "1N2 Ecru"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-07",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "4N2 Spiced Sand"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "4N2 Spiced Sand",
+      "alternativas": [
+        "4N1 Shell Beige",
+        "3N2 Wheat"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-08",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "8N1 Espresso"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "8N1 Espresso",
+      "alternativas": [
+        "7C1 Rich Mahogany",
+        "7N1 Deep Amber"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-09",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "0C"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "0C",
+      "alternativas": [
+        "1C",
+        "0N"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-10",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "2W"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "2W",
+      "alternativas": [
+        "3W",
+        "3.5W"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-11",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "4.5W"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "4.5W",
+      "alternativas": [
+        "4.5N",
+        "5N"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-12",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "9N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "9N",
+      "alternativas": [],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-13",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "0 Neutral"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "0 Neutral",
+      "alternativas": [
+        "1.5 Neutral",
+        "1 Neutral"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-14",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "2 Warm"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "2 Warm",
+      "alternativas": [
+        "2 Warm Peach",
+        "3 Warm Peach"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-15",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "4 Neutral"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "4 Neutral",
+      "alternativas": [
+        "3 Warm",
+        "3 Neutral"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-16",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "8 Neutral"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "8 Neutral",
+      "alternativas": [
+        "7 Neutral"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-17",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "105W"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "105W",
+      "alternativas": [
+        "205C",
+        "115C"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-18",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "325C"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "325C",
+      "alternativas": [
+        "315C",
+        "345N"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-19",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "445N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "445N",
+      "alternativas": [
+        "510N",
+        "440N"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "identidade-20",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "560C"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "560C",
+      "alternativas": [
+        "555C"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "entre-linhas-21",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "110F"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "2C0 Cool Vanilla",
+      "alternativas": [
+        "0N1 Alabaster",
+        "2C1 Pure Beige"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-22",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "120N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "0N1 Alabaster",
+      "alternativas": [
+        "1W0 Warm Porcelain",
+        "1N1 Ivory Nude"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-23",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "205N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "2N2 Buff",
+      "alternativas": [
+        "2W2 Rattan",
+        "2W1 Dawn"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-24",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "235N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "2N2 Buff",
+      "alternativas": [
+        "2W2 Rattan",
+        "2W1 Dawn"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-25",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "290N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "6W1 Sandalwood",
+      "alternativas": [],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-26",
+    "entrada": {
+      "via": "ancora",
+      "linha": "estee-lauder-double-wear",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "330Q"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "8C1 Rich Java",
+      "alternativas": [
+        "8N1 Espresso",
+        "7C1 Rich Mahogany"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-27",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "0N1 Alabaster"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "0C",
+      "alternativas": [
+        "1N",
+        "0N"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-28",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "1N0 Porcelain"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "1N",
+      "alternativas": [
+        "2.5N",
+        "2N"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-29",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "2C0 Cool Vanilla"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "0C",
+      "alternativas": [
+        "1C",
+        "2C"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-30",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "3N2 Wheat"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "3N",
+      "alternativas": [
+        "3.5N",
+        "4W"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-31",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "5N1.5 Maple"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "4.5N",
+      "alternativas": [
+        "5N",
+        "4.5W"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-32",
+    "entrada": {
+      "via": "ancora",
+      "linha": "guerlain-terracotta-le-teint",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "8N1 Espresso"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "7n",
+      "alternativas": [
+        "8n",
+        "7W"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "entre-linhas-33",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "0C"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "2 Cool Rosy",
+      "alternativas": [
+        "1.5 Neutral",
+        "1 Neutral"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "entre-linhas-34",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "0N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "2 Neutral",
+      "alternativas": [
+        "1.5 Neutral",
+        "0 Neutral"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-35",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "1.5N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "3 Neutral",
+      "alternativas": [
+        "2 Warm",
+        "2 Neutral"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-36",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "3.5N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "4 Neutral",
+      "alternativas": [
+        "3 Neutral",
+        "3 Warm Peach"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-37",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "5W"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "6 Neutral",
+      "alternativas": [
+        "7 Neutral",
+        "8 Neutral"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-38",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "9N"
+      }
+    },
+    "esperado": {
+      "tipo": "sem_tom",
+      "motivo": "ancora_mais_escura"
+    }
+  },
+  {
+    "id": "entre-linhas-39",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "0 Neutral"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "105W",
+      "alternativas": [
+        "115C"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-40",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "1 Neutral"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "105W",
+      "alternativas": [
+        "205C",
+        "115C"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-41",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "2 Neutral"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "210C",
+      "alternativas": [
+        "305N",
+        "115C"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-42",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "3 Neutral"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "350N",
+      "alternativas": [
+        "250W",
+        "345N"
+      ],
+      "confianca": "alta"
+    }
+  },
+  {
+    "id": "entre-linhas-43",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "4.5 Neutral"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "425C",
+      "alternativas": [
+        "415W",
+        "420W"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-44",
+    "entrada": {
+      "via": "ancora",
+      "linha": "lancome-teint-idole-ultra-wear",
+      "ancora": {
+        "linha": "dior-forever-skin-wear",
+        "tom": "8 Neutral"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "500C",
+      "alternativas": [],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-45",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "105W"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "140Q",
+      "alternativas": [
+        "210Q",
+        "120N"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-46",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "115C"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "110F",
+      "alternativas": [
+        "120N",
+        "215N"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-47",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "305N"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "215N",
+      "alternativas": [
+        "210Q",
+        "140Q"
+      ],
+      "confianca": "media"
+    }
+  },
+  {
+    "id": "entre-linhas-48",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "415W"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "275N",
+      "alternativas": [],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-49",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "500C"
+      }
+    },
+    "esperado": {
+      "tipo": "tom",
+      "tom": "325F",
+      "alternativas": [
+        "320N",
+        "300Q"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "entre-linhas-50",
+    "entrada": {
+      "via": "ancora",
+      "linha": "vult-iconic-matte",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "560C"
+      }
+    },
+    "esperado": {
+      "tipo": "sem_tom",
+      "motivo": "ancora_mais_escura"
+    }
+  },
+  {
+    "id": "sem-tom-51",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "330Q"
+      }
+    },
+    "esperado": {
+      "tipo": "sem_tom",
+      "motivo": "ancora_mais_escura"
+    }
+  },
+  {
+    "id": "sem-tom-52",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "vult-iconic-matte",
+        "tom": "260N"
+      }
+    },
+    "esperado": {
+      "tipo": "sem_tom",
+      "motivo": "cor_distante"
+    }
+  },
+  {
+    "id": "sem-tom-53",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "8C1 Rich Java"
+      }
+    },
+    "esperado": {
+      "tipo": "sem_tom",
+      "motivo": "ancora_mais_escura"
+    }
+  },
+  {
+    "id": "sem-tom-54",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "estee-lauder-double-wear",
+        "tom": "8N1 Espresso"
+      }
+    },
+    "esperado": {
+      "tipo": "sem_tom",
+      "motivo": "ancora_mais_escura"
+    }
+  },
+  {
+    "id": "sem-tom-56",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "guerlain-terracotta-le-teint",
+        "tom": "8n"
+      }
+    },
+    "esperado": {
+      "tipo": "sem_tom",
+      "motivo": "ancora_mais_escura"
+    }
+  },
+  {
+    "id": "sem-tom-57",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "560C"
+      }
+    },
+    "esperado": {
+      "tipo": "sem_tom",
+      "motivo": "ancora_mais_escura"
+    }
+  },
+  {
+    "id": "sem-tom-58",
+    "entrada": {
+      "via": "ancora",
+      "linha": "dior-forever-skin-wear",
+      "ancora": {
+        "linha": "lancome-teint-idole-ultra-wear",
+        "tom": "555C"
+      }
+    },
+    "esperado": {
+      "tipo": "sem_tom",
+      "motivo": "ancora_mais_escura"
+    }
+  },
+  {
+    "id": "quiz-59",
+    "entrada": {
+      "via": "quiz",
+      "linha": "vult-iconic-matte",
+      "quiz": {
+        "sol": "queima",
+        "joias": "prateadas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "110F",
+        "120N"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-60",
+    "entrada": {
+      "via": "quiz",
+      "linha": "vult-iconic-matte",
+      "quiz": {
+        "sol": "bronzeia",
+        "joias": "douradas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "270Q",
+        "275N"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-61",
+    "entrada": {
+      "via": "quiz",
+      "linha": "vult-iconic-matte",
+      "quiz": {
+        "sol": "quase_nunca_queima",
+        "joias": "as_duas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "290N",
+        "320N"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-62",
+    "entrada": {
+      "via": "quiz",
+      "linha": "vult-iconic-matte",
+      "quiz": {
+        "sol": "queima_e_bronzeia",
+        "joias": "as_duas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "215N",
+        "235N"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-63",
+    "entrada": {
+      "via": "quiz",
+      "linha": "estee-lauder-double-wear",
+      "quiz": {
+        "sol": "queima",
+        "joias": "prateadas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "2C0 Cool Vanilla",
+        "0N1 Alabaster"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-64",
+    "entrada": {
+      "via": "quiz",
+      "linha": "estee-lauder-double-wear",
+      "quiz": {
+        "sol": "bronzeia",
+        "joias": "douradas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "5W1.5 Cinnamon",
+        "3W2 Cashew"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-65",
+    "entrada": {
+      "via": "quiz",
+      "linha": "estee-lauder-double-wear",
+      "quiz": {
+        "sol": "quase_nunca_queima",
+        "joias": "as_duas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "6N1 Mocha",
+        "7N1 Deep Amber"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-66",
+    "entrada": {
+      "via": "quiz",
+      "linha": "estee-lauder-double-wear",
+      "quiz": {
+        "sol": "queima_e_bronzeia",
+        "joias": "as_duas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "1N2 Ecru",
+        "2N1 Desert Beige"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-67",
+    "entrada": {
+      "via": "quiz",
+      "linha": "guerlain-terracotta-le-teint",
+      "quiz": {
+        "sol": "queima",
+        "joias": "prateadas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "1C",
+        "0C"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-68",
+    "entrada": {
+      "via": "quiz",
+      "linha": "guerlain-terracotta-le-teint",
+      "quiz": {
+        "sol": "bronzeia",
+        "joias": "douradas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "4W",
+        "4N"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-69",
+    "entrada": {
+      "via": "quiz",
+      "linha": "guerlain-terracotta-le-teint",
+      "quiz": {
+        "sol": "quase_nunca_queima",
+        "joias": "as_duas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "6n",
+        "6.5N"
+      ],
+      "confianca": "baixa"
+    }
+  },
+  {
+    "id": "quiz-70",
+    "entrada": {
+      "via": "quiz",
+      "linha": "guerlain-terracotta-le-teint",
+      "quiz": {
+        "sol": "queima_e_bronzeia",
+        "joias": "as_duas"
+      }
+    },
+    "esperado": {
+      "tipo": "tons",
+      "tons": [
+        "2.5N",
+        "3.5N"
+      ],
+      "confianca": "baixa"
+    }
+  }
+]

@@ -59,6 +59,11 @@ jobs:
       - name: Tipos
         run: pnpm typecheck
 
+      - name: Diferenças dos casos do motor
+        env:
+          BASE_CASOS: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+        run: pnpm exec tsx scripts/engine/relatar-casos.ts
+
       - name: Testes
         run: pnpm test
 
