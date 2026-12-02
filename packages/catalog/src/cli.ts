@@ -5,8 +5,10 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { type ImportacaoParaCuradoria, type LinhaParaCuradoria, prepararImportacao } from "./curadoria.ts";
+import { fetchEducado } from "./http/educado.ts";
 import { ehDominioAdmin, importar, type PedidoDeImportacao } from "./importar.ts";
-import type { Importacao, Plataforma } from "./tipos.ts";
+import type { Importacao, Linha, Plataforma } from "./tipos.ts";
 
 export const USO = `Uso: pnpm --filter @tone/catalog run import <url> [opções]
 
@@ -21,6 +23,7 @@ Opções:
   --categoria </1/4/>    VTEX: categoria da loja
   --plataforma <p>       shopify | vtex | feed (sem ela, descobre pela URL)
   --token <token>        Shopify Admin API (ou SHOPIFY_ADMIN_TOKEN); só com URL .myshopify.com
+  --cor                  Profundidade e Subtom pelo código e Cor de referência pelas imagens (baixa imagens)
   --saida <arquivo>      grava o JSON no arquivo em vez da saída padrão`;
 
 const PLATAFORMAS: Plataforma[] = ["shopify", "vtex", "feed"];
@@ -35,7 +38,9 @@ function validarRegex(opcao: string, fonte: string | undefined): void {
   }
 }
 
-export function lerArgumentos(argv: string[], env: NodeJS.ProcessEnv = {}): PedidoDeImportacao & { saida?: string } {
+export type PedidoDaLinhaDeComando = PedidoDeImportacao & { saida?: string; cor?: boolean };
+
+export function lerArgumentos(argv: string[], env: NodeJS.ProcessEnv = {}): PedidoDaLinhaDeComando {
   const { values, positionals } = parseArgs({
     args: argv.filter((a) => a !== "--"),
     allowPositionals: true,
@@ -49,6 +54,7 @@ export function lerArgumentos(argv: string[], env: NodeJS.ProcessEnv = {}): Pedi
       plataforma: { type: "string" },
       token: { type: "string" },
       saida: { type: "string" },
+      cor: { type: "boolean" },
     },
   });
   const [url, ...sobra] = positionals;
@@ -74,15 +80,31 @@ export function lerArgumentos(argv: string[], env: NodeJS.ProcessEnv = {}): Pedi
     plataforma,
     token: values.token ?? doAmbiente,
     saida: values.saida,
+    cor: values.cor,
   };
 }
 
-/** Uma linha por Linha: quantos Tons, quantos com imagem, com EAN e disponíveis. */
-export function resumo(importacao: Importacao): string {
-  const linhas = importacao.linhas.map((l) => {
-    const conta = (f: (t: (typeof l.tons)[number]) => boolean) => l.tons.filter(f).length;
-    return `  ${l.nome}: ${l.tons.length} Tons (${conta((t) => t.imagens.length > 0)} com imagem, ${conta((t) => t.ean !== null)} com EAN, ${conta((t) => t.variantes.some((v) => v.disponivel))} disponíveis)`;
-  });
+const conta = <T>(itens: T[], f: (t: T) => boolean): number => itens.filter(f).length;
+
+const partesDaImportacao = (l: Linha): string[] => [
+  `${conta(l.tons, (t) => t.imagens.length > 0)} com imagem`,
+  `${conta(l.tons, (t) => t.ean !== null)} com EAN`,
+  `${conta(l.tons, (t) => t.variantes.some((v) => v.disponivel))} disponíveis`,
+];
+
+const partesDaCuradoria = (l: LinhaParaCuradoria): string[] => [
+  ...partesDaImportacao(l),
+  `${conta(l.tons, (t) => t.cor !== null)} com cor`,
+  `${conta(l.tons, (t) => t.suspeitas.length > 0)} suspeitos`,
+];
+
+/** Uma linha por Linha: quantos Tons, quantos com imagem, com EAN e disponíveis (e, com --cor, com cor e suspeitos). */
+export function resumo(importacao: Importacao | ImportacaoParaCuradoria): string {
+  const porLinha =
+    "comCor" in importacao && importacao.comCor
+      ? importacao.linhas.map((l) => [l, partesDaCuradoria(l)] as const)
+      : importacao.linhas.map((l) => [l, partesDaImportacao(l)] as const);
+  const linhas = porLinha.map(([l, partes]) => `  ${l.nome}: ${l.tons.length} Tons (${partes.join(", ")})`);
   const cabeca = `${importacao.plataforma} · ${importacao.produtosLidos} produtos lidos · ${importacao.linhas.length} Linhas`;
   const ignorados = importacao.ignorados.length ? [`  ignorados: ${importacao.ignorados.join(" | ")}`] : [];
   const avisos = importacao.avisos.map((a) => `  aviso: ${a}`);
@@ -98,7 +120,10 @@ async function principal(): Promise<void> {
     process.exitCode = 2;
     return;
   }
-  const importacao = await importar(pedido);
+  const buscar = fetchEducado();
+  const importada = await importar({ ...pedido, buscar });
+  // As imagens vêm pelo mesmo fetch educado da importação.
+  const importacao = pedido.cor ? await prepararImportacao(importada, { cor: { buscar } }) : importada;
   const json = `${JSON.stringify(importacao, null, 2)}\n`;
   if (pedido.saida) writeFileSync(pedido.saida, json);
   else process.stdout.write(json);

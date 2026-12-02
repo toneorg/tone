@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
   corNaPele,
+  croma,
   deltaE2000,
   ESCURECIMENTO_SWATCH_PADRAO,
   hexParaLab,
   hexParaRgb,
   type Lab,
   labParaHex,
+  linearParaLab,
   matiz,
+  paraLinear,
   rgbParaLab,
 } from "../src/index.ts";
 
@@ -37,9 +40,17 @@ describe("sRGB ↔ Lab (D65)", () => {
     expect(() => hexParaRgb("#12345g")).toThrow();
   });
 
-  it("dá o matiz no plano a*b*", () => {
+  it("dá o matiz e o croma no plano a*b*", () => {
     expect(matiz(lab(65, 12, 18))).toBeCloseTo(56.31, 1);
     expect(matiz(lab(50, 10, -10))).toBeCloseTo(315, 6);
+    expect(croma(lab(65, 3, 4))).toBe(5);
+  });
+
+  it("converte também de RGB linear, para quem ajusta a cor antes", () => {
+    const bege = { r: 214, g: 176, b: 146 };
+    expect(paraLinear(255)).toBe(1);
+    expect(paraLinear(0)).toBe(0);
+    expect(linearParaLab(paraLinear(bege.r), paraLinear(bege.g), paraLinear(bege.b))).toEqual(rgbParaLab(bege));
   });
 });
 
