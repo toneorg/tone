@@ -126,6 +126,16 @@ async function garantirVisitante(
   return v.grupo;
 }
 
+/**
+ * `from` + `where` do produto da Loja mapeado para uma Linha ativa (aliases `p` e `l`), por `handle`
+ * ou id externo. Usado por `produto` e `linhaDoProduto`, para a regra do mapeamento ficar num lugar.
+ */
+const produtoMapeado = (sql: Sql, lojaId: string, busca: { handle?: string; id?: string }) => sql`
+  from public.produtos_loja p
+  join public.linhas l on l.id = p.linha_id and l.loja_id = p.loja_id and l.ativa
+  where p.loja_id = ${lojaId}
+    and ${busca.handle ? sql`p.handle = ${busca.handle}` : sql`p.externo_id = ${busca.id ?? ""}`}`;
+
 export function dadosRuntime(sql: Sql) {
   /** Linhas ativas da Loja com os Tons e as Variantes de cada Tom (em estoque primeiro). */
   async function linhasDaLoja(lojaId: string, filtro: { linha?: string; exceto?: string }): Promise<LinhaDaLoja[]> {
@@ -162,7 +172,7 @@ export function dadosRuntime(sql: Sql) {
     /** Produto mapeado para uma Linha ativa, com as Variantes deste produto em cada Tom (RF-103). */
     async produto(lojaId: string, busca: { handle?: string; id?: string }): Promise<RespostaProduto | null> {
       const [produto] = await sql<(LinhaPublica & { tons: RespostaProduto["tons"] })[]>`
-        select l.id, l.nome, m.nome as marca,
+        select l.id, l.nome, (select m.nome from public.marcas m where m.id = l.marca_id) as marca,
           coalesce((
             select json_agg(json_build_object(
               'id', t.id, 'codigo', t.codigo, 'nome', t.nome, 'hex', t.hex, 'swatch_url', t.swatch_url,
@@ -173,11 +183,7 @@ export function dadosRuntime(sql: Sql) {
                 where v.loja_id = p.loja_id and v.produto_id = p.id and v.tom_id = t.id), '[]'))
               order by t.posicao, t.codigo)
             from public.tons t where t.linha_id = l.id), '[]') as tons
-        from public.produtos_loja p
-        join public.linhas l on l.id = p.linha_id and l.loja_id = p.loja_id and l.ativa
-        join public.marcas m on m.id = l.marca_id
-        where p.loja_id = ${lojaId}
-          and ${busca.handle ? sql`p.handle = ${busca.handle}` : sql`p.externo_id = ${busca.id ?? ""}`}
+        ${produtoMapeado(sql, lojaId, busca)}
         limit 1`;
       if (!produto) return null;
       const { tons, ...linha } = produto;
@@ -186,13 +192,7 @@ export function dadosRuntime(sql: Sql) {
 
     /** Id da Linha ativa mapeada para o produto, ou `null` (o `produto` sem os Tons). */
     async linhaDoProduto(lojaId: string, busca: { handle?: string; id?: string }): Promise<string | null> {
-      const [p] = await sql<{ linha: string }[]>`
-        select l.id as linha
-        from public.produtos_loja p
-        join public.linhas l on l.id = p.linha_id and l.loja_id = p.loja_id and l.ativa
-        where p.loja_id = ${lojaId}
-          and ${busca.handle ? sql`p.handle = ${busca.handle}` : sql`p.externo_id = ${busca.id ?? ""}`}
-        limit 1`;
+      const [p] = await sql<{ linha: string }[]>`select l.id as linha ${produtoMapeado(sql, lojaId, busca)} limit 1`;
       return p?.linha ?? null;
     },
 

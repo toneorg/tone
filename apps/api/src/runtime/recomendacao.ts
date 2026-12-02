@@ -192,7 +192,8 @@ export async function lerPerfil(dados: DadosRuntime, lojaId: string, quem: { vis
 /**
  * `GET /v1/lojas/{loja}/visitante`: na PDP de um produto mapeado, o grupo gravado do Visitante (a
  * API decide, ADR 0006) e o Selo inline. O Grupo de controle nunca recebe Selo, nem o Perfil é lido
- * para ele. `null` quando o produto não tem Linha mapeada: nada é gravado.
+ * para ele. `null` quando o produto não tem Linha mapeada: nada é gravado. Mostrar o Selo é uso do
+ * Perfil: renova a retenção de 180 dias, como `GET perfil` (RF-402).
  */
 export async function lerVisitante(
   dados: DadosRuntime,

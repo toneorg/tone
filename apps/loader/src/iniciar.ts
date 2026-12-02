@@ -23,7 +23,7 @@ import type { Grupo } from "@tone/engine";
 import { generico } from "./adapters/generico.ts";
 import { shopify } from "./adapters/shopify.ts";
 import type { Adapter } from "./adapters/tipos.ts";
-import { mostrarBotao, observarVisto } from "./botao.ts";
+import { hostDoBotao, mostrarBotao, observarVisto } from "./botao.ts";
 import { criarEventos, type Eventos, postarTexto } from "./eventos.ts";
 import { esquecerGrupo, grupoProvisorio, guardarGrupo } from "./grupo.ts";
 import { corpoDoPedido, type PedidoDaPagina } from "./pedido.ts";
@@ -126,7 +126,8 @@ function marcarCarrinho(adapter: Adapter, visitante: string): void {
 function publicarTone(ctx: {
   base: string;
   visitante: string;
-  grupo: Grupo;
+  /** Lido a cada acesso: o grupo muda quando a API responde. */
+  estado: { grupo: Grupo };
   cliente: string | undefined;
   eventos: Eventos;
 }): Tone {
@@ -135,7 +136,9 @@ function publicarTone(ctx: {
   const tone: Tone = {
     versao: 1,
     visitante: ctx.visitante,
-    grupo: ctx.grupo,
+    get grupo() {
+      return ctx.estado.grupo;
+    },
     async ordered(pedido) {
       try {
         const corpo = corpoDoPedido(pedido, ctx.visitante, ctx.cliente);
@@ -157,6 +160,36 @@ function publicarTone(ctx: {
   return tone;
 }
 
+/**
+ * O Selo inline da PDP: desenha o que a API mandou e, depois de uma Recomendação, pede de novo
+ * (o Perfil só existe com consentimento). Sem resposta válida, esconde.
+ */
+function controlarSelo(o: {
+  urlVisitante: string;
+  tema: ConfigDoLoader["tema"];
+  linha: string;
+  eventos: Eventos;
+  abrir: () => void;
+}) {
+  const desenhar = protegido((selo: SeloInline | null): void => {
+    esconderSelo();
+    if (!selo) return;
+    const el = mostrarSelo(selo, o.tema, hostDoBotao(), o.abrir);
+    if (el)
+      observarVisto(
+        el,
+        protegido(() => o.eventos.emitir("selo_visto", { linha: o.linha })),
+      );
+  });
+  const atualizar = (): void => {
+    void comPrazo((sinal) => buscar<RespostaVisitante>(o.urlVisitante, sinal)).then((r) => {
+      const v = visitanteValido(r);
+      desenhar(v?.grupo === "tone" ? v.selo : null);
+    });
+  };
+  return { desenhar, atualizar };
+}
+
 export async function iniciar(config: ConfigDoLoader): Promise<void> {
   if ((window as unknown as JanelaComTone).tone?.versao) return; // script colado duas vezes
 
@@ -172,7 +205,7 @@ export async function iniciar(config: ConfigDoLoader): Promise<void> {
     grupo: grupoProvisorio(config.loja_id, visitante, config.controle_pct),
   };
   const eventos = criarEventos(estado);
-  const tone = publicarTone({ base, visitante, grupo: estado.grupo, cliente, eventos });
+  publicarTone({ base, visitante, estado, cliente, eventos });
 
   const produto = protegido(adapter.produto, null)();
   if (!produto) return;
@@ -188,7 +221,7 @@ export async function iniciar(config: ConfigDoLoader): Promise<void> {
   const linha = resposta.linha.id;
 
   if (doVisitante) {
-    estado.grupo = tone.grupo = doVisitante.grupo;
+    estado.grupo = doVisitante.grupo;
     guardarGrupo(config.loja_id, visitante, doVisitante.grupo);
   }
   eventos.registrar("botao_elegivel", { linha });
@@ -239,7 +272,7 @@ export async function iniciar(config: ConfigDoLoader): Promise<void> {
           if (carrinhoMudou) location.reload();
           else if (recomendou) {
             recomendou = false;
-            atualizarSelo();
+            selo.atualizar();
           }
         },
         aoReceber: (msg, responder) => {
@@ -251,7 +284,7 @@ export async function iniciar(config: ConfigDoLoader): Promise<void> {
             // O Selo some com o Perfil. O id de Visitante fica; o grupo guardado sai, porque a API
             // apagou o Visitante e grava de novo na próxima vez.
             recomendou = false;
-            desenharSelo(null);
+            selo.desenhar(null);
             esquecerGrupo();
           }
         },
@@ -265,25 +298,6 @@ export async function iniciar(config: ConfigDoLoader): Promise<void> {
       protegido(() => eventos.emitir("botao_visto", { linha })),
     );
 
-  const hostDoBotao = botao ? (botao.getRootNode() as ShadowRoot).host : null;
-  const desenharSelo = protegido((selo: SeloInline | null): void => {
-    esconderSelo();
-    if (!selo) return;
-    const el = mostrarSelo(selo, config.tema, hostDoBotao, abrir("resultado"));
-    if (el)
-      observarVisto(
-        el,
-        protegido(() => eventos.emitir("selo_visto", { linha })),
-      );
-  });
-
-  /** Pede o Selo de novo (Perfil novo ou refeito, consentimento); sem resposta, esconde. */
-  const atualizarSelo = (): void => {
-    void comPrazo((sinal) => buscar<RespostaVisitante>(urlVisitante, sinal)).then((r) => {
-      const v = visitanteValido(r);
-      desenharSelo(v?.grupo === "tone" ? v.selo : null);
-    });
-  };
-
-  desenharSelo(doVisitante.selo);
+  const selo = controlarSelo({ urlVisitante, tema: config.tema, linha, eventos, abrir: abrir("resultado") });
+  selo.desenhar(doVisitante.selo);
 }
