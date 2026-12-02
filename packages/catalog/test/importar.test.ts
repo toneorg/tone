@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { lerArgumentos, resumo } from "../src/cli.ts";
+import { prepararImportacao } from "../src/curadoria.ts";
 import { escolherFonte, importar } from "../src/importar.ts";
 import { fetchFalso, fixture, fixtureJson, json } from "./ajuda.ts";
 
@@ -68,6 +69,19 @@ describe("importar", () => {
     expect(resumo(importacao)).toContain("Base Cover Up: 41 Tons (41 com imagem, 0 com EAN, ");
   });
 
+  it("com --cor, prepara cada Linha para a Curadoria de cor e conta cor e suspeitos no resumo", async () => {
+    const { buscar } = fetchFalso(() => new Response(fixture("feed-google.xml")));
+    const importacao = await importar({ url: "https://loja.exemplo/feed.xml", buscar });
+    // As imagens não respondem (404): os Tons ficam sem cor e suspeitos.
+    const { buscar: semImagens } = fetchFalso(() => undefined);
+    const preparada = await prepararImportacao(importacao, { cor: { buscar: semImagens } });
+    expect(preparada.linhas[0]!.tons.every((t) => t.suspeitas.includes("sem_cor"))).toBe(true);
+    expect(resumo(preparada)).toContain("Base Líquida Exemplo: 3 Tons (");
+    expect(resumo(preparada)).toContain(", 0 com cor, 3 suspeitos)");
+    expect(resumo(importacao)).not.toContain("com cor");
+    expect(resumo(await prepararImportacao(importacao))).not.toContain("com cor");
+  });
+
   it("lê o feed de ponta a ponta", async () => {
     const { buscar } = fetchFalso(() => new Response(fixture("feed-google.xml")));
     const importacao = await importar({ url: "https://loja.exemplo/feed.xml", buscar });
@@ -78,7 +92,7 @@ describe("importar", () => {
 describe("lerArgumentos", () => {
   it("lê URL e opções e aceita o -- do pnpm", () => {
     const pedido = lerArgumentos(
-      ["--", "www.epocacosmeticos.com.br", "--busca", "base vult", "--linha", "Iconic", "--saida", "x.json"],
+      ["--", "www.epocacosmeticos.com.br", "--busca", "base vult", "--linha", "Iconic", "--saida", "x.json", "--cor"],
       {},
     );
     expect(pedido).toMatchObject({
@@ -86,6 +100,7 @@ describe("lerArgumentos", () => {
       busca: "base vult",
       titulo: "Iconic",
       saida: "x.json",
+      cor: true,
     });
   });
 
