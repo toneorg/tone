@@ -5,16 +5,22 @@
 export const SUBTONS = ["frio", "neutro", "quente", "oliva"] as const;
 export type Subtom = (typeof SUBTONS)[number];
 
-export type Confianca = "alta" | "media" | "baixa";
+export const CONFIANCAS = ["alta", "media", "baixa"] as const;
+export type Confianca = (typeof CONFIANCAS)[number];
 
 /** CIELAB, iluminante D65, observador 2°. */
 export type Lab = { l: number; a: number; b: number };
 
 /**
- * De onde veio a Cor de referência (ADR 0004). No MVP é sempre o swatch publicado; a medição por
- * colorímetro entra depois sem mudar o modelo.
+ * De onde veio a Cor de referência (ADR 0004), os mesmos valores da coluna `tons.cor_origem`:
+ *  - swatch: tirada pela tone de uma imagem publicada do Tom;
+ *  - catalogo: o hex que a própria loja publica no catálogo (VTEX), também tirado de imagem;
+ *  - manual: hex coletado à mão de uma fonte publicada (lojas que bloqueiam robôs);
+ *  - medicao: medida com colorímetro sobre a base aplicada.
+ * Só a medição é a cor da base na pele; as outras vêm de imagem publicada (ver `corNaPele`).
  */
-export type OrigemDaCor = "swatch" | "medicao";
+export const ORIGENS_DA_COR = ["swatch", "catalogo", "manual", "medicao"] as const;
+export type OrigemDaCor = (typeof ORIGENS_DA_COR)[number];
 
 /** A cor que a tone guarda para um Tom, com origem e confiança (0 a 1). */
 export type CorDeReferencia = {
@@ -132,7 +138,8 @@ export type RecomendacaoDoPerfil =
   | { via: "quiz"; recomendacao: RecomendacaoPorQuiz };
 
 /** Grupo do Visitante no sorteio do Grupo de controle. */
-export type Grupo = "tone" | "controle";
+export const GRUPOS = ["tone", "controle"] as const;
+export type Grupo = (typeof GRUPOS)[number];
 
 export type Proporcao = { sucessos: number; n: number; taxa: number; baixo: number; alto: number };
 export type Intervalo = { diferenca: number; baixo: number; alto: number };

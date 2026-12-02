@@ -52,6 +52,14 @@ describe("imagensCandidatas", () => {
     ]);
     expect(imagensCandidatas(imagens, 1)).toHaveLength(1);
   });
+
+  it("não quebra com um % solto na URL", () => {
+    const imagens = [img("https://l/50%off.jpg"), img("https://l/swatch%20110.jpg")];
+    expect(imagensCandidatas(imagens, 10).map((i) => i.url)).toEqual([
+      "https://l/swatch%20110.jpg",
+      "https://l/50%off.jpg",
+    ]);
+  });
 });
 
 describe("corDoTom", () => {

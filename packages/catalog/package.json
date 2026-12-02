@@ -12,7 +12,6 @@
     "import": "tsx src/cli.ts"
   },
   "dependencies": {
-    "@tone/contracts": "workspace:*",
     "@tone/engine": "workspace:*",
     "fast-xml-parser": "^5.2.0",
     "sharp": "^0.34.0"

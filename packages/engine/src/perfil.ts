@@ -41,6 +41,46 @@ export function corrigirPerfil(perfil: Perfil, resposta: RespostaDeAcerto, tomCo
   }
 }
 
+/**
+ * Valores da coluna `acertos.resposta` (supabase/migrations/*_pedidos_e_acerto.sql) para cada
+ * resposta da Pergunta de acerto. O banco guarda texto plano; o motor, a união com o "como" do
+ * Subtom. Um só lugar faz a tradução, para a API não inventar a sua.
+ */
+export const RESPOSTAS_DE_ACERTO_NO_BANCO = {
+  certo: { tipo: "ficou_certo" },
+  mais_claro: { tipo: "mais_clara" },
+  mais_escuro: { tipo: "mais_escura" },
+  subtom_amarelado: { tipo: "subtom_estranho", como: "amarelado" },
+  subtom_rosado: { tipo: "subtom_estranho", como: "rosado" },
+  subtom_acinzentado: { tipo: "subtom_estranho", como: "acinzentado" },
+  ainda_nao_usei: { tipo: "ainda_nao_usei" },
+} as const satisfies Record<string, RespostaDeAcerto>;
+
+export type RespostaDeAcertoNoBanco = keyof typeof RESPOSTAS_DE_ACERTO_NO_BANCO;
+
+/** A resposta guardada em `acertos.resposta`, ou nula quando o texto não é uma resposta conhecida. */
+export function respostaDeAcertoDoBanco(valor: string): RespostaDeAcerto | null {
+  return Object.hasOwn(RESPOSTAS_DE_ACERTO_NO_BANCO, valor)
+    ? RESPOSTAS_DE_ACERTO_NO_BANCO[valor as RespostaDeAcertoNoBanco]
+    : null;
+}
+
+/** O valor de `acertos.resposta` para uma resposta da Pergunta de acerto. */
+export function respostaDeAcertoParaBanco(resposta: RespostaDeAcerto): RespostaDeAcertoNoBanco {
+  switch (resposta.tipo) {
+    case "ficou_certo":
+      return "certo";
+    case "mais_clara":
+      return "mais_claro";
+    case "mais_escura":
+      return "mais_escuro";
+    case "subtom_estranho":
+      return `subtom_${resposta.como}`;
+    case "ainda_nao_usei":
+      return "ainda_nao_usei";
+  }
+}
+
 /** Recomendação para um Perfil: pela Âncora quando houver, senão pelo Quiz; sempre com o ajuste. */
 export function recomendarParaPerfil(
   perfil: Perfil,

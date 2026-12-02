@@ -5,7 +5,7 @@
 //             (Época "_Imagem-2", "textura", "swatch"); sem ela, a foto do produto (frasco, bisnaga).
 // As origens são as da coluna `tons.cor_origem` (docs/arquitetura.md).
 // Origem: toneorg/widget@542cd9e:server/catalog/reference-color.ts (ordem das fontes, URL pequena).
-import { hexParaLab, type Lab } from "@tone/engine";
+import { type CorDeReferencia as CorDoMotor, hexParaLab, type OrigemDaCor as OrigemDoMotor } from "@tone/engine";
 import type { Buscar } from "../http/educado.ts";
 import type { Imagem, Tom } from "../tipos.ts";
 import {
@@ -17,14 +17,16 @@ import {
   type Pixels,
 } from "./swatch.ts";
 
-export type OrigemDaCor = "catalogo" | "swatch";
+/** As origens que o importador produz; `manual` e `medicao` entram pela Curadoria de cor. */
+export type OrigemDaCor = Extract<OrigemDoMotor, "catalogo" | "swatch">;
 
-export interface CorDeReferencia {
-  lab: Lab;
+/**
+ * A Cor de referência do motor, com o que a Curadoria de cor precisa ver: hex, imagem e área.
+ * `confianca` (0..1) entra na Confiança da Recomendação (ADR 0004).
+ */
+export interface CorDeReferencia extends CorDoMotor {
   hex: string;
   origem: OrigemDaCor;
-  /** 0..1. A Confiança da Recomendação deve refletir esta (ADR 0004). */
-  confianca: number;
   /** A imagem de onde a cor saiu; nula quando veio do catálogo. */
   swatchUrl: string | null;
   /** A imagem é só o swatch (verdadeiro) ou a foto do produto (falso); nulo quando veio do catálogo. */
@@ -56,7 +58,17 @@ export function urlPequena(url: string, lado = LADO_DE_LEITURA * 2): string {
   return url;
 }
 
-const textoDaImagem = (i: Imagem) => `${i.rotulo} ${decodeURIComponent(i.url.replace(/[?#].*$/, ""))}`;
+/** O caminho da URL decodificado; com um "%" solto ("50%off.jpg"), o caminho como está. */
+function caminhoLegivel(url: string): string {
+  const caminho = url.replace(/[?#].*$/, "");
+  try {
+    return decodeURIComponent(caminho);
+  } catch {
+    return caminho;
+  }
+}
+
+const textoDaImagem = (i: Imagem) => `${i.rotulo} ${caminhoLegivel(i.url)}`;
 
 /** As imagens a tentar: as que parecem swatch primeiro, sem as que mostram mais que o Tom. */
 export function imagensCandidatas(imagens: Imagem[], maximo: number): Imagem[] {
