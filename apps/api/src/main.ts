@@ -6,6 +6,8 @@ import { bancoResponde, conectar } from "./banco.ts";
 import { lerConfig } from "./config.ts";
 import { criarLog } from "./log.ts";
 import { comCache, repositorioLojas } from "./lojas/repositorio.ts";
+import { dadosRuntime } from "./runtime/dados.ts";
+import { agendarRetencao } from "./runtime/retencao.ts";
 import { LimiteDeRequisicoes } from "./seguranca/limite.ts";
 import { iniciarSentry } from "./sentry.ts";
 
@@ -16,10 +18,14 @@ const sentry = config.sentryDsn
   : undefined;
 const sql = conectar(config.urlBanco, { max: config.maxConexoes });
 
+const dados = dadosRuntime(sql);
+const retencao = agendarRetencao(dados, log);
+
 const app = criarApp({
   log,
   versao: config.versao,
   bancoResponde: () => bancoResponde(sql),
+  dados,
   lojas: comCache(repositorioLojas(sql), 60_000),
   limite: {
     porIp: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
@@ -42,6 +48,7 @@ async function pararServidor() {
 
 async function encerrar(sinal: string) {
   log.info("encerrando", { sinal });
+  retencao.parar();
   await pararServidor();
   await sql.end({ timeout: 5 });
   await sentry?.fechar();

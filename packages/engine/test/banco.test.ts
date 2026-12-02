@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CONFIANCAS,
+  CONTROLE_PCT_MAX,
   GRUPOS,
   ORIGENS_DA_COR,
   RESPOSTAS_DE_ACERTO_NO_BANCO,
@@ -36,6 +37,11 @@ describe("motor e banco", () => {
     expect(ordenado(SUBTONS)).toEqual(valoresDoCheck("subtom"));
     expect(ordenado(CONFIANCAS)).toEqual(valoresDoCheck("confianca"));
     expect(ordenado(GRUPOS)).toEqual(valoresDoCheck("value"));
+  });
+
+  it("o teto do Grupo de controle é o do check de lojas.controle_pct", () => {
+    const faixa = /controle_pct\b[^\n]*check \(controle_pct between (\d+) and (\d+)\)/.exec(sql);
+    expect(faixa?.slice(1).map(Number)).toEqual([0, CONTROLE_PCT_MAX]);
   });
 
   it("a origem da Cor de referência é a de tons.cor_origem", () => {

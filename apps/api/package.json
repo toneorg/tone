@@ -9,12 +9,14 @@
     "build": "node build.mjs",
     "start": "node dist/main.js",
     "migrar": "tsx --env-file-if-exists=.env src/migrar.ts",
+    "carga": "tsx --env-file-if-exists=.env scripts/carga.ts",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
     "@sentry/node": "^11.23.0",
     "@tone/contracts": "workspace:*",
+    "@tone/engine": "workspace:*",
     "hono": "^4.13.23",
     "postgres": "^3.4.10",
     "zod": "^4.1.0"

@@ -6,6 +6,12 @@ import type { Grupo } from "./tipos.ts";
 /** Fração padrão de Visitantes no Grupo de controle, em %. */
 export const CONTROLE_PCT_PADRAO = 15;
 
+/**
+ * Teto da fração no Grupo de controle, em %: o mesmo do check de `lojas.controle_pct` no banco
+ * (migration *_lojas_e_acesso.sql). Mais que isso tira a tone de metade das Visitantes.
+ */
+export const CONTROLE_PCT_MAX = 50;
+
 /** Baldes do sorteio: 10 000 permite % com duas casas (ex.: 12,5%). */
 const BALDES = 10_000;
 
@@ -19,9 +25,12 @@ export function fnv1a(texto: string): number {
   return h >>> 0;
 }
 
-/** Grupo do Visitante na Loja, com `controlePct` (0 a 100) dos Visitantes no Grupo de controle. */
+/**
+ * Grupo do Visitante na Loja, com `controlePct` (0 a `CONTROLE_PCT_MAX`) dos Visitantes no Grupo de
+ * controle. `lojaId` é o id (uuid) da Loja, igual no loader e na API.
+ */
 export function sortearGrupo(visitanteId: string, lojaId: string, controlePct = CONTROLE_PCT_PADRAO): Grupo {
-  if (!(controlePct >= 0 && controlePct <= 100)) throw new Error("controle_pct_invalido");
+  if (!(controlePct >= 0 && controlePct <= CONTROLE_PCT_MAX)) throw new Error("controle_pct_invalido");
   const balde = fnv1a(`${lojaId}:${visitanteId}`) % BALDES;
   return balde < Math.round((controlePct * BALDES) / 100) ? "controle" : "tone";
 }

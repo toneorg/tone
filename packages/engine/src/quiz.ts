@@ -180,7 +180,8 @@ function compararCandidatos(x: CandidatoDoQuiz, y: CandidatoDoQuiz): number {
 
 /**
  * Os 2 Tons mais prováveis da Linha para as respostas do Quiz, sempre com Confiança baixa. Sem tom
- * só quando nenhum Tom cai na faixa estimada e a Linha toda fica de um lado só dela.
+ * quando nenhum Tom cai na faixa estimada e a Linha toda fica de um lado só dela, ou quando a Linha
+ * tem um Tom só. Linha sem Tom é erro de quem chama.
  */
 export function recomendarPorQuiz(
   respostas: RespostasDoQuiz,
@@ -205,7 +206,9 @@ export function recomendarPorQuiz(
     .sort(compararCandidatos);
 
   const [primeiro, segundo] = candidatos;
-  if (!primeiro || !segundo) throw new Error("linha_com_menos_de_dois_tons");
+  if (!primeiro) throw new Error("linha_sem_tons");
+  // Com um Tom só, o Quiz não chega aos 2 Tons de que precisa para indicar algo (RF-302): Sem tom.
+  if (!segundo) return semTom("linha_com_um_tom");
   if (!primeiro.dentro) {
     // Tons dos dois lados da faixa (um buraco na cartela) não é Sem tom: os mais próximos servem.
     if (candidatos.every((c) => c.l > centro)) return semTom("linha_toda_mais_clara");
