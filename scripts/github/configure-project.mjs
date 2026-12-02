@@ -8,6 +8,9 @@
 // Needs the `project` scope once:  gh auth refresh -s project,read:project
 //
 //   node scripts/github/configure-project.mjs [--project N] [--dry-run]
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { ghJson, loadBacklog, OWNER, REPO } from "./lib.mjs";
 
 const args = process.argv.slice(2);
