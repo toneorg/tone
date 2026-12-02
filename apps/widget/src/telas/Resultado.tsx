@@ -87,7 +87,7 @@ function Corpo(props: {
   }
   return (
     <>
-      <Titulo>Seu tom nesta base: {nomeDoTom(r.tom)}</Titulo>
+      <Titulo>Seu tom nesta base</Titulo>
       <ul class="cartoes">{props.cartao(r.tom, { principal: true })}</ul>
       <p class={`confianca ${r.confianca}`}>{CONFIANCA[r.confianca]}</p>
       <p class="lead">{r.porque}</p>

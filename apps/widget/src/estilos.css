@@ -258,7 +258,6 @@ h1:focus {
 
 .botao.contorno {
   border-color: var(--tinta);
-  width: auto;
 }
 
 .botao.perigo {
@@ -441,7 +440,7 @@ h1:focus {
   border-radius: var(--raio);
 }
 
-.cartao.principal .botao {
+.cartao .botao {
   flex: 1 1 100%;
 }
 

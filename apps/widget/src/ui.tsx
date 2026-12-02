@@ -60,7 +60,14 @@ export function Moldura(props: {
 export function Titulo(props: { children: ComponentChildren }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    ref.current?.focus({ preventScroll: true });
+    const focar = () => ref.current?.focus({ preventScroll: true });
+    focar();
+    // Se o iframe ainda não tinha foco (o WebKit ignora `focus()` aí), foca quando ele ganhar.
+    const aoGanharFoco = () => {
+      if (document.activeElement === document.body) focar();
+    };
+    window.addEventListener("focus", aoGanharFoco);
+    return () => window.removeEventListener("focus", aoGanharFoco);
   }, []);
   return (
     <h1 id={ID_TITULO} ref={ref} tabIndex={-1}>
