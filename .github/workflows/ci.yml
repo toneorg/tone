@@ -77,6 +77,9 @@ jobs:
           BASE_CASOS: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
         run: pnpm exec tsx scripts/engine/relatar-casos.ts
 
+      - name: Tamanho do loader (≤ 15 KB gzip)
+        run: pnpm --filter @tone/loader build
+
       - name: Testes
         env:
           URL_BANCO_TESTES: postgresql://postgres:postgres@localhost:5432/postgres

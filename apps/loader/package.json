@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Script da Loja (/l/{loja}.js): PDP, Botão, sorteio, eventos, carrinho e tone.ordered",
   "exports": {
-    "./construir": "./construir.mjs"
+    "./construir": "./construir.mjs",
+    "./servir": "./src/servir.ts"
   },
   "scripts": {
     "build": "node construir.mjs",

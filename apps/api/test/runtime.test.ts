@@ -28,6 +28,7 @@ const app = criarApp({
   lojas: repositorioLojas(sql),
   limite: { porIp: new LimiteDeRequisicoes(10_000, 60_000), porLoja: new LimiteDeRequisicoes(10_000, 60_000) },
   origensTone: [],
+  loader: { codigo: "" },
 });
 
 // Ids fixos da fixture: L = Loja, H = Linha, T = Tom.

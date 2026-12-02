@@ -38,7 +38,7 @@ Componentes, fluxos e modelo de dados. Requisitos em `docs/spec/mvp.md`; decisõ
 ## Rotas da API
 
 **Runtime público** (CORS pelo domínio da Loja, limite por IP + Loja). A Loja vai na URL (`/v1/lojas/{loja}/…` ou `?loja=`), para que a guarda (`apps/api/src/rotas/guarda-loja.ts`) confira o domínio até no preflight. Erros sempre como `{ erro, request_id }` (`RespostaErro` em `packages/contracts`):
-- `GET /l/{loja}.js` → loader com a config da Loja embutida (cache de CDN curto, invalida ao salvar Aparência).
+- `GET /l/{loja}.js` → loader com a config da Loja embutida (`ConfigDoLoader` em `packages/contracts/src/loader.ts`: `api`, `widget`, `loja` (slug), `loja_id` (uuid, entra no sorteio), `plataforma`, `controle_pct`, `tema` (de `lojas.aparencia`), `seletores`), `public, max-age=300`, gzip. Sem `URL_WIDGET` na API, sai um script que não faz nada.
 Formas exatas (zod) em `packages/contracts/src/runtime.ts`; todas as respostas são `no-store`, menos produto (60 s) e âncoras (5 min).
 - `GET /v1/lojas/{loja}/produto?handle=|id=` → `{linha, tons[{…, variantes[{id, sku, em_estoque}]}]}`, ou 404 `produto_nao_encontrado` (sem Botão).
 - `GET /v1/lojas/{loja}/ancoras?q=` → `{linhas[{id, nome, marca, tons}]}`: Linhas ativas da Biblioteca de âncoras + da Loja, só Tons com Cor de referência.
@@ -65,7 +65,7 @@ Formas exatas (zod) em `packages/contracts/src/runtime.ts`; todas as respostas s
 
 ### Recomendação
 1. Loader carrega (async), lê/gera id de Visitante, sorteia o grupo pelo hash, detecta PDP, chama `produto`.
-2. Grupo de controle: registra `botao_elegivel` e para. Senão: mostra Botão (e Selo inline se houver Perfil).
+2. PDP com Linha (resposta em até 2 s, senão nada aparece): os dois grupos registram `botao_elegivel` e gravam `_tone_vid` no carrinho (Shopify). Grupo de controle para aí. Senão: mostra o Botão no espaço reservado pelo tema (`[data-tone-botao]`, CLS zero) ou junto do formulário de compra (e Selo inline se houver Perfil, #18); `botao_visto` quando ele entra na tela.
 3. Clique → iframe do Widget com `loja`, `visitante`, `linha`, `cliente?`.
 4. Consentimento → Âncora (busca) ou Quiz → `POST /v1/lojas/{loja}/recomendacoes` → engine → resultado.
 5. "Adicionar ao carrinho" → Widget pede ao loader (postMessage) → adapter da plataforma adiciona a Variante e grava `_tone_vid` / `_tone_rec`.
