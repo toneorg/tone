@@ -65,19 +65,29 @@ const config = (html: string) => {
 };
 
 describe("GET /w/", () => {
-  it("serve o index com cache curto, a config da página e frame-ancestors dos domínios da Loja", async () => {
+  it("serve o index revalidado, a config da página e frame-ancestors dos domínios da Loja", async () => {
     const r = await montar().request("/w/?loja=marca&visitante=v-12345678&linha=x");
     expect(r.status).toBe(200);
     expect(r.headers.get("content-type")).toMatch(/^text\/html/);
     expect(r.headers.get("cache-control")).toBe(CACHE_INDICE);
     expect(r.headers.get("x-frame-options")).toBeNull();
     const csp = r.headers.get("content-security-policy") ?? "";
-    expect(csp).toContain("frame-ancestors https://marca.com.br https://www.marca.com.br");
+    // Shopify: o editor de tema emoldura a vitrine no admin.
+    expect(csp).toContain("frame-ancestors https://marca.com.br https://www.marca.com.br https://admin.shopify.com");
     expect(csp).toContain("connect-src https://api.tone.test;");
     expect(csp).toContain("script-src 'self'");
     const html = await r.text();
     expect(config(html)).toEqual({ api: "https://api.tone.test" });
     expect(html).toContain('src="./assets/index-ab12.js"');
+  });
+
+  it("index revalidado por ETag: 304 sem corpo quando não mudou", async () => {
+    const app = montar();
+    const r = await app.request("/w/?loja=marca");
+    const tag = r.headers.get("etag");
+    expect(tag).toBeTruthy();
+    const de_novo = await app.request("/w/?loja=marca", { headers: { "If-None-Match": tag ?? "" } });
+    expect(de_novo.status).toBe(304);
   });
 
   it("Loja desconhecida ou sem `loja`: ninguém emoldura", async () => {
@@ -114,7 +124,7 @@ describe("GET /w/", () => {
     for (const url of ["/w/assets/notas.txt", "/w/assets/nada.js", "/w/assets/..%2Findex.html"]) {
       const r = await app.request(url);
       expect(r.status).toBe(404);
-      expect(r.headers.get("cache-control")).not.toBe(CACHE_ASSETS);
+      expect(r.headers.get("cache-control")).toBe("no-store");
     }
   });
 

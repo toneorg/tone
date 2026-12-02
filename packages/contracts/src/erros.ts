@@ -26,6 +26,19 @@ export interface ContextoDoRelato {
   proprias: string[];
 }
 
+/** Se `x` tem a forma de `ConfigDeErros` (vinda de JSON da página, sem zod). */
+export function ehConfigDeErros(x: unknown): x is ConfigDeErros {
+  const e = x as Partial<ConfigDeErros> | null;
+  return (
+    typeof e === "object" &&
+    e !== null &&
+    typeof e.dsn === "string" &&
+    typeof e.amostra === "number" &&
+    typeof e.versao === "string" &&
+    typeof e.ambiente === "string"
+  );
+}
+
 /** Um erro e onde ele foi pego (ex.: `iniciar`, `protegido`, `window.error`). */
 export type Relator = (erro: unknown, onde: string) => void;
 
@@ -39,9 +52,11 @@ export function destinoDoDsn(dsn: string): string | null {
   return m ? `https://${m[2]}/api/${m[3]}/envelope/?sentry_key=${m[1]}&sentry_version=7` : null;
 }
 
-/** A mensagem sem valores: só a forma do erro sobra. */
+/** A mensagem sem valores (URLs, e-mails, aspas, cores, uuids, números): só a forma do erro sobra. */
 export function limparMensagem(mensagem: string): string {
   return mensagem
+    .replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, "…")
+    .replace(/\S+@\S+/g, "…")
     .replace(/(["'`]).*?\1/g, "$1…$1")
     .replace(/#[0-9a-f]{3,8}\b/gi, "#…")
     .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "…")

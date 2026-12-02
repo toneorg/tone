@@ -81,6 +81,7 @@ describe("limparMensagem", () => {
       "Cannot read properties of undefined (reading '…')",
     );
     expect(limparMensagem("pedido 123456 com #abc")).toBe("pedido … com #…");
+    expect(limparMensagem("falhou https://loja.com.br/p?visitante=abcdefgh123 para ana@x.com")).toBe("falhou … para …");
   });
 });
 

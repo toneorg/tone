@@ -2,8 +2,9 @@
 // (`<meta name="tone-config">`, apps/api/src/rotas/widget.ts): a URL da API e, quando ligado, o
 // Sentry do navegador. Fora da API (vite dev/preview), não há meta: vale `VITE_TONE_API` e os erros
 // ficam desligados.
-import { type ConfigDeErros, criarRelator } from "@tone/contracts/erros";
+import { criarRelator, ehConfigDeErros } from "@tone/contracts/erros";
 import type { ConfigDaPaginaDoWidget } from "@tone/contracts/loader";
+import { ErroApi } from "./api.ts";
 
 const HTTP = /^https?:\/\/[^\s]+$/;
 
@@ -16,16 +17,7 @@ export function lerConfigDaPagina(doc: Document, apiPadrao: string): ConfigDaPag
     // meta quebrada: padrões
   }
   const api = typeof bruta.api === "string" && HTTP.test(bruta.api) ? bruta.api : apiPadrao;
-  const e = bruta.erros as Partial<ConfigDeErros> | undefined;
-  const erros =
-    e &&
-    typeof e.dsn === "string" &&
-    typeof e.amostra === "number" &&
-    typeof e.versao === "string" &&
-    typeof e.ambiente === "string"
-      ? (e as ConfigDeErros)
-      : undefined;
-  return erros ? { api, erros } : { api };
+  return ehConfigDeErros(bruta.erros) ? { api, erros: bruta.erros } : { api };
 }
 
 /**
@@ -38,5 +30,8 @@ export function relatarErrosDaJanela(janela: Window, config: ConfigDaPaginaDoWid
   janela.addEventListener("error", (e) => {
     if (typeof e.filename === "string" && e.filename.startsWith(`${origem}/`)) relatar(e.error, "window.error");
   });
-  janela.addEventListener("unhandledrejection", (e) => relatar(e.reason, "unhandledrejection"));
+  // Falha de rede ou da API já vira tela de erro (e a API relata os 5xx dela): não é bug do Widget.
+  janela.addEventListener("unhandledrejection", (e) => {
+    if (!(e.reason instanceof ErroApi)) relatar(e.reason, "unhandledrejection");
+  });
 }
