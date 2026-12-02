@@ -6,3 +6,4 @@
 - Pacotes em `packages/*` (`@tone/<nome>`), apps em `apps/*`. Cada um tem `package.json` com `typecheck`, `tsconfig.json` que estende `tsconfig.base.json` e, se tiver testes, `vitest.config.ts` com `defineProject` e testes em `test/`.
 - Imports entre pacotes pelo nome do workspace (`@tone/engine`), nunca por caminho relativo.
 - Código vindo do `toneorg/widget` (arquivado; cópia local em `~/tone/.widget-seed`) cita a origem no PR: `toneorg/widget@<commit>:<caminho>`.
+- Banco: Supabase CLI (2.x) e Docker. `pnpm db:start` sobe o Supabase local (Postgres + Auth, portas 54430–54439) com as migrations de `supabase/migrations`; `pnpm db:reset` recria; `pnpm db:stop` para. `pnpm db:test` roda as asserções de `supabase/testes` (no Supabase local ou em qualquer Postgres via `DATABASE_URL`; precisa do `psql`). Migration nova: `supabase/migrations/AAAAMMDDHHMMSS_<assunto>.sql`, nunca editar uma já aplicada.
