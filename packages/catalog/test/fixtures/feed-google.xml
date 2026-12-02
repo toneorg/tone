@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Feed sintético no formato do Google Merchant (RSS 2.0), para os testes. -->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Loja Exemplo</title>
+    <item>
+      <g:id>BL-01</g:id>
+      <g:item_group_id>BL</g:item_group_id>
+      <g:title>Base Líquida Exemplo - 01 Claro</g:title>
+      <g:color>01 Claro</g:color>
+      <g:brand>Exemplo</g:brand>
+      <g:gtin>7890000000017</g:gtin>
+      <g:mpn>EX-BL-01</g:mpn>
+      <g:link>https://loja.exemplo.com.br/base-liquida?cor=01</g:link>
+      <g:image_link>https://loja.exemplo.com.br/img/bl-01.jpg</g:image_link>
+      <g:additional_image_link>https://loja.exemplo.com.br/img/bl-01-textura.jpg</g:additional_image_link>
+      <g:availability>in stock</g:availability>
+      <g:price>89.90 BRL</g:price>
+      <g:product_type>Maquiagem &gt; Rosto &gt; Base</g:product_type>
+    </item>
+    <item>
+      <g:id>BL-02</g:id>
+      <g:item_group_id>BL</g:item_group_id>
+      <g:title>Base Líquida Exemplo - 02 Médio</g:title>
+      <g:color>02 Médio</g:color>
+      <g:brand>Exemplo</g:brand>
+      <g:gtin>7890000000024</g:gtin>
+      <g:link>https://loja.exemplo.com.br/base-liquida?cor=02</g:link>
+      <g:image_link>https://loja.exemplo.com.br/img/bl-02.jpg</g:image_link>
+      <g:availability>out of stock</g:availability>
+      <g:price>89.90 BRL</g:price>
+      <g:sale_price>79.90 BRL</g:sale_price>
+    </item>
+    <item>
+      <g:id>BL-03</g:id>
+      <g:item_group_id>BL</g:item_group_id>
+      <g:title>Base Líquida Exemplo - 03 Escuro</g:title>
+      <g:brand>Exemplo</g:brand>
+      <g:link>https://loja.exemplo.com.br/base-liquida?cor=03</g:link>
+      <g:image_link>https://loja.exemplo.com.br/img/bl-03.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>89.90 BRL</g:price>
+    </item>
+    <item>
+      <g:id>PN-1</g:id>
+      <g:title>Pincel para Base Exemplo</g:title>
+      <g:brand>Exemplo</g:brand>
+      <g:link>https://loja.exemplo.com.br/pincel</g:link>
+      <g:image_link>https://loja.exemplo.com.br/img/pincel.jpg</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:price>39.90 BRL</g:price>
+    </item>
+  </channel>
+</rss>
