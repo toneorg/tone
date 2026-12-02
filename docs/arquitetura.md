@@ -37,7 +37,7 @@ Componentes, fluxos e modelo de dados. Requisitos em `docs/spec/mvp.md`; decisõ
 
 ## Rotas da API
 
-**Runtime público** (CORS pelo domínio da Loja, limite por IP + Loja):
+**Runtime público** (CORS pelo domínio da Loja, limite por IP + Loja). A Loja vai na URL (`/v1/lojas/{loja}/…` ou `?loja=`), para que a guarda (`apps/api/src/rotas/guarda-loja.ts`) confira o domínio até no preflight. Erros sempre como `{ erro, request_id }` (`RespostaErro` em `packages/contracts`):
 - `GET /l/{loja}.js` → loader com a config da Loja embutida (cache de CDN curto, invalida ao salvar Aparência).
 - `GET /v1/lojas/{loja}/produto?handle=|id=` → Linha mapeada + Tons/Variantes + estoque, ou 404 (sem Botão).
 - `GET /v1/ancoras?q=` → busca na Biblioteca de âncoras + Linha da Loja.
@@ -108,8 +108,8 @@ Migrations em `supabase/migrations`. Isolamento por Loja com RLS em todas as tab
 
 ## Infra
 
-- **API**: Fly (app novo, ex.: `tone-api`, região `gru` ou `iad` a decidir no deploy), migrations no `release_command`, Sentry.
-- **Banco**: projeto Supabase novo (Postgres + Auth do painel).
+- **API**: Fly, app `tone-api` na região `gru`, migrations no `release_command`, Sentry, deploy pelo GitHub Actions a cada merge em `main` (`apps/api/fly.toml`; detalhes em `docs/decisoes.md`, "Infra no ar").
+- **Banco**: projeto Supabase `tone` em `sa-east-1` (Postgres + Auth do painel).
 - **Estáticos**: loader e Widget com hash no nome, atrás de CDN (a definir); `/l/{loja}.js` com cache curto.
 - **Painel**: Vercel, domínio próprio (ex.: `painel.heytone.app`).
 - **Observabilidade**: Sentry (org tone-hq, projetos novos), PostHog.

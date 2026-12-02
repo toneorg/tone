@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { lerConfig } from "../src/config.ts";
+
+const URL_BANCO = "postgresql://postgres:senha-secreta@127.0.0.1:54432/postgres";
+
+describe("lerConfig", () => {
+  it("usa os padrões e aceita só o DATABASE_URL", () => {
+    expect(lerConfig({ DATABASE_URL: URL_BANCO })).toEqual({
+      ambiente: "development",
+      porta: 8080,
+      urlBanco: URL_BANCO,
+      maxConexoes: 5,
+      sentryDsn: undefined,
+      versao: "dev",
+      origensTone: [],
+      limitePorMinuto: 120,
+    });
+  });
+
+  it("lê as origens da tone como lista e trata vazio como ausente", () => {
+    const config = lerConfig({
+      DATABASE_URL: URL_BANCO,
+      ORIGENS_TONE: " https://cdn.heytone.app/ , http://localhost:5173",
+      SENTRY_DSN: "",
+      VERSAO: "",
+    });
+    expect(config.origensTone).toEqual(["https://cdn.heytone.app", "http://localhost:5173"]);
+    expect(config.sentryDsn).toBeUndefined();
+    expect(config.versao).toBe("dev");
+  });
+
+  it("falha dizendo quais variáveis estão erradas, sem mostrar os valores", () => {
+    expect(() => lerConfig({})).toThrow(/DATABASE_URL/);
+    const erro = (() => {
+      try {
+        lerConfig({ DATABASE_URL: "mysql://u:senha-secreta@h/db", PORT: "0" });
+      } catch (e) {
+        return (e as Error).message;
+      }
+    })();
+    expect(erro).toMatch(/DATABASE_URL/);
+    expect(erro).toMatch(/PORT/);
+    expect(erro).not.toMatch(/senha-secreta/);
+  });
+});

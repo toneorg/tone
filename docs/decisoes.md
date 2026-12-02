@@ -70,9 +70,24 @@ O rascunho de 30/11 (`docs/historico/2026-11-30-tone-para-lojas-mvp.md`) está s
 | G30 | Parar, não apagar: Fly `tone-server` escalado para 0, projeto Supabase dele pausado, PR na web tirando o B2C. | recomendado |
 | — | Saída do planejamento: docs + backlog no GitHub Project próprio; código depois. | recomendado |
 
+## Infra no ar
+
+Criada na issue #14 (ADR 0005). Segredos só nos segredos do Fly e do GitHub, nunca no repo.
+
+| O quê | Onde |
+|---|---|
+| API | App Fly `tone-api` (org `tone-797`), região `gru` (São Paulo), 1 máquina `shared-cpu-1x` 256 MB sempre ligada; https://tone-api.fly.dev (`/health`) |
+| Banco | Projeto Supabase `tone`, ref `hultzvpwvcaylganuwds`, região `sa-east-1` (São Paulo), plano grátis, na org do antigo `extension`; https://hultzvpwvcaylganuwds.supabase.co. A API conecta pelo pooler em modo sessão (`aws-1-sa-east-1.pooler.supabase.com:5432`) |
+| Migrations | `release_command` do Fly (`node migrar.js`), registradas em `supabase_migrations.schema_migrations` como faz o Supabase CLI |
+| Deploy | `.github/workflows/deploy.yml`: push em `main` com CI verde → `flyctl deploy` (segredo `FLY_API_TOKEN`, token de deploy só do `tone-api`) |
+| Segredos no Fly | `DATABASE_URL`; `SENTRY_DSN` quando o projeto Sentry existir |
+
+Região: `gru` em vez de `iad` porque Clientes e banco estão no Brasil; a Recomendação (p95 ≤ 300 ms) não paga ida e volta aos EUA.
+
 ## Ainda em aberto
 
-- Subdomínios do loader e da API (sugestão: `cdn.heytone.app`, `api.heytone.app`).
+- Subdomínios do loader e da API (sugestão: `cdn.heytone.app`, `api.heytone.app`). Por enquanto a API responde em `tone-api.fly.dev`.
+- Projeto Sentry da API (org tone-hq): a API já manda erros quando `SENTRY_DSN` estiver nos segredos do Fly.
 - Valores das Faixas (o mercado vai de R$273 a R$2.222/mês nos apps Shopify; ver `docs/pesquisa/concorrentes.md`).
 - CDN dos estáticos (sugestão: Cloudflare na frente do Fly, ou o próprio Fly com cache).
 - 1ª marca-alvo do Piloto (a Vivian escolhe).

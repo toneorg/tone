@@ -1,0 +1,42 @@
+# API da tone no Fly (ADR 0005). Deploy pela raiz do repo (.github/workflows/deploy.yml):
+#   flyctl deploy . --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
+# Segredos (fly secrets): DATABASE_URL (pooler do Supabase em modo sessão), SENTRY_DSN (opcional).
+# Adaptado de toneorg/extension@3169641:fly.toml.
+app = "tone-api"
+# São Paulo: perto das Clientes (Recomendação p95 ≤ 300 ms) e do Postgres (Supabase sa-east-1).
+primary_region = "gru"
+kill_signal = "SIGTERM"
+kill_timeout = "15s"
+
+[deploy]
+  # Migrations de supabase/migrations antes da versão nova receber tráfego.
+  release_command = "node migrar.js"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  NODE_EXTRA_CA_CERTS = "/app/certs/supabase-root-2021.crt"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Sempre ligada: sem partida a frio na Recomendação (ADR 0005).
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+[[http_service.checks]]
+  grace_period = "10s"
+  interval = "15s"
+  method = "GET"
+  path = "/health"
+  timeout = "3s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
