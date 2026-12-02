@@ -104,7 +104,7 @@ API ou CSV → casa com Pedido + Variante → grava; prevalece sobre a Pergunta 
 | `evidencias` | ancora_tom_id, tom_id, sinal (+1/−1), origem, em |
 | `uso_mensal` | loja_id, mes, recomendacoes_cobradas |
 
-Isolamento por Loja em todas as consultas do painel (RLS ou filtro obrigatório no repositório). Agregados com mínimo de 20 Clientes por célula.
+Migrations em `supabase/migrations`. Isolamento por Loja com RLS em todas as tabelas: as consultas do painel rodam na API como `authenticated` com o JWT do Lojista (só a própria Loja; Admin tone vê todas); runtime, webhooks e Admin usam a service role. Perfis e evidências não chegam ao Lojista; o token da Shopify é cifrado pela API e nenhum papel do painel lê a coluna. Agregados com mínimo de 20 Clientes por célula.
 
 ## Infra
 
