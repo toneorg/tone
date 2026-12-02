@@ -38,13 +38,16 @@ type Chamada = { url: string; metodo: string; corpo: unknown };
 
 /**
  * Monta a página: HTML, meta da Shopify, Visitante salvo e `fetch` que responde `produto` com
- * `respostaProduto` (ou nunca responde, com `"pendurar"`). Devolve as chamadas gravadas.
+ * `respostaProduto` (ou nunca responde, com `"pendurar"`) e `visitante` com `respostaVisitante`.
+ * Devolve as chamadas gravadas.
  */
 export function montarPagina(opcoes: {
   visitante: string;
   html?: string;
   meta?: unknown;
   respostaProduto?: { status: number; corpo?: unknown } | "pendurar";
+  /** `GET visitante`: padrão, grupo tone sem Selo. Função: decide a cada chamada. */
+  respostaVisitante?: { status: number; corpo?: unknown } | (() => { status: number; corpo?: unknown });
   carrinho?: { add: number; update: number };
 }) {
   document.body.innerHTML = opcoes.html ?? PDP;
@@ -79,6 +82,11 @@ export function montarPagina(opcoes: {
         return new Response(JSON.stringify(resposta.corpo ?? { erro: "produto_nao_encontrado" }), {
           status: resposta.status,
         });
+      }
+      if (String(url).includes("/visitante?")) {
+        const v = opcoes.respostaVisitante ?? { status: 200, corpo: { grupo: "tone", selo: null } };
+        const { status, corpo: c } = typeof v === "function" ? v() : v;
+        return new Response(JSON.stringify(c ?? { erro: "falha" }), { status });
       }
       if (String(url) === "/cart/add.js") return new Response("{}", { status: opcoes.carrinho?.add ?? 200 });
       if (String(url) === "/cart/update.js") return new Response("{}", { status: opcoes.carrinho?.update ?? 200 });
@@ -122,3 +130,15 @@ export const eventosEnviados = (chamadas: Chamada[]) =>
   chamadas
     .filter((c) => c.url.endsWith("/eventos"))
     .flatMap((c) => (c.corpo as { eventos: { tipo: string }[] }).eventos.map((e) => e.tipo));
+
+export const seloNaPagina = () =>
+  document.querySelector("[data-tone-selo-host]")?.shadowRoot?.querySelector("button") ?? null;
+
+/** Um Tom como `GET visitante` devolve no Selo. */
+export const tomDoSelo = (codigo: string, nome: string | null = null, hex: string | null = "#c8a080") => ({
+  id: "22222222-3333-4444-8555-666666666666",
+  codigo,
+  nome,
+  hex,
+  swatch_url: null,
+});

@@ -13,7 +13,10 @@ import {
   LINHA,
   LOJA_ID,
   montarPagina,
+  PDP,
   REC,
+  seloNaPagina,
+  tomDoSelo,
   visitanteNoGrupo,
 } from "./ambiente.ts";
 
@@ -27,10 +30,13 @@ afterEach(() => {
 const dataLayer = () => (window as unknown as { dataLayer?: { event: string }[] }).dataLayer ?? [];
 const descarregar = () => window.dispatchEvent(new Event("pagehide"));
 
-describe("sorteio do Grupo de controle", () => {
-  it("usa o uuid da Loja, como a API (sortearGrupo(visitante, lojas.id, controle_pct))", async () => {
+describe("Grupo de controle (a API decide, ADR 0006)", () => {
+  const grupoNaJanela = () => (window as unknown as { tone: { grupo: string; visitante: string } }).tone.grupo;
+  const naApi = (grupo: "tone" | "controle", selo: unknown = null) => ({ status: 200, corpo: { grupo, selo } });
+
+  it("fora da PDP, sem resposta guardada, rotula com o sorteio local (uuid da Loja, como a API)", async () => {
     const visitante = visitanteNoGrupo("controle", 50);
-    montarPagina({ visitante });
+    montarPagina({ visitante, meta: { page: { pageType: "home" } } });
     await iniciar(config({ controle_pct: 50 }));
     const tone = (window as unknown as { tone: { grupo: string; visitante: string } }).tone;
     expect(tone.visitante).toBe(visitante);
@@ -38,11 +44,44 @@ describe("sorteio do Grupo de controle", () => {
     expect(tone.grupo).toBe("controle");
   });
 
-  it("Grupo de controle não vê o Botão, mas registra botao_elegivel e marca o carrinho", async () => {
-    const chamadas = montarPagina({ visitante: visitanteNoGrupo("controle") });
+  it("na PDP, o grupo gravado na API vence o sorteio local e fica guardado para as outras páginas", async () => {
+    // O sorteio local com 50% diria "controle"; a API gravou "tone" antes do % mudar.
+    const visitante = visitanteNoGrupo("controle", 50);
+    const chamadas = montarPagina({ visitante, respostaVisitante: naApi("tone") });
+    await iniciar(config({ controle_pct: 50 }));
+    expect(chamadas.find((c) => c.url.includes("/visitante?"))?.url).toBe(
+      `https://api.tone.test/v1/lojas/marca/visitante?id=9001&visitante=${visitante}`,
+    );
+    expect(grupoNaJanela()).toBe("tone");
+    expect(botaoNaPagina()).toBeTruthy();
+
+    // Página seguinte, fora da PDP: rotula com o grupo da API, não com o sorteio local.
+    delete (window as unknown as { tone?: unknown }).tone;
+    (window as unknown as { ShopifyAnalytics: unknown }).ShopifyAnalytics = { meta: { page: { pageType: "home" } } };
+    await iniciar(config({ controle_pct: 50 }));
+    expect(grupoNaJanela()).toBe("tone");
+  });
+
+  it("e ao contrário: sorteio local diz tone, a API diz controle, nada aparece", async () => {
+    const chamadas = montarPagina({ visitante: visitanteNoGrupo("tone", 0), respostaVisitante: naApi("controle") });
+    await iniciar(config({ controle_pct: 0 }));
+    await esperar();
+    expect(botaoNaPagina()).toBeFalsy();
+    expect(seloNaPagina()).toBeNull();
+    expect(grupoNaJanela()).toBe("controle");
+    descarregar();
+    expect(eventosEnviados(chamadas)).toEqual(["botao_elegivel"]);
+  });
+
+  it("Grupo de controle não vê o Botão nem o Selo, mas registra botao_elegivel e marca o carrinho", async () => {
+    const chamadas = montarPagina({
+      visitante: visitanteNoGrupo("controle"),
+      respostaVisitante: naApi("controle", { tons: [tomDoSelo("230")] }),
+    });
     await iniciar(config());
     await esperar();
     expect(botaoNaPagina()).toBeFalsy();
+    expect(seloNaPagina()).toBeNull();
     descarregar();
     expect(eventosEnviados(chamadas)).toEqual(["botao_elegivel"]);
     expect(chamadas.find((c) => c.url === "/cart/update.js")?.corpo).toEqual({
@@ -51,12 +90,158 @@ describe("sorteio do Grupo de controle", () => {
     expect(dataLayer().map((e) => e.event)).not.toContain("tone:botao_visto");
   });
 
+  it("sem resposta da API sobre o grupo (erro ou forma errada), nada aparece, mesmo com o sorteio local tone", async () => {
+    for (const respostaVisitante of [{ status: 500 }, { status: 200, corpo: { grupo: "talvez" } }]) {
+      const chamadas = montarPagina({ visitante: visitanteNoGrupo("tone", 0), respostaVisitante });
+      await iniciar(config({ controle_pct: 0 }));
+      expect(botaoNaPagina()).toBeFalsy();
+      expect(seloNaPagina()).toBeNull();
+      descarregar();
+      expect(eventosEnviados(chamadas)).toEqual(["botao_elegivel"]);
+    }
+  });
+
   it("gera e guarda um id de Visitante válido quando não há um", async () => {
     montarPagina({ visitante: "" });
     localStorage.clear();
     await iniciar(config({ controle_pct: 0 }));
     const id = localStorage.getItem("tone_vid");
     expect(id).toMatch(/^[A-Za-z0-9_-]{8,64}$/);
+  });
+});
+
+describe("Selo inline (#18)", () => {
+  const comSelo = (...tons: ReturnType<typeof tomDoSelo>[]) => ({
+    status: 200,
+    corpo: { grupo: "tone", selo: { tons } },
+  });
+  const PDP_COM_SELO = PDP.replace(
+    "<div data-tone-botao",
+    '<div data-tone-selo style="min-height:44px"></div>\n  <div data-tone-botao',
+  );
+
+  it("com Perfil, mostra 'Seu tom nesta base: {Tom}' no espaço reservado, sem mudar o tamanho dele (CLS zero)", async () => {
+    montarPagina({
+      visitante: "visitante-fixo-1",
+      html: PDP_COM_SELO,
+      respostaVisitante: comSelo(tomDoSelo("230", "Bege")),
+    });
+    const espaco = document.querySelector<HTMLElement>("[data-tone-selo]")!;
+    const antes = espaco.getAttribute("style");
+    await iniciar(config({ controle_pct: 0 }));
+    const selo = seloNaPagina();
+    expect(selo?.textContent).toBe("Seu tom nesta base: 230 Bege");
+    expect(selo?.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(espaco.contains(document.querySelector("[data-tone-selo-host]"))).toBe(true);
+    expect(espaco.getAttribute("style")).toBe(antes);
+    expect(botaoNaPagina()).toBeTruthy();
+  });
+
+  it("pelo Quiz mostra os dois Tons; o texto vem do tema quando a Loja troca", async () => {
+    montarPagina({ visitante: "visitante-fixo-1", respostaVisitante: comSelo(tomDoSelo("230"), tomDoSelo("240")) });
+    const tema = { ...config().tema, textos: { selo: "Seu tom aqui:" } };
+    await iniciar(config({ controle_pct: 0, tema }));
+    expect(seloNaPagina()?.textContent).toBe("Seu tom aqui: 230 ou 240");
+  });
+
+  it("sem espaço reservado, entra logo depois do Botão", async () => {
+    montarPagina({ visitante: "visitante-fixo-1", respostaVisitante: comSelo(tomDoSelo("230")) });
+    await iniciar(config({ controle_pct: 0 }));
+    const hostBotao = document.querySelector("[data-tone-host]");
+    expect(hostBotao?.nextElementSibling?.hasAttribute("data-tone-selo-host")).toBe(true);
+  });
+
+  it("sem Perfil (selo nulo), não aparece e o espaço fica vazio", async () => {
+    montarPagina({ visitante: "visitante-fixo-1", html: PDP_COM_SELO });
+    await iniciar(config({ controle_pct: 0 }));
+    expect(seloNaPagina()).toBeNull();
+    expect(document.querySelector("[data-tone-selo]")?.childElementCount).toBe(0);
+  });
+
+  it("API sem resposta em 2 s: nem Botão nem Selo", async () => {
+    vi.useFakeTimers();
+    montarPagina({
+      visitante: "visitante-fixo-1",
+      respostaProduto: "pendurar",
+      respostaVisitante: comSelo(tomDoSelo("230")),
+    });
+    const pronto = iniciar(config({ controle_pct: 0 }));
+    await vi.advanceTimersByTimeAsync(PRAZO_MS);
+    await pronto;
+    expect(botaoNaPagina()).toBeFalsy();
+    expect(seloNaPagina()).toBeNull();
+  });
+
+  it("selo_visto quando entra na tela; o clique abre o Widget no resultado", async () => {
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        cb: (e: { isIntersecting: boolean }[]) => void;
+        constructor(cb: (e: { isIntersecting: boolean }[]) => void) {
+          this.cb = cb;
+        }
+        observe() {
+          this.cb([{ isIntersecting: true }]);
+        }
+        disconnect() {}
+      },
+    );
+    const chamadas = montarPagina({ visitante: "visitante-fixo-1", respostaVisitante: comSelo(tomDoSelo("230")) });
+    await iniciar(config({ controle_pct: 0 }));
+    seloNaPagina()!.click();
+    const iframe = espionarIframe();
+    doWidget({ tone: 1, tipo: "pronto" });
+    expect(iframe.mensagens).toEqual([{ tone: 1, tipo: "iniciar", tema: config().tema, abrir_em: "resultado" }]);
+    descarregar();
+    expect(eventosEnviados(chamadas)).toEqual(["botao_elegivel", "botao_visto", "selo_visto", "widget_aberto"]);
+  });
+
+  it("depois de uma Recomendação no Widget, ao fechar, o Selo é pedido de novo e aparece", async () => {
+    let selo: unknown = null;
+    const chamadas = montarPagina({
+      visitante: "visitante-fixo-1",
+      respostaVisitante: () => ({ status: 200, corpo: { grupo: "tone", selo } }),
+    });
+    await iniciar(config({ controle_pct: 0 }));
+    expect(seloNaPagina()).toBeNull();
+    botaoNaPagina()!.click();
+    espionarIframe();
+    doWidget({ tone: 1, tipo: "pronto" });
+    selo = { tons: [tomDoSelo("240")] };
+    doWidget({ tone: 1, tipo: "recomendacao", recomendacao: REC, linha: LINHA, tom: "t1" });
+    doWidget({ tone: 1, tipo: "fechar" });
+    await esperar();
+    await esperar();
+    expect(chamadas.filter((c) => c.url.includes("/visitante?"))).toHaveLength(2);
+    expect(seloNaPagina()?.textContent).toBe("Seu tom nesta base: 240");
+  });
+
+  it("perfil_apagado esconde o Selo, esquece o grupo guardado e não pede o Selo de novo", async () => {
+    const chamadas = montarPagina({ visitante: "visitante-fixo-1", respostaVisitante: comSelo(tomDoSelo("230")) });
+    await iniciar(config({ controle_pct: 0 }));
+    expect(localStorage.getItem("tone_grupo")).toBe(`${LOJA_ID} visitante-fixo-1 tone`);
+    seloNaPagina()!.click();
+    espionarIframe();
+    doWidget({ tone: 1, tipo: "pronto" });
+    doWidget({ tone: 1, tipo: "recomendacao", recomendacao: REC, linha: LINHA });
+    doWidget({ tone: 1, tipo: "perfil_apagado" });
+    expect(seloNaPagina()).toBeNull();
+    expect(localStorage.getItem("tone_grupo")).toBeNull();
+    expect(localStorage.getItem("tone_vid")).toBe("visitante-fixo-1");
+    doWidget({ tone: 1, tipo: "fechar" });
+    await esperar();
+    expect(chamadas.filter((c) => c.url.includes("/visitante?"))).toHaveLength(1);
+    expect(seloNaPagina()).toBeNull();
+  });
+
+  it("Selo com forma errada da API não aparece, mas o Botão sim", async () => {
+    montarPagina({
+      visitante: "visitante-fixo-1",
+      respostaVisitante: { status: 200, corpo: { grupo: "tone", selo: { tons: [{}] } } },
+    });
+    await iniciar(config({ controle_pct: 0 }));
+    expect(seloNaPagina()).toBeNull();
+    expect(botaoNaPagina()).toBeTruthy();
   });
 });
 

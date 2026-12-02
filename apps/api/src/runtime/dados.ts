@@ -197,8 +197,8 @@ export function dadosRuntime(sql: Sql) {
     },
 
     /** Grupo gravado do Visitante; na primeira vez, sorteia e grava (ADR 0006). */
-    grupoDoVisitante(loja: LojaPublica, visitante: string, cliente?: string): Promise<Grupo> {
-      return garantirVisitante(sql, loja, visitante, cliente);
+    grupoDoVisitante(loja: LojaPublica, visitante: string): Promise<Grupo> {
+      return garantirVisitante(sql, loja, visitante);
     },
 
     /**

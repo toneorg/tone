@@ -163,10 +163,7 @@ export type RespostaPerfil = z.infer<typeof RespostaPerfil>;
  * Selo inline. Na primeira vez, a API sorteia e grava o grupo; depois devolve sempre o gravado,
  * mesmo que o `controle_pct` da Loja mude. Produto sem Linha mapeada dá 404, sem gravar nada.
  */
-export const ConsultaVisitante = ProdutoDaPdp.extend({ visitante: IdVisitante, cliente: IdCliente.optional() }).refine(
-  umDosDois,
-  HANDLE_OU_ID,
-);
+export const ConsultaVisitante = ProdutoDaPdp.extend({ visitante: IdVisitante }).refine(umDosDois, HANDLE_OU_ID);
 
 export const RespostaVisitante = z.object({
   grupo: z.enum(GRUPOS),

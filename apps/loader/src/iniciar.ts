@@ -1,27 +1,37 @@
 // O loader na página da Loja (docs/arquitetura.md, "Recomendação" 1 a 5):
-//  1. lê/gera o id de Visitante e sorteia o grupo com o mesmo hash da API (id da Loja, não o slug);
+//  1. lê/gera o id de Visitante; o grupo provisório (último da API, senão o sorteio local) só rotula
+//     `window.tone.grupo` e os eventos da página;
 //  2. publica `window.tone` (com `ordered`, RF-502) em qualquer página;
-//  3. em PDP, pergunta à API se o produto tem Linha mapeada (2 s no máximo);
+//  3. em PDP, pergunta à API, em paralelo e em 2 s no máximo, se o produto tem Linha mapeada
+//     (`produto`) e qual o grupo gravado do Visitante e o Selo inline (`visitante`, ADR 0006);
 //  4. os dois grupos registram `botao_elegivel` e gravam `_tone_vid` no carrinho; o Grupo de controle
-//     para aí, o grupo tone vê o Botão (`botao_visto` quando ele entra na tela);
-//  5. clique → Widget no iframe; carrinho pelo adapter com `_tone_vid` / `_tone_rec`.
+//     para aí, e sem a resposta da API sobre o grupo também (na dúvida, nada aparece); o grupo tone vê
+//     o Botão e, com Perfil, o Selo inline (`botao_visto`, `selo_visto` quando entram na tela);
+//  5. clique → Widget no iframe (o Selo abre no resultado); carrinho pelo adapter com `_tone_vid` /
+//     `_tone_rec`. Ao fechar depois de uma Recomendação, o Selo é pedido de novo à API.
 // Nada aqui pode quebrar a Loja: toda entrada é protegida, toda chamada tem prazo, e com a tone fora
 // do ar a página fica como se o script não existisse (o espaço reservado fica vazio).
-import type { RespostaProduto } from "@tone/contracts";
+import type { RespostaProduto, RespostaVisitante, SeloInline } from "@tone/contracts";
 import type { ConfigDoLoader } from "@tone/contracts/loader";
-import { type MensagemCarrinho, type MensagemDoLoader, PROTOCOLO_TONE } from "@tone/contracts/mensagens";
+import {
+  type MensagemCarrinho,
+  type MensagemDoLoader,
+  type MensagemIniciar,
+  PROTOCOLO_TONE,
+} from "@tone/contracts/mensagens";
 import type { Grupo } from "@tone/engine";
-import { sortearGrupo } from "@tone/engine/sorteio";
 import { generico } from "./adapters/generico.ts";
 import { shopify } from "./adapters/shopify.ts";
-import type { Adapter, ProdutoDaPagina } from "./adapters/tipos.ts";
+import type { Adapter } from "./adapters/tipos.ts";
 import { mostrarBotao, observarVisto } from "./botao.ts";
 import { criarEventos, type Eventos, postarTexto } from "./eventos.ts";
+import { esquecerGrupo, grupoProvisorio, guardarGrupo } from "./grupo.ts";
 import { corpoDoPedido, type PedidoDaPagina } from "./pedido.ts";
+import { esconderSelo, mostrarSelo } from "./selo.ts";
 import { idDoVisitante } from "./visitante.ts";
 import { abrirWidget } from "./widget.ts";
 
-/** Prazo da API para o Botão aparecer; passou, a tone some desta página (RNF-03). */
+/** Prazo da API para o Botão e o Selo aparecerem; passou, a tone some desta página (RNF-03). */
 export const PRAZO_MS = 2000;
 /** Marca de sessão: `_tone_vid` já foi gravado neste carrinho. */
 const CHAVE_CARRINHO = "tone_carrinho";
@@ -63,22 +73,35 @@ const carrinhoValido = (m: MensagemCarrinho): boolean =>
   m.quantidade <= 10 &&
   UUID.test(String(m.recomendacao));
 
-async function buscarProduto(base: string, produto: ProdutoDaPagina): Promise<RespostaProduto | null> {
+/** GET JSON; qualquer erro, status ou prazo vencido vira `null`. */
+async function buscar<T>(url: string, sinal: AbortSignal): Promise<T | null> {
+  try {
+    const r = await fetch(url, { signal: sinal, credentials: "omit" });
+    return r.ok ? ((await r.json()) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Roda as buscas com um prazo só, `PRAZO_MS`, para todas. */
+async function comPrazo<T>(fn: (sinal: AbortSignal) => Promise<T>): Promise<T> {
   const controle = new AbortController();
   const timer = setTimeout(() => controle.abort(), PRAZO_MS);
   try {
-    const r = await fetch(`${base}/produto?${new URLSearchParams(produto as Record<string, string>)}`, {
-      signal: controle.signal,
-      credentials: "omit",
-    });
-    if (!r.ok) return null;
-    const corpo = (await r.json()) as RespostaProduto;
-    return typeof corpo?.linha?.id === "string" ? corpo : null;
-  } catch {
-    return null;
+    return await fn(controle.signal);
   } finally {
     clearTimeout(timer);
   }
+}
+
+const produtoValido = (r: RespostaProduto | null): r is RespostaProduto => typeof r?.linha?.id === "string";
+
+/** O que a API diz do Visitante, só se a forma bate; senão, "não sei" (`null`). */
+function visitanteValido(r: RespostaVisitante | null): RespostaVisitante | null {
+  if (r?.grupo !== "tone" && r?.grupo !== "controle") return null;
+  const tons = r.selo?.tons;
+  const seloOk = Array.isArray(tons) && tons.length > 0 && tons.every((t) => typeof t?.codigo === "string");
+  return { grupo: r.grupo, selo: seloOk ? r.selo : null };
 }
 
 /** Grava `_tone_vid` uma vez por carrinho (a Shopify abre outro carrinho depois do checkout). */
@@ -106,7 +129,7 @@ function publicarTone(ctx: {
   grupo: Grupo;
   cliente: string | undefined;
   eventos: Eventos;
-}): void {
+}): Tone {
   const w = window as unknown as JanelaComTone;
   const fila = Array.isArray(w.tone?.q) ? (w.tone.q as ChamadaNaFila[]) : [];
   const tone: Tone = {
@@ -131,31 +154,53 @@ function publicarTone(ctx: {
   };
   w.tone = tone;
   for (const chamada of fila) tone.q.push(chamada);
+  return tone;
 }
 
 export async function iniciar(config: ConfigDoLoader): Promise<void> {
   if ((window as unknown as JanelaComTone).tone?.versao) return; // script colado duas vezes
 
   const visitante = idDoVisitante();
-  const grupo = sortearGrupo(visitante, config.loja_id, config.controle_pct);
   const adapter = config.plataforma === "shopify" ? shopify() : generico(config.seletores);
   const cliente = protegido(adapter.cliente)();
   const base = `${config.api}/v1/lojas/${encodeURIComponent(config.loja)}`;
-  const eventos = criarEventos({ api: config.api, loja: config.loja, visitante, grupo });
-  publicarTone({ base, visitante, grupo, cliente, eventos });
+  // `estado.grupo` é lido a cada evento da página: muda quando a API responde.
+  const estado = {
+    api: config.api,
+    loja: config.loja,
+    visitante,
+    grupo: grupoProvisorio(config.loja_id, visitante, config.controle_pct),
+  };
+  const eventos = criarEventos(estado);
+  const tone = publicarTone({ base, visitante, grupo: estado.grupo, cliente, eventos });
 
   const produto = protegido(adapter.produto, null)();
   if (!produto) return;
-  const resposta = await buscarProduto(base, produto);
-  if (!resposta) return; // sem Linha mapeada, erro ou prazo: nada aparece
+  const naPdp = new URLSearchParams(produto as Record<string, string>);
+  const urlVisitante = `${base}/visitante?${naPdp}&visitante=${encodeURIComponent(visitante)}`;
+  const [resposta, doVisitante] = await comPrazo((sinal) =>
+    Promise.all([
+      buscar<RespostaProduto>(`${base}/produto?${naPdp}`, sinal),
+      buscar<RespostaVisitante>(urlVisitante, sinal).then(visitanteValido),
+    ]),
+  );
+  if (!produtoValido(resposta)) return; // sem Linha mapeada, erro ou prazo: nada aparece
   const linha = resposta.linha.id;
 
+  if (doVisitante) {
+    estado.grupo = tone.grupo = doVisitante.grupo;
+    guardarGrupo(config.loja_id, visitante, doVisitante.grupo);
+  }
   eventos.registrar("botao_elegivel", { linha });
   marcarCarrinho(adapter, visitante);
-  if (grupo === "controle") return; // ADR 0006: não vê o Botão
+  // ADR 0006: o Grupo de controle não vê o Botão nem o Selo. Sem a resposta da API, também não:
+  // o grupo provisório pode discordar do gravado.
+  if (doVisitante?.grupo !== "tone") return;
 
   let widget: { fechar(): void } | null = null;
   let carrinhoMudou = false;
+  /** Houve Recomendação no Widget aberto: ao fechar, o Selo é pedido de novo à API. */
+  let recomendou = false;
 
   const aoCarrinho = (msg: MensagemCarrinho, responder: (m: MensagemDoLoader) => void): void => {
     const fim = (ok: boolean, erro?: "sem_estoque" | "falha") =>
@@ -175,36 +220,70 @@ export async function iniciar(config: ConfigDoLoader): Promise<void> {
       .catch(() => fim(false, "falha"));
   };
 
-  const abrir = protegido(() => {
-    if (widget) return;
-    eventos.emitir("widget_aberto", { linha });
-    widget = abrirWidget({
-      url: config.widget,
-      loja: config.loja,
-      visitante,
-      linha,
-      cliente,
-      tema: config.tema,
-      aoFechar: () => {
-        widget = null;
-        eventos.descarregar();
-        // O carrinho do tema não sabe do que entrou por aqui (toneorg/widget@542cd9e:loader/src/panel.ts).
-        if (carrinhoMudou) location.reload();
-      },
-      aoReceber: (msg, responder) => {
-        if (msg.tipo === "recomendacao") {
-          eventos.pagina("recomendacao", { linha: msg.linha, recomendacao: msg.recomendacao, tom: msg.tom });
-        } else if (msg.tipo === "carrinho") aoCarrinho(msg, responder);
-        // `perfil_apagado`: o Selo inline (#18) esquece o Perfil; o id de Visitante fica, para o
-        // grupo do sorteio não mudar (ADR 0006).
-      },
+  const abrir = (abrirEm: MensagemIniciar["abrir_em"]) =>
+    protegido(() => {
+      if (widget) return;
+      eventos.emitir("widget_aberto", { linha });
+      widget = abrirWidget({
+        url: config.widget,
+        loja: config.loja,
+        visitante,
+        linha,
+        cliente,
+        tema: config.tema,
+        abrirEm,
+        aoFechar: () => {
+          widget = null;
+          eventos.descarregar();
+          // O carrinho do tema não sabe do que entrou por aqui (toneorg/widget@542cd9e:loader/src/panel.ts).
+          if (carrinhoMudou) location.reload();
+          else if (recomendou) {
+            recomendou = false;
+            atualizarSelo();
+          }
+        },
+        aoReceber: (msg, responder) => {
+          if (msg.tipo === "recomendacao") {
+            recomendou = true;
+            eventos.pagina("recomendacao", { linha: msg.linha, recomendacao: msg.recomendacao, tom: msg.tom });
+          } else if (msg.tipo === "carrinho") aoCarrinho(msg, responder);
+          else if (msg.tipo === "perfil_apagado") {
+            // O Selo some com o Perfil. O id de Visitante fica; o grupo guardado sai, porque a API
+            // apagou o Visitante e grava de novo na próxima vez.
+            recomendou = false;
+            desenharSelo(null);
+            esquecerGrupo();
+          }
+        },
+      });
     });
-  });
 
-  const botao = mostrarBotao(config.tema, config.seletores, adapter.ancoraPadrao, abrir);
+  const botao = mostrarBotao(config.tema, config.seletores, adapter.ancoraPadrao, abrir("inicio"));
   if (botao)
     observarVisto(
       botao,
       protegido(() => eventos.emitir("botao_visto", { linha })),
     );
+
+  const hostDoBotao = botao ? (botao.getRootNode() as ShadowRoot).host : null;
+  const desenharSelo = protegido((selo: SeloInline | null): void => {
+    esconderSelo();
+    if (!selo) return;
+    const el = mostrarSelo(selo, config.tema, hostDoBotao, abrir("resultado"));
+    if (el)
+      observarVisto(
+        el,
+        protegido(() => eventos.emitir("selo_visto", { linha })),
+      );
+  });
+
+  /** Pede o Selo de novo (Perfil novo ou refeito, consentimento); sem resposta, esconde. */
+  const atualizarSelo = (): void => {
+    void comPrazo((sinal) => buscar<RespostaVisitante>(urlVisitante, sinal)).then((r) => {
+      const v = visitanteValido(r);
+      desenharSelo(v?.grupo === "tone" ? v.selo : null);
+    });
+  };
+
+  desenharSelo(doVisitante.selo);
 }

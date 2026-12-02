@@ -8,7 +8,6 @@ import type {
   RespostaVisitante,
   ResultadoDaRecomendacao,
   SeloInline,
-  TomPublico,
 } from "@tone/contracts";
 import { AJUSTE_NULO, type Perfil, type RecomendacaoDoPerfil, recomendarParaPerfil } from "@tone/engine";
 import type { LojaPublica } from "../lojas/repositorio.ts";
@@ -198,11 +197,11 @@ export async function lerPerfil(dados: DadosRuntime, lojaId: string, quem: { vis
 export async function lerVisitante(
   dados: DadosRuntime,
   loja: LojaPublica,
-  q: { visitante: string; cliente?: string; handle?: string; id?: string },
+  q: { visitante: string; handle?: string; id?: string },
 ): Promise<RespostaVisitante | null> {
   const linha = await dados.linhaDoProduto(loja.id, q);
   if (!linha) return null;
-  const grupo = await dados.grupoDoVisitante(loja, q.visitante, q.cliente);
+  const grupo = await dados.grupoDoVisitante(loja, q.visitante);
   if (grupo === "controle") return { grupo, selo: null };
   const perfil = await lerPerfil(dados, loja.id, { visitante: q.visitante, linha });
   return { grupo, selo: perfil?.selo ?? null };
