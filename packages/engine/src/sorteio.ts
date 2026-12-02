@@ -1,8 +1,7 @@
 // Sorteio do Grupo de controle (RF-105, ADR 0006): o mesmo Visitante na mesma Loja cai sempre no
 // mesmo grupo, no navegador e no servidor.
 // FNV-1a adaptado de toneorg/widget@542cd9e:core/assign.ts.
-
-export type Grupo = "tone" | "controle";
+import type { Grupo } from "./tipos.ts";
 
 /** Fração padrão de Visitantes no Grupo de controle, em %. */
 export const CONTROLE_PCT_PADRAO = 15;
@@ -22,7 +21,7 @@ export function fnv1a(texto: string): number {
 
 /** Grupo do Visitante na Loja, com `controlePct` (0 a 100) dos Visitantes no Grupo de controle. */
 export function sortearGrupo(visitanteId: string, lojaId: string, controlePct = CONTROLE_PCT_PADRAO): Grupo {
-  if (!(controlePct >= 0 && controlePct <= 100)) throw new Error(`controlePct fora de 0–100: ${controlePct}`);
+  if (!(controlePct >= 0 && controlePct <= 100)) throw new Error("controle_pct_invalido");
   const balde = fnv1a(`${lojaId}:${visitanteId}`) % BALDES;
   return balde < Math.round((controlePct * BALDES) / 100) ? "controle" : "tone";
 }

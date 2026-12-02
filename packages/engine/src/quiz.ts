@@ -4,28 +4,20 @@
 // Perguntas e pesos de Subtom adaptados de toneorg/widget@542cd9e:core/questions.ts e core/profile.ts,
 // sem a escala Monk e sem a foto.
 import { corNaPele } from "./cor.ts";
-import { COMPATIBILIDADE_DE_SUBTOM, compararPorId } from "./match.ts";
+import { COMPATIBILIDADE_DE_SUBTOM, compararPorId, type OpcoesDoMatch } from "./match.ts";
+import { porqueDoQuiz, porqueSemTomDoQuiz } from "./porque.ts";
 import type {
   AjusteDoPerfil,
+  DistribuicaoDeSubtom,
   Linha,
   MotivoSemTomDoQuiz,
+  PerguntaDoQuiz,
   RecomendacaoPorQuiz,
   RespostasDoQuiz,
-  Subtom,
   Tom,
+  ValorDaResposta as Valor,
 } from "./tipos.ts";
 import { SUBTONS } from "./tipos.ts";
-
-type IdDaPergunta = keyof RespostasDoQuiz;
-type Valor<K extends IdDaPergunta> = NonNullable<RespostasDoQuiz[K]>;
-
-export type OpcaoDoQuiz<K extends IdDaPergunta = IdDaPergunta> = { valor: Valor<K>; rotulo: string; dica?: string };
-export type PerguntaDoQuiz<K extends IdDaPergunta = IdDaPergunta> = {
-  id: K;
-  titulo: string;
-  ajuda?: string;
-  opcoes: OpcaoDoQuiz<K>[];
-};
 
 const NAO_SEI = { valor: "nao_sei", rotulo: "Não sei" } as const;
 
@@ -105,6 +97,13 @@ export function sanitizarRespostas(bruto: unknown): RespostasDoQuiz {
   return saida as RespostasDoQuiz;
 }
 
+/** Pergunta pulada vale como "não sei". */
+function comNaoSei(respostas: RespostasDoQuiz): Required<RespostasDoQuiz> {
+  return Object.fromEntries(
+    PERGUNTAS_DO_QUIZ.map((p) => [p.id, respostas[p.id] ?? "nao_sei"]),
+  ) as Required<RespostasDoQuiz>;
+}
+
 // Valores iniciais, hipóteses a calibrar com Perguntas de acerto e Devoluções por tom.
 
 /** Faixa de L* da base na pele (já com o escurecimento do swatch) para cada reação ao sol. */
@@ -120,7 +119,7 @@ const FAIXA_POR_SOL: Record<Valor<"sol">, { centro: number; meia: number }> = {
 /** Se as bases costumam ficar claras nela, o alvo desce em L* (mais escuro), e vice-versa. */
 const DESLOCAMENTO_POR_BASES: Partial<Record<Valor<"basesFicam">, number>> = { claras: -4, escuras: 4 };
 
-type Pesos = Record<Subtom, number>;
+type Pesos = DistribuicaoDeSubtom;
 
 const PRIORI: Pesos = { frio: 0.3, neutro: 0.35, quente: 0.3, oliva: 0.05 };
 const SEM_EVIDENCIA: Pesos = { frio: 1, neutro: 1, quente: 1, oliva: 1 };
@@ -153,12 +152,9 @@ const PESOS_POR_BASES: Record<Valor<"basesFicam">, Pesos> = {
 const PESO_DO_SUBTOM_AJUSTADO = 3;
 
 /** Probabilidade de cada Subtom dadas as respostas (e o ajuste do Perfil), somando 1. */
-export function distribuicaoDeSubtom(respostas: RespostasDoQuiz, ajuste?: AjusteDoPerfil): Pesos {
-  const evidencias = [
-    PESOS_POR_JOIAS[respostas.joias ?? "nao_sei"],
-    PESOS_POR_SOL[respostas.sol ?? "nao_sei"],
-    PESOS_POR_BASES[respostas.basesFicam ?? "nao_sei"],
-  ];
+export function distribuicaoDeSubtom(respostas: RespostasDoQuiz, ajuste?: AjusteDoPerfil): DistribuicaoDeSubtom {
+  const { joias, sol, basesFicam } = comNaoSei(respostas);
+  const evidencias = [PESOS_POR_JOIAS[joias], PESOS_POR_SOL[sol], PESOS_POR_BASES[basesFicam]];
   const p = { ...PRIORI };
   for (const pesos of evidencias) for (const u of SUBTONS) p[u] *= pesos[u];
   if (ajuste?.subtom) p[ajuste.subtom] *= PESO_DO_SUBTOM_AJUSTADO;
@@ -167,7 +163,13 @@ export function distribuicaoDeSubtom(respostas: RespostasDoQuiz, ajuste?: Ajuste
   return p;
 }
 
-export type OpcoesDoQuiz = { escurecimentoSwatch?: number; ajuste?: AjusteDoPerfil };
+export type OpcoesDoQuiz = Pick<OpcoesDoMatch, "escurecimentoSwatch" | "ajuste">;
+
+const semTom = (motivo: MotivoSemTomDoQuiz): RecomendacaoPorQuiz => ({
+  tipo: "sem_tom",
+  motivo,
+  porque: porqueSemTomDoQuiz(motivo),
+});
 
 type CandidatoDoQuiz = { tom: Tom; dentro: boolean; peso: number; l: number };
 
@@ -176,33 +178,18 @@ function compararCandidatos(x: CandidatoDoQuiz, y: CandidatoDoQuiz): number {
   return Number(y.dentro) - Number(x.dentro) || y.peso - x.peso || compararPorId(x.tom, y.tom);
 }
 
-/** Subtom citado no porquê quando os dois Tons o têm e ele é claramente o mais provável. */
-const MIN_SUBTOM_NO_PORQUE = 0.45;
-
-function porqueDosTons(a: Tom, b: Tom, subtons: Pesos): string {
-  const base = `Pelas suas respostas, o ${a.codigo} e o ${b.codigo} são os mais prováveis nesta base`;
-  const mesmo = a.subtom === b.subtom && subtons[a.subtom] >= MIN_SUBTOM_NO_PORQUE;
-  return mesmo ? `${base}, os dois de subtom ${a.subtom}.` : `${base}.`;
-}
-
-const PORQUE_SEM_TOM: Record<MotivoSemTomDoQuiz, string> = {
-  linha_toda_mais_clara: "Pelas suas respostas, esta base não tem um tom para você: os tons dela são mais claros.",
-  linha_toda_mais_escura: "Pelas suas respostas, esta base não tem um tom para você: os tons dela são mais escuros.",
-};
-
 /**
  * Os 2 Tons mais prováveis da Linha para as respostas do Quiz, sempre com Confiança baixa. Sem tom
- * só quando nenhum Tom cai na faixa estimada.
+ * só quando nenhum Tom cai na faixa estimada e a Linha toda fica de um lado só dela.
  */
 export function recomendarPorQuiz(
   respostas: RespostasDoQuiz,
   linha: Linha,
   opcoes: OpcoesDoQuiz = {},
 ): RecomendacaoPorQuiz {
-  if (linha.tons.length < 2) throw new Error("linha_com_menos_de_dois_tons");
-  const faixa = FAIXA_POR_SOL[respostas.sol ?? "nao_sei"];
-  const centro =
-    faixa.centro + (DESLOCAMENTO_POR_BASES[respostas.basesFicam ?? "nao_sei"] ?? 0) + (opcoes.ajuste?.deltaL ?? 0);
+  const { sol, basesFicam } = comNaoSei(respostas);
+  const faixa = FAIXA_POR_SOL[sol];
+  const centro = faixa.centro + (DESLOCAMENTO_POR_BASES[basesFicam] ?? 0) + (opcoes.ajuste?.deltaL ?? 0);
   const subtons = distribuicaoDeSubtom(respostas, opcoes.ajuste);
 
   const candidatos = linha.tons
@@ -220,13 +207,14 @@ export function recomendarPorQuiz(
   const [primeiro, segundo] = candidatos;
   if (!primeiro || !segundo) throw new Error("linha_com_menos_de_dois_tons");
   if (!primeiro.dentro) {
-    const motivo = candidatos.every((c) => c.l > centro) ? "linha_toda_mais_clara" : "linha_toda_mais_escura";
-    return { tipo: "sem_tom", motivo, porque: PORQUE_SEM_TOM[motivo] };
+    // Tons dos dois lados da faixa (um buraco na cartela) não é Sem tom: os mais próximos servem.
+    if (candidatos.every((c) => c.l > centro)) return semTom("linha_toda_mais_clara");
+    if (candidatos.every((c) => c.l < centro)) return semTom("linha_toda_mais_escura");
   }
   return {
     tipo: "tons",
     tons: [primeiro.tom, segundo.tom],
     confianca: "baixa",
-    porque: porqueDosTons(primeiro.tom, segundo.tom, subtons),
+    porque: porqueDoQuiz(primeiro.tom, segundo.tom, subtons),
   };
 }

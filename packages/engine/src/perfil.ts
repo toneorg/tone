@@ -1,16 +1,7 @@
 // Perfil: correção pela Pergunta de acerto (RF-606) e Recomendação a partir do Perfil.
 import { type OpcoesDoMatch, recomendarPorAncora } from "./match.ts";
 import { recomendarPorQuiz } from "./quiz.ts";
-import type {
-  AjusteDoPerfil,
-  Linha,
-  Perfil,
-  Recomendacao,
-  RecomendacaoPorQuiz,
-  RespostaDeAcerto,
-  Subtom,
-  Tom,
-} from "./tipos.ts";
+import type { AjusteDoPerfil, Linha, Perfil, RecomendacaoDoPerfil, RespostaDeAcerto, Subtom, Tom } from "./tipos.ts";
 
 export const AJUSTE_NULO: AjusteDoPerfil = { deltaL: 0, subtom: null };
 
@@ -55,13 +46,9 @@ export function recomendarParaPerfil(
   perfil: Perfil,
   linha: Linha,
   opcoes: Omit<OpcoesDoMatch, "ajuste"> = {},
-): Recomendacao | RecomendacaoPorQuiz {
-  if (perfil.ancora) return recomendarPorAncora(perfil.ancora, linha, { ...opcoes, ajuste: perfil.ajuste });
-  if (perfil.quiz) {
-    return recomendarPorQuiz(perfil.quiz, linha, {
-      escurecimentoSwatch: opcoes.escurecimentoSwatch,
-      ajuste: perfil.ajuste,
-    });
-  }
+): RecomendacaoDoPerfil {
+  const comAjuste = { ...opcoes, ajuste: perfil.ajuste };
+  if (perfil.ancora) return { via: "ancora", recomendacao: recomendarPorAncora(perfil.ancora, linha, comAjuste) };
+  if (perfil.quiz) return { via: "quiz", recomendacao: recomendarPorQuiz(perfil.quiz, linha, comAjuste) };
   throw new Error("perfil_sem_ancora_nem_quiz");
 }

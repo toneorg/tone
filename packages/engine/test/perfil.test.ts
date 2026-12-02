@@ -24,7 +24,7 @@ function aplicar(perfil: Perfil, ...respostas: RespostaDeAcerto[]): Perfil {
 }
 
 function tomRecomendado(perfil: Perfil): Tom {
-  const r = recomendarParaPerfil(perfil, infallible);
+  const { recomendacao: r } = recomendarParaPerfil(perfil, infallible);
   if (r.tipo === "tom") return r.tom;
   if (r.tipo === "tons") return r.tons[0];
   throw new Error(r.porque);
@@ -73,7 +73,8 @@ describe("Recomendação a partir do Perfil", () => {
       aplicar(perfilComAncora, { tipo: "mais_clara" }, { tipo: "mais_clara" }),
       infallible,
     );
-    expect(r.porque).toMatch(/^Baseado na sua Fit Me 220, que é .*mais clara/);
+    expect(r.via).toBe("ancora");
+    expect(r.recomendacao.porque).toMatch(/^Baseado na sua Fit Me 220, que é .*mais clara/);
   });
 
   it("com Âncora, o Subtom ajustado muda o Tom quando há Subtons diferentes", () => {
@@ -83,8 +84,8 @@ describe("Recomendação a partir do Perfil", () => {
       quiz: null,
       ajuste: AJUSTE_NULO,
     };
-    const r1 = recomendarParaPerfil(perfil, linha);
-    const r2 = recomendarParaPerfil({ ...perfil, ajuste: { deltaL: 0, subtom: "frio" } }, linha);
+    const r1 = recomendarParaPerfil(perfil, linha).recomendacao;
+    const r2 = recomendarParaPerfil({ ...perfil, ajuste: { deltaL: 0, subtom: "frio" } }, linha).recomendacao;
     expect(r1.tipo === "tom" && r1.tom.subtom).toBe("quente");
     expect(r2.tipo === "tom" && r2.tom.subtom).toBe("frio");
   });
@@ -94,7 +95,9 @@ describe("Recomendação a partir do Perfil", () => {
     const antes = tomRecomendado(perfil);
     const depois = tomRecomendado(aplicar(perfil, { tipo: "mais_clara" }, { tipo: "mais_clara" }));
     expect(corNaPele(depois.cor).l).toBeLessThan(corNaPele(antes.cor).l);
-    expect(recomendarParaPerfil(perfil, infallible).tipo).toBe("tons");
+    const r = recomendarParaPerfil(perfil, infallible);
+    expect(r.via).toBe("quiz");
+    expect(r.recomendacao.tipo).toBe("tons");
   });
 
   it("recusa Perfil sem Âncora nem Quiz", () => {

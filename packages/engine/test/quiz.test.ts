@@ -155,6 +155,20 @@ describe("Quiz → 2 Tons", () => {
     expect(r.tipo === "sem_tom" && r.motivo).toBe("linha_toda_mais_clara");
   });
 
+  it("um buraco na cartela não é Sem tom: com Tons dos dois lados da faixa, vêm os mais próximos", () => {
+    const tom = (id: string, l: number): Tom => ({
+      id,
+      codigo: id,
+      nome: id,
+      profundidade: 0,
+      subtom: "neutro",
+      cor: { lab: { l, a: 10, b: 20 }, origem: "medicao", confianca: 0.9 },
+    });
+    const comBuraco: Linha = { id: "b", nome: "Com buraco", tons: [tom("claro", 92), tom("escuro", 40), tom("x", 20)] };
+    const r = recomendarPorQuiz({ sol: "queima_e_bronzeia" }, comBuraco);
+    expect(tons(r).map((t) => t.id)).toEqual(["claro", "escuro"]);
+  });
+
   it("é determinístico e não depende da ordem dos Tons", () => {
     const respostas: RespostasDoQuiz = { sol: "bronzeia", joias: "as_duas", basesFicam: "alaranjadas" };
     const invertida = { ...fitMe, tons: [...fitMe.tons].reverse() };

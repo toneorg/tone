@@ -1,11 +1,9 @@
 // Estatística do Uplift (RF-802): tone vs Grupo de controle, com intervalo de confiança.
 // Wilson e Newcombe adaptados de toneorg/widget@542cd9e:core/stats.ts.
+import type { Amostra, Contagem, Intervalo, Proporcao, UpliftDeConversao } from "./tipos.ts";
 
 /** z de um intervalo de 95%. */
 const Z_95 = 1.96;
-
-export type Proporcao = { sucessos: number; n: number; taxa: number; baixo: number; alto: number };
-export type Intervalo = { diferenca: number; baixo: number; alto: number };
 
 /** Intervalo de Wilson para uma proporção. Null quando o grupo está vazio. */
 export function wilson(sucessos: number, n: number, z = Z_95): Proporcao | null {
@@ -29,15 +27,6 @@ export function intervaloDaDiferenca(a: Proporcao | null, b: Proporcao | null): 
   };
 }
 
-export type Contagem = { sucessos: number; n: number };
-
-export type UpliftDeConversao = Intervalo & {
-  tone: Proporcao;
-  controle: Proporcao;
-  /** Variação relativa da taxa do grupo tone sobre a do controle. Null quando o controle é zero. */
-  relativo: number | null;
-};
-
 /** Uplift de uma conversão: diferença tone − controle com IC de 95%. Null se um grupo está vazio. */
 export function upliftDeConversao(tone: Contagem, controle: Contagem): UpliftDeConversao | null {
   const t = wilson(tone.sucessos, tone.n);
@@ -46,9 +35,6 @@ export function upliftDeConversao(tone: Contagem, controle: Contagem): UpliftDeC
   if (!t || !c || !intervalo) return null;
   return { ...intervalo, tone: t, controle: c, relativo: c.taxa > 0 ? (t.taxa - c.taxa) / c.taxa : null };
 }
-
-/** Resumo de uma métrica contínua por Visitante (ex.: receita), com variância amostral. */
-export type Amostra = { n: number; media: number; variancia: number };
 
 /**
  * Uplift de uma média (ex.: receita por Visitante): diferença tone − controle com IC de 95% pela

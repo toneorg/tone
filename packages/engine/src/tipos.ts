@@ -78,6 +78,26 @@ export type RespostasDoQuiz = {
   cobertura?: "leve" | "media" | "alta" | "nao_sei";
 };
 
+export type IdDaPergunta = keyof RespostasDoQuiz;
+export type ValorDaResposta<K extends IdDaPergunta> = NonNullable<RespostasDoQuiz[K]>;
+
+export type OpcaoDoQuiz<K extends IdDaPergunta = IdDaPergunta> = {
+  valor: ValorDaResposta<K>;
+  rotulo: string;
+  dica?: string;
+};
+
+/** Uma pergunta do Quiz: só texto, nunca cor, escala ou imagem. */
+export type PerguntaDoQuiz<K extends IdDaPergunta = IdDaPergunta> = {
+  id: K;
+  titulo: string;
+  ajuda?: string;
+  opcoes: OpcaoDoQuiz<K>[];
+};
+
+/** Probabilidade de cada Subtom, somando 1. */
+export type DistribuicaoDeSubtom = Record<Subtom, number>;
+
 export type MotivoSemTomDoQuiz = "linha_toda_mais_clara" | "linha_toda_mais_escura";
 
 /** Recomendação pelo Quiz (RF-302): sempre dois Tons com Confiança baixa, ou Sem tom. */
@@ -105,3 +125,25 @@ export type Perfil = {
   quiz: RespostasDoQuiz | null;
   ajuste: AjusteDoPerfil;
 };
+
+/** Recomendação para um Perfil, dizendo de onde veio: Âncora ou Quiz. */
+export type RecomendacaoDoPerfil =
+  | { via: "ancora"; recomendacao: Recomendacao }
+  | { via: "quiz"; recomendacao: RecomendacaoPorQuiz };
+
+/** Grupo do Visitante no sorteio do Grupo de controle. */
+export type Grupo = "tone" | "controle";
+
+export type Proporcao = { sucessos: number; n: number; taxa: number; baixo: number; alto: number };
+export type Intervalo = { diferenca: number; baixo: number; alto: number };
+export type Contagem = { sucessos: number; n: number };
+
+export type UpliftDeConversao = Intervalo & {
+  tone: Proporcao;
+  controle: Proporcao;
+  /** Variação relativa da taxa do grupo tone sobre a do controle. Null quando o controle é zero. */
+  relativo: number | null;
+};
+
+/** Resumo de uma métrica contínua por Visitante (ex.: receita), com variância amostral. */
+export type Amostra = { n: number; media: number; variancia: number };
