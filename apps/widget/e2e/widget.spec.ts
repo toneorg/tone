@@ -118,13 +118,8 @@ test("Âncora → resultado com porquê, Confiança e alternativas → carrinho"
   expect(ms.map((m) => m.tipo)).toEqual(["pronto", "recomendacao", "carrinho"]);
   expect(ms[1]).toMatchObject({ recomendacao: POR_ANCORA.id, tom: TOM_230.id });
   expect(ms[2]).toMatchObject({ variante: "var-230", recomendacao: POR_ANCORA.id, quantidade: 1 });
-  await expect
-    .poll(() =>
-      chamadas
-        .filter((c) => c.caminho === "/eventos")
-        .map((c) => (c.corpo as { eventos: { tipo: string }[] }).eventos[0]?.tipo),
-    )
-    .toEqual(["widget_aberto", "carrinho"]);
+  // `widget_aberto` e `carrinho` são eventos do loader; o Widget não manda eventos.
+  expect(chamadas.filter((c) => c.caminho === "/eventos")).toEqual([]);
 });
 
 test("Quiz sem consentimento → dois tons com Confiança baixa", async ({ page, baseURL }) => {

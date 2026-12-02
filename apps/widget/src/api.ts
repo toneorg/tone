@@ -1,13 +1,12 @@
-// Cliente do runtime público (`/v1/lojas/{loja}/…`, apps/api/src/rotas/runtime.ts). Só tipos de
+// Cliente do runtime público (`/v1/lojas/{loja}/…`, apps/api/src/rotas/runtime.ts). Os eventos
+// `widget_aberto` e `carrinho` são do loader (apps/loader/src/iniciar.ts), não daqui. Só tipos de
 // @tone/contracts: a validação de entrada fica na API, e o zod não entra no bundle do Widget.
 import type {
   EntradaDaRecomendacao,
-  LoteDeEventos,
   PedidoDeRecomendacao,
   RespostaAncoras,
   RespostaErro,
   RespostaRecomendacao,
-  TipoDeEvento,
 } from "@tone/contracts";
 import type { Parametros } from "./parametros.ts";
 
@@ -28,8 +27,6 @@ export interface Api {
   ancoras(q: string, sinal?: AbortSignal): Promise<RespostaAncoras>;
   recomendar(entrada: EntradaDaRecomendacao, consentimento: boolean): Promise<RespostaRecomendacao>;
   apagarPerfil(): Promise<void>;
-  /** Fire-and-forget: falha de evento nunca atrapalha a Cliente. */
-  evento(tipo: TipoDeEvento, extra?: { recomendacao?: string }): void;
 }
 
 export function criarApi(base: string, p: Parametros, fetcher: typeof fetch = fetch): Api {
@@ -79,10 +76,5 @@ export function criarApi(base: string, p: Parametros, fetcher: typeof fetch = fe
     },
 
     apagarPerfil: () => chamar(`/perfil?visitante=${encodeURIComponent(p.visitante)}`, { method: "DELETE" }),
-
-    evento(tipo, extra = {}) {
-      const lote: LoteDeEventos = { visitante: p.visitante, eventos: [{ tipo, linha: p.linha, ...extra }] };
-      chamar("/eventos", { method: "POST", body: JSON.stringify(lote) }).catch(() => {});
-    },
   };
 }

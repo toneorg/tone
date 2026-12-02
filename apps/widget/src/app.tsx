@@ -110,7 +110,6 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte }) {
     ponte.iniciar().then((inicio) => {
       aplicarNoDocumento(aplicarTema(inicio?.tema));
       setTextos(lerTextos(inicio?.tema.textos));
-      api.evento("widget_aberto");
       if (inicio?.abrir_em !== "resultado") {
         setPilha([{ nome: "inicio" }]);
         return;
@@ -167,9 +166,7 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte }) {
 
   const carrinho = async (resposta: RespostaRecomendacao, tom: TomRecomendado) => {
     if (!tom.variante) return { ok: false as const, erro: "falha" as const };
-    const r = await ponte.carrinho({ variante: tom.variante.id, recomendacao: resposta.id });
-    if (r.ok) api.evento("carrinho", { recomendacao: resposta.id });
-    return r;
+    return ponte.carrinho({ variante: tom.variante.id, recomendacao: resposta.id });
   };
 
   const apagar = async () => {
