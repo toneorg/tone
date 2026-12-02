@@ -104,7 +104,7 @@ export type PerguntaDoQuiz<K extends IdDaPergunta = IdDaPergunta> = {
 /** Probabilidade de cada Subtom, somando 1. */
 export type DistribuicaoDeSubtom = Record<Subtom, number>;
 
-export type MotivoSemTomDoQuiz = "linha_toda_mais_clara" | "linha_toda_mais_escura";
+export type MotivoSemTomDoQuiz = "linha_toda_mais_clara" | "linha_toda_mais_escura" | "linha_com_um_tom";
 
 /** Recomendação pelo Quiz (RF-302): sempre dois Tons com Confiança baixa, ou Sem tom. */
 export type RecomendacaoPorQuiz =

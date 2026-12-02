@@ -100,6 +100,7 @@ export function porqueDoQuiz(a: Tom, b: Tom, subtons: DistribuicaoDeSubtom): str
 const PORQUE_SEM_TOM_DO_QUIZ: Record<MotivoSemTomDoQuiz, string> = {
   linha_toda_mais_clara: "Pelas suas respostas, esta base não tem um tom para você: os tons dela são mais claros.",
   linha_toda_mais_escura: "Pelas suas respostas, esta base não tem um tom para você: os tons dela são mais escuros.",
+  linha_com_um_tom: "Esta base tem um tom só, e pelas suas respostas não dá para garantir que ele é o seu.",
 };
 
 export const porqueSemTomDoQuiz = (motivo: MotivoSemTomDoQuiz): string => PORQUE_SEM_TOM_DO_QUIZ[motivo];

@@ -175,9 +175,12 @@ describe("Quiz → 2 Tons", () => {
     expect(recomendarPorQuiz(respostas, invertida)).toEqual(recomendarPorQuiz(respostas, fitMe));
   });
 
-  it("recusa Linha com menos de 2 Tons", () => {
-    expect(() => recomendarPorQuiz({}, { ...fitMe, tons: fitMe.tons.slice(0, 1) })).toThrow(
-      "linha_com_menos_de_dois_tons",
-    );
+  it("Linha com um Tom só dá Sem tom, sem lançar erro", () => {
+    const r = recomendarPorQuiz({ sol: "bronzeia" }, { ...fitMe, tons: fitMe.tons.slice(0, 1) });
+    expect(r).toEqual({ tipo: "sem_tom", motivo: "linha_com_um_tom", porque: expect.stringContaining("um tom só") });
+  });
+
+  it("recusa Linha sem Tons", () => {
+    expect(() => recomendarPorQuiz({}, { ...fitMe, tons: [] })).toThrow("linha_sem_tons");
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONTROLE_PCT_PADRAO, fnv1a, sortearGrupo } from "../src/index.ts";
+import { CONTROLE_PCT_MAX, CONTROLE_PCT_PADRAO, fnv1a, sortearGrupo } from "../src/index.ts";
 
 describe("sorteio do Grupo de controle", () => {
   it("usa FNV-1a de 32 bits", () => {
@@ -38,16 +38,19 @@ describe("sorteio do Grupo de controle", () => {
     expect(Math.abs(controle / 100_000 - 0.125)).toBeLessThan(0.01);
   });
 
-  it("respeita 0% e 100%", () => {
-    for (let i = 0; i < 500; i++) {
+  it("respeita 0% e o teto de 50%", () => {
+    let controle = 0;
+    for (let i = 0; i < 10_000; i++) {
       expect(sortearGrupo(`v${i}`, "s", 0)).toBe("tone");
-      expect(sortearGrupo(`v${i}`, "s", 100)).toBe("controle");
+      if (sortearGrupo(`v${i}`, "s", CONTROLE_PCT_MAX) === "controle") controle++;
     }
+    expect(Math.abs(controle / 10_000 - 0.5)).toBeLessThan(0.02);
   });
 
-  it("recusa % fora de 0–100", () => {
+  it("recusa % fora de 0–50, a faixa de lojas.controle_pct", () => {
     expect(() => sortearGrupo("v", "s", -1)).toThrow();
-    expect(() => sortearGrupo("v", "s", 101)).toThrow();
+    expect(() => sortearGrupo("v", "s", 51)).toThrow();
+    expect(() => sortearGrupo("v", "s", 100)).toThrow();
     expect(() => sortearGrupo("v", "s", Number.NaN)).toThrow();
   });
 });
