@@ -1,0 +1,3526 @@
+{
+  "versao": 1,
+  "natureza": "Recorte de swatches do varejo, sem validação física. Suspeitas da coleta preservadas.",
+  "linhas": [
+    {
+      "id": "vult-iconic-matte",
+      "nome": "Vult Iconic Matte",
+      "fontes": [
+        {
+          "loja": "Época Cosméticos",
+          "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p",
+          "plataforma": "vtex",
+          "coleta": "automatica",
+          "coletadoEm": "2026-12-02T17:47:05.218Z"
+        }
+      ],
+      "notas": [
+        "Subtom pela letra [I]: F → frio, N → neutro, Q → quente."
+      ],
+      "arquivoOrigem": "data/ancoras/vult-iconic-matte.json",
+      "sha256Origem": "744665df81fa9233bf7249b75dc95e9115b1bbd7f8b07384acc3748ec19dac6d",
+      "tons": [
+        {
+          "id": "vult-iconic-matte:110F",
+          "codigo": "110F",
+          "nome": "110F",
+          "profundidade": 0,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 82.37,
+              "a": 6.5,
+              "b": 15.78
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e5c8b0",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280126",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254272/7899852025902_Imagem-2_1000x1000.jpg?v=639260482415870000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:120N",
+          "codigo": "120N",
+          "nome": "120N",
+          "profundidade": 0.053,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 82.82,
+              "a": 5.71,
+              "b": 18.71
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e6c9ac",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280127",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254275/7899852025674_Imagem-3_1000x1000.jpg?v=639260482483630000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:140Q",
+          "codigo": "140Q",
+          "nome": "140Q",
+          "profundidade": 0.105,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 79.55,
+              "a": 7.03,
+              "b": 23.1
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e2bf9b",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280130",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254289/7899852033273_Imagem-2_1000x1000.jpg?v=639260483263400000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:170Q",
+          "codigo": "170Q",
+          "nome": "170Q",
+          "profundidade": 0.158,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 76.49,
+              "a": 8.45,
+              "b": 26.98
+            },
+            "origem": "swatch",
+            "confianca": 0.94
+          },
+          "hex": "#ddb68b",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280129",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254278/7899852025650-.jpg?v=639260482776600000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:200N",
+          "codigo": "200N",
+          "nome": "200N",
+          "profundidade": 0.211,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 72.35,
+              "a": 11.31,
+              "b": 32.32
+            },
+            "origem": "swatch",
+            "confianca": 0.95
+          },
+          "hex": "#d8a977",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280132",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254428/7899852025643_Imagem-3_1000x1000.jpg?v=639260502648470000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "vult-iconic-matte:205N",
+          "codigo": "205N",
+          "nome": "205N",
+          "profundidade": 0.263,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 73.61,
+              "a": 10.13,
+              "b": 30.2
+            },
+            "origem": "swatch",
+            "confianca": 0.96
+          },
+          "hex": "#d9ad7e",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280131",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254411/7899852025612_Imagem-3_1000x1000.jpg?v=639260501171570000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "vult-iconic-matte:210Q",
+          "codigo": "210Q",
+          "nome": "210Q",
+          "profundidade": 0.316,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 77.77,
+              "a": 9.89,
+              "b": 27.42
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e4b88e",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280145",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254481/7899852025636_Imagem-3_1000x1000.jpg?v=639260503951470000",
+          "suspeitas": [
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "vult-iconic-matte:215N",
+          "codigo": "215N",
+          "nome": "215N",
+          "profundidade": 0.368,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 77.77,
+              "a": 9.89,
+              "b": 27.42
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e4b88e",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280144",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254312/7899852025605_Imagem-3_1000x1000.jpg?v=639260484193500000",
+          "suspeitas": [
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "vult-iconic-matte:220Q",
+          "codigo": "220Q",
+          "nome": "220Q",
+          "profundidade": 0.421,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 76.91,
+              "a": 9.72,
+              "b": 29.88
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e2b687",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280143",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254439/7899852025599_Imagem-3_1000x1000.jpg?v=639260503013070000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:225N",
+          "codigo": "225N",
+          "nome": "225N",
+          "profundidade": 0.474,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 72.82,
+              "a": 12.79,
+              "b": 31.59
+            },
+            "origem": "swatch",
+            "confianca": 0.97
+          },
+          "hex": "#dca97a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280123",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254269/7899852025629_Imagem-2_1000x1000.jpg?v=639260481739330000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:235N",
+          "codigo": "235N",
+          "nome": "235N",
+          "profundidade": 0.526,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 74.77,
+              "a": 10.4,
+              "b": 36.83
+            },
+            "origem": "swatch",
+            "confianca": 0.98
+          },
+          "hex": "#e0af74",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280147",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254495/7899852025681_Imagem-3_1000x1000.jpg?v=639260504958330000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:250N",
+          "codigo": "250N",
+          "nome": "250N",
+          "profundidade": 0.579,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 71.45,
+              "a": 11.06,
+              "b": 32.15
+            },
+            "origem": "swatch",
+            "confianca": 0.93
+          },
+          "hex": "#d5a675",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280146",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254492/7899852025667_Imagem-3_1000x1000.jpg?v=639260504411770000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:260N",
+          "codigo": "260N",
+          "nome": "260N",
+          "profundidade": 0.632,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 68.97,
+              "a": 13.78,
+              "b": 39.69
+            },
+            "origem": "swatch",
+            "confianca": 0.93
+          },
+          "hex": "#d59e61",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280152",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254498/7899852030715_Imagem-3_1000x1000.jpg?v=639260505435000000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:270Q",
+          "codigo": "270Q",
+          "nome": "270Q",
+          "profundidade": 0.684,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 69.95,
+              "a": 13.99,
+              "b": 39.29
+            },
+            "origem": "swatch",
+            "confianca": 0.97
+          },
+          "hex": "#d8a064",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280153",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254329/7899852030722_Imagem-3_1000x1000.jpg?v=639260484617600000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:275N",
+          "codigo": "275N",
+          "nome": "275N",
+          "profundidade": 0.737,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 67.96,
+              "a": 17.96,
+              "b": 43.44
+            },
+            "origem": "swatch",
+            "confianca": 0.98
+          },
+          "hex": "#d99857",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280154",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254414/7899852030739_Imagem-2_1000x1000.jpg?v=639260501781970000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:290N",
+          "codigo": "290N",
+          "nome": "290N",
+          "profundidade": 0.789,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 50.23,
+              "a": 19.84,
+              "b": 36.53
+            },
+            "origem": "swatch",
+            "confianca": 0.74
+          },
+          "hex": "#a66939",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280155",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254456/7899852030746_Imagem-3_1000x1000.jpg?v=639260503402770000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:300Q",
+          "codigo": "300Q",
+          "nome": "300Q",
+          "profundidade": 0.842,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 48.2,
+              "a": 20.21,
+              "b": 37.48
+            },
+            "origem": "swatch",
+            "confianca": 0.73
+          },
+          "hex": "#a16433",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280156",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254425/7899852030753_Imagem-3_1000x1000.jpg?v=639260502281200000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:320N",
+          "codigo": "320N",
+          "nome": "320N",
+          "profundidade": 0.895,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 45.28,
+              "a": 23.94,
+              "b": 39.3
+            },
+            "origem": "swatch",
+            "confianca": 0.72
+          },
+          "hex": "#9e5a29",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280157",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254408/7899852030760_Imagem-3_1000x1000--1-.jpg?v=639260500779400000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:325F",
+          "codigo": "325F",
+          "nome": "325F",
+          "profundidade": 0.947,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 37.03,
+              "a": 21.99,
+              "b": 27.41
+            },
+            "origem": "swatch",
+            "confianca": 0.74
+          },
+          "hex": "#82482c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280158",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254309/7899852030777_Imagem-1_1000x1000.jpg?v=639260483881830000",
+          "suspeitas": []
+        },
+        {
+          "id": "vult-iconic-matte:330Q",
+          "codigo": "330Q",
+          "nome": "330Q",
+          "profundidade": 1,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 29.97,
+              "a": 17.9,
+              "b": 18.82
+            },
+            "origem": "swatch",
+            "confianca": 0.73
+          },
+          "hex": "#683b2a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280179",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:47:05.218Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254292/7899852033280_Imagem-2_1000x1000.jpg?v=639260483560030000",
+          "suspeitas": []
+        }
+      ]
+    },
+    {
+      "id": "estee-lauder-double-wear",
+      "nome": "Estée Lauder Double Wear",
+      "fontes": [
+        {
+          "loja": "Época Cosméticos",
+          "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p",
+          "plataforma": "vtex",
+          "coleta": "automatica",
+          "coletadoEm": "2026-12-02T17:31:21.839Z"
+        }
+      ],
+      "notas": [
+        "Profundidade pelo primeiro número (0–8) e Subtom pela letra [I]: C → frio, N → neutro, W → quente; o último número (intensidade do Subtom) não entra."
+      ],
+      "arquivoOrigem": "data/ancoras/estee-lauder-double-wear.json",
+      "sha256Origem": "b2b4e3717cc332d73b77b0a88660650ebced0600723065a01edc59a4b37dd547",
+      "tons": [
+        {
+          "id": "estee-lauder-double-wear:0N1 Alabaster",
+          "codigo": "0N1 Alabaster",
+          "nome": "0N1 Alabaster",
+          "profundidade": 0,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 82.3,
+              "a": 8.81,
+              "b": 13.55
+            },
+            "origem": "swatch",
+            "confianca": 0.91
+          },
+          "hex": "#e7c6b4",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208560",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015417/887167495555_s.jpg?v=639232162382800000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:1N0 Porcelain",
+          "codigo": "1N0 Porcelain",
+          "nome": "1N0 Porcelain",
+          "profundidade": 0.125,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 79.33,
+              "a": 10.62,
+              "b": 15.52
+            },
+            "origem": "swatch",
+            "confianca": 0.91
+          },
+          "hex": "#e3bda8",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208555",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015462/887167495463_s.jpg?v=639232164136130000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:1N1 Ivory Nude",
+          "codigo": "1N1 Ivory Nude",
+          "nome": "1N1 Ivory Nude",
+          "profundidade": 0.125,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 80.02,
+              "a": 11.52,
+              "b": 19.01
+            },
+            "origem": "swatch",
+            "confianca": 0.9
+          },
+          "hex": "#e9bea4",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208544",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015540/887167495241_s.jpg?v=639232169850000000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:1N2 Ecru",
+          "codigo": "1N2 Ecru",
+          "nome": "1N2 Ecru",
+          "profundidade": 0.125,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 76.9,
+              "a": 9.81,
+              "b": 18.54
+            },
+            "origem": "swatch",
+            "confianca": 0.89
+          },
+          "hex": "#dcb79c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208536",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015322/887167495586_s.jpg?v=639232160007230000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:1W0 Warm Porcelain",
+          "codigo": "1W0 Warm Porcelain",
+          "nome": "1W0 Warm Porcelain",
+          "profundidade": 0.125,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 79.97,
+              "a": 9.69,
+              "b": 23.32
+            },
+            "origem": "swatch",
+            "confianca": 0.86
+          },
+          "hex": "#e8bf9b",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208559",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015432/887167495517_s.jpg?v=639232162708030000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:1W1 Bone",
+          "codigo": "1W1 Bone",
+          "nome": "1W1 Bone",
+          "profundidade": 0.125,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 78.38,
+              "a": 10.87,
+              "b": 23.49
+            },
+            "origem": "swatch",
+            "confianca": 0.85
+          },
+          "hex": "#e5ba97",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208537",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015329/887167495098_s.jpg?v=639232160380400000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:1W2 Sand",
+          "codigo": "1W2 Sand",
+          "nome": "1W2 Sand",
+          "profundidade": 0.125,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 79.61,
+              "a": 10.08,
+              "b": 22.14
+            },
+            "origem": "swatch",
+            "confianca": 0.86
+          },
+          "hex": "#e7be9d",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208539",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015373/887167495128_s.jpg?v=639232161157600000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:2C0 Cool Vanilla",
+          "codigo": "2C0 Cool Vanilla",
+          "nome": "2C0 Cool Vanilla",
+          "profundidade": 0.25,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 81.46,
+              "a": 11.32,
+              "b": 18.23
+            },
+            "origem": "swatch",
+            "confianca": 0.87
+          },
+          "hex": "#ecc2a9",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208543",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015555/887167495180_s.jpg?v=639232170209000000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "estee-lauder-double-wear:2C1 Pure Beige",
+          "codigo": "2C1 Pure Beige",
+          "nome": "2C1 Pure Beige",
+          "profundidade": 0.25,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 77.15,
+              "a": 11.81,
+              "b": 20.21
+            },
+            "origem": "swatch",
+            "confianca": 0.83
+          },
+          "hex": "#e1b69a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208545",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015532/887167495258_s.jpg?v=639232168981600000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:2N1 Desert Beige",
+          "codigo": "2N1 Desert Beige",
+          "nome": "2N1 Desert Beige",
+          "profundidade": 0.25,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 79.04,
+              "a": 12.27,
+              "b": 22.02
+            },
+            "origem": "swatch",
+            "confianca": 0.85
+          },
+          "hex": "#e9bb9c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208535",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015315/887167495074_s.jpg?v=639232159192430000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:2N2 Buff",
+          "codigo": "2N2 Buff",
+          "nome": "2N2 Buff",
+          "profundidade": 0.25,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 74.09,
+              "a": 11.94,
+              "b": 24.41
+            },
+            "origem": "swatch",
+            "confianca": 0.84
+          },
+          "hex": "#dbad8a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208556",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015455/887167495470_s.jpg?v=639232163772900000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:2W1 Dawn",
+          "codigo": "2W1 Dawn",
+          "nome": "2W1 Dawn",
+          "profundidade": 0.25,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 74.45,
+              "a": 12.07,
+              "b": 23.85
+            },
+            "origem": "swatch",
+            "confianca": 0.86
+          },
+          "hex": "#dcae8c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208542",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015576/887167495173_s.jpg?v=639232170621470000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:2W2 Rattan",
+          "codigo": "2W2 Rattan",
+          "nome": "2W2 Rattan",
+          "profundidade": 0.25,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 75.31,
+              "a": 9,
+              "b": 23.24
+            },
+            "origem": "swatch",
+            "confianca": 0.84
+          },
+          "hex": "#d9b28f",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208546",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015525/887167495289_s.jpg?v=639232168481770000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:3C1 Dusk",
+          "codigo": "3C1 Dusk",
+          "nome": "3C1 Dusk",
+          "profundidade": 0.375,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 75.29,
+              "a": 14.87,
+              "b": 23.38
+            },
+            "origem": "swatch",
+            "confianca": 0.89
+          },
+          "hex": "#e3af8f",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208538",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015344/887167495111_s.jpg?v=639232160740000000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:3N1 Ivory Beige",
+          "codigo": "3N1 Ivory Beige",
+          "nome": "3N1 Ivory Beige",
+          "profundidade": 0.375,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 71.12,
+              "a": 16.68,
+              "b": 23.78
+            },
+            "origem": "swatch",
+            "confianca": 0.91
+          },
+          "hex": "#daa284",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208534",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015308/887167495067_s.jpg?v=639232158815170000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:3N2 Wheat",
+          "codigo": "3N2 Wheat",
+          "nome": "3N2 Wheat",
+          "profundidade": 0.375,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 70.07,
+              "a": 16.29,
+              "b": 26.48
+            },
+            "origem": "swatch",
+            "confianca": 0.9
+          },
+          "hex": "#d79f7c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208541",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015410/887167495142_s.jpg?v=639232162093970000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:3W1 Tawny",
+          "codigo": "3W1 Tawny",
+          "nome": "3W1 Tawny",
+          "profundidade": 0.375,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 72.07,
+              "a": 16.57,
+              "b": 27.63
+            },
+            "origem": "swatch",
+            "confianca": 0.92
+          },
+          "hex": "#dea47f",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208540",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015380/887167495135_s.jpg?v=639232161603670000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:3W2 Cashew",
+          "codigo": "3W2 Cashew",
+          "nome": "3W2 Cashew",
+          "profundidade": 0.375,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 69.37,
+              "a": 15.96,
+              "b": 29.18
+            },
+            "origem": "swatch",
+            "confianca": 0.92
+          },
+          "hex": "#d69e75",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208547",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015518/887167495319_s.jpg?v=639232168060230000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:4C2 Auburn",
+          "codigo": "4C2 Auburn",
+          "nome": "4C2 Auburn",
+          "profundidade": 0.5,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 69.59,
+              "a": 19.13,
+              "b": 26.45
+            },
+            "origem": "swatch",
+            "confianca": 0.91
+          },
+          "hex": "#da9c7b",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208532",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015294/887167495043_s.jpg?v=639232156389200000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:4N1 Shell Beige",
+          "codigo": "4N1 Shell Beige",
+          "nome": "4N1 Shell Beige",
+          "profundidade": 0.5,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 68.8,
+              "a": 17.81,
+              "b": 24.43
+            },
+            "origem": "swatch",
+            "confianca": 0.92
+          },
+          "hex": "#d59b7d",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208531",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015287/887167495036_s.jpg?v=639232155968430000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:4N2 Spiced Sand",
+          "codigo": "4N2 Spiced Sand",
+          "nome": "4N2 Spiced Sand",
+          "profundidade": 0.5,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 66,
+              "a": 17.47,
+              "b": 27.44
+            },
+            "origem": "swatch",
+            "confianca": 0.89
+          },
+          "hex": "#ce9470",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208548",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015511/887167495326_s.jpg?v=639232167679730000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:4W1 Honey Bronze",
+          "codigo": "4W1 Honey Bronze",
+          "nome": "4W1 Honey Bronze",
+          "profundidade": 0.5,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 71.3,
+              "a": 15.43,
+              "b": 27.18
+            },
+            "origem": "swatch",
+            "confianca": 0.89
+          },
+          "hex": "#daa37e",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208549",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015504/887167495333_s.jpg?v=639232167087000000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:5N1.5 Maple",
+          "codigo": "5N1.5 Maple",
+          "nome": "5N1.5 Maple",
+          "profundidade": 0.625,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 57.95,
+              "a": 20.89,
+              "b": 30.62
+            },
+            "origem": "swatch",
+            "confianca": 0.88
+          },
+          "hex": "#bc7c57",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208557",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015448/887167495494_s.jpg?v=639232163476600000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:5W1.5 Cinnamon",
+          "codigo": "5W1.5 Cinnamon",
+          "nome": "5W1.5 Cinnamon",
+          "profundidade": 0.625,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 62.55,
+              "a": 20.05,
+              "b": 32.46
+            },
+            "origem": "swatch",
+            "confianca": 0.91
+          },
+          "hex": "#c9895f",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208558",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015440/887167495500_s.jpg?v=639232163124400000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:6N1 Mocha",
+          "codigo": "6N1 Mocha",
+          "nome": "6N1 Mocha",
+          "profundidade": 0.75,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 54.96,
+              "a": 20.79,
+              "b": 25.79
+            },
+            "origem": "swatch",
+            "confianca": 0.88
+          },
+          "hex": "#b27558",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208551",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015490/887167495371_s.jpg?v=639232165981330000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:6W1 Sandalwood",
+          "codigo": "6W1 Sandalwood",
+          "nome": "6W1 Sandalwood",
+          "profundidade": 0.75,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 50.76,
+              "a": 21.6,
+              "b": 26.34
+            },
+            "origem": "swatch",
+            "confianca": 0.87
+          },
+          "hex": "#a86a4d",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208550",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015497/887167495364_s.jpg?v=639232166397030000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:7C1 Rich Mahogany",
+          "codigo": "7C1 Rich Mahogany",
+          "nome": "7C1 Rich Mahogany",
+          "profundidade": 0.875,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 36.47,
+              "a": 25.14,
+              "b": 22.61
+            },
+            "origem": "swatch",
+            "confianca": 0.94
+          },
+          "hex": "#834433",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208554",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015469/887167495449_s.jpg?v=639232164605400000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:7N1 Deep Amber",
+          "codigo": "7N1 Deep Amber",
+          "nome": "7N1 Deep Amber",
+          "profundidade": 0.875,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 42.43,
+              "a": 23.57,
+              "b": 24.94
+            },
+            "origem": "swatch",
+            "confianca": 0.91
+          },
+          "hex": "#92543c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208552",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015483/887167495418_s.jpg?v=639232165427030000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:8C1 Rich Java",
+          "codigo": "8C1 Rich Java",
+          "nome": "8C1 Rich Java",
+          "profundidade": 1,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 29.7,
+              "a": 22.85,
+              "b": 18.26
+            },
+            "origem": "swatch",
+            "confianca": 0.98
+          },
+          "hex": "#6d372b",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208533",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015301/887167495050_s.jpg?v=639232156978300000",
+          "suspeitas": []
+        },
+        {
+          "id": "estee-lauder-double-wear:8N1 Espresso",
+          "codigo": "8N1 Espresso",
+          "nome": "8N1 Espresso",
+          "profundidade": 1,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 37.08,
+              "a": 19.74,
+              "b": 18.37
+            },
+            "origem": "swatch",
+            "confianca": 0.94
+          },
+          "hex": "#7d4a3b",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208553",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:31:21.839Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015476/887167495425_s.jpg?v=639232165019700000",
+          "suspeitas": []
+        }
+      ]
+    },
+    {
+      "id": "guerlain-terracotta-le-teint",
+      "nome": "Guerlain Terracotta Le Teint",
+      "fontes": [
+        {
+          "loja": "Época Cosméticos",
+          "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p",
+          "plataforma": "vtex",
+          "coleta": "automatica",
+          "coletadoEm": "2026-12-02T17:24:59.439Z"
+        }
+      ],
+      "notas": [
+        "Subtom pela letra [I]: C → frio, N → neutro, W → quente."
+      ],
+      "arquivoOrigem": "data/ancoras/guerlain-terracotta-le-teint.json",
+      "sha256Origem": "a7eecfb1936cfcb4df32fcf6215a5be87401ca3ab18b7c89b44162e262e7e067",
+      "tons": [
+        {
+          "id": "guerlain-terracotta-le-teint:0C",
+          "codigo": "0C",
+          "nome": "0C",
+          "profundidade": 0,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 85.57,
+              "a": 10.4,
+              "b": 19.33
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f7ceb2",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78536",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/714967/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298248330000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:0N",
+          "codigo": "0N",
+          "nome": "0N",
+          "profundidade": 0,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 86.42,
+              "a": 7.68,
+              "b": 21.54
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f6d2b0",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78538",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715003/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298252200000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:0.5N",
+          "codigo": "0.5N",
+          "nome": "0.5N",
+          "profundidade": 0.067,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 86.38,
+              "a": 7.42,
+              "b": 22.54
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f6d2ae",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81654",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/581778/base-liquida-facial-guerlain-terracotta-le-teint--7-.jpg?v=638881932538200000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:0.5W",
+          "codigo": "0.5W",
+          "nome": "0.5W",
+          "profundidade": 0.067,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 88.85,
+              "a": 7.33,
+              "b": 22.39
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#fdd9b5",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81655",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582284/base-liquida-facial-guerlain-terracotta-le-teint--9-.jpg?v=638881932539000000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:1C",
+          "codigo": "1C",
+          "nome": "1C",
+          "profundidade": 0.133,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 84.52,
+              "a": 11.71,
+              "b": 22.63
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f8caa9",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78537",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/714976/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298249430000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:1N",
+          "codigo": "1N",
+          "nome": "1N",
+          "profundidade": 0.133,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 82.32,
+              "a": 11.46,
+              "b": 24.28
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f2c4a0",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78539",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715012/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298253000000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:1W",
+          "codigo": "1W",
+          "nome": "1W",
+          "profundidade": 0.133,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 85.82,
+              "a": 9.49,
+              "b": 24.44
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f9cfa9",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81656",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582295/base-liquida-facial-guerlain-terracotta-le-teint--4-.jpg?v=638881932539300000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:1.5N",
+          "codigo": "1.5N",
+          "nome": "1.5N",
+          "profundidade": 0.2,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 80.14,
+              "a": 12.51,
+              "b": 29.74
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f0bd90",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78540",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715021/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298253600000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:2C",
+          "codigo": "2C",
+          "nome": "2C",
+          "profundidade": 0.267,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 78.63,
+              "a": 15.51,
+              "b": 26.64
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#efb792",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78552",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/714985/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298250200000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:2N",
+          "codigo": "2N",
+          "nome": "2N",
+          "profundidade": 0.267,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 81.05,
+              "a": 13.41,
+              "b": 27.31
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f3bf97",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78541",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715030/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298254230000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:2W",
+          "codigo": "2W",
+          "nome": "2W",
+          "profundidade": 0.267,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 76.15,
+              "a": 14.12,
+              "b": 30.09
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e7b185",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78546",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715084/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298259570000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:2.5N",
+          "codigo": "2.5N",
+          "nome": "2.5N",
+          "profundidade": 0.333,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 78.9,
+              "a": 13.56,
+              "b": 27.49
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#edb991",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78554",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715039/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298254870000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:3C",
+          "codigo": "3C",
+          "nome": "3C",
+          "profundidade": 0.4,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 76.89,
+              "a": 17.24,
+              "b": 27.46
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#edb18c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78553",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/714994/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298251130000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:3N",
+          "codigo": "3N",
+          "nome": "3N",
+          "profundidade": 0.4,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 74.53,
+              "a": 16.5,
+              "b": 30.06
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e6ab81",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78542",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715048/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298256100000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:3W",
+          "codigo": "3W",
+          "nome": "3W",
+          "profundidade": 0.4,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 77.02,
+              "a": 16.08,
+              "b": 30.83
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#edb286",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78555",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715093/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298260330000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:3.5N",
+          "codigo": "3.5N",
+          "nome": "3.5N",
+          "profundidade": 0.467,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 74.71,
+              "a": 17.09,
+              "b": 31.4
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e8ab7f",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78543",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715057/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298257530000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:3.5W",
+          "codigo": "3.5W",
+          "nome": "3.5W",
+          "profundidade": 0.467,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 74.84,
+              "a": 15.88,
+              "b": 35.26
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e8ac78",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81657",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582306/base-liquida-facial-guerlain-terracotta-le-teint---8-.jpg?v=638881932539770000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:4N",
+          "codigo": "4N",
+          "nome": "4N",
+          "profundidade": 0.533,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 64.82,
+              "a": 20.84,
+              "b": 32.58
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#d18e64",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78544",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715066/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298258170000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:4W",
+          "codigo": "4W",
+          "nome": "4W",
+          "profundidade": 0.533,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 69.35,
+              "a": 19.15,
+              "b": 35.93
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#dd9b69",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78547",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715102/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298260800000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:4.5N",
+          "codigo": "4.5N",
+          "nome": "4.5N",
+          "profundidade": 0.6,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 60.46,
+              "a": 22.95,
+              "b": 34.98
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#c88155",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78545",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715075/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298258930000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:4.5W",
+          "codigo": "4.5W",
+          "nome": "4.5W",
+          "profundidade": 0.6,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 57.27,
+              "a": 22.46,
+              "b": 38.86
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#bf7946",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78548",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715111/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298262070000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:5N",
+          "codigo": "5N",
+          "nome": "5N",
+          "profundidade": 0.667,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 54.7,
+              "a": 25.94,
+              "b": 34.05
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#bb7049",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81658",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582323/base-liquida-facial-guerlain-terracotta-le-teint--7-.jpg?v=638881932540070000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:5W",
+          "codigo": "5W",
+          "nome": "5W",
+          "profundidade": 0.667,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 48.81,
+              "a": 22.39,
+              "b": 33.42
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#a5643c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78549",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715120/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298262830000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:6n",
+          "codigo": "6n",
+          "nome": "6n",
+          "profundidade": 0.733,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 50.16,
+              "a": 25.44,
+              "b": 33.63
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ad653f",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81660",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582343/base-liquida-facial-guerlain-terracotta-le-teint--2-.jpg?v=638881932541000000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:6W",
+          "codigo": "6W",
+          "nome": "6W",
+          "profundidade": 0.733,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 46.71,
+              "a": 25.9,
+              "b": 35.29
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#a45c34",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78550",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715129/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298263600000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:6.5N",
+          "codigo": "6.5N",
+          "nome": "6.5N",
+          "profundidade": 0.8,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 44.22,
+              "a": 24.86,
+              "b": 28.66
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#9a573a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81659",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582333/base-liquida-facial-guerlain-terracotta-le-teint--2-.jpg?v=638881932540530000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:7n",
+          "codigo": "7n",
+          "nome": "7n",
+          "profundidade": 0.867,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 38.74,
+              "a": 21.05,
+              "b": 21.73
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#844d39",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81661",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582354/base-liquida-facial-guerlain-terracotta-le-teint--3-.jpg?v=638881932541170000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:7W",
+          "codigo": "7W",
+          "nome": "7W",
+          "profundidade": 0.867,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 38.88,
+              "a": 21.18,
+              "b": 27.3
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#864d30",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78551",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715138/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298264700000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:8n",
+          "codigo": "8n",
+          "nome": "8n",
+          "profundidade": 0.933,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 34.33,
+              "a": 22.95,
+              "b": 24.36
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#7b412b",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81662",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582365/base-liquida-facial-guerlain-terracotta-le-teint--3-.jpg?v=638881932541500000",
+          "suspeitas": []
+        },
+        {
+          "id": "guerlain-terracotta-le-teint:9N",
+          "codigo": "9N",
+          "nome": "9N",
+          "profundidade": 1,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 23.81,
+              "a": 18.05,
+              "b": 18.95
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#582d1d",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81663",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:59.439Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582377/base-liquida-facial-guerlain-terracotta-le-teint--2-.jpg?v=638881932541800000",
+          "suspeitas": []
+        }
+      ]
+    },
+    {
+      "id": "dior-forever-skin-wear",
+      "nome": "Dior Forever Skin Wear",
+      "fontes": [
+        {
+          "loja": "Época Cosméticos",
+          "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p",
+          "plataforma": "vtex",
+          "coleta": "automatica",
+          "coletadoEm": "2026-12-02T17:24:12.463Z"
+        }
+      ],
+      "notas": [
+        "Subtom pela palavra do código [I]: Neutral → neutro, Cool (Rosy) → frio, Warm (Peach) → quente."
+      ],
+      "arquivoOrigem": "data/ancoras/dior-forever-skin-wear.json",
+      "sha256Origem": "3cdd59717a9496914faddc655e3a315cbafa650cba5e8c584afe15ae98c1754a",
+      "tons": [
+        {
+          "id": "dior-forever-skin-wear:0 Neutral",
+          "codigo": "0 Neutral",
+          "nome": "0 Neutral",
+          "profundidade": 0,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 89.84,
+              "a": 8.87,
+              "b": 15.35
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#fedbc5",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207888",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541063/2.3348901792585.jpg?v=639084262153870000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:1 Neutral",
+          "codigo": "1 Neutral",
+          "nome": "1 Neutral",
+          "profundidade": 0.091,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 86.34,
+              "a": 13.53,
+              "b": 19.98
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ffceb3",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207890",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541047/2.3348901792486.jpg?v=639084261579100000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:1.5 Neutral",
+          "codigo": "1.5 Neutral",
+          "nome": "1.5 Neutral",
+          "profundidade": 0.182,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 86.63,
+              "a": 11.74,
+              "b": 20.36
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#fdd0b3",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207889",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541055/2.3348901792578.jpg?v=639084261752670000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:2 Cool Rosy",
+          "codigo": "2 Cool Rosy",
+          "nome": "2 Cool Rosy",
+          "profundidade": 0.273,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 82.63,
+              "a": 11.55,
+              "b": 19
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f0c5ab",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207892",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541031/2.3348901792516.jpg?v=639084260829430000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:2 Neutral",
+          "codigo": "2 Neutral",
+          "nome": "2 Neutral",
+          "profundidade": 0.273,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 82.13,
+              "a": 8.08,
+              "b": 18.6
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e9c6aa",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207893",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4190206/2.3348901792721.jpg?v=639304341393770000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:2 Warm",
+          "codigo": "2 Warm",
+          "nome": "2 Warm",
+          "profundidade": 0.273,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 80.65,
+              "a": 10.72,
+              "b": 23.2
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ebc09e",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207894",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541015/2.3348901792707.jpg?v=639084259671700000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:2 Warm Peach",
+          "codigo": "2 Warm Peach",
+          "nome": "2 Warm Peach",
+          "profundidade": 0.273,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 81.83,
+              "a": 11.62,
+              "b": 18.48
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#eec3aa",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207895",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540990/2.3348901792745.jpg?v=639084258800500000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:2.5 Neutral",
+          "codigo": "2.5 Neutral",
+          "nome": "2.5 Neutral",
+          "profundidade": 0.364,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 84,
+              "a": 15.46,
+              "b": 22.42
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#fdc6a8",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207891",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4190246/2.3348901792684.jpg?v=639304342691000000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "dior-forever-skin-wear:3 Neutral",
+          "codigo": "3 Neutral",
+          "nome": "3 Neutral",
+          "profundidade": 0.455,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 76.29,
+              "a": 11.92,
+              "b": 23.26
+            },
+            "origem": "swatch",
+            "confianca": 0.88
+          },
+          "hex": "#e1b392",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207896",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540998/2.3348901792325.jpg?v=639084258812600000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:3 Warm",
+          "codigo": "3 Warm",
+          "nome": "3 Warm",
+          "profundidade": 0.455,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 79.81,
+              "a": 19.66,
+              "b": 29.5
+            },
+            "origem": "swatch",
+            "confianca": 0.91
+          },
+          "hex": "#fab790",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207897",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541006/2.3348901792332.jpg?v=639084258816500000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:3 Warm Peach",
+          "codigo": "3 Warm Peach",
+          "nome": "3 Warm Peach",
+          "profundidade": 0.455,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 76.27,
+              "a": 13.38,
+              "b": 22.97
+            },
+            "origem": "swatch",
+            "confianca": 0.98
+          },
+          "hex": "#e3b292",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207898",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540923/2.3348901792356.jpg?v=639084256371900000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:4 Neutral",
+          "codigo": "4 Neutral",
+          "nome": "4 Neutral",
+          "profundidade": 0.545,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 75.63,
+              "a": 21.8,
+              "b": 33.8
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f3aa7d",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207900",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540939/2.3348901792400.jpg?v=639084256373800000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:4.5 Neutral",
+          "codigo": "4.5 Neutral",
+          "nome": "4.5 Neutral",
+          "profundidade": 0.636,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 68.5,
+              "a": 26.92,
+              "b": 42.01
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e8935c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207899",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540931/2.3348901792363.jpg?v=639084256373170000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:5 Neutral",
+          "codigo": "5 Neutral",
+          "nome": "5 Neutral",
+          "profundidade": 0.727,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 60.54,
+              "a": 30.49,
+              "b": 43.6
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#d57b46",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207901",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540947/2.3348901792448.jpg?v=639084256374570000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:6 Neutral",
+          "codigo": "6 Neutral",
+          "nome": "6 Neutral",
+          "profundidade": 0.818,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 52.26,
+              "a": 21.52,
+              "b": 31.24
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ad6d48",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207902",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540955/2.3348901793100.jpg?v=639084256375200000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:7 Neutral",
+          "codigo": "7 Neutral",
+          "nome": "7 Neutral",
+          "profundidade": 0.909,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 49.07,
+              "a": 29.49,
+              "b": 32.95
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#af5f3e",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207903",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540963/2.3348901793131.jpg?v=639084256375830000",
+          "suspeitas": []
+        },
+        {
+          "id": "dior-forever-skin-wear:8 Neutral",
+          "codigo": "8 Neutral",
+          "nome": "8 Neutral",
+          "profundidade": 1,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 43.45,
+              "a": 28.55,
+              "b": 30.69
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#9d5235",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207904",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:24:12.463Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540971/2.3348901793155.jpg?v=639084256376430000",
+          "suspeitas": []
+        }
+      ]
+    },
+    {
+      "id": "lancome-teint-idole-ultra-wear",
+      "nome": "Lancôme Teint Idole Ultra Wear",
+      "fontes": [
+        {
+          "loja": "Época Cosméticos",
+          "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p",
+          "plataforma": "vtex",
+          "coleta": "automatica",
+          "coletadoEm": "2026-12-02T17:27:16.800Z"
+        }
+      ],
+      "notas": [
+        "Subtom pela letra [I]: C → frio, N → neutro, W → quente."
+      ],
+      "arquivoOrigem": "data/ancoras/lancome-teint-idole-ultra-wear.json",
+      "sha256Origem": "b0402c2bf3e3078ea85d062b70dc803d8e4d34c62de9e291f78def60dcd5efd1",
+      "tons": [
+        {
+          "id": "lancome-teint-idole-ultra-wear:105W",
+          "codigo": "105W",
+          "nome": "105W",
+          "profundidade": 0,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 85.37,
+              "a": 13.26,
+              "b": 24.15
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#fecba8",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77618",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3018251/3614273792349_02.jpg?v=639232616194500000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:115C",
+          "codigo": "115C",
+          "nome": "115C",
+          "profundidade": 0.027,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 83,
+              "a": 11.41,
+              "b": 22.58
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f3c6a5",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77619",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3018341/3614273792387_02--1-.jpg?v=639232644847730000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:205C",
+          "codigo": "205C",
+          "nome": "205C",
+          "profundidade": 0.054,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 84.34,
+              "a": 15.11,
+              "b": 26.2
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ffc7a2",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77620",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3018363/3614273792462_02.jpg?v=639232644733370000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:210C",
+          "codigo": "210C",
+          "nome": "210C",
+          "profundidade": 0.081,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 79.97,
+              "a": 9.95,
+              "b": 20.96
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e7bfa0",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77621",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4203213/3614273792486_02--1-.jpg?v=639304568677600000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:220C",
+          "codigo": "220C",
+          "nome": "220C",
+          "profundidade": 0.108,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 78.8,
+              "a": 11.96,
+              "b": 21.93
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e7ba9b",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77622",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4203200/3614273792493_02.jpg?v=639304568974600000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:225N",
+          "codigo": "225N",
+          "nome": "225N",
+          "profundidade": 0.135,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 81.5,
+              "a": 19.43,
+              "b": 27
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#febc99",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77623",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019841/3614273792509_02.jpg?v=639232808456070000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:235N",
+          "codigo": "235N",
+          "nome": "235N",
+          "profundidade": 0.162,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 79.55,
+              "a": 13.08,
+              "b": 23.54
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ecbb9a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=78487",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019967/3614273792523_02.jpg?v=639232818306100000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:245C",
+          "codigo": "245C",
+          "nome": "245C",
+          "profundidade": 0.189,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 81.11,
+              "a": 13.03,
+              "b": 25.83
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f2c09a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77624",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019865/3614273792547_02.jpg?v=639232811386030000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:250W",
+          "codigo": "250W",
+          "nome": "250W",
+          "profundidade": 0.216,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 76.76,
+              "a": 11.09,
+              "b": 23.69
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e1b592",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77625",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4203227/3614273792554_02.jpg?v=639304571004770000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:305N",
+          "codigo": "305N",
+          "nome": "305N",
+          "profundidade": 0.243,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 80.4,
+              "a": 12.6,
+              "b": 25.5
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#efbe99",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77626",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019937/3614273792578_02.jpg?v=639232815569570000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:315C",
+          "codigo": "315C",
+          "nome": "315C",
+          "profundidade": 0.27,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 73.75,
+              "a": 14.05,
+              "b": 26.22
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#deab86",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77627",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019949/3614273792585_02.jpg?v=639232816047900000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:320C",
+          "codigo": "320C",
+          "nome": "320C",
+          "profundidade": 0.297,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 80.72,
+              "a": 18.36,
+              "b": 24.85
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#f9bb9b",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77628",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019955/3614273792592_02.jpg?v=639232816524300000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:325C",
+          "codigo": "325C",
+          "nome": "325C",
+          "profundidade": 0.324,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 75.74,
+              "a": 17.78,
+              "b": 28.6
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ebad87",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77629",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019961/3614273792608_02.jpg?v=639232816949570000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:330N",
+          "codigo": "330N",
+          "nome": "330N",
+          "profundidade": 0.351,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 72.27,
+              "a": 15.29,
+              "b": 23.97
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#dba686",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77630",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019982/3614273792615_02.jpg?v=639232821973030000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:345N",
+          "codigo": "345N",
+          "nome": "345N",
+          "profundidade": 0.378,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 77.02,
+              "a": 13.97,
+              "b": 28.88
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e9b48a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=78488",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020032/3614273792639_02.jpg?v=639232828837500000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:350N",
+          "codigo": "350N",
+          "nome": "350N",
+          "profundidade": 0.405,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 77.11,
+              "a": 10.89,
+              "b": 26.24
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e3b68e",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77631",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019988/3614273792646_02.jpg?v=639232822482570000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:400W",
+          "codigo": "400W",
+          "nome": "400W",
+          "profundidade": 0.432,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 77.64,
+              "a": 11.06,
+              "b": 29.88
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#e6b789",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77632",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019994/3614273792660_02.jpg?v=639232822917000000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:405W",
+          "codigo": "405W",
+          "nome": "405W",
+          "profundidade": 0.459,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 55.9,
+              "a": 19.44,
+              "b": 36.46
+            },
+            "origem": "swatch",
+            "confianca": 0.98
+          },
+          "hex": "#b67847",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133672",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020170/3614273792677_02.jpg?v=639232838606370000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:410N",
+          "codigo": "410N",
+          "nome": "410N",
+          "profundidade": 0.486,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 61.89,
+              "a": 20.35,
+              "b": 38.04
+            },
+            "origem": "swatch",
+            "confianca": 0.98
+          },
+          "hex": "#c98653",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133673",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020176/3614273792684_02.jpg?v=639232839094070000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:415W",
+          "codigo": "415W",
+          "nome": "415W",
+          "profundidade": 0.514,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 64.72,
+              "a": 19.06,
+              "b": 32.23
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ce8f64",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77633",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020268/3614273792691_02.jpg?v=639232844175530000",
+          "suspeitas": [
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:420W",
+          "codigo": "420W",
+          "nome": "420W",
+          "profundidade": 0.541,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 65.73,
+              "a": 17.2,
+              "b": 32.13
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ce9367",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77634",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020282/3614273792707_02.jpg?v=639232844590900000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:425C",
+          "codigo": "425C",
+          "nome": "425C",
+          "profundidade": 0.568,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 64.7,
+              "a": 19.12,
+              "b": 32.23
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ce8f64",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133674",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020182/3614273792714_02.jpg?v=639232839553530000",
+          "suspeitas": [
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:430C",
+          "codigo": "430C",
+          "nome": "430C",
+          "profundidade": 0.595,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 63.41,
+              "a": 18.78,
+              "b": 27.25
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#c88c6a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77635",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020288/3614273792721_02.jpg?v=639232845093170000",
+          "suspeitas": [
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:435C",
+          "codigo": "435C",
+          "nome": "435C",
+          "profundidade": 0.622,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 63.41,
+              "a": 18.78,
+              "b": 27.25
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#c88c6a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77636",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020294/3614273792738_02.jpg?v=639232846618000000",
+          "suspeitas": [
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:440N",
+          "codigo": "440N",
+          "nome": "440N",
+          "profundidade": 0.649,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 49,
+              "a": 21.34,
+              "b": 34.75
+            },
+            "origem": "swatch",
+            "confianca": 0.98
+          },
+          "hex": "#a4653a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77637",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020300/3614273792745_02.jpg?v=639232847190900000",
+          "suspeitas": [
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:445N",
+          "codigo": "445N",
+          "nome": "445N",
+          "profundidade": 0.676,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 48.8,
+              "a": 19.68,
+              "b": 32.12
+            },
+            "origem": "swatch",
+            "confianca": 0.99
+          },
+          "hex": "#a1663e",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77638",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020306/3614273792752_02.jpg?v=639232847887070000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:450W",
+          "codigo": "450W",
+          "nome": "450W",
+          "profundidade": 0.703,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 53.4,
+              "a": 18.96,
+              "b": 31.46
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#ad724a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77639",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020312/3614273792769_02.jpg?v=639232848364130000",
+          "suspeitas": [
+            "l_fora_da_ordem"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:455W",
+          "codigo": "455W",
+          "nome": "455W",
+          "profundidade": 0.73,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 49.02,
+              "a": 16.16,
+              "b": 26.51
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#9b6948",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133675",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020188/3614273792776_02.jpg?v=639232839995870000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:500C",
+          "codigo": "500C",
+          "nome": "500C",
+          "profundidade": 0.757,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 43.07,
+              "a": 21.48,
+              "b": 30.15
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#935735",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133676",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375697/base-liquida-lancome-teint-idole-ultra-wear--5-.jpg?v=639038451505600000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:505N",
+          "codigo": "505N",
+          "nome": "505N",
+          "profundidade": 0.784,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 42.06,
+              "a": 15.22,
+              "b": 24.23
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#86593c",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77640",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020351/3614273792790_02.jpg?v=639232852951300000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:510N",
+          "codigo": "510N",
+          "nome": "510N",
+          "profundidade": 0.811,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 48.89,
+              "a": 21.17,
+              "b": 34.63
+            },
+            "origem": "swatch",
+            "confianca": 0.99
+          },
+          "hex": "#a4653a",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77641",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020397/3614273792806_02.jpg?v=639232853584700000",
+          "suspeitas": [
+            "l_fora_da_ordem",
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:515W",
+          "codigo": "515W",
+          "nome": "515W",
+          "profundidade": 0.838,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 39.59,
+              "a": 15.39,
+              "b": 26.18
+            },
+            "origem": "swatch",
+            "confianca": 0.99
+          },
+          "hex": "#805333",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77642",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020411/3614273792813_02.jpg?v=639232854255100000",
+          "suspeitas": [
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:520W",
+          "codigo": "520W",
+          "nome": "520W",
+          "profundidade": 0.865,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 39.59,
+              "a": 15.39,
+              "b": 26.18
+            },
+            "origem": "swatch",
+            "confianca": 0.99
+          },
+          "hex": "#805333",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77643",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020417/3614273792820_02.jpg?v=639232855139200000",
+          "suspeitas": [
+            "cor_repetida"
+          ]
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:530W",
+          "codigo": "530W",
+          "nome": "530W",
+          "profundidade": 0.892,
+          "subtom": "quente",
+          "cor": {
+            "lab": {
+              "l": 36.3,
+              "a": 17.96,
+              "b": 28.13
+            },
+            "origem": "swatch",
+            "confianca": 0.99
+          },
+          "hex": "#7b4929",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133677",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020064/3614273792837_02.jpg?v=639232832210730000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:535N",
+          "codigo": "535N",
+          "nome": "535N",
+          "profundidade": 0.919,
+          "subtom": "neutro",
+          "cor": {
+            "lab": {
+              "l": 31.97,
+              "a": 17.49,
+              "b": 23
+            },
+            "origem": "swatch",
+            "confianca": 0.98
+          },
+          "hex": "#6e4028",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77644",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020423/3614273792844_02.jpg?v=639232855835400000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:540C",
+          "codigo": "540C",
+          "nome": "540C",
+          "profundidade": 0.946,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 33.47,
+              "a": 13.52,
+              "b": 17.2
+            },
+            "origem": "swatch",
+            "confianca": 0.99
+          },
+          "hex": "#6b4634",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77645",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020429/3614273792851_02.jpg?v=639232856530900000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:555C",
+          "codigo": "555C",
+          "nome": "555C",
+          "profundidade": 0.973,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 18.61,
+              "a": 19.95,
+              "b": 20.96
+            },
+            "origem": "swatch",
+            "confianca": 0.98
+          },
+          "hex": "#4d200f",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133678",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020098/3614274213966_02.jpg?v=639232833235530000",
+          "suspeitas": []
+        },
+        {
+          "id": "lancome-teint-idole-ultra-wear:560C",
+          "codigo": "560C",
+          "nome": "560C",
+          "profundidade": 1,
+          "subtom": "frio",
+          "cor": {
+            "lab": {
+              "l": 17.78,
+              "a": 14.1,
+              "b": 16.81
+            },
+            "origem": "swatch",
+            "confianca": 1
+          },
+          "hex": "#442314",
+          "fonte": {
+            "loja": "Época Cosméticos",
+            "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133679",
+            "coleta": "automatica",
+            "coletadoEm": "2026-12-02T17:27:16.800Z"
+          },
+          "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020112/3614274213973_02.jpg?v=639232833705200000",
+          "suspeitas": []
+        }
+      ]
+    }
+  ]
+}
