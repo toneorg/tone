@@ -1,5 +1,6 @@
 // Configuração da API, lida do ambiente e validada uma vez na partida. Em produção os valores vêm
 // do fly.toml ([env]) e dos segredos do Fly; em desenvolvimento, de apps/api/.env.
+import { type ConfigDeErros, destinoDoDsn } from "@tone/contracts/erros";
 import { z } from "zod";
 
 const vazioComoAusente = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
@@ -23,6 +24,19 @@ const Ambiente = z.object({
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(50).default(5),
   /** Sem DSN, nada vai para o Sentry. */
   SENTRY_DSN: z.preprocess(vazioComoAusente, z.url().optional()),
+  /**
+   * DSN público do projeto Sentry do navegador (loader e Widget, org tone-hq, região US). Vai
+   * embutido em `/l/{loja}.js` e no `index.html` do Widget. Sem ele, o navegador não relata erros.
+   */
+  SENTRY_DSN_NAVEGADOR: z.preprocess(
+    vazioComoAusente,
+    z
+      .string()
+      .refine((v) => destinoDoDsn(v) !== null, "DSN do Sentry")
+      .optional(),
+  ),
+  /** Fração dos erros do navegador enviada ao Sentry (o loader roda em toda página da Loja). */
+  SENTRY_AMOSTRA_NAVEGADOR: z.coerce.number().min(0).max(1).default(0.1),
   /** Commit em produção (build arg do deploy). */
   VERSAO: z.preprocess(vazioComoAusente, z.string().default("dev")),
   /** Origens da própria tone aceitas para qualquer Loja (ex.: a CDN do Widget), separadas por vírgula. */
@@ -33,6 +47,8 @@ const Ambiente = z.object({
   URL_WIDGET: z.preprocess(vazioComoAusente, z.url({ protocol: /^https?$/ }).optional()),
   /** Caminho do bundle do loader; sem ele, `loader.js` ao lado do main ou `apps/loader/dist`. */
   LOADER_JS: z.preprocess(vazioComoAusente, z.string().optional()),
+  /** Pasta do build do Widget (`index.html` + `assets/`); sem ela, `widget/` ao lado do main ou `apps/widget/dist`. */
+  WIDGET_DIR: z.preprocess(vazioComoAusente, z.string().optional()),
   /** Requisições por minuto de um IP numa Loja no runtime público. */
   LIMITE_POR_MINUTO: z.coerce.number().int().min(1).default(120),
 });
@@ -49,6 +65,9 @@ export type Config = {
   urlApi: string | undefined;
   urlWidget: string | undefined;
   arquivoLoader: string | undefined;
+  pastaWidget: string | undefined;
+  /** Erros do navegador (loader e Widget); ausente = desligado. */
+  errosNavegador: ConfigDeErros | undefined;
 };
 
 /** Lê e valida o ambiente. Falha com a lista de variáveis erradas, sem mostrar os valores. */
@@ -71,5 +90,9 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     urlApi: e.URL_API,
     urlWidget: e.URL_WIDGET,
     arquivoLoader: e.LOADER_JS,
+    pastaWidget: e.WIDGET_DIR,
+    errosNavegador: e.SENTRY_DSN_NAVEGADOR
+      ? { dsn: e.SENTRY_DSN_NAVEGADOR, amostra: e.SENTRY_AMOSTRA_NAVEGADOR, versao: e.VERSAO, ambiente: e.NODE_ENV }
+      : undefined,
   };
 }

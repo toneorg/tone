@@ -29,6 +29,21 @@ describe("lerConfig", () => {
     expect(config.versao).toBe("dev");
   });
 
+  it("monta os erros do navegador só com um DSN do Sentry válido", () => {
+    const dsn = "https://0123456789abcdef0123456789abcdef@o42.ingest.us.sentry.io/7";
+    expect(lerConfig({ DATABASE_URL: URL_BANCO, SENTRY_DSN_NAVEGADOR: "" }).errosNavegador).toBeUndefined();
+    expect(
+      lerConfig({ DATABASE_URL: URL_BANCO, SENTRY_DSN_NAVEGADOR: dsn, VERSAO: "abc", NODE_ENV: "production" })
+        .errosNavegador,
+    ).toEqual({ dsn, amostra: 0.1, versao: "abc", ambiente: "production" });
+    expect(() => lerConfig({ DATABASE_URL: URL_BANCO, SENTRY_DSN_NAVEGADOR: "https://x@y/1" })).toThrow(
+      /SENTRY_DSN_NAVEGADOR/,
+    );
+    expect(() => lerConfig({ DATABASE_URL: URL_BANCO, SENTRY_AMOSTRA_NAVEGADOR: "2" })).toThrow(
+      /SENTRY_AMOSTRA_NAVEGADOR/,
+    );
+  });
+
   it("falha dizendo quais variáveis estão erradas, sem mostrar os valores", () => {
     expect(() => lerConfig({})).toThrow(/DATABASE_URL/);
     const erro = (() => {

@@ -11,6 +11,7 @@ import { type DepsGuarda, guardaDaLoja } from "./rotas/guarda-loja.ts";
 import { type DepsLoader, rotasLoader } from "./rotas/loader.ts";
 import { rotasRuntime } from "./rotas/runtime.ts";
 import { rotasSaude } from "./rotas/saude.ts";
+import { type DepsWidget, rotasWidget } from "./rotas/widget.ts";
 import type { DadosRuntime } from "./runtime/dados.ts";
 import type { AmbienteApi, ContextoDaRequisicao } from "./tipos.ts";
 
@@ -22,6 +23,8 @@ export type Deps = DepsGuarda & {
   dados: DadosRuntime;
   /** Bundle e URLs públicas para `/l/{loja}.js`. */
   loader: DepsLoader["loader"];
+  /** Build do Widget e config da página para `/w/`; sem ele, `/w/` responde 404. */
+  widget?: DepsWidget["widget"];
   /** Manda o erro para o Sentry, quando configurado. */
   relatarErro?: (erro: unknown, contexto: ContextoDaRequisicao) => void;
 };
@@ -51,7 +54,11 @@ export function criarApp(deps: Deps) {
     });
   });
   // `/l/{loja}.js` é carregado por <script> na página da Loja: o recurso precisa valer entre origens.
-  app.use(secureHeaders({ crossOriginResourcePolicy: "cross-origin" }));
+  // O Widget (`/w/`) é emoldurado pela Loja: sem X-Frame-Options; quem decide é o CSP
+  // `frame-ancestors` da rota, com os domínios da Loja.
+  const cabecalhos = secureHeaders({ crossOriginResourcePolicy: "cross-origin" });
+  const cabecalhosDoWidget = secureHeaders({ crossOriginResourcePolicy: "cross-origin", xFrameOptions: false });
+  app.use((c, next) => (c.req.path.startsWith("/w/") ? cabecalhosDoWidget(c, next) : cabecalhos(c, next)));
   app.use(bodyLimit({ maxSize: MAX_CORPO, onError: (c) => responderErro(c, "corpo_grande_demais", 413) }));
 
   app.onError((erro, c) => {
@@ -72,6 +79,7 @@ export function criarApp(deps: Deps) {
 
   app.route("/", rotasSaude(deps));
   app.route("/", rotasLoader(deps));
+  app.route("/", rotasWidget({ lojas: deps.lojas, widget: deps.widget ?? { arquivos: null } }));
 
   // Runtime público (docs/arquitetura.md): toda rota nova com a Loja na URL passa pela guarda.
   app.use("/v1/lojas/:loja/*", guardaDaLoja(deps));

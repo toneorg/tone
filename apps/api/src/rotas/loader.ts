@@ -3,6 +3,7 @@
 // config sai de `lojas` (aparencia, seletores, controle_pct, id) e das URLs públicas da API e do
 // Widget. Sem URL do Widget configurada, a Loja recebe um script que não faz nada.
 import { SlugLoja } from "@tone/contracts";
+import type { ConfigDeErros } from "@tone/contracts/erros";
 import type { ConfigDoLoader, SeletoresDaLoja } from "@tone/contracts/loader";
 import type { TemaDoWidget } from "@tone/contracts/mensagens";
 import { montarScript, SCRIPT_DESLIGADO } from "@tone/loader/servir";
@@ -28,6 +29,8 @@ export type DepsLoader = {
     urlApi?: string;
     /** URL do Widget; sem ela, o loader sai desligado. */
     urlWidget?: string;
+    /** Erros do loader para o Sentry, embutidos na config; ausente = desligado. */
+    erros?: ConfigDeErros;
   };
 };
 
@@ -83,7 +86,11 @@ export function seletoresDaLoja(seletores: unknown): SeletoresDaLoja {
   return semVazios(Seletores.parse(objeto(seletores)));
 }
 
-export function configDoLoader(loja: LojaPublica, urls: { api: string; widget: string }): ConfigDoLoader {
+export function configDoLoader(
+  loja: LojaPublica,
+  urls: { api: string; widget: string },
+  erros?: ConfigDeErros,
+): ConfigDoLoader {
   return {
     api: urls.api.replace(/\/+$/, ""),
     widget: urls.widget,
@@ -93,6 +100,7 @@ export function configDoLoader(loja: LojaPublica, urls: { api: string; widget: s
     controle_pct: loja.controlePct,
     tema: temaDaAparencia(loja.aparencia),
     seletores: seletoresDaLoja(loja.seletores),
+    ...(erros ? { erros } : {}),
   };
 }
 
@@ -117,9 +125,9 @@ export function rotasLoader(deps: DepsLoader) {
 
     c.header("Content-Type", "text/javascript; charset=utf-8");
     c.header("Cache-Control", CACHE);
-    const { urlWidget, urlApi, codigo } = deps.loader;
+    const { urlWidget, urlApi, codigo, erros } = deps.loader;
     if (!urlWidget) return c.body(SCRIPT_DESLIGADO);
-    const config = configDoLoader(loja, { api: urlApi ?? new URL(c.req.url).origin, widget: urlWidget });
+    const config = configDoLoader(loja, { api: urlApi ?? new URL(c.req.url).origin, widget: urlWidget }, erros);
     return c.body(montarScript(codigo, config));
   });
 

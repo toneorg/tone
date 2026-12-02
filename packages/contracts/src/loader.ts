@@ -37,3 +37,14 @@ export interface ConfigDoLoader {
   /** Erros do loader para o Sentry (`@tone/contracts/erros`); ausente = desligado. */
   erros?: ConfigDeErros;
 }
+
+/**
+ * Config que a API põe no `index.html` do Widget (`<meta name="tone-config" content="{json}">`,
+ * apps/api/src/rotas/widget.ts), para o mesmo build servir em qualquer endereço.
+ */
+export interface ConfigDaPaginaDoWidget {
+  /** Origem pública da API (sem barra no fim). */
+  api: string;
+  /** Erros do Widget para o Sentry; ausente = desligado. */
+  erros?: ConfigDeErros;
+}

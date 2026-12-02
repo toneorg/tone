@@ -97,6 +97,17 @@ describe("GET /l/{loja}.js", () => {
     expect(configDoScript(await r.text()).api).toBe("https://api.exemplo.test");
   });
 
+  it("com Sentry do navegador, a config leva `erros` (issue #19)", async () => {
+    const erros = {
+      dsn: "https://0123456789abcdef0123456789abcdef@o42.ingest.us.sentry.io/7",
+      amostra: 0.1,
+      versao: "abc",
+      ambiente: "test",
+    };
+    const { app } = montar({ loader: { codigo: BUNDLE, urlWidget: "https://widget.tone.test", erros } });
+    expect(configDoScript(await (await app.request("/l/marca.js")).text()).erros).toEqual(erros);
+  });
+
   it("sem URL do Widget, serve um script que não faz nada", async () => {
     const { app } = montar({ loader: { codigo: BUNDLE } });
     const r = await app.request("/l/marca.js");

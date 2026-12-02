@@ -1,5 +1,6 @@
 # Imagem da API no Fly. Construída da raiz do repo (o bundle inclui os pacotes do workspace):
 #   docker build -f apps/api/Dockerfile -t tone-api .
+# O build da API inclui o do Widget (apps/widget, servido em /w/).
 # Adaptado de toneorg/extension@3169641:apps/server/Dockerfile.
 FROM node:24-slim AS build
 WORKDIR /repo
