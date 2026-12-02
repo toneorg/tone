@@ -1,0 +1,23 @@
+{
+  "name": "@tone/loader",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Script da Loja (/l/{loja}.js): PDP, Botão, sorteio, eventos, carrinho e tone.ordered",
+  "exports": {
+    "./construir": "./construir.mjs",
+    "./servir": "./src/servir.ts"
+  },
+  "scripts": {
+    "build": "node construir.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@tone/contracts": "workspace:*",
+    "@tone/engine": "workspace:*",
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "happy-dom": "^20.0.0"
+  }
+}

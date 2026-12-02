@@ -1,7 +1,9 @@
 // Empacota a API num diretório só (dist/), que é tudo o que a imagem do Fly leva: o bundle com as
-// dependências e os pacotes do workspace, as migrations (para o release_command) e a CA do Supabase.
+// dependências e os pacotes do workspace, o loader servido em `/l/{loja}.js`, as migrations (para o
+// release_command) e a CA do Supabase.
 // Adaptado de toneorg/extension@3169641:apps/server/build.mjs.
-import { cpSync, rmSync } from "node:fs";
+import { cpSync, rmSync, writeFileSync } from "node:fs";
+import { construirLoader } from "@tone/loader/construir";
 import { build } from "esbuild";
 
 rmSync("dist", { recursive: true, force: true });
@@ -20,6 +22,7 @@ await build({
     js: "import { createRequire as __criarRequire } from 'node:module'; const require = __criarRequire(import.meta.url);",
   },
 });
+writeFileSync("dist/loader.js", `${await construirLoader()}\n`);
 cpSync("../../supabase/migrations", "dist/migrations", { recursive: true });
 cpSync("certs", "dist/certs", { recursive: true });
 console.log("api empacotada em dist/");

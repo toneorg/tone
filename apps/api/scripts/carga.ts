@@ -101,6 +101,7 @@ const app = criarApp({
   lojas: repositorioLojas(sql),
   limite: { porIp: new LimiteDeRequisicoes(1e9, 60_000), porLoja: new LimiteDeRequisicoes(1e9, 60_000) },
   origensTone: [],
+  loader: { codigo: "" },
 });
 const servidor = serve({ fetch: app.fetch, port: 0, hostname: "127.0.0.1" });
 await new Promise((resolve) => servidor.once("listening", resolve));

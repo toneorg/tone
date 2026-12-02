@@ -27,6 +27,12 @@ const Ambiente = z.object({
   VERSAO: z.preprocess(vazioComoAusente, z.string().default("dev")),
   /** Origens da própria tone aceitas para qualquer Loja (ex.: a CDN do Widget), separadas por vírgula. */
   ORIGENS_TONE: listaDeOrigens,
+  /** Origem pública da API, embutida no loader (`/l/{loja}.js`). Sem ela, a da requisição. */
+  URL_API: z.preprocess(vazioComoAusente, z.url({ protocol: /^https?$/ }).optional()),
+  /** URL do Widget (iframe aberto pelo loader). Sem ela, `/l/{loja}.js` sai desligado. */
+  URL_WIDGET: z.preprocess(vazioComoAusente, z.url({ protocol: /^https?$/ }).optional()),
+  /** Caminho do bundle do loader; sem ele, `loader.js` ao lado do main ou `apps/loader/dist`. */
+  LOADER_JS: z.preprocess(vazioComoAusente, z.string().optional()),
   /** Requisições por minuto de um IP numa Loja no runtime público. */
   LIMITE_POR_MINUTO: z.coerce.number().int().min(1).default(120),
 });
@@ -40,6 +46,9 @@ export type Config = {
   versao: string;
   origensTone: string[];
   limitePorMinuto: number;
+  urlApi: string | undefined;
+  urlWidget: string | undefined;
+  arquivoLoader: string | undefined;
 };
 
 /** Lê e valida o ambiente. Falha com a lista de variáveis erradas, sem mostrar os valores. */
@@ -59,5 +68,8 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     versao: e.VERSAO,
     origensTone: e.ORIGENS_TONE,
     limitePorMinuto: e.LIMITE_POR_MINUTO,
+    urlApi: e.URL_API,
+    urlWidget: e.URL_WIDGET,
+    arquivoLoader: e.LOADER_JS,
   };
 }

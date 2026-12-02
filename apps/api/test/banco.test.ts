@@ -49,7 +49,15 @@ describe("comCache", () => {
   it("guarda a resposta (inclusive a ausência) até vencer", async () => {
     let t = 0;
     const chamadas: string[] = [];
-    const loja: LojaPublica = { id: "1", slug: "a", dominios: [], controlePct: 15 };
+    const loja: LojaPublica = {
+      id: "1",
+      slug: "a",
+      dominios: [],
+      controlePct: 15,
+      plataforma: "shopify",
+      aparencia: {},
+      seletores: {},
+    };
     const repo = comCache(
       {
         async publicaPorSlug(slug) {

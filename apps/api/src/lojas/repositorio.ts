@@ -1,4 +1,5 @@
 // Leitura de Lojas para o runtime público.
+import type { PlataformaDaLoja } from "@tone/contracts/loader";
 import type { Sql } from "../banco.ts";
 
 /** O que o runtime público precisa saber de uma Loja para aceitar a chamada. */
@@ -8,6 +9,10 @@ export type LojaPublica = {
   dominios: string[];
   /** Fração de Visitantes no Grupo de controle, 0 a 50 (`lojas.controle_pct`, ADR 0006). */
   controlePct: number;
+  plataforma: PlataformaDaLoja;
+  /** `lojas.aparencia` e `lojas.seletores` como estão no banco; `/l/{loja}.js` filtra o que serve. */
+  aparencia: Record<string, unknown>;
+  seletores: Record<string, unknown>;
 };
 
 export type RepositorioLojas = {
@@ -19,7 +24,8 @@ export function repositorioLojas(sql: Sql): RepositorioLojas {
   return {
     async publicaPorSlug(slug) {
       const [loja] = await sql<LojaPublica[]>`
-        select id, slug, dominios, controle_pct as "controlePct" from public.lojas
+        select id, slug, dominios, controle_pct as "controlePct", plataforma, aparencia, seletores
+        from public.lojas
         where slug = ${slug} and status in ('onboarding', 'ativa')`;
       return loja ?? null;
     },

@@ -4,6 +4,7 @@ import { serve } from "@hono/node-server";
 import { criarApp } from "./app.ts";
 import { bancoResponde, conectar } from "./banco.ts";
 import { lerConfig } from "./config.ts";
+import { caminhosDoLoader, lerLoader } from "./loader.ts";
 import { criarLog } from "./log.ts";
 import { comCache, repositorioLojas } from "./lojas/repositorio.ts";
 import { dadosRuntime } from "./runtime/dados.ts";
@@ -21,11 +22,25 @@ const sql = conectar(config.urlBanco, { max: config.maxConexoes });
 const dados = dadosRuntime(sql);
 const retencao = agendarRetencao(dados, log);
 
+// Sem o bundle do loader, produção não sobe (o build da API sempre o gera); em desenvolvimento a API
+// sobe e `/l/{loja}.js` só embute a config.
+const codigoDoLoader = lerLoader(caminhosDoLoader(config.arquivoLoader));
+if (codigoDoLoader === null) {
+  if (config.ambiente === "production") throw new Error("loader.js não encontrado");
+  log.erro("loader_ausente", { dica: "pnpm --filter @tone/loader build" });
+}
+
 const app = criarApp({
   log,
   versao: config.versao,
   bancoResponde: () => bancoResponde(sql),
   dados,
+  loader: {
+    codigo: codigoDoLoader ?? "",
+    urlApi: config.urlApi,
+    urlWidget: config.urlWidget,
+    limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
+  },
   lojas: comCache(repositorioLojas(sql), 60_000),
   limite: {
     porIp: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),

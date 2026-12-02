@@ -40,6 +40,7 @@ function montar(extra: Partial<Deps> = {}) {
     lojas: repositorioLojas(sql),
     limite: limites(100, 100),
     origensTone: ["https://widget.tone.test"],
+    loader: { codigo: "" },
     relatarErro: (erro, contexto) => erros.push({ erro, contexto }),
     ...extra,
   });

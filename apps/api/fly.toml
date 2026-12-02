@@ -16,6 +16,9 @@ kill_timeout = "15s"
   NODE_ENV = "production"
   PORT = "8080"
   NODE_EXTRA_CA_CERTS = "/app/certs/supabase-root-2021.crt"
+  # Embutida no loader (`/l/{loja}.js`). URL_WIDGET entra quando o Widget (#17) tiver endereço;
+  # sem ela o loader sai desligado.
+  URL_API = "https://tone-api.fly.dev"
 
 [http_service]
   internal_port = 8080
