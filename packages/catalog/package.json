@@ -1,0 +1,20 @@
+{
+  "name": "@tone/catalog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Importadores de catálogo (Shopify, VTEX, feed Google) para Linhas, Tons e Variantes",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "import": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@tone/contracts": "workspace:*",
+    "@tone/engine": "workspace:*",
+    "fast-xml-parser": "^5.2.0",
+    "sharp": "^0.34.0"
+  }
+}

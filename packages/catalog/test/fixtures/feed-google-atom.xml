@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Feed sintético no formato do Google Merchant (Atom), para os testes. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:g="http://base.google.com/ns/1.0">
+  <title>Loja Exemplo</title>
+  <entry>
+    <g:id>SK-10</g:id>
+    <g:item_group_id>SK</g:item_group_id>
+    <title>Skin Tint Exemplo 10</title>
+    <link href="https://loja.exemplo.com.br/skin-tint?cor=10"/>
+    <g:image_link>https://loja.exemplo.com.br/img/sk-10.jpg</g:image_link>
+    <g:gtin>7890000000109</g:gtin>
+    <g:price>59.90 BRL</g:price>
+  </entry>
+  <entry>
+    <g:id>SK-20</g:id>
+    <g:item_group_id>SK</g:item_group_id>
+    <title>Skin Tint Exemplo 20</title>
+    <link href="https://loja.exemplo.com.br/skin-tint?cor=20"/>
+    <g:image_link>https://loja.exemplo.com.br/img/sk-20.jpg</g:image_link>
+    <g:price>59.90 BRL</g:price>
+  </entry>
+</feed>

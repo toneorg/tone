@@ -20,12 +20,14 @@ export function rgbParaHex({ r, g, b }: Rgb): string {
   return `#${canal(r)}${canal(g)}${canal(b)}`;
 }
 
-const paraLinear = (c: number) => {
+/** Canal sRGB (0 a 255) para linear (0 a 1). */
+export const paraLinear = (c: number): number => {
   const s = c / 255;
   return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
 };
 
-const deLinear = (c: number) => 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+/** Canal linear (0 a 1) para sRGB (0 a 255), sem arredondar nem cortar. */
+export const deLinear = (c: number): number => 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
 
 // Branco de referência D65, observador 2°.
 const XN = 0.95047;
@@ -38,12 +40,16 @@ const f = (t: number) => (t > EPSILON ? Math.cbrt(t) : (KAPPA * t + 16) / 116);
 const fInversa = (t: number) => (t ** 3 > EPSILON ? t ** 3 : (116 * t - 16) / KAPPA);
 
 /** sRGB (0 a 255) para CIELAB. */
-export function rgbParaLab({ r, g, b }: Rgb): Lab {
-  const lr = paraLinear(r);
-  const lg = paraLinear(g);
-  const lb = paraLinear(b);
+export const rgbParaLab = ({ r, g, b }: Rgb): Lab => linearParaLab(paraLinear(r), paraLinear(g), paraLinear(b));
+
+/** Luminância relativa Y (0 a 1) de um RGB linear. */
+export const linearParaLuminancia = (lr: number, lg: number, lb: number): number =>
+  0.2126729 * lr + 0.7151522 * lg + 0.072175 * lb;
+
+/** RGB linear (0 a 1) para CIELAB. Serve a quem ajusta a cor antes, como o balanço de branco. */
+export function linearParaLab(lr: number, lg: number, lb: number): Lab {
   const x = 0.4124564 * lr + 0.3575761 * lg + 0.1804375 * lb;
-  const y = 0.2126729 * lr + 0.7151522 * lg + 0.072175 * lb;
+  const y = linearParaLuminancia(lr, lg, lb);
   const z = 0.0193339 * lr + 0.119192 * lg + 0.9503041 * lb;
   const fx = f(x / XN);
   const fy = f(y / YN);
@@ -80,6 +86,10 @@ function anguloEmGraus(b: number, a: number): number {
 
 /** Ângulo de matiz no plano a*b*, de 0 a 360. Em base, maior é mais dourado; menor, mais rosado. */
 export const matiz = (lab: Lab): number => anguloEmGraus(lab.b, lab.a);
+
+/** Croma: distância ao eixo neutro no plano a*b*. */
+export const croma = (lab: Lab): number => Math.hypot(lab.a, lab.b);
+
 const POT7_25 = 25 ** 7;
 
 /** ΔE2000 (CIEDE2000, Sharma, Wu e Dalal 2005), com kL = kC = kH = 1. */
