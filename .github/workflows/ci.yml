@@ -1,6 +1,6 @@
 name: ci
 
-# Um job só em Linux, execução antiga cancelada quando chega commit novo, rascunho não roda,
+# Jobs em Linux (`ci` e `banco`), execução antiga cancelada quando chega commit novo, rascunho não roda,
 # gitleaks pelo binário. Cada app/pacote acrescenta seus passos aqui quando precisar (e2e, tamanho do loader).
 
 on:
@@ -61,3 +61,34 @@ jobs:
 
       - name: Testes
         run: pnpm test
+
+  banco:
+    # Migrations num Postgres 17 puro (com compat-supabase.sql) e asserções de isolamento por Loja.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Migrations e testes do banco
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        run: node scripts/db/testar.mjs

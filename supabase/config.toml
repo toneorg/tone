@@ -1,0 +1,69 @@
+# Supabase local da tone: só Postgres e Auth (login do painel). A API fala com o Postgres direto.
+# `pnpm db:start` sobe e aplica as migrations; `pnpm db:reset` recria do zero; `pnpm db:stop` para.
+# Portas 54430–54439: outros projetos desta máquina usam 54320s e 54420s.
+# Referência: https://supabase.com/docs/guides/local-development/cli/config
+project_id = "toneorg-tone"
+
+[api]
+enabled = true
+port = 54431
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54432
+shadow_port = 54430
+major_version = 17
+
+[db.pooler]
+enabled = false
+port = 54439
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = false
+
+[studio]
+enabled = true
+port = 54433
+api_url = "http://127.0.0.1"
+
+# E-mails do Auth (convite e login do painel) caem aqui em desenvolvimento.
+[inbucket]
+enabled = true
+port = 54434
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+# Sem cadastro livre: o Admin tone convida o Lojista (self-service fora do MVP).
+enable_signup = false
+enable_anonymous_sign_ins = false
+enable_manual_linking = false
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = false
+double_confirm_changes = true
+enable_confirmations = false
+
+# Não usados pela tone.
+[realtime]
+enabled = false
+
+[storage]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false
+port = 54437
