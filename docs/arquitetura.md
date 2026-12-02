@@ -39,12 +39,15 @@ Componentes, fluxos e modelo de dados. Requisitos em `docs/spec/mvp.md`; decisõ
 
 **Runtime público** (CORS pelo domínio da Loja, limite por IP + Loja). A Loja vai na URL (`/v1/lojas/{loja}/…` ou `?loja=`), para que a guarda (`apps/api/src/rotas/guarda-loja.ts`) confira o domínio até no preflight. Erros sempre como `{ erro, request_id }` (`RespostaErro` em `packages/contracts`):
 - `GET /l/{loja}.js` → loader com a config da Loja embutida (cache de CDN curto, invalida ao salvar Aparência).
-- `GET /v1/lojas/{loja}/produto?handle=|id=` → Linha mapeada + Tons/Variantes + estoque, ou 404 (sem Botão).
-- `GET /v1/ancoras?q=` → busca na Biblioteca de âncoras + Linha da Loja.
-- `POST /v1/recomendacoes` → `{loja, visitante, linha, ancora? | quiz?}` → Recomendação (grava, conta Recomendação cobrada).
-- `GET /v1/perfil?visitante=&cliente=` / `DELETE /v1/perfil` → Perfil e apagar.
+Formas exatas (zod) em `packages/contracts/src/runtime.ts`; todas as respostas são `no-store`, menos produto (60 s) e âncoras (5 min).
+- `GET /v1/lojas/{loja}/produto?handle=|id=` → `{linha, tons[{…, variantes[{id, sku, em_estoque}]}]}`, ou 404 `produto_nao_encontrado` (sem Botão).
+- `GET /v1/lojas/{loja}/ancoras?q=` → `{linhas[{id, nome, marca, tons}]}`: Linhas ativas da Biblioteca de âncoras + da Loja, só Tons com Cor de referência.
+- `POST /v1/lojas/{loja}/recomendacoes` → `{visitante, cliente?, linha, consentimento, entrada: {tipo: ancora, tom} | {tipo: quiz, respostas} | {tipo: perfil}}` → 201 `{id, via, resultado: tom | tons | sem_tom, perfil_salvo}`. Grava a Recomendação, o Perfil (só com consentimento), a Recomendação cobrada (1 por Linha por Visitante por dia, fuso de São Paulo) e a ruptura (evento `ruptura`) quando o Tom está sem estoque.
+- `GET /v1/lojas/{loja}/perfil?visitante=&cliente=&linha=` → `{ancora, quiz, selo}` (Selo inline calculado na hora) / `DELETE` (corpo ou query `visitante`, `cliente`) → 204.
 - `GET /v1/acerto/pendente?visitante=&cliente=` / `POST /v1/acerto` → Pergunta de acerto elegível e resposta.
-- `POST /v1/eventos` (lote) · `POST /v1/pedidos` (`tone.ordered`).
+- `POST /v1/lojas/{loja}/eventos` → `{visitante, eventos[≤50]{tipo, linha?, recomendacao?}}` → 202 · `POST /v1/lojas/{loja}/pedidos` (`tone.ordered`) → `{visitante, cliente?, pedido, itens[{variante|sku, qtd, preco}], moeda?, total?}` → 201 `{id, novo, atribuidos}` (200 na repetição).
+- O grupo do Visitante é sorteado na API na primeira vez que ela o vê (`sortearGrupo(visitante, lojas.id, controle_pct)`, o mesmo hash do loader, com o **id** da Loja) e fica guardado.
+- Apagar o Perfil apaga o Visitante com Perfil, Recomendações e eventos; os Pedidos ficam sem Visitante, sem cliente e sem atribuição, contando só no grupo para o Uplift. Perfis sem uso há 180 dias saem num job diário da API.
 
 **Shopify**: `GET /shopify/auth`, `/shopify/callback` (OAuth); `POST /shopify/webhooks` (HMAC) para `orders/create`, `fulfillments/create`, `fulfillments/update`, `app/uninstalled`, `customers/data_request`, `customers/redact`, `shop/redact`.
 
@@ -64,7 +67,7 @@ Componentes, fluxos e modelo de dados. Requisitos em `docs/spec/mvp.md`; decisõ
 1. Loader carrega (async), lê/gera id de Visitante, sorteia o grupo pelo hash, detecta PDP, chama `produto`.
 2. Grupo de controle: registra `botao_elegivel` e para. Senão: mostra Botão (e Selo inline se houver Perfil).
 3. Clique → iframe do Widget com `loja`, `visitante`, `linha`, `cliente?`.
-4. Consentimento → Âncora (busca) ou Quiz → `POST /v1/recomendacoes` → engine → resultado.
+4. Consentimento → Âncora (busca) ou Quiz → `POST /v1/lojas/{loja}/recomendacoes` → engine → resultado.
 5. "Adicionar ao carrinho" → Widget pede ao loader (postMessage) → adapter da plataforma adiciona a Variante e grava `_tone_vid` / `_tone_rec`.
 
 ### Atribuição
