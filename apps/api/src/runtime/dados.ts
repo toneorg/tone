@@ -106,7 +106,10 @@ const renovar = (sql: Sql | Transacao, lojaId: string, visitante: string) => sql
   where loja_id = ${lojaId} and visitante_id = ${visitante}`;
 
 /**
- * Grupo guardado do Visitante; na primeira vez, o sorteio (ADR 0006) com o % atual da Loja. */
+ * Grupo guardado do Visitante; na primeira vez, o sorteio (ADR 0006) com o % atual da Loja. O
+ * grupo gravado nunca muda (mudar o `controle_pct` só vale para Visitantes novos): é a fonte única
+ * que o loader lê em `GET visitante`.
+ */
 async function garantirVisitante(
   sql: Sql | Transacao,
   loja: LojaPublica,
@@ -122,6 +125,16 @@ async function garantirVisitante(
   if (!v) throw new Error("visitante_nao_gravado");
   return v.grupo;
 }
+
+/**
+ * `from` + `where` do produto da Loja mapeado para uma Linha ativa (aliases `p` e `l`), por `handle`
+ * ou id externo. Usado por `produto` e `linhaDoProduto`, para a regra do mapeamento ficar num lugar.
+ */
+const produtoMapeado = (sql: Sql, lojaId: string, busca: { handle?: string; id?: string }) => sql`
+  from public.produtos_loja p
+  join public.linhas l on l.id = p.linha_id and l.loja_id = p.loja_id and l.ativa
+  where p.loja_id = ${lojaId}
+    and ${busca.handle ? sql`p.handle = ${busca.handle}` : sql`p.externo_id = ${busca.id ?? ""}`}`;
 
 export function dadosRuntime(sql: Sql) {
   /** Linhas ativas da Loja com os Tons e as Variantes de cada Tom (em estoque primeiro). */
@@ -159,7 +172,7 @@ export function dadosRuntime(sql: Sql) {
     /** Produto mapeado para uma Linha ativa, com as Variantes deste produto em cada Tom (RF-103). */
     async produto(lojaId: string, busca: { handle?: string; id?: string }): Promise<RespostaProduto | null> {
       const [produto] = await sql<(LinhaPublica & { tons: RespostaProduto["tons"] })[]>`
-        select l.id, l.nome, m.nome as marca,
+        select l.id, l.nome, (select m.nome from public.marcas m where m.id = l.marca_id) as marca,
           coalesce((
             select json_agg(json_build_object(
               'id', t.id, 'codigo', t.codigo, 'nome', t.nome, 'hex', t.hex, 'swatch_url', t.swatch_url,
@@ -170,15 +183,22 @@ export function dadosRuntime(sql: Sql) {
                 where v.loja_id = p.loja_id and v.produto_id = p.id and v.tom_id = t.id), '[]'))
               order by t.posicao, t.codigo)
             from public.tons t where t.linha_id = l.id), '[]') as tons
-        from public.produtos_loja p
-        join public.linhas l on l.id = p.linha_id and l.loja_id = p.loja_id and l.ativa
-        join public.marcas m on m.id = l.marca_id
-        where p.loja_id = ${lojaId}
-          and ${busca.handle ? sql`p.handle = ${busca.handle}` : sql`p.externo_id = ${busca.id ?? ""}`}
+        ${produtoMapeado(sql, lojaId, busca)}
         limit 1`;
       if (!produto) return null;
       const { tons, ...linha } = produto;
       return { linha, tons };
+    },
+
+    /** Id da Linha ativa mapeada para o produto, ou `null` (o `produto` sem os Tons). */
+    async linhaDoProduto(lojaId: string, busca: { handle?: string; id?: string }): Promise<string | null> {
+      const [p] = await sql<{ linha: string }[]>`select l.id as linha ${produtoMapeado(sql, lojaId, busca)} limit 1`;
+      return p?.linha ?? null;
+    },
+
+    /** Grupo gravado do Visitante; na primeira vez, sorteia e grava (ADR 0006). */
+    grupoDoVisitante(loja: LojaPublica, visitante: string): Promise<Grupo> {
+      return garantirVisitante(sql, loja, visitante);
     },
 
     /**

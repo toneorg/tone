@@ -69,6 +69,9 @@ export function mostrarBotao(
   return botao;
 }
 
+/** O elemento do Botão na página da Loja (o host do shadow root), para o Selo entrar depois dele. */
+export const hostDoBotao = (): Element | null => document.querySelector(`[${ATRIBUTO_HOST}]`);
+
 /** Chama `aoVer` uma vez, quando o Botão entra na tela (`botao_visto`). */
 export function observarVisto(el: Element, aoVer: () => void): void {
   if (typeof IntersectionObserver === "undefined") {

@@ -6,6 +6,7 @@ import {
   ehMensagemDoWidget,
   type MensagemDoLoader,
   type MensagemDoWidget,
+  type MensagemIniciar,
   PROTOCOLO_TONE,
   type TemaDoWidget,
 } from "@tone/contracts/mensagens";
@@ -22,6 +23,8 @@ export type OpcoesDoWidget = {
   linha: string;
   cliente: string | undefined;
   tema: TemaDoWidget;
+  /** Tela em que o Widget abre: o Selo inline abre no resultado (#18). */
+  abrirEm: MensagemIniciar["abrir_em"];
   /** Mensagens do Widget depois de `pronto` (o loader responde `carrinho` por `responder`). */
   aoReceber(msg: MensagemDoWidget, responder: (m: MensagemDoLoader) => void): void;
   aoFechar(): void;
@@ -76,7 +79,7 @@ export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
       clearTimeout(espera);
       // O Widget desenha o próprio fundo a partir daqui.
       camada.style.background = "transparent";
-      responder({ tone: PROTOCOLO_TONE, tipo: "iniciar", tema: o.tema, abrir_em: "inicio" });
+      responder({ tone: PROTOCOLO_TONE, tipo: "iniciar", tema: o.tema, abrir_em: o.abrirEm });
       frame.focus();
     } else if (msg.tipo === "fechar") fechar();
     else if (pronto) o.aoReceber(msg, responder); // nada de carrinho antes do `iniciar`

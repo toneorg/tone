@@ -55,7 +55,10 @@ export interface MensagemFechar {
   tipo: "fechar";
 }
 
-/** Uma Recomendação saiu (`POST recomendacoes`); o loader dispara `tone:recomendacao` e atualiza o Selo. */
+/**
+ * Uma Recomendação saiu (`POST recomendacoes`); o loader dispara `tone:recomendacao` e, quando o
+ * Widget fecha, pede o Selo de novo à API (o Perfil só existe com consentimento).
+ */
 export interface MensagemRecomendacao {
   tone: typeof PROTOCOLO_TONE;
   tipo: "recomendacao";
@@ -78,7 +81,7 @@ export interface MensagemCarrinho {
   quantidade: number;
 }
 
-/** A Cliente apagou os dados: o loader esconde o Selo e esquece o Perfil em cache. */
+/** A Cliente apagou os dados: o loader esconde o Selo e esquece o grupo guardado (a API apagou o Visitante). */
 export interface MensagemPerfilApagado {
   tone: typeof PROTOCOLO_TONE;
   tipo: "perfil_apagado";

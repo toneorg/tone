@@ -6,7 +6,7 @@ import type { Grupo } from "@tone/engine";
 
 /** Eventos que a Loja recebe na página (RF-106), sempre com o prefixo `tone:`. */
 export type EventoDaPagina =
-  | Extract<TipoDeEvento, "botao_visto" | "widget_aberto" | "carrinho">
+  | Extract<TipoDeEvento, "botao_visto" | "selo_visto" | "widget_aberto" | "carrinho">
   | "recomendacao"
   | "pedido";
 

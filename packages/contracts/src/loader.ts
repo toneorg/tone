@@ -26,7 +26,10 @@ export interface ConfigDoLoader {
   /** Id (uuid) da Loja: entra no sorteio do Grupo de controle, igual à API (`sortearGrupo`). */
   loja_id: string;
   plataforma: PlataformaDaLoja;
-  /** Fração de Visitantes no Grupo de controle, 0 a 50 (ADR 0006). */
+  /**
+   * Fração de Visitantes no Grupo de controle, 0 a 50 (ADR 0006). No loader, só para o grupo
+   * provisório que rotula eventos da página: quem decide o grupo é a API (`GET visitante`).
+   */
   controle_pct: number;
   tema: TemaDoWidget;
   seletores: SeletoresDaLoja;
