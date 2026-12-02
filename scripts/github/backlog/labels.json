@@ -1,0 +1,117 @@
+[
+  {
+    "name": "area/engine",
+    "color": "5319e7",
+    "description": "Motor de recomendação (packages/engine)"
+  },
+  {
+    "name": "area/catalog",
+    "color": "fbca04",
+    "description": "Catálogo, Curadoria de cor, Biblioteca de âncoras"
+  },
+  {
+    "name": "area/loader",
+    "color": "0e8a16",
+    "description": "Script na Loja: Botão, Selo, cartão, sorteio, eventos"
+  },
+  {
+    "name": "area/widget",
+    "color": "1d76db",
+    "description": "Widget em iframe: consentimento, Âncora, Quiz, resultado"
+  },
+  {
+    "name": "area/api",
+    "color": "b60205",
+    "description": "API Hono: runtime, painel, admin, devoluções"
+  },
+  {
+    "name": "area/shopify",
+    "color": "95bf47",
+    "description": "App Shopify: OAuth, extensão de tema, webhooks"
+  },
+  {
+    "name": "area/painel",
+    "color": "c5def5",
+    "description": "Painel do Lojista (Next.js)"
+  },
+  {
+    "name": "area/admin",
+    "color": "bfd4f2",
+    "description": "Ferramenta do Admin tone dentro do painel"
+  },
+  {
+    "name": "area/web",
+    "color": "f9d0c4",
+    "description": "Landing heytone.app (toneorg/web)"
+  },
+  {
+    "name": "area/infra",
+    "color": "d4c5f9",
+    "description": "Fly, Supabase, CDN, CI, observabilidade"
+  },
+  {
+    "name": "area/docs",
+    "color": "0075ca",
+    "description": "Documentação e planejamento"
+  },
+  {
+    "name": "area/juridico",
+    "color": "e99695",
+    "description": "LGPD, contrato, DPA, parecer"
+  },
+  {
+    "name": "area/negocio",
+    "color": "fef2c0",
+    "description": "Preço, venda, Piloto"
+  },
+  {
+    "name": "tipo/feat",
+    "color": "a2eeef",
+    "description": "Funcionalidade"
+  },
+  {
+    "name": "tipo/chore",
+    "color": "ededed",
+    "description": "Manutenção, ferramentas, limpeza"
+  },
+  {
+    "name": "tipo/docs",
+    "color": "0075ca",
+    "description": "Documento"
+  },
+  {
+    "name": "tipo/pesquisa",
+    "color": "d876e3",
+    "description": "Pesquisa ou levantamento"
+  },
+  {
+    "name": "tipo/humano",
+    "color": "000000",
+    "description": "Tarefa de pessoa, não de agente"
+  },
+  {
+    "name": "prio/P0",
+    "color": "b60205",
+    "description": "Bloqueia o marco"
+  },
+  {
+    "name": "prio/P1",
+    "color": "d93f0b",
+    "description": "Importante no marco"
+  },
+  {
+    "name": "prio/P2",
+    "color": "fbca04",
+    "description": "Pode escorregar"
+  },
+  {
+    "name": "dono/gabriel",
+    "color": "1d76db",
+    "description": "Precisa do Gabriel"
+  },
+  {
+    "name": "dono/socia",
+    "color": "5319e7",
+    "description": "Precisa da sócia (Vivian)"
+  }
+]

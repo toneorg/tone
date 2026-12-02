@@ -1,0 +1,78 @@
+# Registro de decisões
+
+Sessão de planejamento de 02/12/2026 (grilling). Todas as decisões são do Gabriel; onde ele aceitou a recomendação, está dito. As que são difíceis de reverter também viraram ADR (`docs/adr/`).
+
+O rascunho de 30/11 (`docs/historico/2026-11-30-tone-para-lojas-mvp.md`) está substituído. As decisões D01–D51 dos documentos antigos (`~/tone/docs`, `toneorg/docs`) valem só onde não conflitam com esta lista.
+
+## Posicionamento
+
+- **P1.** A tone passa a ser só um "Sizebay para maquiagem", começando por base. O B2C sai de cena: app mobile, chat da web (`/conversas`, `/paineis`) e busca/pesquisa/acompanhamento de preço do tone-server.
+- **P2.** A landing page e o servidor são refeitos.
+
+## Produto
+
+| # | Decisão | Como |
+|---|---|---|
+| G1 | Cliente 1 = marcas DTC (loja própria da marca). Multimarcas depois. | recomendado |
+| G2 | Descobrir o tom por Âncora ("qual base você já usa e gosta?") + Quiz de fallback. Sem foto no MVP; nunca mostrar escala de tom de pele. | recomendado |
+| G4 | Só base. Modelo de dados genérico de "produto com cor" para corretivo e pó depois. | recomendado |
+| G6 | Visual com a cara da Loja (cores, fonte, textos configuráveis) + selo "por tone". | recomendado |
+| G12 | Âncoras do MVP: ~30 Linhas mais vendidas no BR + a Linha da própria Loja; "não achei a minha" vai para o Quiz. | recomendado |
+| G16 | Resultado: Tom + porquê + Confiança + até 2 alternativas; adicionar ao carrinho dentro do Widget; Selo inline no PDP para quem tem Perfil. Alerta de dois tons no carrinho fica fora. | escolhido |
+| G22 | Sem Âncora: Quiz indireto em palavras (sol, veias/joias, tipo de pele, como bases costumam ficar) → 2 Tons mais prováveis, Confiança baixa, com porquê. | recomendado |
+| G26 | LGPD: guardar só Âncora e respostas do Quiz, nunca rótulo de cor de pele; id pseudônimo por Loja; consentimento explícito em uma linha no 1º passo; retenção 180 dias; tone operadora, Loja controladora; parecer jurídico antes do 1º Piloto. | recomendado |
+| G27 | Motor determinístico, sem LLM em tempo real (ADR 0002). | recomendado |
+
+## Dados de cor
+
+| # | Decisão | Como |
+|---|---|---|
+| G7 | Onboarding de catálogo feito pelo time tone; o painel mostra. | recomendado |
+| G11 | Só hex por enquanto (swatch publicado). Pesquisar se já existe colorimetria pública; se não, montar catálogo próprio por pesquisa (ADR 0004). Resultado da pesquisa: não existe para marcas BR. | ajustado por ele |
+
+## Medição e feedback
+
+| # | Decisão | Como |
+|---|---|---|
+| G13 | Grupo de controle no MVP (ADR 0006). | recomendado |
+| G15 | Feedback por Devoluções por tom (API/CSV com motivo) + Pergunta de acerto na próxima visita. Pediu para planejar muito bem a Pergunta de acerto. | escolhido |
+| G18 | Reconhecer a Cliente na volta por cookie/localStorage + id da cliente logada. Sem link no e-mail da Loja. | escolhido (não o recomendado) |
+| G19 | Pergunta de acerto a partir de 5 dias após "entregue" (ou D+10 sem rastreio), janela até D+60, máx. 2 exibições, "ainda não usei" repergunta em 7 dias. | recomendado |
+| G20 | Pergunta de acerto só para quem comprou com Recomendação. | escolhido (não o recomendado) |
+| G21 | Cartão discreto no canto, em qualquer página, nunca modal. | recomendado |
+
+## Integração e venda
+
+| # | Decisão | Como |
+|---|---|---|
+| G14 | Script por Loja na CDN tone (instalado por nós) + app Shopify não listado. VTEX IO depois. | recomendado |
+| G17 | Mensalidade por Faixa de Recomendações cobradas/mês; Piloto grátis de 30 dias medido pelo Grupo de controle. | recomendado |
+
+## Painel e landing
+
+| # | Decisão | Como |
+|---|---|---|
+| G23 | Painel do MVP: Resultados + Grupo de controle; Tons e Âncoras; Aparência + instalação. Revisão de catálogo pela marca fica fora. | escolhido |
+| G24 | Ferramenta interna dentro do painel, papel Admin tone. | recomendado |
+| G25 | Home de heytone.app vira B2B + demo interativa do Widget em loja fictícia; sai waitlist, `/conversas`, `/paineis`. | recomendado |
+
+## Engenharia
+
+| # | Decisão | Como |
+|---|---|---|
+| G3 | Repo novo; `extension` e `mobile` arquivados; `web` mantém o repo. | recomendado |
+| G5 | Sem data fixa: produto completo primeiro. | escolhido |
+| G8 | Monorepo semeado do `toneorg/widget` (ADR 0001); widget arquivado também. | recomendado |
+| G9 | API no Fly + Supabase Postgres; estáticos atrás de CDN (ADR 0005). | recomendado |
+| G10 | Painel Next.js + Tailwind, app separado na Vercel, Supabase Auth, dados só pela API. | recomendado |
+| G28 | Nome do repo: `toneorg/tone`. | recomendado |
+| G29 | Arquivar `extension`, `mobile`, `widget` agora (não esperar o novo estar no ar). | escolhido (não o recomendado) |
+| G30 | Parar, não apagar: Fly `tone-server` escalado para 0, projeto Supabase dele pausado, PR na web tirando o B2C. | recomendado |
+| — | Saída do planejamento: docs + backlog no GitHub Project próprio; código depois. | recomendado |
+
+## Ainda em aberto
+
+- Subdomínios do loader e da API (sugestão: `cdn.heytone.app`, `api.heytone.app`).
+- Valores das Faixas (o mercado vai de R$273 a R$2.222/mês nos apps Shopify; ver `docs/pesquisa/concorrentes.md`).
+- CDN dos estáticos (sugestão: Cloudflare na frente do Fly, ou o próprio Fly com cache).
+- 1ª marca-alvo do Piloto (a Vivian escolhe).

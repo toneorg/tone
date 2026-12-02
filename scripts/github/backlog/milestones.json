@@ -1,0 +1,37 @@
+[
+  {
+    "key": "M0",
+    "title": "M0 · Planejamento e limpeza",
+    "description": "Docs, backlog, arquivamento do B2C, repo novo (02/12/2026)."
+  },
+  {
+    "key": "M1",
+    "title": "M1 · Motor e catálogo",
+    "description": "Monorepo semeado, packages/engine, pipeline de catálogo, Biblioteca de âncoras (~30 Linhas em hex)."
+  },
+  {
+    "key": "M2",
+    "title": "M2 · Runtime na loja",
+    "description": "API no Fly, banco, loader, Widget, Grupo de controle, carrinho, Selo inline, numa loja de desenvolvimento."
+  },
+  {
+    "key": "M3",
+    "title": "M3 · Shopify, atribuição e acerto",
+    "description": "App Shopify não listado, webhooks, atribuição, Pergunta de acerto, Devoluções por tom, GDPR."
+  },
+  {
+    "key": "M4",
+    "title": "M4 · Painel e Admin",
+    "description": "Painel do Lojista (3 seções) e ferramenta do Admin tone, contagem por Faixa."
+  },
+  {
+    "key": "M5",
+    "title": "M5 · Landing",
+    "description": "Home B2B e demo interativa com o Widget real em heytone.app."
+  },
+  {
+    "key": "M6",
+    "title": "M6 · Piloto",
+    "description": "Jurídico, Onboarding da 1ª marca, 30 dias grátis, relatório."
+  }
+]
