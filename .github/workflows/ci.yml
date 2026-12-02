@@ -120,14 +120,24 @@ jobs:
       - name: Instalar
         run: pnpm install --frozen-lockfile
 
+      - name: Build e tamanho (gzip)
+        run: |
+          pnpm --filter @tone/widget build
+          pnpm --filter @tone/widget tamanho
+
       - name: Navegadores do Playwright
         run: pnpm --filter @tone/widget exec playwright install --with-deps chromium webkit
 
       - name: Fluxo no navegador
         run: pnpm --filter @tone/widget e2e
 
-      - name: Tamanho (gzip)
-        run: pnpm --filter @tone/widget tamanho
+      - name: Traces do Playwright
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: widget-test-results
+          path: apps/widget/test-results/
+          retention-days: 7
 
   banco:
     # Migrations num Postgres 17 puro (com compat-supabase.sql) e asserções de isolamento por Loja.

@@ -13,7 +13,7 @@ import { Abrindo, Apagado, Calculo, Falha } from "./telas/Estados.tsx";
 import { Inicio } from "./telas/Inicio.tsx";
 import { Quiz, TOTAL_DE_PERGUNTAS } from "./telas/Quiz.tsx";
 import { Resultado } from "./telas/Resultado.tsx";
-import { aplicarTema, variaveisDoTema } from "./tema.ts";
+import { aplicarNoDocumento, aplicarTema } from "./tema.ts";
 import { lerTextos, TEXTOS_PADRAO, type Textos } from "./textos.ts";
 
 type Tela =
@@ -30,6 +30,16 @@ type Tela =
 const CALCULO_MINIMO_MS = 500;
 const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Um pedido de Recomendação e o que fazer em volta dele. */
+interface PedidoDoWidget {
+  entrada: EntradaDaRecomendacao;
+  consentimento: boolean;
+  /** Ao dar certo, antes de mostrar o resultado. */
+  aoSair?: () => void;
+  /** Abrindo pelo Perfil: o que fazer se ele não existe mais. */
+  semPerfil?: () => void;
+}
+
 /** O Tom principal de um resultado, para o loader atualizar o Selo inline. */
 function tomPrincipal(r: RespostaRecomendacao["resultado"]): string | undefined {
   if (r.tipo === "tom") return r.tom.id;
@@ -44,7 +54,7 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte }) {
   const [consentimento, setConsentimento] = useState(false);
   const [respostas, setRespostas] = useState<RespostasDoQuiz>({});
 
-  const tela = pilha[pilha.length - 1] ?? { nome: "inicio" };
+  const tela = pilha[pilha.length - 1] as Tela; // a pilha nunca fica vazia
   const ir = (t: Tela) => setPilha((p) => [...p, t]);
   const trocar = (t: Tela) => setPilha((p) => [...p.slice(0, -1), t]);
   const voltar = () => setPilha((p) => (p.length > 1 ? p.slice(0, -1) : p));
@@ -54,63 +64,66 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte }) {
   };
   const fechar = () => ponte.avisar({ tipo: "fechar" });
 
-  const recomendar = async (
-    entrada: EntradaDaRecomendacao,
-    comConsentimento: boolean,
-    seNaoHouverPerfil?: () => void,
-  ) => {
-    ir({ nome: "calculo" });
+  const avisarRecomendacao = (resposta: RespostaRecomendacao) => {
+    const tom = tomPrincipal(resposta.resultado);
+    ponte.avisar({ tipo: "recomendacao", recomendacao: resposta.id, linha: parametros.linha, ...(tom ? { tom } : {}) });
+  };
+
+  /** Pede a Recomendação com a tela de cálculo já no topo da pilha; troca o topo pelo resultado ou pela falha. */
+  const calcular = async (pedido: PedidoDoWidget) => {
     try {
-      const [resposta] = await Promise.all([api.recomendar(entrada, comConsentimento), esperar(CALCULO_MINIMO_MS)]);
-      const tom = tomPrincipal(resposta.resultado);
-      ponte.avisar({
-        tipo: "recomendacao",
-        recomendacao: resposta.id,
-        linha: parametros.linha,
-        ...(tom ? { tom } : {}),
-      });
+      const [resposta] = await Promise.all([
+        api.recomendar(pedido.entrada, pedido.consentimento),
+        esperar(CALCULO_MINIMO_MS),
+      ]);
+      avisarRecomendacao(resposta);
+      pedido.aoSair?.();
       trocar({ nome: "resultado", resposta });
     } catch (erro) {
-      if (seNaoHouverPerfil && erro instanceof ErroApi && erro.codigo === "perfil_nao_encontrado") {
-        seNaoHouverPerfil();
+      if (pedido.semPerfil && erro instanceof ErroApi && erro.codigo === "perfil_nao_encontrado") {
+        pedido.semPerfil();
         return;
       }
       const falha = falhaDa(erro);
-      const escolherOutra = erro instanceof ErroApi && erro.codigo === "ancora_nao_encontrada";
-      trocar({
-        nome: "falha",
-        mensagem: falha.mensagem,
-        ...(escolherOutra
+      const acao =
+        falha.acao === "escolher_outra"
           ? { aoTentar: voltar, rotuloTentar: "Escolher outra base" }
-          : falha.repetir
+          : falha.acao === "repetir"
             ? {
                 aoTentar: () => {
-                  voltar();
-                  recomendar(entrada, comConsentimento, seNaoHouverPerfil);
+                  trocar({ nome: "calculo" });
+                  calcular(pedido);
                 },
               }
-            : {}),
-      });
+            : {};
+      trocar({ nome: "falha", mensagem: falha.mensagem, ...acao });
     }
+  };
+
+  const recomendar = (entrada: EntradaDaRecomendacao) => {
+    ir({ nome: "calculo" });
+    calcular({ entrada, consentimento });
   };
 
   // Abre: `pronto` → `iniciar` (tema, tela inicial). O Selo inline abre direto no resultado (#18).
   useEffect(() => {
     ponte.iniciar().then((inicio) => {
-      const tema = aplicarTema(inicio?.tema);
-      for (const [nome, valor] of Object.entries(variaveisDoTema(tema))) {
-        document.documentElement.style.setProperty(nome, valor);
-      }
+      aplicarNoDocumento(aplicarTema(inicio?.tema));
       setTextos(lerTextos(inicio?.tema.textos));
       api.evento("widget_aberto");
-      if (inicio?.abrir_em === "resultado") {
-        // Só existe Perfil com consentimento; renovar a Recomendação renova o Perfil.
-        setConsentimento(true);
-        setPilha([]);
-        recomendar({ tipo: "perfil" }, true, () => setPilha([{ nome: "inicio" }]));
-      } else {
+      if (inicio?.abrir_em !== "resultado") {
         setPilha([{ nome: "inicio" }]);
+        return;
       }
+      // Só existe Perfil com consentimento: renovar a Recomendação renova o Perfil. Sem Perfil, a
+      // caixa de consentimento continua desmarcada no início (RF-201).
+      setPilha([{ nome: "calculo" }]);
+      calcular({
+        entrada: { tipo: "perfil" },
+        consentimento: true,
+        aoSair: () => setConsentimento(true),
+        semPerfil: () => setPilha([{ nome: "inicio" }]),
+      });
     });
   }, []);
 
@@ -149,7 +162,7 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte }) {
     const novas = { ...respostas, [id]: valor } as RespostasDoQuiz;
     setRespostas(novas);
     if (indice + 1 < TOTAL_DE_PERGUNTAS) ir({ nome: "quiz", indice: indice + 1 });
-    else recomendar({ tipo: "quiz", respostas: novas }, consentimento);
+    else recomendar({ tipo: "quiz", respostas: novas });
   };
 
   const carrinho = async (resposta: RespostaRecomendacao, tom: TomRecomendado) => {
@@ -190,7 +203,7 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte }) {
       return (
         <Ancora
           api={api}
-          aoEscolher={(tom) => recomendar({ tipo: "ancora", tom }, consentimento)}
+          aoEscolher={(tom) => recomendar({ tipo: "ancora", tom })}
           aoQuiz={() => ir({ nome: "quiz", indice: 0 })}
           aoVoltar={voltar}
           aoFechar={fechar}

@@ -86,6 +86,7 @@ test("Âncora → resultado com porquê, Confiança e alternativas → carrinho"
   await w.getByLabel("Marca ou nome da base").fill("fit");
   await expect(w.getByRole("status").filter({ hasText: "1 base encontrada." })).toBeVisible();
   await w.getByRole("button", { name: /Fit Me Matte/ }).click();
+  await tituloComFoco(w, "Qual é o seu tom na Fit Me Matte?");
   await semViolacoes(page);
   await alvosGrandes(w);
   await soCoresDeProduto(w);
@@ -111,7 +112,7 @@ test("Âncora → resultado com porquê, Confiança e alternativas → carrinho"
     entrada: { tipo: "ancora", tom: ANCORAS.linhas[0]?.tons[1]?.id },
   });
 
-  await w.getByRole("button", { name: "Adicionar ao carrinho: tom 230 Bege médio" }).click();
+  await w.getByRole("button", { name: /^Adicionar ao carrinho ?: tom 230 Bege médio$/ }).click();
   await expect(w.getByRole("status").filter({ hasText: "Adicionado ao carrinho." })).toBeVisible();
   const ms = await mensagens(page);
   expect(ms.map((m) => m.tipo)).toEqual(["pronto", "recomendacao", "carrinho"]);
@@ -162,6 +163,8 @@ test("Quiz sem consentimento → dois tons com Confiança baixa", async ({ page,
 
   await w.getByRole("button", { name: "Refazer" }).click();
   await expect(w.getByRole("heading", { name: "Descubra seu tom nesta base" })).toBeVisible();
+  // O consentimento continua desmarcado (RF-201): abrir pelo Selo não decide por ela.
+  await expect(w.getByRole("checkbox", { name: /guardar minhas respostas/ })).not.toBeChecked();
 });
 
 test("Sem tom diz que a base não tem tom e sugere outra Linha", async ({ page, baseURL }) => {
@@ -187,6 +190,9 @@ test("Selo abre no resultado pelo Perfil; apagar meus dados avisa o loader", asy
 
   await w.getByRole("button", { name: "Apagar meus dados" }).click();
   await expect(w.getByText("Apagar o que você respondeu")).toBeVisible();
+  await expect
+    .poll(() => w.locator("body").evaluate(() => document.activeElement?.getAttribute("aria-describedby")))
+    .toBe("tone-confirmar");
   await w.getByRole("button", { name: "Apagar meus dados" }).click();
   await expect(w.getByRole("heading", { name: "Seus dados foram apagados" })).toBeVisible();
   expect(chamadas.some((c) => c.metodo === "DELETE" && c.caminho === "/perfil?visitante=visitante_e2e_1")).toBe(true);
@@ -198,6 +204,8 @@ test("sem Perfil salvo, o Selo cai no início", async ({ page, baseURL }) => {
   await simularApi(page, { recomendacao: () => null });
   const w = await abrirLoja(page, baseURL as string, "resultado");
   await expect(w.getByRole("heading", { name: "Descubra seu tom nesta base" })).toBeVisible();
+  // O consentimento continua desmarcado (RF-201): abrir pelo Selo não decide por ela.
+  await expect(w.getByRole("checkbox", { name: /guardar minhas respostas/ })).not.toBeChecked();
 });
 
 test("teclado: Tab fica na janela e Esc fecha", async ({ page, baseURL }, info) => {

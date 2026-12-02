@@ -57,3 +57,8 @@ export function variaveisDoTema(t: TemaAplicado): Record<string, string> {
     ...(t.fonte ? { "--fonte": `${t.fonte}, system-ui, sans-serif` } : {}),
   };
 }
+
+/** Põe o tema no elemento raiz do documento do Widget. */
+export function aplicarNoDocumento(t: TemaAplicado, raiz: HTMLElement = document.documentElement): void {
+  for (const [nome, valor] of Object.entries(variaveisDoTema(t))) raiz.style.setProperty(nome, valor);
+}

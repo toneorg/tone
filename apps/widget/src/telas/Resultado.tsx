@@ -2,7 +2,7 @@
 // alternativas, dois Tons pelo Quiz, ou Sem tom), o carrinho pelo loader, Refazer e Apagar meus dados.
 // Cada Tom aparece com o swatch da cor do produto; nada de escala nem de cor de pele.
 import type { RespostaRecomendacao, TomRecomendado } from "@tone/contracts";
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { ResultadoCarrinho } from "../ponte.ts";
 import { Moldura, nomeDoTom, Swatch, Titulo } from "../ui.tsx";
 
@@ -44,9 +44,9 @@ function CartaoDoTom(props: {
           type="button"
           disabled={carrinho === "enviando" || carrinho === "ok"}
           onClick={() => props.aoAdicionar(tom)}
-          aria-label={`${props.textoCarrinho}: tom ${nomeDoTom(tom)}`}
         >
           {carrinho === "ok" ? "No carrinho" : props.textoCarrinho}
+          <span class="so-leitor">: tom {nomeDoTom(tom)}</span>
         </button>
       ) : null}
     </li>
@@ -113,6 +113,18 @@ export function Resultado(props: {
   const [aviso, setAviso] = useState("");
   const [confirmarApagar, setConfirmarApagar] = useState(false);
   const [apagando, setApagando] = useState(false);
+  const botaoApagar = useRef<HTMLButtonElement>(null);
+  const botaoPedirApagar = useRef<HTMLButtonElement>(null);
+  const primeiraVez = useRef(true);
+
+  // A confirmação troca os botões de lugar: o foco vai para o botão de apagar e volta ao cancelar.
+  useEffect(() => {
+    if (primeiraVez.current) {
+      primeiraVez.current = false;
+      return;
+    }
+    (confirmarApagar ? botaoApagar : botaoPedirApagar).current?.focus();
+  }, [confirmarApagar]);
 
   const adicionar = async (tom: TomRecomendado) => {
     setCarrinho((c) => ({ ...c, [tom.id]: "enviando" }));
@@ -139,7 +151,14 @@ export function Resultado(props: {
             <p class="confirmar" id="tone-confirmar">
               Apagar o que você respondeu e as indicações nesta loja?
             </p>
-            <button class="botao perigo" type="button" disabled={apagando} onClick={apagar}>
+            <button
+              ref={botaoApagar}
+              class="botao perigo"
+              type="button"
+              disabled={apagando}
+              onClick={apagar}
+              aria-describedby="tone-confirmar"
+            >
               {apagando ? "Apagando…" : "Apagar meus dados"}
             </button>
             <button class="botao discreto" type="button" onClick={() => setConfirmarApagar(false)}>
@@ -151,7 +170,12 @@ export function Resultado(props: {
             <button class="botao discreto" type="button" onClick={props.aoRefazer}>
               Refazer
             </button>
-            <button class="botao discreto" type="button" onClick={() => setConfirmarApagar(true)}>
+            <button
+              ref={botaoPedirApagar}
+              class="botao discreto"
+              type="button"
+              onClick={() => setConfirmarApagar(true)}
+            >
               Apagar meus dados
             </button>
           </div>

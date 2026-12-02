@@ -102,7 +102,8 @@ describe("cliente da API", () => {
     }) as unknown as typeof fetch);
     const erro = await api.ancoras("fit").catch((e) => e);
     expect(erro).toBeInstanceOf(ErroApi);
-    expect(falhaDa(erro)).toEqual({ mensagem: SEM_CONEXAO, repetir: true });
-    expect(falhaDa(new ErroApi("linha_nao_encontrada", 404)).repetir).toBe(false);
+    expect(falhaDa(erro)).toEqual({ mensagem: SEM_CONEXAO, acao: "repetir" });
+    expect(falhaDa(new ErroApi("linha_nao_encontrada", 404)).acao).toBeNull();
+    expect(falhaDa(new ErroApi("ancora_nao_encontrada", 404)).acao).toBe("escolher_outra");
   });
 });

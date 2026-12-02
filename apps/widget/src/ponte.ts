@@ -107,11 +107,14 @@ export function criarPonte(j: JanelaDaPonte, embutido: boolean): Ponte {
       new Promise((resolver) => {
         if (!embutido) return resolver({ ok: false, erro: "falha" });
         const pedido = idDePedido();
-        pendentes.set(pedido, resolver);
-        enviar({ tipo: "carrinho", pedido, variante, recomendacao, quantidade: 1 });
-        setTimeout(() => {
+        const prazo = setTimeout(() => {
           if (pendentes.delete(pedido)) resolver({ ok: false, erro: "falha" });
         }, PRAZO_CARRINHO_MS);
+        pendentes.set(pedido, (r) => {
+          clearTimeout(prazo);
+          resolver(r);
+        });
+        enviar({ tipo: "carrinho", pedido, variante, recomendacao, quantidade: 1 });
       }),
   };
 }

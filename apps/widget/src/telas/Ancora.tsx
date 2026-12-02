@@ -63,6 +63,7 @@ export function Ancora(props: {
   if (linha) {
     return (
       <Moldura
+        key="tons"
         aoVoltar={() => {
           setLinha(null);
           setTom(null);
@@ -96,7 +97,8 @@ export function Ancora(props: {
 
   const linhas = busca.estado === "pronta" ? busca.linhas : [];
   return (
-    <Moldura aoVoltar={props.aoVoltar} aoFechar={props.aoFechar} acoes={naoAchei}>
+    // `key` diferente nas duas vistas: o título remonta e recebe o foco a cada troca.
+    <Moldura key="busca" aoVoltar={props.aoVoltar} aoFechar={props.aoFechar} acoes={naoAchei}>
       <Titulo>Qual base você já usa e gosta?</Titulo>
       <label class="rotulo" for="tone-busca">
         Marca ou nome da base

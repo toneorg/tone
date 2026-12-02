@@ -3,6 +3,7 @@
 import { render } from "preact";
 import { criarApi } from "./api.ts";
 import { App } from "./app.tsx";
+import { INDISPONIVEL } from "./erros.ts";
 import { lerParametros } from "./parametros.ts";
 import { criarPonte } from "./ponte.ts";
 import { Falha } from "./telas/Estados.tsx";
@@ -14,12 +15,11 @@ const raiz = document.getElementById("app");
 if (raiz) {
   const ponte = criarPonte(window, window.parent !== window);
   const parametros = lerParametros(location.search);
-  const fechar = () => ponte.avisar({ tipo: "fechar" });
   render(
     parametros ? (
       <App parametros={parametros} api={criarApi(API, parametros)} ponte={ponte} />
     ) : (
-      <Falha mensagem="Esta base ainda não está disponível na tone." aoFechar={fechar} />
+      <Falha mensagem={INDISPONIVEL} aoFechar={() => ponte.avisar({ tipo: "fechar" })} />
     ),
     raiz,
   );
