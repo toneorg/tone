@@ -1,0 +1,314 @@
+{
+  "slug": "oceane-skin-foundation",
+  "marca": "Océane",
+  "nome": "Skin Foundation",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:33:23.154Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "110F",
+      "nome": "110F",
+      "ean": "7908725500016",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#a88774",
+        "lab": {
+          "l": 58.9,
+          "a": 9.73,
+          "b": 14.98
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/576735/base-liquida-oceane-skin-foundation--3-.jpg?v=638621828075130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80422",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "210L",
+      "nome": "210L",
+      "ean": "7908725500023",
+      "posicao": 1,
+      "profundidade": 0.1,
+      "subtom": null,
+      "cor": {
+        "hex": "#a27e66",
+        "lab": {
+          "l": 55.65,
+          "a": 10.5,
+          "b": 18.41
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/576741/base-liquida-oceane-skin-foundation1--3-.jpg?v=638621828075600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80423",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "230L",
+      "nome": "230L",
+      "ean": "7908725500030",
+      "posicao": 2,
+      "profundidade": 0.2,
+      "subtom": null,
+      "cor": {
+        "hex": "#b7937b",
+        "lab": {
+          "l": 63.64,
+          "a": 10.03,
+          "b": 17.84
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/576747/base-liquida-oceane-skin-foundation2--3-.jpg?v=638621828075770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80424",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "300M",
+      "nome": "300M",
+      "ean": "7908725500047",
+      "posicao": 3,
+      "profundidade": 0.3,
+      "subtom": null,
+      "cor": {
+        "hex": "#9f725b",
+        "lab": {
+          "l": 52.02,
+          "a": 14.75,
+          "b": 19.77
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/576753/base-liquida-oceane-skin-foundation3--3-.jpg?v=638621828075930000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80425",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "315M",
+      "nome": "315M",
+      "ean": "7908725500054",
+      "posicao": 4,
+      "profundidade": 0.4,
+      "subtom": null,
+      "cor": {
+        "hex": "#af8c78",
+        "lab": {
+          "l": 60.83,
+          "a": 10.39,
+          "b": 15.57
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/576760/7908725500054-BASE-315M_-1-textura.jpg?v=638621828076530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80426",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "340M",
+      "nome": "340M",
+      "ean": "7908725501891",
+      "posicao": 5,
+      "profundidade": 0.5,
+      "subtom": null,
+      "cor": {
+        "hex": "#c68f68",
+        "lab": {
+          "l": 63.85,
+          "a": 15.91,
+          "b": 29.1
+        },
+        "origem": "swatch",
+        "confianca": 0.41,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/652851/base-liquida-oceane-skin-foundation-20-3-.jpg.jpg?v=638621828077970000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=88983",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "400M",
+      "nome": "400M",
+      "ean": "7908725500061",
+      "posicao": 6,
+      "profundidade": 0.6,
+      "subtom": null,
+      "cor": {
+        "hex": "#8b5b45",
+        "lab": {
+          "l": 43.36,
+          "a": 17.08,
+          "b": 20.73
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/576765/base-liquida-oceane-skin-foundation5--3-.jpg?v=638621828076870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80427",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "420T",
+      "nome": "420T",
+      "ean": "7908725500078",
+      "posicao": 7,
+      "profundidade": 0.7,
+      "subtom": null,
+      "cor": {
+        "hex": "#7d4934",
+        "lab": {
+          "l": 36.69,
+          "a": 19.88,
+          "b": 21.94
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/576789/base-liquida-oceane-skin-foundation6--5-.jpg?v=638621828077000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80428",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "440T",
+      "nome": "440T",
+      "ean": "7908725500085",
+      "posicao": 8,
+      "profundidade": 0.8,
+      "subtom": null,
+      "cor": {
+        "hex": "#8c5338",
+        "lab": {
+          "l": 41.29,
+          "a": 20.96,
+          "b": 25.78
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/576799/base-liquida-oceane-skin-foundation7--3-.jpg?v=638621828077170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80429",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "500D",
+      "nome": "500D",
+      "ean": "7908725500092",
+      "posicao": 9,
+      "profundidade": 0.9,
+      "subtom": null,
+      "cor": {
+        "hex": "#7f4d3e",
+        "lab": {
+          "l": 38.17,
+          "a": 19.49,
+          "b": 17.71
+        },
+        "origem": "swatch",
+        "confianca": 0.47,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579207/base-liquida-oceane-skin-foundation--2-.jpg?v=638621828077330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80430",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "550D",
+      "nome": "550D",
+      "ean": "7908725500108",
+      "posicao": 10,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#5a3c31",
+        "lab": {
+          "l": 28.45,
+          "a": 11.67,
+          "b": 12.13
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/576824/base-liquida-oceane-skin-foundation8--2-.jpg?v=638621828077500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-oceane-skin-foundation/p?skuId=80431",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:23.154Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

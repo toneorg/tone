@@ -1,0 +1,827 @@
+{
+  "slug": "bruna-tavares-bt-air-skin",
+  "marca": "Bruna Tavares",
+  "nome": "BT Air Skin",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:43:06.754Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "F10",
+      "nome": "F10",
+      "ean": "7908985915339",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#e4d0b4",
+        "lab": {
+          "l": 84.43,
+          "a": 2.57,
+          "b": 16.44
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439736/bt-airskin-f10-7908985915339-BBF10B_2.webp?v=639312364010300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320409",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "F20",
+      "nome": "F20",
+      "ean": "7908985915346",
+      "posicao": 1,
+      "profundidade": 0.034,
+      "subtom": null,
+      "cor": {
+        "hex": "#e4c3ac",
+        "lab": {
+          "l": 81.02,
+          "a": 8.23,
+          "b": 15.9
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439740/bt-airskin-f20-7908985915346-BBF20B_2.webp?v=639312341956130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320410",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "F30",
+      "nome": "F30",
+      "ean": "7908985915353",
+      "posicao": 2,
+      "profundidade": 0.069,
+      "subtom": null,
+      "cor": {
+        "hex": "#deba9b",
+        "lab": {
+          "l": 77.88,
+          "a": 8.42,
+          "b": 20.55
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439744/bt-airskin-f30-7908985915353-BBF30B_2.webp?v=639312364180700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320411",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "F40",
+      "nome": "F40",
+      "ean": "7908985915360",
+      "posicao": 3,
+      "profundidade": 0.103,
+      "subtom": null,
+      "cor": {
+        "hex": "#dcb899",
+        "lab": {
+          "l": 77.16,
+          "a": 8.45,
+          "b": 20.59
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439748/bt-airskin-f40-7908985915360-BBF40B_2.webp?v=639312364450730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320412",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "F50",
+      "nome": "F50",
+      "ean": "7908985915377",
+      "posicao": 4,
+      "profundidade": 0.138,
+      "subtom": null,
+      "cor": {
+        "hex": "#dcb58b",
+        "lab": {
+          "l": 76.05,
+          "a": 8.29,
+          "b": 26.56
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439752/bt-airskin-f50-7908985915377-BBF50B_2.webp?v=639312364785730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320413",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "F60",
+      "nome": "F60",
+      "ean": "7908985915384",
+      "posicao": 5,
+      "profundidade": 0.172,
+      "subtom": null,
+      "cor": {
+        "hex": "#cba577",
+        "lab": {
+          "l": 70.13,
+          "a": 7.79,
+          "b": 29.1
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439756/bt-airskin-f60-7908985915384-BBF60B_2.webp?v=639312365104570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320414",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L10",
+      "nome": "L10",
+      "ean": "7908985915391",
+      "posicao": 6,
+      "profundidade": 0.207,
+      "subtom": null,
+      "cor": {
+        "hex": "#c49870",
+        "lab": {
+          "l": 66.03,
+          "a": 11.21,
+          "b": 27.35
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439760/bt-airskin-l10-7908985915391-BBL10B_2.webp?v=639312365357670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320415",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L20",
+      "nome": "L20",
+      "ean": "7908985915407",
+      "posicao": 7,
+      "profundidade": 0.241,
+      "subtom": null,
+      "cor": {
+        "hex": "#bc9068",
+        "lab": {
+          "l": 63.04,
+          "a": 11.44,
+          "b": 27.64
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439763/bt-airskin-l20-7908985915407-BBL20B_2.webp?v=639312365659470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320416",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L30",
+      "nome": "L30",
+      "ean": "7908985915414",
+      "posicao": 8,
+      "profundidade": 0.276,
+      "subtom": null,
+      "cor": {
+        "hex": "#bf9263",
+        "lab": {
+          "l": 63.83,
+          "a": 10.9,
+          "b": 31.22
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439767/bt-airskin-l30-7908985915414-BBL30B_2.webp?v=639312365873200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320417",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L40",
+      "nome": "L40",
+      "ean": "7908985915421",
+      "posicao": 9,
+      "profundidade": 0.31,
+      "subtom": null,
+      "cor": {
+        "hex": "#bc9260",
+        "lab": {
+          "l": 63.42,
+          "a": 9.55,
+          "b": 32.47
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439771/bt-airskin-l40-7908985915421-BBL40B_2.webp?v=639312349471500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320418",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L50",
+      "nome": "L50",
+      "ean": "7908985915438",
+      "posicao": 10,
+      "profundidade": 0.345,
+      "subtom": null,
+      "cor": {
+        "hex": "#b2875f",
+        "lab": {
+          "l": 59.54,
+          "a": 11.33,
+          "b": 27.83
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439664/bt-airskin-l50-7908985915438-BBL50B_2.webp?v=639312325592330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320401",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L60",
+      "nome": "L60",
+      "ean": "7908985915445",
+      "posicao": 11,
+      "profundidade": 0.379,
+      "subtom": null,
+      "cor": {
+        "hex": "#b4895c",
+        "lab": {
+          "l": 60.11,
+          "a": 10.73,
+          "b": 30.23
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439644/bt-airskin-l60-7908985915445-BBL60B_2.webp?v=639312324321730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320400",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M10",
+      "nome": "M10",
+      "ean": "7908985915452",
+      "posicao": 12,
+      "profundidade": 0.414,
+      "subtom": null,
+      "cor": {
+        "hex": "#b78858",
+        "lab": {
+          "l": 60.23,
+          "a": 12.21,
+          "b": 32.64
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439640/bt-airskin-m10-7908985915452-BBM10B_2.webp?v=639312322342500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320399",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M20",
+      "nome": "M20",
+      "ean": "7908985915469",
+      "posicao": 13,
+      "profundidade": 0.448,
+      "subtom": null,
+      "cor": {
+        "hex": "#a47a4d",
+        "lab": {
+          "l": 54.4,
+          "a": 11.2,
+          "b": 30.87
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439633/bt-airskin-m20-7908985915469-BBM20B_2.webp?v=639312337036270000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320398",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M30",
+      "nome": "M30",
+      "ean": "7908985915476",
+      "posicao": 14,
+      "profundidade": 0.483,
+      "subtom": null,
+      "cor": {
+        "hex": "#a17e56",
+        "lab": {
+          "l": 55.28,
+          "a": 7.89,
+          "b": 26.83
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439611/bt-airskin-m30-7908985915476-BBM30B_2.webp?v=639312336864730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320397",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M40",
+      "nome": "M40",
+      "ean": "7908985915483",
+      "posicao": 15,
+      "profundidade": 0.517,
+      "subtom": null,
+      "cor": {
+        "hex": "#ad743d",
+        "lab": {
+          "l": 53.71,
+          "a": 16.86,
+          "b": 38.82
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439775/bt-airskin-m40-7908985915483-BBM40B_2.webp?v=639312366302300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320419",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M50",
+      "nome": "M50",
+      "ean": "7908985915490",
+      "posicao": 16,
+      "profundidade": 0.552,
+      "subtom": null,
+      "cor": {
+        "hex": "#aa7a46",
+        "lab": {
+          "l": 54.98,
+          "a": 12.77,
+          "b": 35.31
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439841/bt-airskin-m50-7908985915490-BBM50B_2--1-.png?v=639312361559900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320420",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M60",
+      "nome": "M60",
+      "ean": "7908985915506",
+      "posicao": 17,
+      "profundidade": 0.586,
+      "subtom": null,
+      "cor": {
+        "hex": "#a26d3a",
+        "lab": {
+          "l": 50.6,
+          "a": 15.84,
+          "b": 36.55
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439868/bt-airskin-m60-7908985915506-BBM60B_2.png?v=639312366734070000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320421",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "T10",
+      "nome": "T10",
+      "ean": "7908985915513",
+      "posicao": 18,
+      "profundidade": 0.621,
+      "subtom": null,
+      "cor": {
+        "hex": "#9c632b",
+        "lab": {
+          "l": 47.15,
+          "a": 17.95,
+          "b": 40.23
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442882/bt-airskin-t10-7908985915513-BBT10B_2.webp?v=639313094092400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320422",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "T20",
+      "nome": "T20",
+      "ean": "7908985915520",
+      "posicao": 19,
+      "profundidade": 0.655,
+      "subtom": null,
+      "cor": {
+        "hex": "#a56634",
+        "lab": {
+          "l": 49.21,
+          "a": 20.57,
+          "b": 38.07
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442886/bt-airskin-t20-7908985915520-BBT20B_2.webp?v=639313096591870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320423",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "T30",
+      "nome": "T30",
+      "ean": "7908985915537",
+      "posicao": 20,
+      "profundidade": 0.69,
+      "subtom": null,
+      "cor": {
+        "hex": "#7d5638",
+        "lab": {
+          "l": 39.95,
+          "a": 12.74,
+          "b": 23.84
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442891/bt-airskin-t30-7908985915537-BBT30B_2.webp?v=639313099417530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320424",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "T40",
+      "nome": "T40",
+      "ean": "7908985915544",
+      "posicao": 21,
+      "profundidade": 0.724,
+      "subtom": null,
+      "cor": {
+        "hex": "#9d5c37",
+        "lab": {
+          "l": 45.77,
+          "a": 22.91,
+          "b": 32.31
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442942/bt-airskin-t40-7908985915544-BBT40B_2.webp?v=639313104898600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320425",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "T50",
+      "nome": "T50",
+      "ean": "7908985915551",
+      "posicao": 22,
+      "profundidade": 0.759,
+      "subtom": null,
+      "cor": {
+        "hex": "#925429",
+        "lab": {
+          "l": 42.32,
+          "a": 21.98,
+          "b": 35.54
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442947/bt-airskin-t50-7908985915551-BBT50B_2.webp?v=639313107484730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320426",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "T60",
+      "nome": "T60",
+      "ean": "7908985915568",
+      "posicao": 23,
+      "profundidade": 0.793,
+      "subtom": null,
+      "cor": {
+        "hex": "#885526",
+        "lab": {
+          "l": 40.99,
+          "a": 16.66,
+          "b": 35.03
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442951/bt-airskin-t60-7908985915568-BBT60B_2.webp?v=639313109438670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320427",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D10",
+      "nome": "D10",
+      "ean": "7908985915575",
+      "posicao": 24,
+      "profundidade": 0.828,
+      "subtom": null,
+      "cor": {
+        "hex": "#82471b",
+        "lab": {
+          "l": 36.62,
+          "a": 21.71,
+          "b": 36.05
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4441968/bt-airskin-d10-7908985915575-BBD10B_2.webp?v=639312943761970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320428",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D20",
+      "nome": "D20",
+      "ean": "7908985915582",
+      "posicao": 25,
+      "profundidade": 0.862,
+      "subtom": null,
+      "cor": {
+        "hex": "#81401b",
+        "lab": {
+          "l": 34.83,
+          "a": 25.03,
+          "b": 34.2
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4441999/bt-airskin-d20-7908985915582-BBD20B_2.webp?v=639312944397100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320429",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D30",
+      "nome": "D30",
+      "ean": "7908985915599",
+      "posicao": 26,
+      "profundidade": 0.897,
+      "subtom": null,
+      "cor": {
+        "hex": "#7a3914",
+        "lab": {
+          "l": 32.07,
+          "a": 25.71,
+          "b": 34.63
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442042/bt-airskin-d30-7908985915599-BBD30B_2.webp?v=639312953662570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320430",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D40",
+      "nome": "D40",
+      "ean": "7908985915605",
+      "posicao": 27,
+      "profundidade": 0.931,
+      "subtom": null,
+      "cor": {
+        "hex": "#4c210d",
+        "lab": {
+          "l": 18.54,
+          "a": 19.09,
+          "b": 21.92
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442054/bt-airskin-d40-7908985915605-BBD40B_2.webp?v=639312955082600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320431",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D50",
+      "nome": "D50",
+      "ean": "7908985915612",
+      "posicao": 28,
+      "profundidade": 0.966,
+      "subtom": null,
+      "cor": {
+        "hex": "#48220d",
+        "lab": {
+          "l": 18.15,
+          "a": 16.21,
+          "b": 21.3
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442164/bt-airskin-d50-7908985915612-BBD50B_2.webp?v=639312961492800000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320432",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D60",
+      "nome": "D60",
+      "ean": "7908985915629",
+      "posicao": 29,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#381f13",
+        "lab": {
+          "l": 14.78,
+          "a": 10.66,
+          "b": 13.2
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4442176/bt-airskin-d60-7908985915629-BBD60B_2.webp?v=639312962675970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-e-corretivo-bruna-tavares-bt-air-skin-2-in-1/p?skuId=320433",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:43:06.754Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

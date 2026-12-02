@@ -1,0 +1,530 @@
+{
+  "slug": "shiseido-synchro-skin-radiant-lifting",
+  "marca": "Shiseido",
+  "nome": "Synchro Skin Radiant Lifting",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:32:45.288Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "120",
+      "nome": "120",
+      "ean": "0729238215955",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#efcda6",
+        "lab": {
+          "l": 84.41,
+          "a": 6.58,
+          "b": 23.71
+        },
+        "origem": "swatch",
+        "confianca": 0.94,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603564/729238215955---RADIANT_LIFTING-Ivory120---imagem-2.jpg?v=639092927352330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118246",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "130",
+      "nome": "130",
+      "ean": "0729238215962",
+      "posicao": 1,
+      "profundidade": 0.056,
+      "subtom": null,
+      "cor": {
+        "hex": "#ebbd92",
+        "lab": {
+          "l": 79.65,
+          "a": 10.65,
+          "b": 28
+        },
+        "origem": "swatch",
+        "confianca": 0.93,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/2070229/729238215962--1-.jpg?v=639142779356200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=179913",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "160",
+      "nome": "160",
+      "ean": "0729238215993",
+      "posicao": 2,
+      "profundidade": 0.111,
+      "subtom": null,
+      "cor": {
+        "hex": "#e0b588",
+        "lab": {
+          "l": 76.56,
+          "a": 9.6,
+          "b": 28.93
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603566/729238215993-RADIANT_LIFTING-Shell_160_imagem-2.jpg?v=639117073343730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118247",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "220",
+      "nome": "220",
+      "ean": "0729238216426",
+      "posicao": 3,
+      "profundidade": 0.167,
+      "subtom": null,
+      "cor": {
+        "hex": "#e2b68f",
+        "lab": {
+          "l": 77.05,
+          "a": 10.61,
+          "b": 26
+        },
+        "origem": "swatch",
+        "confianca": 0.95,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603530/729238216426-RADIANT_LIFTING_Linen_220_imagem-2.jpg?v=639092919575830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118248",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "230",
+      "nome": "230",
+      "ean": "0729238216433",
+      "posicao": 4,
+      "profundidade": 0.222,
+      "subtom": null,
+      "cor": {
+        "hex": "#d6a77b",
+        "lab": {
+          "l": 71.8,
+          "a": 11.6,
+          "b": 29.36
+        },
+        "origem": "swatch",
+        "confianca": 0.9,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603548/729238216433-RADIANT_LIFTING_Alder_230_imagem-2.jpg?v=639092921175730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118249",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "240",
+      "nome": "240",
+      "ean": "0729238216440",
+      "posicao": 5,
+      "profundidade": 0.278,
+      "subtom": null,
+      "cor": {
+        "hex": "#d3a784",
+        "lab": {
+          "l": 71.66,
+          "a": 11.33,
+          "b": 24.3
+        },
+        "origem": "swatch",
+        "confianca": 0.92,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603550/729238216440-RADIANT_LIFTING_Quartz_240_imagem-2.jpg?v=639092921954930000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118250",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "250",
+      "nome": "250",
+      "ean": "0729238216877",
+      "posicao": 6,
+      "profundidade": 0.333,
+      "subtom": null,
+      "cor": {
+        "hex": "#dcb280",
+        "lab": {
+          "l": 75.21,
+          "a": 8.88,
+          "b": 31.17
+        },
+        "origem": "swatch",
+        "confianca": 0.93,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/2070298/729238216877--1-1.jpg?v=639142781683300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=179914",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "260",
+      "nome": "260",
+      "ean": "0729238216884",
+      "posicao": 7,
+      "profundidade": 0.389,
+      "subtom": null,
+      "cor": {
+        "hex": "#d0a883",
+        "lab": {
+          "l": 71.46,
+          "a": 9.7,
+          "b": 24.39
+        },
+        "origem": "swatch",
+        "confianca": 0.94,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603552/729238216884-RADIANT_LIFTING_Cashmere_260_imagem-2.jpg?v=639092922829670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118251",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "310",
+      "nome": "310",
+      "ean": "0729238216891",
+      "posicao": 8,
+      "profundidade": 0.444,
+      "subtom": null,
+      "cor": {
+        "hex": "#d2a67f",
+        "lab": {
+          "l": 71.22,
+          "a": 11.03,
+          "b": 26.34
+        },
+        "origem": "swatch",
+        "confianca": 0.94,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/2070307/729238216891.jpg?v=639142786733630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=179915",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "320",
+      "nome": "320",
+      "ean": "0729238216976",
+      "posicao": 9,
+      "profundidade": 0.5,
+      "subtom": null,
+      "cor": {
+        "hex": "#d1a375",
+        "lab": {
+          "l": 70.15,
+          "a": 11.5,
+          "b": 30.32
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603554/729238216976-RADIANT_LIFTING_Pine_320_imagem-2.jpg?v=639092923685630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118252",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "330",
+      "nome": "330",
+      "ean": "0729238216983",
+      "posicao": 10,
+      "profundidade": 0.556,
+      "subtom": null,
+      "cor": {
+        "hex": "#c99e75",
+        "lab": {
+          "l": 68.17,
+          "a": 10.28,
+          "b": 27.67
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603556/729238216983-RADIANT_LIFTING_Bamboo_330_imagem-2.jpg?v=639092924315200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118253",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "350",
+      "nome": "350",
+      "ean": "0729238217003",
+      "posicao": 11,
+      "profundidade": 0.611,
+      "subtom": null,
+      "cor": {
+        "hex": "#bf8d63",
+        "lab": {
+          "l": 62.63,
+          "a": 13.99,
+          "b": 29.83
+        },
+        "origem": "swatch",
+        "confianca": 0.88,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603558/729238217003-RADIANT_LIFTING_Maple_350_imagem-2.jpg?v=639092925007770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118254",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "410",
+      "nome": "410",
+      "ean": "0729238217638",
+      "posicao": 12,
+      "profundidade": 0.667,
+      "subtom": null,
+      "cor": {
+        "hex": "#ac724c",
+        "lab": {
+          "l": 53.31,
+          "a": 18.51,
+          "b": 30.37
+        },
+        "origem": "swatch",
+        "confianca": 0.8,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603560/729238217638-RADIANT_LIFTING_Sunstone_410_imagem-2.jpg?v=639092925649870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118255",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "430",
+      "nome": "430",
+      "ean": "0729238217669",
+      "posicao": 13,
+      "profundidade": 0.722,
+      "subtom": null,
+      "cor": {
+        "hex": "#a56641",
+        "lab": {
+          "l": 49.47,
+          "a": 21.48,
+          "b": 31.3
+        },
+        "origem": "swatch",
+        "confianca": 0.78,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/2070396/729238217669--1-.jpg?v=639142790619100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=179916",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "440",
+      "nome": "440",
+      "ean": "0729238217676",
+      "posicao": 14,
+      "profundidade": 0.778,
+      "subtom": null,
+      "cor": {
+        "hex": "#a0663a",
+        "lab": {
+          "l": 48.65,
+          "a": 19.13,
+          "b": 34.36
+        },
+        "origem": "swatch",
+        "confianca": 0.75,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603562/729238217676-RADIANT_LIFTING_Amber_440_imagem-2.jpg?v=639092926641370000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118256",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "450",
+      "nome": "450",
+      "ean": "0729238217683",
+      "posicao": 15,
+      "profundidade": 0.833,
+      "subtom": null,
+      "cor": {
+        "hex": "#a05a3e",
+        "lab": {
+          "l": 45.93,
+          "a": 25.97,
+          "b": 28.65
+        },
+        "origem": "swatch",
+        "confianca": 0.77,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/2070405/729238217683-1--2-.jpg?v=639142792293500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=179917",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "510",
+      "nome": "510",
+      "ean": "0729238217805",
+      "posicao": 16,
+      "profundidade": 0.889,
+      "subtom": null,
+      "cor": {
+        "hex": "#8e5832",
+        "lab": {
+          "l": 42.72,
+          "a": 18.24,
+          "b": 30.77
+        },
+        "origem": "swatch",
+        "confianca": 0.73,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/2070419/729238217805--2-.jpg?v=639142795338330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=179918",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "530",
+      "nome": "530",
+      "ean": "0729238217836",
+      "posicao": 17,
+      "profundidade": 0.944,
+      "subtom": null,
+      "cor": {
+        "hex": "#764029",
+        "lab": {
+          "l": 33.33,
+          "a": 20.8,
+          "b": 24.39
+        },
+        "origem": "swatch",
+        "confianca": 0.64,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/2070472/729238217836-1--1-.jpg?v=639142799887300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=179919",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "550",
+      "nome": "550",
+      "ean": "0729238217850",
+      "posicao": 18,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#6b2e1e",
+        "lab": {
+          "l": 27.18,
+          "a": 25.71,
+          "b": 22.99
+        },
+        "origem": "swatch",
+        "confianca": 0.66,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1603511/729238217850-RADIANT_LIFTING_Jasper_550_imagem-2.jpg?v=639092918489230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml/p?skuId=118257",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:32:45.288Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "slug": "dailus-ultra-cobertura",
+  "marca": "Dailus",
+  "nome": "Ultra Cobertura",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:50:53.572Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "D1 Claro",
+      "nome": "D1 Claro",
+      "ean": "7894222029634",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#eaceba",
+        "lab": {
+          "l": 84.49,
+          "a": 7.06,
+          "b": 13.39
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460819/base-matte-dailus-ultra-cobertura-d1-claro-2.jpg?v=637711340376130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65074",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D2 Claro",
+      "nome": "D2 Claro",
+      "ean": "7894222029641",
+      "posicao": 1,
+      "profundidade": 0.091,
+      "subtom": null,
+      "cor": {
+        "hex": "#e9d7c0",
+        "lab": {
+          "l": 86.84,
+          "a": 2.49,
+          "b": 13.71
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460827/base-matte-dailus-ultra-cobertura-d2-claro-2.jpg?v=637711342401500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65075",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D3 Claro",
+      "nome": "D3 Claro",
+      "ean": "7894222029658",
+      "posicao": 2,
+      "profundidade": 0.182,
+      "subtom": null,
+      "cor": {
+        "hex": "#ebc6aa",
+        "lab": {
+          "l": 82.32,
+          "a": 9.06,
+          "b": 18.73
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460836/base-matte-dailus-ultra-cobertura-d3-claro-2.jpg?v=637711344499830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65076",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D4 Claro",
+      "nome": "D4 Claro",
+      "ean": "7894222029665",
+      "posicao": 3,
+      "profundidade": 0.273,
+      "subtom": null,
+      "cor": {
+        "hex": "#e8cdb5",
+        "lab": {
+          "l": 83.96,
+          "a": 6.11,
+          "b": 15.28
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460840/base-matte-dailus-ultra-cobertura-d4-claro-2.jpg?v=637711346557200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65077",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D5 Médio",
+      "nome": "D5 Médio",
+      "ean": "7894222029672",
+      "posicao": 4,
+      "profundidade": 0.364,
+      "subtom": null,
+      "cor": {
+        "hex": "#d6b496",
+        "lab": {
+          "l": 75.43,
+          "a": 7.83,
+          "b": 19.73
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460845/base-matte-dailus-ultra-cobertura-d5-medio-2.jpg?v=637711348557770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65078",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "D6 Médio",
+      "nome": "D6 Médio",
+      "ean": "7894222029689",
+      "posicao": 5,
+      "profundidade": 0.455,
+      "subtom": null,
+      "cor": {
+        "hex": "#d6b496",
+        "lab": {
+          "l": 75.43,
+          "a": 7.83,
+          "b": 19.73
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460851/base-matte-dailus-ultra-cobertura-d6-medio-2.jpg?v=637711350568570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65079",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "D7 Médio",
+      "nome": "D7 Médio",
+      "ean": "7894222029696",
+      "posicao": 6,
+      "profundidade": 0.545,
+      "subtom": null,
+      "cor": {
+        "hex": "#d3a180",
+        "lab": {
+          "l": 70.1,
+          "a": 14.25,
+          "b": 24.06
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460856/base-matte-dailus-ultra-cobertura-d7-medio-2.jpg?v=637711352452770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65080",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D8 Médio",
+      "nome": "D8 Médio",
+      "ean": "7894222029702",
+      "posicao": 7,
+      "profundidade": 0.636,
+      "subtom": null,
+      "cor": {
+        "hex": "#b5794d",
+        "lab": {
+          "l": 56.21,
+          "a": 18.86,
+          "b": 33.7
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460954/base-matte-dailus-ultra-cobertura-d8-2.jpg?v=637713625730030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65081",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D9 Escuro",
+      "nome": "D9 Escuro",
+      "ean": "7894222029719",
+      "posicao": 8,
+      "profundidade": 0.727,
+      "subtom": null,
+      "cor": {
+        "hex": "#d49b73",
+        "lab": {
+          "l": 68.6,
+          "a": 16.47,
+          "b": 29.61
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460958/base-matte-dailus-ultra-cobertura-d9-2.jpg?v=637713627703670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65082",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "D10 Escuro",
+      "nome": "D10 Escuro",
+      "ean": "7894222029726",
+      "posicao": 9,
+      "profundidade": 0.818,
+      "subtom": null,
+      "cor": {
+        "hex": "#bc7551",
+        "lab": {
+          "l": 56.07,
+          "a": 24.41,
+          "b": 31.46
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460961/base-matte-dailus-ultra-cobertura-d10-2.jpg?v=637713629603730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65083",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D11 Escuro",
+      "nome": "D11 Escuro",
+      "ean": "7894222029733",
+      "posicao": 10,
+      "profundidade": 0.909,
+      "subtom": null,
+      "cor": {
+        "hex": "#ae6b50",
+        "lab": {
+          "l": 51.94,
+          "a": 23.9,
+          "b": 26.13
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460965/base-matte-dailus-ultra-cobertura-d11-2.jpg?v=637713631683730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65084",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D12 Escuro",
+      "nome": "D12 Escuro",
+      "ean": "7894222029740",
+      "posicao": 11,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#78463e",
+        "lab": {
+          "l": 35.41,
+          "a": 20.42,
+          "b": 14.26
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/460969/base-matte-dailus-ultra-cobertura-d12-2.jpg?v=637713633478430000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-dailus-ultra-cobertura/p?skuId=65085",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:53.572Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "slug": "too-faced-born-this-way",
+  "marca": "Too Faced",
+  "nome": "Born This Way",
+  "notas": ["Os códigos são nomes e nenhuma loja acessível numera os Tons: sem Profundidade até a Curadoria de cor."],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:40:18.808Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "Almond",
+      "nome": "Almond",
+      "ean": "0651986027286",
+      "posicao": 0,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#f1b791",
+        "lab": {
+          "l": 78.87,
+          "a": 16.35,
+          "b": 27.39
+        },
+        "origem": "swatch",
+        "confianca": 0.64,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375839/base-liquida-hidratante-too-faced-born-this-way-30ml--3-.jpg?v=639038510150700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151630",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Caramel",
+      "nome": "Caramel",
+      "ean": "0651986027491",
+      "posicao": 1,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#93522d",
+        "lab": {
+          "l": 41.88,
+          "a": 23.66,
+          "b": 33.11
+        },
+        "origem": "swatch",
+        "confianca": 0.84,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376369/651986027491_14.jpg?v=639039060189400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151642",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Chai",
+      "nome": "Chai",
+      "ean": "0651986027545",
+      "posicao": 2,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#763813",
+        "lab": {
+          "l": 31.18,
+          "a": 24.57,
+          "b": 34.04
+        },
+        "origem": "swatch",
+        "confianca": 0.83,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376415/base-liquida-hidratante-too-faced-born-this-way-30ml.jpg?v=639039067169930000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151645",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Cocoa",
+      "nome": "Cocoa",
+      "ean": "0651986027583",
+      "posicao": 3,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#5c2c15",
+        "lab": {
+          "l": 24.11,
+          "a": 19.56,
+          "b": 24.47
+        },
+        "origem": "swatch",
+        "confianca": 0.8,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376456/651986027583_14.jpg?v=639039070299230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151795",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Golden Beige",
+      "nome": "Golden Beige",
+      "ean": "0651986027354",
+      "posicao": 4,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#cf8c58",
+        "lab": {
+          "l": 63.94,
+          "a": 20.09,
+          "b": 37.84
+        },
+        "origem": "swatch",
+        "confianca": 0.89,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376249/651986027354_14.jpg?v=639039048423100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151635",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Honey",
+      "nome": "Honey",
+      "ean": "0651986027484",
+      "posicao": 5,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#a0603a",
+        "lab": {
+          "l": 47.17,
+          "a": 22.29,
+          "b": 32.34
+        },
+        "origem": "swatch",
+        "confianca": 0.81,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376347/base-liquida-hidratante-too-faced-born-this-way-30ml.jpg?v=639039058872030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151641",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Ivory",
+      "nome": "Ivory",
+      "ean": "0651986027279",
+      "posicao": 6,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#f2bd93",
+        "lab": {
+          "l": 80.39,
+          "a": 13.63,
+          "b": 28.42
+        },
+        "origem": "swatch",
+        "confianca": 0.63,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375827/base-liquida-hidratante-too-faced-born-this-way-30ml--3-.jpg?v=639038508292900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151629",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Light Beige",
+      "nome": "Light Beige",
+      "ean": "0651986027408",
+      "posicao": 7,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#ce8e65",
+        "lab": {
+          "l": 64.59,
+          "a": 19.46,
+          "b": 31.79
+        },
+        "origem": "swatch",
+        "confianca": 0.89,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376273/base-liquida-hidratante-too-faced-born-this-way-30ml.jpg?v=639039050348130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151636",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Maple",
+      "nome": "Maple",
+      "ean": "0651986027521",
+      "posicao": 8,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#783d1d",
+        "lab": {
+          "l": 32.68,
+          "a": 23.38,
+          "b": 30.67
+        },
+        "origem": "swatch",
+        "confianca": 0.83,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376436/base-liquida-hidratante-too-faced-born-this-way-30ml--2-.jpg?v=639039068190530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151644",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Mocha",
+      "nome": "Mocha",
+      "ean": "0651986027507",
+      "posicao": 9,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#8c4b2b",
+        "lab": {
+          "l": 39.21,
+          "a": 24.46,
+          "b": 30.69
+        },
+        "origem": "swatch",
+        "confianca": 0.83,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376448/base-liquida-hidratante-too-faced-born-this-way-30ml.jpg?v=639039068851700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151643",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Natural Beige",
+      "nome": "Natural Beige",
+      "ean": "0651986027422",
+      "posicao": 10,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#bd7d51",
+        "lab": {
+          "l": 58.12,
+          "a": 20.24,
+          "b": 33.94
+        },
+        "origem": "swatch",
+        "confianca": 0.88,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376283/651986027422_14.jpg?v=639039052067630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151637",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Nude",
+      "nome": "Nude",
+      "ean": "0651986027330",
+      "posicao": 11,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#de9d7d",
+        "lab": {
+          "l": 70.27,
+          "a": 20.4,
+          "b": 26.36
+        },
+        "origem": "swatch",
+        "confianca": 0.59,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375863/base-liquida-hidratante-too-faced-born-this-way-30ml--3-.jpg?v=639038515894200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151633",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Porcelain",
+      "nome": "Porcelain",
+      "ean": "0651986027316",
+      "posicao": 12,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b18d",
+        "lab": {
+          "l": 76.29,
+          "a": 15.03,
+          "b": 25.8
+        },
+        "origem": "swatch",
+        "confianca": 0.56,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375847/base-liquida-hidratante-too-faced-born-this-way-30ml---1-.jpg?v=639038512066300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151631",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Praline",
+      "nome": "Praline",
+      "ean": "0651986027477",
+      "posicao": 13,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#aa6337",
+        "lab": {
+          "l": 49.1,
+          "a": 24.58,
+          "b": 36.73
+        },
+        "origem": "swatch",
+        "confianca": 0.86,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376331/651986027477_14.jpg?v=639039057921630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151640",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Sand",
+      "nome": "Sand",
+      "ean": "0651986027460",
+      "posicao": 14,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#ac6f44",
+        "lab": {
+          "l": 52.58,
+          "a": 19.66,
+          "b": 33.95
+        },
+        "origem": "swatch",
+        "confianca": 0.84,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376309/651986027460_14.jpg?v=639039056755130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151639",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Snow",
+      "nome": "Snow",
+      "ean": "0651986027262",
+      "posicao": 15,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#eabca4",
+        "lab": {
+          "l": 79.79,
+          "a": 13.1,
+          "b": 18.39
+        },
+        "origem": "swatch",
+        "confianca": 0.72,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375819/base-liquida-hidratante-too-faced-born-this-way-30ml--8-.jpg?v=639038505783600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151628",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Swan",
+      "nome": "Swan",
+      "ean": "0651986027231",
+      "posicao": 16,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#efc8ae",
+        "lab": {
+          "l": 83.24,
+          "a": 10.1,
+          "b": 18.29
+        },
+        "origem": "swatch",
+        "confianca": 0.85,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375811/base-liquida-hidratante-too-faced-born-this-way-30ml--5-.jpg?v=639038505782970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151627",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Vanilla",
+      "nome": "Vanilla",
+      "ean": "0651986027323",
+      "posicao": 17,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#dda682",
+        "lab": {
+          "l": 72.28,
+          "a": 15.82,
+          "b": 26.46
+        },
+        "origem": "swatch",
+        "confianca": 0.56,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375855/base-liquida-hidratante-too-faced-born-this-way-30ml--3-.jpg?v=639038513995970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151632",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Warm Beige",
+      "nome": "Warm Beige",
+      "ean": "0651986027439",
+      "posicao": 18,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#bc7549",
+        "lab": {
+          "l": 55.99,
+          "a": 23.56,
+          "b": 35.55
+        },
+        "origem": "swatch",
+        "confianca": 0.83,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1376296/651986027439_14.jpg?v=639039054593870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151638",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "Warm Nude",
+      "nome": "Warm Nude",
+      "ean": "0651986027347",
+      "posicao": 19,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#cc8d65",
+        "lab": {
+          "l": 64.01,
+          "a": 19.15,
+          "b": 31
+        },
+        "origem": "swatch",
+        "confianca": 0.58,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375871/base-liquida-hidratante-too-faced-born-this-way-30ml---1-.jpg?v=639039047388230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-hidratante-too-faced-born-this-way-30ml/p?skuId=151634",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:40:18.808Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    }
+  ]
+}

@@ -1,0 +1,800 @@
+{
+  "slug": "tirtir-mask-fit-red-cushion",
+  "marca": "Tirtir",
+  "nome": "Mask Fit Red Cushion",
+  "notas": ["Subtom pela letra [I]: C → frio, N → neutro, W → quente. A Época escreve \"24Ww\" para o 24W."],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:47:44.290Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "13N Fair Ivory",
+      "nome": "13N Fair Ivory",
+      "ean": "8809928134840",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9c162d",
+        "lab": {
+          "l": 33.66,
+          "a": 52.96,
+          "b": 23.95
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904864/8809928134840--1--2.jpg?v=638876599783900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138712",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "15C Fair Porcelain",
+      "nome": "15C Fair Porcelain",
+      "ean": "8809928134857",
+      "posicao": 1,
+      "profundidade": 0.05,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#f5d4c1",
+        "lab": {
+          "l": 87.17,
+          "a": 8.59,
+          "b": 13.67
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904874/8809928134857--1-.jpg?v=638876601272830000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138713",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "17C Porcelain",
+      "nome": "17C Porcelain",
+      "ean": "8809679696444",
+      "posicao": 2,
+      "profundidade": 0.1,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#9d172d",
+        "lab": {
+          "l": 33.95,
+          "a": 53.06,
+          "b": 23.96
+        },
+        "origem": "swatch",
+        "confianca": 0.43,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904883/8809679696444--1--2.jpg?v=638876615656900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138714",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem", "cor_repetida"]
+    },
+    {
+      "codigo": "17N Vanilla",
+      "nome": "17N Vanilla",
+      "ean": "8809928134864",
+      "posicao": 3,
+      "profundidade": 0.1,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#f5d6b9",
+        "lab": {
+          "l": 87.49,
+          "a": 6.46,
+          "b": 18.3
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904890/8809928134864--1-.jpg?v=638876617987530000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138715",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "17W French Vanilla",
+      "nome": "17W French Vanilla",
+      "ean": "8809928134871",
+      "posicao": 4,
+      "profundidade": 0.1,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#f4dbbc",
+        "lab": {
+          "l": 88.7,
+          "a": 4.04,
+          "b": 18.39
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904898/8809928134871--2-.jpg?v=638876623621500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138716",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "21C Cool Ivory",
+      "nome": "21C Cool Ivory",
+      "ean": "8809928134888",
+      "posicao": 5,
+      "profundidade": 0.15,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#edc3aa",
+        "lab": {
+          "l": 81.81,
+          "a": 11.33,
+          "b": 18.19
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904906/8809928134888--1-.jpg?v=638876624256900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138717",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "21N Ivory",
+      "nome": "21N Ivory",
+      "ean": "8809679696451",
+      "posicao": 6,
+      "profundidade": 0.15,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9e182e",
+        "lab": {
+          "l": 34.24,
+          "a": 53.19,
+          "b": 23.98
+        },
+        "origem": "swatch",
+        "confianca": 0.44,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4238544/8809679696451--1--2.jpg?v=639305446672730000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138718",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "21W Natural Ivory",
+      "nome": "21W Natural Ivory",
+      "ean": "8809928133867",
+      "posicao": 7,
+      "profundidade": 0.15,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e9cca4",
+        "lab": {
+          "l": 83.54,
+          "a": 4.34,
+          "b": 23.68
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904950/8809928133867--2-.jpg?v=638876634736730000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138719",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "22N Shell Beige",
+      "nome": "22N Shell Beige",
+      "ean": "8809928137414",
+      "posicao": 8,
+      "profundidade": 0.2,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9e182e",
+        "lab": {
+          "l": 34.27,
+          "a": 53.22,
+          "b": 24.02
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904959/8809928137414--1--2.jpg?v=638876635877730000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138720",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "23N Sand",
+      "nome": "23N Sand",
+      "ean": "8809679696468",
+      "posicao": 9,
+      "profundidade": 0.25,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9e182e",
+        "lab": {
+          "l": 34.27,
+          "a": 53.19,
+          "b": 24.02
+        },
+        "origem": "swatch",
+        "confianca": 0.44,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4281665/8809679696468--1-0-2.jpg?v=639306866668900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138721",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "24N Latte",
+      "nome": "24N Latte",
+      "ean": "8809928133249",
+      "posicao": 10,
+      "profundidade": 0.3,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e4b388",
+        "lab": {
+          "l": 76.38,
+          "a": 12.27,
+          "b": 28.72
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904974/8809928133249--2-.jpg?v=638876637594370000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138722",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "24Ww Soft Beige",
+      "nome": "24Ww Soft Beige",
+      "ean": "8809928133874",
+      "posicao": 11,
+      "profundidade": 0.3,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#9e182e",
+        "lab": {
+          "l": 34.28,
+          "a": 53.21,
+          "b": 23.91
+        },
+        "origem": "swatch",
+        "confianca": 0.44,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904983/8809928133874--1--2.jpg?v=638876640584700000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138723",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "25N Mocha",
+      "nome": "25N Mocha",
+      "ean": "8809928133263",
+      "posicao": 12,
+      "profundidade": 0.35,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9e182e",
+        "lab": {
+          "l": 34.25,
+          "a": 53.2,
+          "b": 23.91
+        },
+        "origem": "swatch",
+        "confianca": 0.44,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/904994/8809928133263--1--2.jpg?v=638876641312200000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138724",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "27C Cool Beige",
+      "nome": "27C Cool Beige",
+      "ean": "8809928135830",
+      "posicao": 13,
+      "profundidade": 0.4,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#9e182e",
+        "lab": {
+          "l": 34.25,
+          "a": 53.19,
+          "b": 23.93
+        },
+        "origem": "swatch",
+        "confianca": 0.44,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905002/8809928135830--1--2.jpg?v=638876642041300000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138725",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "27N Camel",
+      "nome": "27N Camel",
+      "ean": "8809928133287",
+      "posicao": 14,
+      "profundidade": 0.4,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9d172d",
+        "lab": {
+          "l": 33.83,
+          "a": 53.01,
+          "b": 24.03
+        },
+        "origem": "swatch",
+        "confianca": 0.43,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905010/8809928133287--2-.jpg?v=638876642752330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138726",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "28N Oat",
+      "nome": "28N Oat",
+      "ean": "8809928137438",
+      "posicao": 15,
+      "profundidade": 0.45,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9e182d",
+        "lab": {
+          "l": 34.13,
+          "a": 53.1,
+          "b": 24.1
+        },
+        "origem": "swatch",
+        "confianca": 0.44,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905018/8809928137438--1--2.jpg?v=638876643466300000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138727",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "29N Natural Beige",
+      "nome": "29N Natural Beige",
+      "ean": "8809928133881",
+      "posicao": 16,
+      "profundidade": 0.5,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9d172d",
+        "lab": {
+          "l": 33.93,
+          "a": 53.04,
+          "b": 24.04
+        },
+        "origem": "swatch",
+        "confianca": 0.43,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905049/8809928133881--1--2.jpg?v=638876644617130000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138728",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "30N Rich Honey",
+      "nome": "30N Rich Honey",
+      "ean": "8809928135847",
+      "posicao": 17,
+      "profundidade": 0.55,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9d172d",
+        "lab": {
+          "l": 33.89,
+          "a": 53.04,
+          "b": 24.02
+        },
+        "origem": "swatch",
+        "confianca": 0.43,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905060/8809928135847--1--2.jpg?v=638876645304400000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138729",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "31N French Beige",
+      "nome": "31N French Beige",
+      "ean": "8809928135854",
+      "posicao": 18,
+      "profundidade": 0.6,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9d172d",
+        "lab": {
+          "l": 33.9,
+          "a": 53.04,
+          "b": 24.02
+        },
+        "origem": "swatch",
+        "confianca": 0.43,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905068/8809928135854--1--2.jpg?v=638876645961370000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138730",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "33N Macchiato",
+      "nome": "33N Macchiato",
+      "ean": "8809928134901",
+      "posicao": 19,
+      "profundidade": 0.65,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d39e74",
+        "lab": {
+          "l": 69.28,
+          "a": 14.41,
+          "b": 29.61
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905075/8809928134901--2-.jpg?v=638876646792500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138731",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "33W Ginger",
+      "nome": "33W Ginger",
+      "ean": "8809928135861",
+      "posicao": 20,
+      "profundidade": 0.65,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#cd9d6d",
+        "lab": {
+          "l": 68.17,
+          "a": 11.92,
+          "b": 31.98
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905083/8809928135861--2-.jpg?v=638876648298370000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138732",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "34N Pecan",
+      "nome": "34N Pecan",
+      "ean": "8809928135885",
+      "posicao": 21,
+      "profundidade": 0.7,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#ce9970",
+        "lab": {
+          "l": 67.32,
+          "a": 14.85,
+          "b": 29.38
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905094/8809928135885--2-.jpg?v=638876649055100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138733",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "34W Toffee",
+      "nome": "34W Toffee",
+      "ean": "8809928135892",
+      "posicao": 22,
+      "profundidade": 0.7,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#cd996a",
+        "lab": {
+          "l": 67.13,
+          "a": 13.77,
+          "b": 32.13
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905152/8809928135892--2-.jpg?v=638876651597170000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138734",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "35N Walnut",
+      "nome": "35N Walnut",
+      "ean": "8809928134918",
+      "posicao": 23,
+      "profundidade": 0.75,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#cd9266",
+        "lab": {
+          "l": 65.36,
+          "a": 17.12,
+          "b": 32.17
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905144/8809928134918--2-.jpg?v=638876650900330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138735",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "37C Almond",
+      "nome": "37C Almond",
+      "ean": "8809928135908",
+      "posicao": 24,
+      "profundidade": 0.8,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#9c172d",
+        "lab": {
+          "l": 33.73,
+          "a": 52.8,
+          "b": 23.93
+        },
+        "origem": "swatch",
+        "confianca": 0.43,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905164/8809928135908--1--2.jpg?v=638876652353630000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138736",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "40N Cinnamon",
+      "nome": "40N Cinnamon",
+      "ean": "8809928134925",
+      "posicao": 25,
+      "profundidade": 0.85,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#c2875b",
+        "lab": {
+          "l": 61.27,
+          "a": 17.66,
+          "b": 32.58
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905174/8809928134925--2-.jpg?v=638876653502070000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138737",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "43N Deep Cocoa",
+      "nome": "43N Deep Cocoa",
+      "ean": "8809928134932",
+      "posicao": 26,
+      "profundidade": 0.9,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#aa6f47",
+        "lab": {
+          "l": 52.2,
+          "a": 19.17,
+          "b": 31.84
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905185/8809928134932--2-.jpg?v=638876654807500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138738",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "47N Ebony",
+      "nome": "47N Ebony",
+      "ean": "8809928137476",
+      "posicao": 27,
+      "profundidade": 0.95,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#64361e",
+        "lab": {
+          "l": 27.96,
+          "a": 18.19,
+          "b": 23.74
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905133/8809928137476--2-.jpg?v=638876650258300000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138739",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "51N Fudge",
+      "nome": "51N Fudge",
+      "ean": "8809928135915",
+      "posicao": 28,
+      "profundidade": 1,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#582d1a",
+        "lab": {
+          "l": 23.76,
+          "a": 17.82,
+          "b": 20.79
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/905102/8809928135915--1-.jpg?v=638876649592570000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-compacta-tirtir-mask-fit-red-cushion-18g/p?skuId=138740",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:44.290Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

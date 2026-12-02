@@ -1,0 +1,829 @@
+{
+  "slug": "estee-lauder-double-wear",
+  "marca": "Estée Lauder",
+  "nome": "Double Wear",
+  "notas": [
+    "Profundidade pelo primeiro número (0–8) e Subtom pela letra [I]: C → frio, N → neutro, W → quente; o último número (intensidade do Subtom) não entra."
+  ],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:31:21.839Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "0N1 Alabaster",
+      "nome": "0N1 Alabaster",
+      "ean": "0887167495555",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e7c6b4",
+        "lab": {
+          "l": 82.3,
+          "a": 8.81,
+          "b": 13.55
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015417/887167495555_s.jpg?v=639232162382800000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208560",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1N0 Porcelain",
+      "nome": "1N0 Porcelain",
+      "ean": "0887167495463",
+      "posicao": 1,
+      "profundidade": 0.125,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e3bda8",
+        "lab": {
+          "l": 79.33,
+          "a": 10.62,
+          "b": 15.52
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015462/887167495463_s.jpg?v=639232164136130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208555",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1N1 Ivory Nude",
+      "nome": "1N1 Ivory Nude",
+      "ean": "0887167495241",
+      "posicao": 2,
+      "profundidade": 0.125,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e9bea4",
+        "lab": {
+          "l": 80.02,
+          "a": 11.52,
+          "b": 19.01
+        },
+        "origem": "swatch",
+        "confianca": 0.9,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015540/887167495241_s.jpg?v=639232169850000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208544",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1N2 Ecru",
+      "nome": "1N2 Ecru",
+      "ean": "0887167495586",
+      "posicao": 3,
+      "profundidade": 0.125,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#dcb79c",
+        "lab": {
+          "l": 76.9,
+          "a": 9.81,
+          "b": 18.54
+        },
+        "origem": "swatch",
+        "confianca": 0.89,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015322/887167495586_s.jpg?v=639232160007230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208536",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1W0 Warm Porcelain",
+      "nome": "1W0 Warm Porcelain",
+      "ean": "0887167495517",
+      "posicao": 4,
+      "profundidade": 0.125,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e8bf9b",
+        "lab": {
+          "l": 79.97,
+          "a": 9.69,
+          "b": 23.32
+        },
+        "origem": "swatch",
+        "confianca": 0.86,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015432/887167495517_s.jpg?v=639232162708030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208559",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1W1 Bone",
+      "nome": "1W1 Bone",
+      "ean": "0887167495098",
+      "posicao": 5,
+      "profundidade": 0.125,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e5ba97",
+        "lab": {
+          "l": 78.38,
+          "a": 10.87,
+          "b": 23.49
+        },
+        "origem": "swatch",
+        "confianca": 0.85,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015329/887167495098_s.jpg?v=639232160380400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208537",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1W2 Sand",
+      "nome": "1W2 Sand",
+      "ean": "0887167495128",
+      "posicao": 6,
+      "profundidade": 0.125,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e7be9d",
+        "lab": {
+          "l": 79.61,
+          "a": 10.08,
+          "b": 22.14
+        },
+        "origem": "swatch",
+        "confianca": 0.86,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015373/887167495128_s.jpg?v=639232161157600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208539",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2C0 Cool Vanilla",
+      "nome": "2C0 Cool Vanilla",
+      "ean": "0887167495180",
+      "posicao": 7,
+      "profundidade": 0.25,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#ecc2a9",
+        "lab": {
+          "l": 81.46,
+          "a": 11.32,
+          "b": 18.23
+        },
+        "origem": "swatch",
+        "confianca": 0.87,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015555/887167495180_s.jpg?v=639232170209000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208543",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "2C1 Pure Beige",
+      "nome": "2C1 Pure Beige",
+      "ean": "0887167495258",
+      "posicao": 8,
+      "profundidade": 0.25,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#e1b69a",
+        "lab": {
+          "l": 77.15,
+          "a": 11.81,
+          "b": 20.21
+        },
+        "origem": "swatch",
+        "confianca": 0.83,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015532/887167495258_s.jpg?v=639232168981600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208545",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2N1 Desert Beige",
+      "nome": "2N1 Desert Beige",
+      "ean": "0887167495074",
+      "posicao": 9,
+      "profundidade": 0.25,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e9bb9c",
+        "lab": {
+          "l": 79.04,
+          "a": 12.27,
+          "b": 22.02
+        },
+        "origem": "swatch",
+        "confianca": 0.85,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015315/887167495074_s.jpg?v=639232159192430000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208535",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2N2 Buff",
+      "nome": "2N2 Buff",
+      "ean": "0887167495470",
+      "posicao": 10,
+      "profundidade": 0.25,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#dbad8a",
+        "lab": {
+          "l": 74.09,
+          "a": 11.94,
+          "b": 24.41
+        },
+        "origem": "swatch",
+        "confianca": 0.84,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015455/887167495470_s.jpg?v=639232163772900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208556",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2W1 Dawn",
+      "nome": "2W1 Dawn",
+      "ean": "0887167495173",
+      "posicao": 11,
+      "profundidade": 0.25,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#dcae8c",
+        "lab": {
+          "l": 74.45,
+          "a": 12.07,
+          "b": 23.85
+        },
+        "origem": "swatch",
+        "confianca": 0.86,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015576/887167495173_s.jpg?v=639232170621470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208542",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2W2 Rattan",
+      "nome": "2W2 Rattan",
+      "ean": "0887167495289",
+      "posicao": 12,
+      "profundidade": 0.25,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d9b28f",
+        "lab": {
+          "l": 75.31,
+          "a": 9,
+          "b": 23.24
+        },
+        "origem": "swatch",
+        "confianca": 0.84,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015525/887167495289_s.jpg?v=639232168481770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208546",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3C1 Dusk",
+      "nome": "3C1 Dusk",
+      "ean": "0887167495111",
+      "posicao": 13,
+      "profundidade": 0.375,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#e3af8f",
+        "lab": {
+          "l": 75.29,
+          "a": 14.87,
+          "b": 23.38
+        },
+        "origem": "swatch",
+        "confianca": 0.89,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015344/887167495111_s.jpg?v=639232160740000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208538",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3N1 Ivory Beige",
+      "nome": "3N1 Ivory Beige",
+      "ean": "0887167495067",
+      "posicao": 14,
+      "profundidade": 0.375,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#daa284",
+        "lab": {
+          "l": 71.12,
+          "a": 16.68,
+          "b": 23.78
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015308/887167495067_s.jpg?v=639232158815170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208534",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3N2 Wheat",
+      "nome": "3N2 Wheat",
+      "ean": "0887167495142",
+      "posicao": 15,
+      "profundidade": 0.375,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d79f7c",
+        "lab": {
+          "l": 70.07,
+          "a": 16.29,
+          "b": 26.48
+        },
+        "origem": "swatch",
+        "confianca": 0.9,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015410/887167495142_s.jpg?v=639232162093970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208541",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3W1 Tawny",
+      "nome": "3W1 Tawny",
+      "ean": "0887167495135",
+      "posicao": 16,
+      "profundidade": 0.375,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#dea47f",
+        "lab": {
+          "l": 72.07,
+          "a": 16.57,
+          "b": 27.63
+        },
+        "origem": "swatch",
+        "confianca": 0.92,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015380/887167495135_s.jpg?v=639232161603670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208540",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3W2 Cashew",
+      "nome": "3W2 Cashew",
+      "ean": "0887167495319",
+      "posicao": 17,
+      "profundidade": 0.375,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d69e75",
+        "lab": {
+          "l": 69.37,
+          "a": 15.96,
+          "b": 29.18
+        },
+        "origem": "swatch",
+        "confianca": 0.92,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015518/887167495319_s.jpg?v=639232168060230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208547",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4C2 Auburn",
+      "nome": "4C2 Auburn",
+      "ean": "0887167495043",
+      "posicao": 18,
+      "profundidade": 0.5,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#da9c7b",
+        "lab": {
+          "l": 69.59,
+          "a": 19.13,
+          "b": 26.45
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015294/887167495043_s.jpg?v=639232156389200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208532",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4N1 Shell Beige",
+      "nome": "4N1 Shell Beige",
+      "ean": "0887167495036",
+      "posicao": 19,
+      "profundidade": 0.5,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d59b7d",
+        "lab": {
+          "l": 68.8,
+          "a": 17.81,
+          "b": 24.43
+        },
+        "origem": "swatch",
+        "confianca": 0.92,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015287/887167495036_s.jpg?v=639232155968430000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208531",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4N2 Spiced Sand",
+      "nome": "4N2 Spiced Sand",
+      "ean": "0887167495326",
+      "posicao": 20,
+      "profundidade": 0.5,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#ce9470",
+        "lab": {
+          "l": 66,
+          "a": 17.47,
+          "b": 27.44
+        },
+        "origem": "swatch",
+        "confianca": 0.89,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015511/887167495326_s.jpg?v=639232167679730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208548",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4W1 Honey Bronze",
+      "nome": "4W1 Honey Bronze",
+      "ean": "0887167495333",
+      "posicao": 21,
+      "profundidade": 0.5,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#daa37e",
+        "lab": {
+          "l": 71.3,
+          "a": 15.43,
+          "b": 27.18
+        },
+        "origem": "swatch",
+        "confianca": 0.89,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015504/887167495333_s.jpg?v=639232167087000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208549",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "5N1.5 Maple",
+      "nome": "5N1.5 Maple",
+      "ean": "0887167495494",
+      "posicao": 22,
+      "profundidade": 0.625,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#bc7c57",
+        "lab": {
+          "l": 57.95,
+          "a": 20.89,
+          "b": 30.62
+        },
+        "origem": "swatch",
+        "confianca": 0.88,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015448/887167495494_s.jpg?v=639232163476600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208557",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "5W1.5 Cinnamon",
+      "nome": "5W1.5 Cinnamon",
+      "ean": "0887167495500",
+      "posicao": 23,
+      "profundidade": 0.625,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#c9895f",
+        "lab": {
+          "l": 62.55,
+          "a": 20.05,
+          "b": 32.46
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015440/887167495500_s.jpg?v=639232163124400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208558",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "6N1 Mocha",
+      "nome": "6N1 Mocha",
+      "ean": "0887167495371",
+      "posicao": 24,
+      "profundidade": 0.75,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#b27558",
+        "lab": {
+          "l": 54.96,
+          "a": 20.79,
+          "b": 25.79
+        },
+        "origem": "swatch",
+        "confianca": 0.88,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015490/887167495371_s.jpg?v=639232165981330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208551",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "6W1 Sandalwood",
+      "nome": "6W1 Sandalwood",
+      "ean": "0887167495364",
+      "posicao": 25,
+      "profundidade": 0.75,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#a86a4d",
+        "lab": {
+          "l": 50.76,
+          "a": 21.6,
+          "b": 26.34
+        },
+        "origem": "swatch",
+        "confianca": 0.87,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015497/887167495364_s.jpg?v=639232166397030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208550",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "7C1 Rich Mahogany",
+      "nome": "7C1 Rich Mahogany",
+      "ean": "0887167495449",
+      "posicao": 26,
+      "profundidade": 0.875,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#834433",
+        "lab": {
+          "l": 36.47,
+          "a": 25.14,
+          "b": 22.61
+        },
+        "origem": "swatch",
+        "confianca": 0.94,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015469/887167495449_s.jpg?v=639232164605400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208554",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "7N1 Deep Amber",
+      "nome": "7N1 Deep Amber",
+      "ean": "0887167495418",
+      "posicao": 27,
+      "profundidade": 0.875,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#92543c",
+        "lab": {
+          "l": 42.43,
+          "a": 23.57,
+          "b": 24.94
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015483/887167495418_s.jpg?v=639232165427030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208552",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "8C1 Rich Java",
+      "nome": "8C1 Rich Java",
+      "ean": "0887167495050",
+      "posicao": 28,
+      "profundidade": 1,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#6d372b",
+        "lab": {
+          "l": 29.7,
+          "a": 22.85,
+          "b": 18.26
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015301/887167495050_s.jpg?v=639232156978300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208533",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "8N1 Espresso",
+      "nome": "8N1 Espresso",
+      "ean": "0887167495425",
+      "posicao": 29,
+      "profundidade": 1,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#7d4a3b",
+        "lab": {
+          "l": 37.08,
+          "a": 19.74,
+          "b": 18.37
+        },
+        "origem": "swatch",
+        "confianca": 0.94,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015476/887167495425_s.jpg?v=639232165019700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-de-longa-duracao-estee-lauder-double-wear-30ml/p?skuId=208553",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:31:21.839Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

@@ -1,0 +1,827 @@
+{
+  "slug": "guerlain-terracotta-le-teint",
+  "marca": "Guerlain",
+  "nome": "Terracotta Le Teint",
+  "notas": ["Subtom pela letra [I]: C → frio, N → neutro, W → quente."],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:24:59.439Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "0C",
+      "nome": "0C",
+      "ean": "3346470438392",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#f7ceb2",
+        "lab": {
+          "l": 85.57,
+          "a": 10.4,
+          "b": 19.33
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/714967/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298248330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78536",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "0N",
+      "nome": "0N",
+      "ean": "3346470438422",
+      "posicao": 1,
+      "profundidade": 0,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#f6d2b0",
+        "lab": {
+          "l": 86.42,
+          "a": 7.68,
+          "b": 21.54
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715003/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298252200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78538",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "0.5N",
+      "nome": "0.5N",
+      "ean": "3346470438439",
+      "posicao": 2,
+      "profundidade": 0.067,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#f6d2ae",
+        "lab": {
+          "l": 86.38,
+          "a": 7.42,
+          "b": 22.54
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/581778/base-liquida-facial-guerlain-terracotta-le-teint--7-.jpg?v=638881932538200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81654",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "0.5W",
+      "nome": "0.5W",
+      "ean": "3346470438583",
+      "posicao": 3,
+      "profundidade": 0.067,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#fdd9b5",
+        "lab": {
+          "l": 88.85,
+          "a": 7.33,
+          "b": 22.39
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582284/base-liquida-facial-guerlain-terracotta-le-teint--9-.jpg?v=638881932539000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81655",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "1C",
+      "nome": "1C",
+      "ean": "3346470438415",
+      "posicao": 4,
+      "profundidade": 0.133,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#f8caa9",
+        "lab": {
+          "l": 84.52,
+          "a": 11.71,
+          "b": 22.63
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/714976/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298249430000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78537",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1N",
+      "nome": "1N",
+      "ean": "3346470438446",
+      "posicao": 5,
+      "profundidade": 0.133,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#f2c4a0",
+        "lab": {
+          "l": 82.32,
+          "a": 11.46,
+          "b": 24.28
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715012/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298253000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78539",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1W",
+      "nome": "1W",
+      "ean": "3346470438606",
+      "posicao": 6,
+      "profundidade": 0.133,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#f9cfa9",
+        "lab": {
+          "l": 85.82,
+          "a": 9.49,
+          "b": 24.44
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582295/base-liquida-facial-guerlain-terracotta-le-teint--4-.jpg?v=638881932539300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81656",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1.5N",
+      "nome": "1.5N",
+      "ean": "3346470438453",
+      "posicao": 7,
+      "profundidade": 0.2,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#f0bd90",
+        "lab": {
+          "l": 80.14,
+          "a": 12.51,
+          "b": 29.74
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715021/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298253600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78540",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2C",
+      "nome": "2C",
+      "ean": "3346470439818",
+      "posicao": 8,
+      "profundidade": 0.267,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#efb792",
+        "lab": {
+          "l": 78.63,
+          "a": 15.51,
+          "b": 26.64
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/714985/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298250200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78552",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2N",
+      "nome": "2N",
+      "ean": "3346470438460",
+      "posicao": 9,
+      "profundidade": 0.267,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#f3bf97",
+        "lab": {
+          "l": 81.05,
+          "a": 13.41,
+          "b": 27.31
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715030/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298254230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78541",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2W",
+      "nome": "2W",
+      "ean": "3346470438613",
+      "posicao": 10,
+      "profundidade": 0.267,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e7b185",
+        "lab": {
+          "l": 76.15,
+          "a": 14.12,
+          "b": 30.09
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715084/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298259570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78546",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2.5N",
+      "nome": "2.5N",
+      "ean": "3346470439832",
+      "posicao": 11,
+      "profundidade": 0.333,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#edb991",
+        "lab": {
+          "l": 78.9,
+          "a": 13.56,
+          "b": 27.49
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715039/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298254870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78554",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3C",
+      "nome": "3C",
+      "ean": "3346470439825",
+      "posicao": 12,
+      "profundidade": 0.4,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#edb18c",
+        "lab": {
+          "l": 76.89,
+          "a": 17.24,
+          "b": 27.46
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/714994/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298251130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78553",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3N",
+      "nome": "3N",
+      "ean": "3346470438477",
+      "posicao": 13,
+      "profundidade": 0.4,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e6ab81",
+        "lab": {
+          "l": 74.53,
+          "a": 16.5,
+          "b": 30.06
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715048/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298256100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78542",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3W",
+      "nome": "3W",
+      "ean": "3346470439849",
+      "posicao": 14,
+      "profundidade": 0.4,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#edb286",
+        "lab": {
+          "l": 77.02,
+          "a": 16.08,
+          "b": 30.83
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715093/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298260330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78555",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3.5N",
+      "nome": "3.5N",
+      "ean": "3346470438484",
+      "posicao": 15,
+      "profundidade": 0.467,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e8ab7f",
+        "lab": {
+          "l": 74.71,
+          "a": 17.09,
+          "b": 31.4
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715057/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298257530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78543",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3.5W",
+      "nome": "3.5W",
+      "ean": "3346470438620",
+      "posicao": 16,
+      "profundidade": 0.467,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e8ac78",
+        "lab": {
+          "l": 74.84,
+          "a": 15.88,
+          "b": 35.26
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582306/base-liquida-facial-guerlain-terracotta-le-teint---8-.jpg?v=638881932539770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81657",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4N",
+      "nome": "4N",
+      "ean": "3346470438491",
+      "posicao": 17,
+      "profundidade": 0.533,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d18e64",
+        "lab": {
+          "l": 64.82,
+          "a": 20.84,
+          "b": 32.58
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715066/base-liquida-guerlain-terracotta-le-teint--11-.jpg?v=638688298258170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78544",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4W",
+      "nome": "4W",
+      "ean": "3346470438637",
+      "posicao": 18,
+      "profundidade": 0.533,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#dd9b69",
+        "lab": {
+          "l": 69.35,
+          "a": 19.15,
+          "b": 35.93
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715102/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298260800000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78547",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4.5N",
+      "nome": "4.5N",
+      "ean": "3346470438507",
+      "posicao": 19,
+      "profundidade": 0.6,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#c88155",
+        "lab": {
+          "l": 60.46,
+          "a": 22.95,
+          "b": 34.98
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715075/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298258930000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78545",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4.5W",
+      "nome": "4.5W",
+      "ean": "3346470438644",
+      "posicao": 20,
+      "profundidade": 0.6,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#bf7946",
+        "lab": {
+          "l": 57.27,
+          "a": 22.46,
+          "b": 38.86
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715111/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298262070000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78548",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "5N",
+      "nome": "5N",
+      "ean": "3346470438514",
+      "posicao": 21,
+      "profundidade": 0.667,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#bb7049",
+        "lab": {
+          "l": 54.7,
+          "a": 25.94,
+          "b": 34.05
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582323/base-liquida-facial-guerlain-terracotta-le-teint--7-.jpg?v=638881932540070000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81658",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "5W",
+      "nome": "5W",
+      "ean": "3346470438651",
+      "posicao": 22,
+      "profundidade": 0.667,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#a5643c",
+        "lab": {
+          "l": 48.81,
+          "a": 22.39,
+          "b": 33.42
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715120/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298262830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78549",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "6n",
+      "nome": "6n",
+      "ean": "3346470438521",
+      "posicao": 23,
+      "profundidade": 0.733,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#ad653f",
+        "lab": {
+          "l": 50.16,
+          "a": 25.44,
+          "b": 33.63
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582343/base-liquida-facial-guerlain-terracotta-le-teint--2-.jpg?v=638881932541000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81660",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "6W",
+      "nome": "6W",
+      "ean": "3346470438668",
+      "posicao": 24,
+      "profundidade": 0.733,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#a45c34",
+        "lab": {
+          "l": 46.71,
+          "a": 25.9,
+          "b": 35.29
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715129/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298263600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78550",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "6.5N",
+      "nome": "6.5N",
+      "ean": "3346470438538",
+      "posicao": 25,
+      "profundidade": 0.8,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9a573a",
+        "lab": {
+          "l": 44.22,
+          "a": 24.86,
+          "b": 28.66
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582333/base-liquida-facial-guerlain-terracotta-le-teint--2-.jpg?v=638881932540530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81659",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "7n",
+      "nome": "7n",
+      "ean": "3346470438545",
+      "posicao": 26,
+      "profundidade": 0.867,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#844d39",
+        "lab": {
+          "l": 38.74,
+          "a": 21.05,
+          "b": 21.73
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582354/base-liquida-facial-guerlain-terracotta-le-teint--3-.jpg?v=638881932541170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81661",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "7W",
+      "nome": "7W",
+      "ean": "3346470438675",
+      "posicao": 27,
+      "profundidade": 0.867,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#864d30",
+        "lab": {
+          "l": 38.88,
+          "a": 21.18,
+          "b": 27.3
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/715138/base-liquida-guerlain-terracotta-le-teint--9-.jpg?v=638688298264700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=78551",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "8n",
+      "nome": "8n",
+      "ean": "3346470438569",
+      "posicao": 28,
+      "profundidade": 0.933,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#7b412b",
+        "lab": {
+          "l": 34.33,
+          "a": 22.95,
+          "b": 24.36
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582365/base-liquida-facial-guerlain-terracotta-le-teint--3-.jpg?v=638881932541500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81662",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "9N",
+      "nome": "9N",
+      "ean": "3346470438576",
+      "posicao": 29,
+      "profundidade": 1,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#582d1d",
+        "lab": {
+          "l": 23.81,
+          "a": 18.05,
+          "b": 18.95
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/582377/base-liquida-facial-guerlain-terracotta-le-teint--2-.jpg?v=638881932541800000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-guerlain-terracotta-le-teint/p?skuId=81663",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:59.439Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

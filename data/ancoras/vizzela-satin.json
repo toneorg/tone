@@ -1,0 +1,503 @@
+{
+  "slug": "vizzela-satin",
+  "marca": "Vizzela",
+  "nome": "Satin",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:42:15.883Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "01",
+      "nome": "01",
+      "ean": "7908517900109",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffe4d1",
+        "lab": {
+          "l": 92.29,
+          "a": 6.29,
+          "b": 12.65
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485479/base-liquida-vizzela-satin-01-2.jpg?v=637866664649500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68295",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "02",
+      "nome": "02",
+      "ean": "7908517900116",
+      "posicao": 1,
+      "profundidade": 0.059,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffe5cc",
+        "lab": {
+          "l": 92.42,
+          "a": 5.05,
+          "b": 15.44
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485482/base-liquida-vizzela-satin-02-2.jpg?v=637866665882870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68296",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "03",
+      "nome": "03",
+      "ean": "7908517900123",
+      "posicao": 2,
+      "profundidade": 0.118,
+      "subtom": null,
+      "cor": {
+        "hex": "#f7d5b0",
+        "lab": {
+          "l": 87.24,
+          "a": 6.5,
+          "b": 22.69
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485485/base-liquida-vizzela-satin-03-2.jpg?v=637866666954900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68297",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "04",
+      "nome": "04",
+      "ean": "7908517900130",
+      "posicao": 3,
+      "profundidade": 0.176,
+      "subtom": null,
+      "cor": {
+        "hex": "#f9cca3",
+        "lab": {
+          "l": 84.98,
+          "a": 10.32,
+          "b": 26.43
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485488/base-liquida-vizzela-satin-04-2.jpg?v=637866667928700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68298",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "05",
+      "nome": "05",
+      "ean": "7908517900147",
+      "posicao": 4,
+      "profundidade": 0.235,
+      "subtom": null,
+      "cor": {
+        "hex": "#e6bb98",
+        "lab": {
+          "l": 78.83,
+          "a": 10.6,
+          "b": 23.57
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485491/base-liquida-vizzela-satin-05-2.jpg?v=637866669068930000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68299",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "06",
+      "nome": "06",
+      "ean": "7908517900154",
+      "posicao": 5,
+      "profundidade": 0.294,
+      "subtom": null,
+      "cor": {
+        "hex": "#ddac81",
+        "lab": {
+          "l": 73.85,
+          "a": 12.38,
+          "b": 28.98
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485494/base-liquida-vizzela-satin-06-2.jpg?v=637866670181270000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68300",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "07",
+      "nome": "07",
+      "ean": "7908517900161",
+      "posicao": 6,
+      "profundidade": 0.353,
+      "subtom": null,
+      "cor": {
+        "hex": "#f2b177",
+        "lab": {
+          "l": 77.08,
+          "a": 17.16,
+          "b": 38.85
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485497/base-liquida-vizzela-satin-07-2.jpg?v=637866671333530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68301",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "08",
+      "nome": "08",
+      "ean": "7908517900178",
+      "posicao": 7,
+      "profundidade": 0.412,
+      "subtom": null,
+      "cor": {
+        "hex": "#e3ab78",
+        "lab": {
+          "l": 74.07,
+          "a": 14.4,
+          "b": 34.17
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485501/base-liquida-vizzela-satin-08-2.jpg?v=637866672257170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68302",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "09",
+      "nome": "09",
+      "ean": "7908517900185",
+      "posicao": 8,
+      "profundidade": 0.471,
+      "subtom": null,
+      "cor": {
+        "hex": "#dda278",
+        "lab": {
+          "l": 71.26,
+          "a": 16.8,
+          "b": 30.4
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485505/base-liquida-vizzela-satin-09-2.jpg?v=637866673500570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68303",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "10",
+      "nome": "10",
+      "ean": "7908517900192",
+      "posicao": 9,
+      "profundidade": 0.529,
+      "subtom": null,
+      "cor": {
+        "hex": "#d9a075",
+        "lab": {
+          "l": 70.3,
+          "a": 15.96,
+          "b": 30.67
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485508/base-liquida-vizzela-satin-10-2.jpg?v=637866674547500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68304",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "11",
+      "nome": "11",
+      "ean": "7908517900208",
+      "posicao": 10,
+      "profundidade": 0.588,
+      "subtom": null,
+      "cor": {
+        "hex": "#df9a70",
+        "lab": {
+          "l": 69.45,
+          "a": 21.13,
+          "b": 32.37
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485511/base-liquida-vizzela-satin-11-2.jpg?v=637866677730730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68305",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "12",
+      "nome": "12",
+      "ean": "7908517900215",
+      "posicao": 11,
+      "profundidade": 0.647,
+      "subtom": null,
+      "cor": {
+        "hex": "#d89c60",
+        "lab": {
+          "l": 68.91,
+          "a": 15.8,
+          "b": 39.98
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485514/base-liquida-vizzela-satin-12-2.jpg?v=637866679034570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68306",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "13",
+      "nome": "13",
+      "ean": "7908517900222",
+      "posicao": 12,
+      "profundidade": 0.706,
+      "subtom": null,
+      "cor": {
+        "hex": "#bd7835",
+        "lab": {
+          "l": 56.6,
+          "a": 21.15,
+          "b": 46.58
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485517/base-liquida-vizzela-satin-13-2.jpg?v=637866680685430000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68307",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "14",
+      "nome": "14",
+      "ean": "7908517900239",
+      "posicao": 13,
+      "profundidade": 0.765,
+      "subtom": null,
+      "cor": {
+        "hex": "#b36535",
+        "lab": {
+          "l": 50.86,
+          "a": 27.34,
+          "b": 40
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485520/base-liquida-vizzela-satin-14-2.jpg?v=637866682156630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68308",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "15",
+      "nome": "15",
+      "ean": "7908517900246",
+      "posicao": 14,
+      "profundidade": 0.824,
+      "subtom": null,
+      "cor": {
+        "hex": "#984c1a",
+        "lab": {
+          "l": 41.09,
+          "a": 28.39,
+          "b": 41.97
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485523/base-liquida-vizzela-satin-15-2.jpg?v=637866686568900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68309",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "16",
+      "nome": "16",
+      "ean": "7908517900253",
+      "posicao": 15,
+      "profundidade": 0.882,
+      "subtom": null,
+      "cor": {
+        "hex": "#884121",
+        "lab": {
+          "l": 36.23,
+          "a": 27.93,
+          "b": 32.81
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485526/base-liquida-vizzela-satin-16-2.jpg?v=637866688218870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68310",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "17",
+      "nome": "17",
+      "ean": "7908517900260",
+      "posicao": 16,
+      "profundidade": 0.941,
+      "subtom": null,
+      "cor": {
+        "hex": "#5a2b19",
+        "lab": {
+          "l": 23.58,
+          "a": 19.89,
+          "b": 21.28
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485529/base-liquida-vizzela-satin-17-2.jpg?v=637866690007370000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68311",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "18",
+      "nome": "18",
+      "ean": "7908517900277",
+      "posicao": 17,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#401b13",
+        "lab": {
+          "l": 15.07,
+          "a": 17.2,
+          "b": 13.84
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/485535/base-liquida-vizzela-satin-18-2.jpg?v=637866700015730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-satin/p?skuId=68312",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:42:15.883Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

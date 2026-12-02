@@ -1,0 +1,341 @@
+{
+  "slug": "dailus-cover-fix",
+  "marca": "Dailus",
+  "nome": "Cover Fix",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:45:36.194Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "D1",
+      "nome": "Claro",
+      "ean": "7894222041032",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#eac8ac",
+        "lab": {
+          "l": 82.68,
+          "a": 7.8,
+          "b": 18.46
+        },
+        "origem": "swatch",
+        "confianca": 0.97,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682281/base-liquida-dailus-cover-fix-fps-30-20-3-.jpg.jpg?v=638640834184900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101706",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "D2",
+      "nome": "Claro",
+      "ean": "7894222041049",
+      "posicao": 1,
+      "profundidade": 0.091,
+      "subtom": null,
+      "cor": {
+        "hex": "#eac8ac",
+        "lab": {
+          "l": 82.68,
+          "a": 7.8,
+          "b": 18.46
+        },
+        "origem": "swatch",
+        "confianca": 0.97,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682285/base-liquida-dailus-cover-fix-fps-30-20-3-.jpg.jpg?v=638640834184930000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101707",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "D3",
+      "nome": "Claro",
+      "ean": "7894222041056",
+      "posicao": 2,
+      "profundidade": 0.182,
+      "subtom": null,
+      "cor": {
+        "hex": "#e9bd96",
+        "lab": {
+          "l": 79.67,
+          "a": 10.42,
+          "b": 25.66
+        },
+        "origem": "swatch",
+        "confianca": 0.99,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682294/base-liquida-dailus-cover-fix-fps-30-20-2-.jpg.jpg?v=638640836062170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101708",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D4",
+      "nome": "Claro",
+      "ean": "7894222041063",
+      "posicao": 3,
+      "profundidade": 0.273,
+      "subtom": null,
+      "cor": {
+        "hex": "#e6ba94",
+        "lab": {
+          "l": 78.48,
+          "a": 10.63,
+          "b": 25.38
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682306/base-liquida-dailus-cover-fix-fps-30-20-2-.jpg.jpg?v=638640837741500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101709",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D5",
+      "nome": "Médio",
+      "ean": "7894222041070",
+      "posicao": 4,
+      "profundidade": 0.364,
+      "subtom": null,
+      "cor": {
+        "hex": "#deab83",
+        "lab": {
+          "l": 73.71,
+          "a": 13.42,
+          "b": 27.71
+        },
+        "origem": "swatch",
+        "confianca": 0.93,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682310/base-liquida-dailus-cover-fix-fps-30-20-2-.jpg.jpg?v=638640838657700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101710",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D6",
+      "nome": "Médio",
+      "ean": "7894222041087",
+      "posicao": 5,
+      "profundidade": 0.455,
+      "subtom": null,
+      "cor": {
+        "hex": "#d2a07a",
+        "lab": {
+          "l": 69.67,
+          "a": 13.71,
+          "b": 26.84
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682322/base-liquida-dailus-cover-fix-fps-30-20-1-.jpg.jpg?v=638640839518670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101711",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D7",
+      "nome": "Médio",
+      "ean": "7894222041094",
+      "posicao": 6,
+      "profundidade": 0.545,
+      "subtom": null,
+      "cor": {
+        "hex": "#c59066",
+        "lab": {
+          "l": 64.03,
+          "a": 15.07,
+          "b": 30.06
+        },
+        "origem": "swatch",
+        "confianca": 0.94,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682331/base-liquida-dailus-cover-fix-fps-30-20-3-.jpg.jpg?v=638640843222170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101712",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D8",
+      "nome": "Médio",
+      "ean": "7894222041100",
+      "posicao": 7,
+      "profundidade": 0.636,
+      "subtom": null,
+      "cor": {
+        "hex": "#b07a51",
+        "lab": {
+          "l": 55.88,
+          "a": 16.3,
+          "b": 30.83
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/690457/base-liquida-dailus-cover-fix-fps-30--2-.jpg?v=638652837076400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101713",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D9",
+      "nome": "Escura",
+      "ean": "7894222041117",
+      "posicao": 8,
+      "profundidade": 0.727,
+      "subtom": null,
+      "cor": {
+        "hex": "#aa7354",
+        "lab": {
+          "l": 53.44,
+          "a": 18.17,
+          "b": 25.79
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/690461/base-liquida-dailus-cover-fix-fps-30--3-.jpg?v=638652838315770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101714",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D10",
+      "nome": "Escura",
+      "ean": "7894222041124",
+      "posicao": 9,
+      "profundidade": 0.818,
+      "subtom": null,
+      "cor": {
+        "hex": "#91533c",
+        "lab": {
+          "l": 42.05,
+          "a": 23.4,
+          "b": 24.46
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682355/base-liquida-dailus-cover-fix-fps-30-20-2-.jpg.jpg?v=638640846543670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101715",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D11",
+      "nome": "Escura",
+      "ean": "7894222041131",
+      "posicao": 10,
+      "profundidade": 0.909,
+      "subtom": null,
+      "cor": {
+        "hex": "#744436",
+        "lab": {
+          "l": 34.22,
+          "a": 19.07,
+          "b": 17.27
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682367/base-liquida-dailus-cover-fix-fps-30-20-2-.jpg.jpg?v=638640846982900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101716",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "D12",
+      "nome": "Escura",
+      "ean": "7894222041148",
+      "posicao": 11,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#5a3429",
+        "lab": {
+          "l": 26.13,
+          "a": 15.71,
+          "b": 14.25
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/682371/base-liquida-dailus-cover-fix-fps-30-20-3-.jpg.jpg?v=638640846983500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-dailus-cover-fix-fps-30/p?skuId=101717",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:45:36.194Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

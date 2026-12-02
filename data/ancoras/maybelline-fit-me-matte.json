@@ -1,0 +1,422 @@
+{
+  "slug": "maybelline-fit-me-matte",
+  "marca": "Maybelline",
+  "nome": "Fit Me Matte",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:50:26.915Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "110",
+      "nome": "110",
+      "ean": "7899706201414",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffe7d4",
+        "lab": {
+          "l": 93.03,
+          "a": 5.24,
+          "b": 11.96
+        },
+        "origem": "swatch",
+        "confianca": 0.56,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879723/textura-fit-me-fps-110.jpg?v=639293426023400000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72048",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "118",
+      "nome": "118",
+      "ean": "7899706200943",
+      "posicao": 1,
+      "profundidade": 0.071,
+      "subtom": null,
+      "cor": {
+        "hex": "#f3cca5",
+        "lab": {
+          "l": 84.46,
+          "a": 8.27,
+          "b": 24.54
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879812/textura-fit-me-fps-118.jpg?v=639293430359700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72042",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "120",
+      "nome": "120",
+      "ean": "7899706200974",
+      "posicao": 2,
+      "profundidade": 0.143,
+      "subtom": null,
+      "cor": {
+        "hex": "#f0c3a6",
+        "lab": {
+          "l": 82.05,
+          "a": 11.93,
+          "b": 20.62
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879875/textura-fit-me-fps-120.jpg?v=639293430667400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72043",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "133",
+      "nome": "133",
+      "ean": "7899706201032",
+      "posicao": 3,
+      "profundidade": 0.214,
+      "subtom": null,
+      "cor": {
+        "hex": "#efb286",
+        "lab": {
+          "l": 77.23,
+          "a": 16.93,
+          "b": 31.03
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3880122/textura-fit-me-fps-133.jpg?v=639293432017700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72045",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "135",
+      "nome": "135",
+      "ean": "7899706201001",
+      "posicao": 4,
+      "profundidade": 0.286,
+      "subtom": null,
+      "cor": {
+        "hex": "#eaaf85",
+        "lab": {
+          "l": 75.98,
+          "a": 16.44,
+          "b": 29.88
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879998/textura-fit-me-fps-135.jpg?v=639293431291270000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72044",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "220",
+      "nome": "220",
+      "ean": "7899706200851",
+      "posicao": 5,
+      "profundidade": 0.357,
+      "subtom": null,
+      "cor": {
+        "hex": "#dca785",
+        "lab": {
+          "l": 72.59,
+          "a": 15,
+          "b": 25.31
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879731/textura-fit-me-fps-220.jpg?v=639293426733970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72039",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "230",
+      "nome": "230",
+      "ean": "7899706201247",
+      "posicao": 6,
+      "profundidade": 0.429,
+      "subtom": null,
+      "cor": {
+        "hex": "#e2b08b",
+        "lab": {
+          "l": 75.51,
+          "a": 13.29,
+          "b": 25.91
+        },
+        "origem": "swatch",
+        "confianca": 0.9,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3880138/Gemini_Generated_Image_kh84jgkh84jgkh84.jpg?v=639293436875900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72046",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "235",
+      "nome": "235",
+      "ean": "7899706200912",
+      "posicao": 7,
+      "profundidade": 0.5,
+      "subtom": null,
+      "cor": {
+        "hex": "#dfa17a",
+        "lab": {
+          "l": 71.27,
+          "a": 18.27,
+          "b": 29.5
+        },
+        "origem": "swatch",
+        "confianca": 0.96,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3341889/textura-fit-me-fps-235.jpg?v=639271666699570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72041",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "246",
+      "nome": "246",
+      "ean": "7899706200882",
+      "posicao": 8,
+      "profundidade": 0.571,
+      "subtom": null,
+      "cor": {
+        "hex": "#e8a176",
+        "lab": {
+          "l": 72.18,
+          "a": 21.5,
+          "b": 33.13
+        },
+        "origem": "swatch",
+        "confianca": 0.96,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879739/textura-fit-me-fps-246.jpg?v=639293427667530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72040",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "326",
+      "nome": "326",
+      "ean": "7899706201261",
+      "posicao": 9,
+      "profundidade": 0.643,
+      "subtom": null,
+      "cor": {
+        "hex": "#de986d",
+        "lab": {
+          "l": 68.93,
+          "a": 21.5,
+          "b": 33.15
+        },
+        "origem": "swatch",
+        "confianca": 0.96,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3880130/textura-fit-me-fps-326.jpg?v=639293432932930000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72047",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "330",
+      "nome": "330",
+      "ean": "7899706200790",
+      "posicao": 10,
+      "profundidade": 0.714,
+      "subtom": null,
+      "cor": {
+        "hex": "#b97b52",
+        "lab": {
+          "l": 57.16,
+          "a": 19.75,
+          "b": 32.16
+        },
+        "origem": "swatch",
+        "confianca": 0.95,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879707/textura-fit-me-fps-330.jpg?v=639293425310370000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72037",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "332",
+      "nome": "332",
+      "ean": "7899706200820",
+      "posicao": 11,
+      "profundidade": 0.786,
+      "subtom": null,
+      "cor": {
+        "hex": "#b97e53",
+        "lab": {
+          "l": 57.92,
+          "a": 18.3,
+          "b": 32.27
+        },
+        "origem": "swatch",
+        "confianca": 0.95,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879715/textura-fit-me-fps-332.jpg?v=639293425661300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72038",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "341",
+      "nome": "341",
+      "ean": "7899706200769",
+      "posicao": 12,
+      "profundidade": 0.857,
+      "subtom": null,
+      "cor": {
+        "hex": "#c77157",
+        "lab": {
+          "l": 56.63,
+          "a": 31.61,
+          "b": 29.11
+        },
+        "origem": "swatch",
+        "confianca": 0.86,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879699/textura-fit-me-fps-341.jpg?v=639293424932330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72036",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "351",
+      "nome": "351",
+      "ean": "7899706200738",
+      "posicao": 13,
+      "profundidade": 0.929,
+      "subtom": null,
+      "cor": {
+        "hex": "#ac5d4b",
+        "lab": {
+          "l": 48.27,
+          "a": 30.54,
+          "b": 24.72
+        },
+        "origem": "swatch",
+        "confianca": 0.86,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879656/textura-fit-me-fps-351.jpg?v=639293424584400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72035",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "361",
+      "nome": "361",
+      "ean": "7899706200684",
+      "posicao": 14,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#885243",
+        "lab": {
+          "l": 40.58,
+          "a": 21.13,
+          "b": 18.06
+        },
+        "origem": "swatch",
+        "confianca": 0.83,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3879567/textura-fit-me-fps-361.jpg?v=639293423991770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-maybelline-fit-me-matte-fps22/p?skuId=72034",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:50:26.915Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

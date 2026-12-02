@@ -1,0 +1,395 @@
+{
+  "slug": "ruby-kisses-super-fixo",
+  "marca": "Ruby Kisses",
+  "nome": "Super Fixo",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:51:26.965Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "105",
+      "nome": "105",
+      "ean": "7908985904746",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#93827d",
+        "lab": {
+          "l": 55.9,
+          "a": 5.44,
+          "b": 5.17
+        },
+        "origem": "swatch",
+        "confianca": 0.5,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/972116/base-liquida-ruby-kisses-super-fixo-28ml--4-.jpg?v=638908864605100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151613",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "118",
+      "nome": "118",
+      "ean": "7908985904753",
+      "posicao": 1,
+      "profundidade": 0.077,
+      "subtom": null,
+      "cor": {
+        "hex": "#c49464",
+        "lab": {
+          "l": 64.83,
+          "a": 12.19,
+          "b": 32.3
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/972151/base-liquida-ruby-kisses-super-fixo-28ml--10-.jpg?v=638908868035430000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151614",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "122",
+      "nome": "122",
+      "ean": "7908985904760",
+      "posicao": 2,
+      "profundidade": 0.154,
+      "subtom": null,
+      "cor": {
+        "hex": "#978782",
+        "lab": {
+          "l": 57.6,
+          "a": 4.85,
+          "b": 4.83
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/972155/base-liquida-ruby-kisses-super-fixo-28ml--1-.jpg?v=638908869579330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151615",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "130",
+      "nome": "130",
+      "ean": "7908985904777",
+      "posicao": 3,
+      "profundidade": 0.231,
+      "subtom": null,
+      "cor": {
+        "hex": "#c78d65",
+        "lab": {
+          "l": 63.47,
+          "a": 17.51,
+          "b": 30.31
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/972164/base-liquida-ruby-kisses-super-fixo-28ml--2-.jpg?v=638908871972930000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151616",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "131",
+      "nome": "131",
+      "ean": "7908985904784",
+      "posicao": 4,
+      "profundidade": 0.308,
+      "subtom": null,
+      "cor": {
+        "hex": "#958681",
+        "lab": {
+          "l": 57.02,
+          "a": 4.85,
+          "b": 4.82
+        },
+        "origem": "swatch",
+        "confianca": 0.43,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/972171/base-liquida-ruby-kisses-super-fixo-28ml--2-.jpg?v=638908875061230000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151617",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "220",
+      "nome": "220",
+      "ean": "7908985904791",
+      "posicao": 5,
+      "profundidade": 0.385,
+      "subtom": null,
+      "cor": {
+        "hex": "#93847f",
+        "lab": {
+          "l": 56.39,
+          "a": 4.86,
+          "b": 4.83
+        },
+        "origem": "swatch",
+        "confianca": 0.43,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/972196/base-liquida-ruby-kisses-super-fixo-28ml--4-.jpg?v=638908877691930000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151618",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "230",
+      "nome": "230",
+      "ean": "7908985904807",
+      "posicao": 6,
+      "profundidade": 0.462,
+      "subtom": null,
+      "cor": {
+        "hex": "#958681",
+        "lab": {
+          "l": 57.05,
+          "a": 4.86,
+          "b": 4.83
+        },
+        "origem": "swatch",
+        "confianca": 0.43,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/972206/base-liquida-ruby-kisses-super-fixo-28ml--2-.jpg?v=638908880140330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151619",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "240",
+      "nome": "240",
+      "ean": "7908985904814",
+      "posicao": 7,
+      "profundidade": 0.538,
+      "subtom": null,
+      "cor": {
+        "hex": "#91827d",
+        "lab": {
+          "l": 55.55,
+          "a": 4.86,
+          "b": 4.84
+        },
+        "origem": "swatch",
+        "confianca": 0.44,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/972219/base-liquida-ruby-kisses-super-fixo-28ml--6-.jpg?v=638908882576930000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151620",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "315",
+      "nome": "315",
+      "ean": "7908985904821",
+      "posicao": 8,
+      "profundidade": 0.615,
+      "subtom": null,
+      "cor": {
+        "hex": "#9e633b",
+        "lab": {
+          "l": 47.64,
+          "a": 19.86,
+          "b": 32.35
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/972382/base-liquida-ruby-kisses-super-fixo-28ml--5-.jpg?v=638909554663600000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151621",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "335",
+      "nome": "335",
+      "ean": "7908985904838",
+      "posicao": 9,
+      "profundidade": 0.692,
+      "subtom": null,
+      "cor": {
+        "hex": "#8f4e2e",
+        "lab": {
+          "l": 40.39,
+          "a": 24.46,
+          "b": 30.69
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/975382/base-liquida-ruby-kisses-super-fixo-28ml--6-.jpg?v=638909558651430000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151622",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "340",
+      "nome": "340",
+      "ean": "7908985904845",
+      "posicao": 10,
+      "profundidade": 0.769,
+      "subtom": null,
+      "cor": {
+        "hex": "#6d3a1f",
+        "lab": {
+          "l": 30.34,
+          "a": 19.98,
+          "b": 26.25
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/975391/base-liquida-ruby-kisses-super-fixo-28ml--5-.jpg?v=638909559480970000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151623",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "347",
+      "nome": "347",
+      "ean": "7908985904852",
+      "posicao": 11,
+      "profundidade": 0.846,
+      "subtom": null,
+      "cor": {
+        "hex": "#4b2300",
+        "lab": {
+          "l": 18.79,
+          "a": 16.42,
+          "b": 27.59
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/975400/base-liquida-ruby-kisses-super-fixo-28ml--8-.jpg?v=638909560268900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151624",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "350",
+      "nome": "350",
+      "ean": "7908985904869",
+      "posicao": 12,
+      "profundidade": 0.923,
+      "subtom": null,
+      "cor": {
+        "hex": "#381801",
+        "lab": {
+          "l": 12.59,
+          "a": 13.97,
+          "b": 18.64
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/975433/base-liquida-ruby-kisses-super-fixo-28ml--14-.jpg?v=638909563199330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151625",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "435",
+      "nome": "435",
+      "ean": "7908985904876",
+      "posicao": 13,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#301409",
+        "lab": {
+          "l": 10.17,
+          "a": 13.12,
+          "b": 11.82
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/975446/base-liquida-ruby-kisses-super-fixo-28ml%20-2-.jpg?v=638909563199970000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-ruby-kisses-super-fixo-28ml/p?skuId=151626",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:51:26.965Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

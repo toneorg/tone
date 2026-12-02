@@ -1,7 +1,7 @@
 // Prepara uma Linha importada para a Curadoria de cor (RF-903): Profundidade e Subtom pelo código,
 // Cor de referência pela imagem (opcional, porque baixa imagens) e alerta de L* fora da ordem.
 import type { Subtom } from "@tone/engine";
-import { leitorDaMarca, normalizarCodigos } from "./codigo.ts";
+import { type LeitorDeCodigo, leitorDaMarca, normalizarCodigos } from "./codigo.ts";
 import { foraDaOrdem, TOLERANCIA_L } from "./cor/coerencia.ts";
 import { type CorDeReferencia, corDoTom, type OpcoesDeCor } from "./cor/referencia.ts";
 import type { Importacao, Linha, Tom } from "./tipos.ts";
@@ -36,10 +36,12 @@ export interface OpcoesDeCuradoria {
   cor?: OpcoesDeCor;
   /** Folga de L* para a conferência de ordem (padrão `TOLERANCIA_L`). */
   tolerancia?: number;
+  /** Lê o código no lugar do leitor da marca (ex.: a ordem em que a loja da marca lista os Tons). */
+  leitor?: LeitorDeCodigo;
 }
 
 export async function prepararLinha(linha: Linha, opcoes: OpcoesDeCuradoria = {}): Promise<LinhaParaCuradoria> {
-  const normalizados = normalizarCodigos(linha.tons, leitorDaMarca(linha.marca, linha.nome));
+  const normalizados = normalizarCodigos(linha.tons, opcoes.leitor ?? leitorDaMarca(linha.marca, linha.nome));
   const tons: TomParaCuradoria[] = [];
   // Um Tom de cada vez: o fetch educado já espaça os pedidos, e assim a ordem do log é a da Linha.
   for (const tom of normalizados) {

@@ -1,0 +1,260 @@
+{
+  "slug": "payot-matte-alta-cobertura",
+  "marca": "Payot",
+  "nome": "Matte Alta Cobertura",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:26:51.504Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "1",
+      "nome": "1",
+      "ean": "7896609550250",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#f2baaa",
+        "lab": {
+          "l": 80.14,
+          "a": 17.94,
+          "b": 16.14
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/620944/base-matte-payot--2-.jpg?v=639305464183470000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p?skuId=86592",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:26:51.504Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2",
+      "nome": "2",
+      "ean": "7896609550267",
+      "posicao": 1,
+      "profundidade": 0.125,
+      "subtom": null,
+      "cor": {
+        "hex": "#e19476",
+        "lab": {
+          "l": 68.39,
+          "a": 25.67,
+          "b": 27.78
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4241799/base-matte-payot--2-.jpg?v=639305464184130000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p?skuId=86593",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:26:51.504Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3",
+      "nome": "3",
+      "ean": "7896609550274",
+      "posicao": 2,
+      "profundidade": 0.25,
+      "subtom": null,
+      "cor": {
+        "hex": "#e38d6c",
+        "lab": {
+          "l": 66.75,
+          "a": 29.31,
+          "b": 31.35
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4241801/base-matte-payot--4-.jpg?v=639305466003400000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p?skuId=86594",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:26:51.504Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4",
+      "nome": "4",
+      "ean": "7896609550281",
+      "posicao": 3,
+      "profundidade": 0.375,
+      "subtom": null,
+      "cor": {
+        "hex": "#e08c70",
+        "lab": {
+          "l": 66.35,
+          "a": 29.02,
+          "b": 28.36
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/620951/base-matte-payot--2-.jpg?v=639305464184570000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p?skuId=86595",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:26:51.504Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "5",
+      "nome": "5",
+      "ean": "7896609550298",
+      "posicao": 4,
+      "profundidade": 0.5,
+      "subtom": null,
+      "cor": {
+        "hex": "#e08c70",
+        "lab": {
+          "l": 66.35,
+          "a": 29.02,
+          "b": 28.36
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/620956/base-matte-payot--2-.jpg?v=639305464184570000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p?skuId=86596",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:26:51.504Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "6",
+      "nome": "6",
+      "ean": "7896609550304",
+      "posicao": 5,
+      "profundidade": 0.625,
+      "subtom": null,
+      "cor": {
+        "hex": "#d67d5d",
+        "lab": {
+          "l": 61.44,
+          "a": 31.41,
+          "b": 32.23
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/620965/base-matte-payot--2-.jpg?v=639305464184700000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p?skuId=86597",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:26:51.504Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "7",
+      "nome": "7",
+      "ean": "7896609550311",
+      "posicao": 6,
+      "profundidade": 0.75,
+      "subtom": null,
+      "cor": {
+        "hex": "#c97257",
+        "lab": {
+          "l": 57.21,
+          "a": 31.68,
+          "b": 29.83
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/620970/base-matte-payot--2-.jpg?v=639305464184870000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p?skuId=86598",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:26:51.504Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "8",
+      "nome": "8",
+      "ean": "7896609550861",
+      "posicao": 7,
+      "profundidade": 0.875,
+      "subtom": null,
+      "cor": {
+        "hex": "#9b4b32",
+        "lab": {
+          "l": 41.58,
+          "a": 31.27,
+          "b": 30.03
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/620974/base-matte-payot--2-.jpg?v=639305464184870000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p?skuId=86599",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:26:51.504Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "9",
+      "nome": "9",
+      "ean": "7896609550878",
+      "posicao": 8,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#823421",
+        "lab": {
+          "l": 32.5,
+          "a": 32.41,
+          "b": 28.71
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/620978/base-matte-payot--2-.jpg?v=639305464185030000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-payot/p?skuId=86600",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:26:51.504Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

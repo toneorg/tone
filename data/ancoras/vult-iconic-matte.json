@@ -1,0 +1,557 @@
+{
+  "slug": "vult-iconic-matte",
+  "marca": "Vult",
+  "nome": "Iconic Matte",
+  "notas": ["Subtom pela letra [I]: F → frio, N → neutro, Q → quente."],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:47:05.218Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "110F",
+      "nome": "110F",
+      "ean": "7899852025902",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#e5c8b0",
+        "lab": {
+          "l": 82.37,
+          "a": 6.5,
+          "b": 15.78
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254272/7899852025902_Imagem-2_1000x1000.jpg?v=639260482415870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280126",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "120N",
+      "nome": "120N",
+      "ean": "7899852025674",
+      "posicao": 1,
+      "profundidade": 0.053,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e6c9ac",
+        "lab": {
+          "l": 82.82,
+          "a": 5.71,
+          "b": 18.71
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254275/7899852025674_Imagem-3_1000x1000.jpg?v=639260482483630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280127",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "140Q",
+      "nome": "140Q",
+      "ean": "7899852033273",
+      "posicao": 2,
+      "profundidade": 0.105,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e2bf9b",
+        "lab": {
+          "l": 79.55,
+          "a": 7.03,
+          "b": 23.1
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254289/7899852033273_Imagem-2_1000x1000.jpg?v=639260483263400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280130",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "170Q",
+      "nome": "170Q",
+      "ean": "7899852025650",
+      "posicao": 3,
+      "profundidade": 0.158,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#ddb68b",
+        "lab": {
+          "l": 76.49,
+          "a": 8.45,
+          "b": 26.98
+        },
+        "origem": "swatch",
+        "confianca": 0.94,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254278/7899852025650-.jpg?v=639260482776600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280129",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "200N",
+      "nome": "200N",
+      "ean": "7899852025643",
+      "posicao": 4,
+      "profundidade": 0.211,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d8a977",
+        "lab": {
+          "l": 72.35,
+          "a": 11.31,
+          "b": 32.32
+        },
+        "origem": "swatch",
+        "confianca": 0.95,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254428/7899852025643_Imagem-3_1000x1000.jpg?v=639260502648470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280132",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "205N",
+      "nome": "205N",
+      "ean": "7899852025612",
+      "posicao": 5,
+      "profundidade": 0.263,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d9ad7e",
+        "lab": {
+          "l": 73.61,
+          "a": 10.13,
+          "b": 30.2
+        },
+        "origem": "swatch",
+        "confianca": 0.96,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254411/7899852025612_Imagem-3_1000x1000.jpg?v=639260501171570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280131",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "210Q",
+      "nome": "210Q",
+      "ean": "7899852025636",
+      "posicao": 6,
+      "profundidade": 0.316,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e4b88e",
+        "lab": {
+          "l": 77.77,
+          "a": 9.89,
+          "b": 27.42
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254481/7899852025636_Imagem-3_1000x1000.jpg?v=639260503951470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280145",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "215N",
+      "nome": "215N",
+      "ean": "7899852025605",
+      "posicao": 7,
+      "profundidade": 0.368,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e4b88e",
+        "lab": {
+          "l": 77.77,
+          "a": 9.89,
+          "b": 27.42
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254312/7899852025605_Imagem-3_1000x1000.jpg?v=639260484193500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280144",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "220Q",
+      "nome": "220Q",
+      "ean": "7899852025599",
+      "posicao": 8,
+      "profundidade": 0.421,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e2b687",
+        "lab": {
+          "l": 76.91,
+          "a": 9.72,
+          "b": 29.88
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254439/7899852025599_Imagem-3_1000x1000.jpg?v=639260503013070000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280143",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "225N",
+      "nome": "225N",
+      "ean": "7899852025629",
+      "posicao": 9,
+      "profundidade": 0.474,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#dca97a",
+        "lab": {
+          "l": 72.82,
+          "a": 12.79,
+          "b": 31.59
+        },
+        "origem": "swatch",
+        "confianca": 0.97,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254269/7899852025629_Imagem-2_1000x1000.jpg?v=639260481739330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280123",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "235N",
+      "nome": "235N",
+      "ean": "7899852025681",
+      "posicao": 10,
+      "profundidade": 0.526,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e0af74",
+        "lab": {
+          "l": 74.77,
+          "a": 10.4,
+          "b": 36.83
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254495/7899852025681_Imagem-3_1000x1000.jpg?v=639260504958330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280147",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "250N",
+      "nome": "250N",
+      "ean": "7899852025667",
+      "posicao": 11,
+      "profundidade": 0.579,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d5a675",
+        "lab": {
+          "l": 71.45,
+          "a": 11.06,
+          "b": 32.15
+        },
+        "origem": "swatch",
+        "confianca": 0.93,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254492/7899852025667_Imagem-3_1000x1000.jpg?v=639260504411770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280146",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "260N",
+      "nome": "260N",
+      "ean": "7899852030715",
+      "posicao": 12,
+      "profundidade": 0.632,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d59e61",
+        "lab": {
+          "l": 68.97,
+          "a": 13.78,
+          "b": 39.69
+        },
+        "origem": "swatch",
+        "confianca": 0.93,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254498/7899852030715_Imagem-3_1000x1000.jpg?v=639260505435000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280152",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "270Q",
+      "nome": "270Q",
+      "ean": "7899852030722",
+      "posicao": 13,
+      "profundidade": 0.684,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d8a064",
+        "lab": {
+          "l": 69.95,
+          "a": 13.99,
+          "b": 39.29
+        },
+        "origem": "swatch",
+        "confianca": 0.97,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254329/7899852030722_Imagem-3_1000x1000.jpg?v=639260484617600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280153",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "275N",
+      "nome": "275N",
+      "ean": "7899852030739",
+      "posicao": 14,
+      "profundidade": 0.737,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d99857",
+        "lab": {
+          "l": 67.96,
+          "a": 17.96,
+          "b": 43.44
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254414/7899852030739_Imagem-2_1000x1000.jpg?v=639260501781970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280154",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "290N",
+      "nome": "290N",
+      "ean": "7899852030746",
+      "posicao": 15,
+      "profundidade": 0.789,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#a66939",
+        "lab": {
+          "l": 50.23,
+          "a": 19.84,
+          "b": 36.53
+        },
+        "origem": "swatch",
+        "confianca": 0.74,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254456/7899852030746_Imagem-3_1000x1000.jpg?v=639260503402770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280155",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "300Q",
+      "nome": "300Q",
+      "ean": "7899852030753",
+      "posicao": 16,
+      "profundidade": 0.842,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#a16433",
+        "lab": {
+          "l": 48.2,
+          "a": 20.21,
+          "b": 37.48
+        },
+        "origem": "swatch",
+        "confianca": 0.73,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254425/7899852030753_Imagem-3_1000x1000.jpg?v=639260502281200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280156",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "320N",
+      "nome": "320N",
+      "ean": "7899852030760",
+      "posicao": 17,
+      "profundidade": 0.895,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9e5a29",
+        "lab": {
+          "l": 45.28,
+          "a": 23.94,
+          "b": 39.3
+        },
+        "origem": "swatch",
+        "confianca": 0.72,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254408/7899852030760_Imagem-3_1000x1000--1-.jpg?v=639260500779400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280157",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "325F",
+      "nome": "325F",
+      "ean": "7899852030777",
+      "posicao": 18,
+      "profundidade": 0.947,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#82482c",
+        "lab": {
+          "l": 37.03,
+          "a": 21.99,
+          "b": 27.41
+        },
+        "origem": "swatch",
+        "confianca": 0.74,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254309/7899852030777_Imagem-1_1000x1000.jpg?v=639260483881830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280158",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "330Q",
+      "nome": "330Q",
+      "ean": "7899852033280",
+      "posicao": 19,
+      "profundidade": 1,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#683b2a",
+        "lab": {
+          "l": 29.97,
+          "a": 17.9,
+          "b": 18.82
+        },
+        "origem": "swatch",
+        "confianca": 0.73,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254292/7899852033280_Imagem-2_1000x1000.jpg?v=639260483560030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p?skuId=280179",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:47:05.218Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}
