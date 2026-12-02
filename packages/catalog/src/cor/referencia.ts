@@ -58,7 +58,17 @@ export function urlPequena(url: string, lado = LADO_DE_LEITURA * 2): string {
   return url;
 }
 
-const textoDaImagem = (i: Imagem) => `${i.rotulo} ${decodeURIComponent(i.url.replace(/[?#].*$/, ""))}`;
+/** O caminho da URL decodificado; com um "%" solto ("50%off.jpg"), o caminho como está. */
+function caminhoLegivel(url: string): string {
+  const caminho = url.replace(/[?#].*$/, "");
+  try {
+    return decodeURIComponent(caminho);
+  } catch {
+    return caminho;
+  }
+}
+
+const textoDaImagem = (i: Imagem) => `${i.rotulo} ${caminhoLegivel(i.url)}`;
 
 /** As imagens a tentar: as que parecem swatch primeiro, sem as que mostram mais que o Tom. */
 export function imagensCandidatas(imagens: Imagem[], maximo: number): Imagem[] {

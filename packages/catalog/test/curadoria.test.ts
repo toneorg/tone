@@ -98,4 +98,13 @@ describe("prepararLinha", () => {
     const preparada = await prepararLinha(semNumero);
     expect(preparada.tons[0]).toMatchObject({ profundidade: null, suspeitas: ["sem_profundidade"] });
   });
+
+  it("aponta Tons de código repetido, que o banco não aceita na mesma Linha", async () => {
+    const linha = await vultIconic();
+    const [a, b, ...resto] = linha.tons;
+    const repetida: Linha = { ...linha, tons: [a!, { ...b!, codigo: a!.codigo }, ...resto] };
+    const preparada = await prepararLinha(repetida);
+    expect(preparada.tons.filter((t) => t.suspeitas.includes("codigo_repetido"))).toHaveLength(2);
+    expect((await prepararLinha(linha)).tons.some((t) => t.suspeitas.includes("codigo_repetido"))).toBe(false);
+  });
 });

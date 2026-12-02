@@ -6,8 +6,11 @@ import { foraDaOrdem, TOLERANCIA_L } from "./cor/coerencia.ts";
 import { type CorDeReferencia, corDoTom, type OpcoesDeCor } from "./cor/referencia.ts";
 import type { Importacao, Linha, Tom } from "./tipos.ts";
 
-/** Por que o Admin tone deve olhar um Tom antes de aprovar. */
-export type Suspeita = "sem_profundidade" | "sem_cor" | "l_fora_da_ordem";
+/**
+ * Por que o Admin tone deve olhar um Tom antes de aprovar. `codigo_repetido`: dois rótulos da Linha
+ * dão o mesmo código ("01 - Bege", "01 - Bege Claro"), e o banco só aceita um Tom por código na Linha.
+ */
+export type Suspeita = "sem_profundidade" | "sem_cor" | "l_fora_da_ordem" | "codigo_repetido";
 
 export interface TomParaCuradoria extends Tom {
   profundidade: number | null;
@@ -52,6 +55,9 @@ export async function prepararLinha(linha: Linha, opcoes: OpcoesDeCuradoria = {}
   );
   const fora = foraDaOrdem(conferiveis, opcoes.tolerancia ?? TOLERANCIA_L);
   for (const tom of tons) if (fora.has(tom.codigo)) tom.suspeitas.push("l_fora_da_ordem");
+  const vezes = new Map<string, number>();
+  for (const { codigo } of tons) vezes.set(codigo, (vezes.get(codigo) ?? 0) + 1);
+  for (const tom of tons) if ((vezes.get(tom.codigo) ?? 0) > 1) tom.suspeitas.push("codigo_repetido");
   return { ...linha, tons };
 }
 
