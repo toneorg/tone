@@ -1,7 +1,7 @@
 // Templates do porquê (ADR 0002: o texto sai de templates, nunca de LLM).
 // Frases curtas, PT-BR, falando da base ("a sua Fit Me 220, que é um pouco mais clara").
 import { matiz } from "./cor.ts";
-import type { Lab, MotivoSemTom, Subtom } from "./tipos.ts";
+import type { DistribuicaoDeSubtom, Lab, MotivoSemTom, MotivoSemTomDoQuiz, Subtom, Tom } from "./tipos.ts";
 
 /** Diferença de L* abaixo da qual duas cores contam como igualmente claras. */
 const MESMA_CLAREZA_L = 1.5;
@@ -83,3 +83,20 @@ export function porqueSemTom(nomeDaAncora: string, motivo: MotivoSemTom): string
       return `${abertura} Nenhum tom dela chega perto da cor da sua ${nomeDaAncora}.`;
   }
 }
+
+/** Subtom citado no porquê do Quiz quando os dois Tons o têm e ele é claramente o mais provável. */
+const MIN_SUBTOM_NO_PORQUE = 0.45;
+
+/** Porquê dos 2 Tons do Quiz (RF-302). */
+export function porqueDoQuiz(a: Tom, b: Tom, subtons: DistribuicaoDeSubtom): string {
+  const base = `Pelas suas respostas, o ${a.codigo} e o ${b.codigo} são os mais prováveis nesta base`;
+  const mesmo = a.subtom === b.subtom && subtons[a.subtom] >= MIN_SUBTOM_NO_PORQUE;
+  return mesmo ? `${base}, os dois de subtom ${a.subtom}.` : `${base}.`;
+}
+
+const PORQUE_SEM_TOM_DO_QUIZ: Record<MotivoSemTomDoQuiz, string> = {
+  linha_toda_mais_clara: "Pelas suas respostas, esta base não tem um tom para você: os tons dela são mais claros.",
+  linha_toda_mais_escura: "Pelas suas respostas, esta base não tem um tom para você: os tons dela são mais escuros.",
+};
+
+export const porqueSemTomDoQuiz = (motivo: MotivoSemTomDoQuiz): string => PORQUE_SEM_TOM_DO_QUIZ[motivo];

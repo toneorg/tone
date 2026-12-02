@@ -65,3 +65,85 @@ export type Recomendacao =
       /** O Tom de menor ΔE2000, para quem quiser ver o mais perto que a Linha chega. */
       maisProximo: TomComDistancia;
     };
+
+/**
+ * Respostas do Quiz (RF-204), todas em palavras e todas com "não sei". Pergunta não respondida vale
+ * como "não sei". Nunca guardam um rótulo de cor de pele (RF-402).
+ */
+export type RespostasDoQuiz = {
+  sol?: "queima" | "queima_e_bronzeia" | "bronzeia" | "quase_nunca_queima" | "nao_sei";
+  joias?: "prateadas" | "douradas" | "as_duas" | "nao_sei";
+  tipoDePele?: "oleosa" | "mista" | "seca" | "normal" | "nao_sei";
+  basesFicam?: "claras" | "escuras" | "alaranjadas" | "acinzentadas" | "nao_sei";
+  cobertura?: "leve" | "media" | "alta" | "nao_sei";
+};
+
+export type IdDaPergunta = keyof RespostasDoQuiz;
+export type ValorDaResposta<K extends IdDaPergunta> = NonNullable<RespostasDoQuiz[K]>;
+
+export type OpcaoDoQuiz<K extends IdDaPergunta = IdDaPergunta> = {
+  valor: ValorDaResposta<K>;
+  rotulo: string;
+  dica?: string;
+};
+
+/** Uma pergunta do Quiz: só texto, nunca cor, escala ou imagem. */
+export type PerguntaDoQuiz<K extends IdDaPergunta = IdDaPergunta> = {
+  id: K;
+  titulo: string;
+  ajuda?: string;
+  opcoes: OpcaoDoQuiz<K>[];
+};
+
+/** Probabilidade de cada Subtom, somando 1. */
+export type DistribuicaoDeSubtom = Record<Subtom, number>;
+
+export type MotivoSemTomDoQuiz = "linha_toda_mais_clara" | "linha_toda_mais_escura";
+
+/** Recomendação pelo Quiz (RF-302): sempre dois Tons com Confiança baixa, ou Sem tom. */
+export type RecomendacaoPorQuiz =
+  | { tipo: "tons"; tons: [Tom, Tom]; confianca: "baixa"; porque: string }
+  | { tipo: "sem_tom"; motivo: MotivoSemTomDoQuiz; porque: string };
+
+/** Resposta da Pergunta de acerto (RF-604). */
+export type RespostaDeAcerto =
+  | { tipo: "ficou_certo" }
+  | { tipo: "mais_clara" }
+  | { tipo: "mais_escura" }
+  | { tipo: "subtom_estranho"; como: "amarelado" | "rosado" | "acinzentado" }
+  | { tipo: "ainda_nao_usei" };
+
+/**
+ * Correção acumulada pelas Perguntas de acerto (RF-606): quanto deslocar o alvo em L* (negativo é
+ * mais escuro) e, se ela estranhou o Subtom, qual Subtom passar a buscar.
+ */
+export type AjusteDoPerfil = { deltaL: number; subtom: Subtom | null };
+
+/** O que a tone lembra de uma Cliente numa Loja (RF-402): Âncora, Quiz e as correções. */
+export type Perfil = {
+  ancora: Ancora | null;
+  quiz: RespostasDoQuiz | null;
+  ajuste: AjusteDoPerfil;
+};
+
+/** Recomendação para um Perfil, dizendo de onde veio: Âncora ou Quiz. */
+export type RecomendacaoDoPerfil =
+  | { via: "ancora"; recomendacao: Recomendacao }
+  | { via: "quiz"; recomendacao: RecomendacaoPorQuiz };
+
+/** Grupo do Visitante no sorteio do Grupo de controle. */
+export type Grupo = "tone" | "controle";
+
+export type Proporcao = { sucessos: number; n: number; taxa: number; baixo: number; alto: number };
+export type Intervalo = { diferenca: number; baixo: number; alto: number };
+export type Contagem = { sucessos: number; n: number };
+
+export type UpliftDeConversao = Intervalo & {
+  tone: Proporcao;
+  controle: Proporcao;
+  /** Variação relativa da taxa do grupo tone sobre a do controle. Null quando o controle é zero. */
+  relativo: number | null;
+};
+
+/** Resumo de uma métrica contínua por Visitante (ex.: receita), com variância amostral. */
+export type Amostra = { n: number; media: number; variancia: number };
