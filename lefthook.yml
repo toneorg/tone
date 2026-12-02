@@ -1,0 +1,15 @@
+# Ganchos locais, instalados por `pnpm install` (script `prepare`). O CI repete tudo no repo inteiro.
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      glob: "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}"
+      run: pnpm exec biome check --staged --no-errors-on-unmatched --files-ignore-unknown=true
+    typecheck:
+      glob: "*.{ts,mts,cts,tsx}"
+      run: pnpm typecheck
+
+commit-msg:
+  commands:
+    conventional-commit:
+      run: node scripts/check-commit-msg.mjs {1}

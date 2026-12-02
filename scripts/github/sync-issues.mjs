@@ -58,7 +58,8 @@ for (const m of milestones) {
   const dueArgs = m.due_on ? ["-f", `due_on=${m.due_on}T23:59:59Z`] : [];
   if (found) {
     milestoneNumberByKey.set(m.key, found.number);
-    const same = (m.due_on ? (found.due_on ?? "").startsWith(m.due_on) : true) && (found.description ?? "") === m.description;
+    const same =
+      (m.due_on ? (found.due_on ?? "").startsWith(m.due_on) : true) && (found.description ?? "") === m.description;
     if (!same) {
       log(`update milestone ${m.title}`);
       if (!dryRun)
