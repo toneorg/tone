@@ -5,6 +5,7 @@ import {
   ConsultaAncoras,
   ConsultaPerfil,
   ConsultaProduto,
+  ConsultaVisitante,
   LoteDeEventos,
   PedidoApagarPerfil,
   PedidoDeRecomendacao,
@@ -18,7 +19,7 @@ import type { z } from "zod";
 import { responderErro } from "../erros.ts";
 import type { LojaPublica } from "../lojas/repositorio.ts";
 import type { DadosRuntime } from "../runtime/dados.ts";
-import { lerPerfil, recomendar } from "../runtime/recomendacao.ts";
+import { lerPerfil, lerVisitante, recomendar } from "../runtime/recomendacao.ts";
 import type { AmbienteApi } from "../tipos.ts";
 
 type Ctx = Context<AmbienteApi>;
@@ -62,6 +63,15 @@ export function rotasRuntime(deps: { dados: DadosRuntime }) {
     // Catálogo da Loja muda pouco: um minuto de cache no navegador poupa a API em cada PDP.
     c.header("Cache-Control", "public, max-age=60");
     return c.json(produto);
+  });
+
+  // Grupo gravado + Selo inline na PDP (#18): o loader só mostra Botão e Selo com esta resposta.
+  app.get("/visitante", async (c) => {
+    const q = consulta(c, ConsultaVisitante);
+    if (!q) return invalida(c);
+    const r = await lerVisitante(dados, lojaDa(c), q);
+    if (!r) return responderErro(c, "produto_nao_encontrado", 404);
+    return c.json(r);
   });
 
   app.get("/ancoras", async (c) => {

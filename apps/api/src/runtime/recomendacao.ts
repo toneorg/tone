@@ -5,7 +5,9 @@ import type {
   CodigoErro,
   PedidoDeRecomendacao,
   RespostaRecomendacao,
+  RespostaVisitante,
   ResultadoDaRecomendacao,
+  SeloInline,
   TomPublico,
 } from "@tone/contracts";
 import { AJUSTE_NULO, type Perfil, type RecomendacaoDoPerfil, recomendarParaPerfil } from "@tone/engine";
@@ -159,7 +161,7 @@ export async function seloDoPerfil(
   lojaId: string,
   perfil: Perfil,
   linhaId: string,
-): Promise<{ tons: TomPublico[] } | null> {
+): Promise<SeloInline | null> {
   const linha = await dados.linhaDaLoja(lojaId, linhaId);
   const r = linha && recomendarNaLinha(perfil, linha);
   if (!linha || !r) return null;
@@ -186,4 +188,22 @@ export async function lerPerfil(dados: DadosRuntime, lojaId: string, quem: { vis
     quiz: salvo.quiz,
     selo,
   };
+}
+
+/**
+ * `GET /v1/lojas/{loja}/visitante`: na PDP de um produto mapeado, o grupo gravado do Visitante (a
+ * API decide, ADR 0006) e o Selo inline. O Grupo de controle nunca recebe Selo, nem o Perfil é lido
+ * para ele. `null` quando o produto não tem Linha mapeada: nada é gravado.
+ */
+export async function lerVisitante(
+  dados: DadosRuntime,
+  loja: LojaPublica,
+  q: { visitante: string; cliente?: string; handle?: string; id?: string },
+): Promise<RespostaVisitante | null> {
+  const linha = await dados.linhaDoProduto(loja.id, q);
+  if (!linha) return null;
+  const grupo = await dados.grupoDoVisitante(loja, q.visitante, q.cliente);
+  if (grupo === "controle") return { grupo, selo: null };
+  const perfil = await lerPerfil(dados, loja.id, { visitante: q.visitante, linha });
+  return { grupo, selo: perfil?.selo ?? null };
 }

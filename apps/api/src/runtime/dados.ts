@@ -106,7 +106,10 @@ const renovar = (sql: Sql | Transacao, lojaId: string, visitante: string) => sql
   where loja_id = ${lojaId} and visitante_id = ${visitante}`;
 
 /**
- * Grupo guardado do Visitante; na primeira vez, o sorteio (ADR 0006) com o % atual da Loja. */
+ * Grupo guardado do Visitante; na primeira vez, o sorteio (ADR 0006) com o % atual da Loja. O
+ * grupo gravado nunca muda (mudar o `controle_pct` só vale para Visitantes novos): é a fonte única
+ * que o loader lê em `GET visitante`.
+ */
 async function garantirVisitante(
   sql: Sql | Transacao,
   loja: LojaPublica,
@@ -179,6 +182,23 @@ export function dadosRuntime(sql: Sql) {
       if (!produto) return null;
       const { tons, ...linha } = produto;
       return { linha, tons };
+    },
+
+    /** Id da Linha ativa mapeada para o produto, ou `null` (o `produto` sem os Tons). */
+    async linhaDoProduto(lojaId: string, busca: { handle?: string; id?: string }): Promise<string | null> {
+      const [p] = await sql<{ linha: string }[]>`
+        select l.id as linha
+        from public.produtos_loja p
+        join public.linhas l on l.id = p.linha_id and l.loja_id = p.loja_id and l.ativa
+        where p.loja_id = ${lojaId}
+          and ${busca.handle ? sql`p.handle = ${busca.handle}` : sql`p.externo_id = ${busca.id ?? ""}`}
+        limit 1`;
+      return p?.linha ?? null;
+    },
+
+    /** Grupo gravado do Visitante; na primeira vez, sorteia e grava (ADR 0006). */
+    grupoDoVisitante(loja: LojaPublica, visitante: string, cliente?: string): Promise<Grupo> {
+      return garantirVisitante(sql, loja, visitante, cliente);
     },
 
     /**

@@ -7,7 +7,9 @@ import {
   RespostaPerfil,
   RespostaProduto,
   RespostaRecomendacao,
+  RespostaVisitante,
 } from "@tone/contracts";
+import { sortearGrupo } from "@tone/engine";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
 import { criarApp } from "../src/app.ts";
 import { conectar } from "../src/banco.ts";
@@ -373,6 +375,80 @@ describe("GET | DELETE perfil", () => {
     const [p] =
       await sql`select expira_em > now() + interval '179 days' as renovado from public.perfis where visitante_id = ${visitante}`;
     expect(p?.renovado).toBe(true);
+  });
+});
+
+describe("GET visitante (grupo gravado e Selo inline na PDP, #18)", () => {
+  const naPdp = (visitante: string, produto = "handle=base-cobertura-total") =>
+    chamar(`/visitante?visitante=${visitante}&${produto}`);
+  const ler = async (r: Response) => {
+    expect(r.status).toBe(200);
+    return RespostaVisitante.parse(await r.json());
+  };
+  /** Um Visitante novo que o sorteio põe no grupo pedido com `pct`. */
+  const noGrupo = (grupo: "tone" | "controle", pct: number) => {
+    for (;;) {
+      const v = novoVisitante();
+      if (sortearGrupo(v, LOJA, pct) === grupo) return v;
+    }
+  };
+  async function comControle<T>(pct: number, fn: () => Promise<T>): Promise<T> {
+    await sql`update public.lojas set controle_pct = ${pct} where id = ${LOJA}`;
+    try {
+      return await fn();
+    } finally {
+      await sql`update public.lojas set controle_pct = 0 where id = ${LOJA}`;
+    }
+  }
+
+  it("sorteia e grava o grupo na primeira vez; depois vale o gravado, mesmo com o controle_pct mudado", async () => {
+    const visitante = noGrupo("controle", 50);
+    expect(await ler(await naPdp(visitante))).toEqual({ grupo: "tone", selo: null });
+    const [v] = await sql`select grupo from public.visitantes where loja_id = ${LOJA} and id = ${visitante}`;
+    expect(v?.grupo).toBe("tone");
+    // O loader sortearia "controle" com 50%; a API segue com o grupo gravado.
+    const depois = await comControle(50, async () => ler(await naPdp(visitante, "id=p-1")));
+    expect(depois.grupo).toBe("tone");
+    // Visitante novo com o % novo cai no grupo do sorteio novo.
+    const novo = await comControle(50, async () => ler(await naPdp(noGrupo("controle", 50))));
+    expect(novo).toEqual({ grupo: "controle", selo: null });
+  });
+
+  it("depois de uma Recomendação numa Linha, o Selo aparece em outra Linha da Loja", async () => {
+    const visitante = novoVisitante();
+    const rec = await recomendar({ visitante, linha: UM_TOM, entrada: { tipo: "ancora", tom: tom(4, 1) } });
+    expect(rec.status).toBe(201);
+    const { grupo, selo } = await ler(await naPdp(visitante));
+    expect(grupo).toBe("tone");
+    expect(selo?.tons.map((t) => [t.id, t.codigo])).toEqual([[SEM_ESTOQUE, "130"]]);
+    // Linha em que o Perfil dá Sem tom: sem Selo.
+    expect((await ler(await naPdp(visitante, "handle=base-cobertura-noite"))).selo).toBeNull();
+  });
+
+  it("Grupo de controle nunca recebe Selo, mesmo com Perfil", async () => {
+    const visitante = novoVisitante();
+    await sql`insert into public.visitantes (loja_id, id, grupo) values (${LOJA}, ${visitante}, 'controle')`;
+    expect((await recomendar({ visitante, entrada: { tipo: "ancora", tom: tom(4, 1) } })).status).toBe(201);
+    expect(await ler(await naPdp(visitante))).toEqual({ grupo: "controle", selo: null });
+  });
+
+  it("produto sem Linha mapeada dá 404 sem gravar o Visitante; consulta fora da forma dá 400", async () => {
+    const visitante = novoVisitante();
+    const r = await naPdp(visitante, "handle=nao-mapeado");
+    expect(r.status).toBe(404);
+    expect(await codigo(r)).toBe("produto_nao_encontrado");
+    expect(await sql`select 1 from public.visitantes where id = ${visitante}`).toHaveLength(0);
+    expect((await chamar(`/visitante?visitante=${visitante}`)).status).toBe(400);
+    expect((await naPdp("curto", "handle=base-cobertura-total")).status).toBe(400);
+    expect((await naPdp(visitante, "handle=base-cobertura-total&id=p-1")).status).toBe(400);
+  });
+
+  it("depois de apagar os dados, não há Selo", async () => {
+    const visitante = novoVisitante();
+    await recomendar({ visitante, entrada: { tipo: "ancora", tom: tom(4, 1) } });
+    expect((await ler(await naPdp(visitante))).selo).not.toBeNull();
+    expect((await chamar(`/perfil?visitante=${visitante}`, { method: "DELETE" })).status).toBe(204);
+    expect((await ler(await naPdp(visitante))).selo).toBeNull();
   });
 });
 

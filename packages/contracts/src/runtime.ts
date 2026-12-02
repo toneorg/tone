@@ -1,7 +1,7 @@
 // Contratos do runtime público (docs/arquitetura.md, "Rotas da API"): o que o loader e o Widget
 // mandam e recebem em `/v1/lojas/{loja}/…`. A API valida a entrada com estes esquemas; a saída segue
 // os mesmos tipos, para o loader (#16) e o Widget (#17) lerem sem adivinhar.
-import { CONFIANCAS, PERGUNTAS_DO_QUIZ, type RespostasDoQuiz as RespostasDoMotor } from "@tone/engine";
+import { CONFIANCAS, GRUPOS, PERGUNTAS_DO_QUIZ, type RespostasDoQuiz as RespostasDoMotor } from "@tone/engine";
 import { z } from "zod";
 
 /** Id pseudônimo do Visitante, gerado pelo loader no domínio da Loja (mesma regra de `visitantes.id`). */
@@ -47,9 +47,15 @@ export type VariantePublica = z.infer<typeof VariantePublica>;
 
 // ── GET /v1/lojas/{loja}/produto?handle=|id= ─────────────────────────────────
 
-export const ConsultaProduto = z
-  .object({ handle: z.string().min(1).max(255).optional(), id: z.string().min(1).max(64).optional() })
-  .refine((q) => Boolean(q.handle) !== Boolean(q.id), { message: "handle ou id, um dos dois" });
+/** O produto da PDP como o loader lê da página: `handle` ou `id` externo, um dos dois. */
+const ProdutoDaPdp = z.object({
+  handle: z.string().min(1).max(255).optional(),
+  id: z.string().min(1).max(64).optional(),
+});
+const umDosDois = (q: { handle?: string; id?: string }) => Boolean(q.handle) !== Boolean(q.id);
+const HANDLE_OU_ID = { message: "handle ou id, um dos dois" };
+
+export const ConsultaProduto = ProdutoDaPdp.refine(umDosDois, HANDLE_OU_ID);
 
 /** Produto mapeado: a Linha e os Tons dela, cada um com as Variantes deste produto (RF-103). */
 export const RespostaProduto = z.object({
@@ -138,13 +144,36 @@ export type RespostaRecomendacao = z.infer<typeof RespostaRecomendacao>;
  */
 export const ConsultaPerfil = z.object({ visitante: IdVisitante, linha: z.uuid().optional() });
 
+/** Selo inline numa Linha: o Tom (ou os 2, pelo Quiz) que o Perfil indica nela (RF-403). */
+export const SeloInline = z.object({ tons: z.array(TomPublico).min(1).max(2) });
+export type SeloInline = z.infer<typeof SeloInline>;
+
 export const RespostaPerfil = z.object({
   ancora: z.object({ linha: LinhaPublica, tom: TomPublico }).nullable(),
   quiz: RespostasDoQuiz.nullable(),
-  /** Com `?linha=`: o Tom (ou os 2, pelo Quiz) do Selo inline nessa Linha; nulo em Sem tom (RF-403). */
-  selo: z.object({ tons: z.array(TomPublico).min(1).max(2) }).nullable(),
+  /** Com `?linha=`: o Selo inline nessa Linha; nulo em Sem tom. */
+  selo: SeloInline.nullable(),
 });
 export type RespostaPerfil = z.infer<typeof RespostaPerfil>;
+
+// ── GET /v1/lojas/{loja}/visitante?visitante=&handle=|id= ────────────────────
+
+/**
+ * O Visitante na PDP de um produto mapeado: o grupo guardado (a API é a fonte única, ADR 0006) e o
+ * Selo inline. Na primeira vez, a API sorteia e grava o grupo; depois devolve sempre o gravado,
+ * mesmo que o `controle_pct` da Loja mude. Produto sem Linha mapeada dá 404, sem gravar nada.
+ */
+export const ConsultaVisitante = ProdutoDaPdp.extend({ visitante: IdVisitante, cliente: IdCliente.optional() }).refine(
+  umDosDois,
+  HANDLE_OU_ID,
+);
+
+export const RespostaVisitante = z.object({
+  grupo: z.enum(GRUPOS),
+  /** Nulo no Grupo de controle, sem Perfil, ou em Sem tom: o loader não mostra Selo. */
+  selo: SeloInline.nullable(),
+});
+export type RespostaVisitante = z.infer<typeof RespostaVisitante>;
 
 /** "Apagar meus dados" (RF-404): o Visitante, com Perfil, Recomendações e eventos. */
 export const PedidoApagarPerfil = z.object({ visitante: IdVisitante });
