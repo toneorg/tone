@@ -4,7 +4,7 @@
 // toneorg/extension@3169641:apps/server/src/catalog/vtex.ts (EAN, vendedor padrão, URL na origem).
 import { type Buscar, fetchEducado } from "../http/educado.ts";
 import { ErroDeCatalogo, type FonteDeCatalogo, type ProdutoBruto, type VarianteBruta } from "../tipos.ts";
-import { centavos, ean, type Json, lerJson, lista, obj, origemDe, texto, textoOuNulo } from "./comum.ts";
+import { buscarJson, centavos, ean, type Json, lista, obj, origemDe, texto, textoOuNulo } from "./comum.ts";
 
 const POR_PAGINA = 50;
 const MAX_FROM = 2500;
@@ -77,18 +77,17 @@ export function produtoVtex(bruto: unknown, origem: string): ProdutoBruto {
   };
 }
 
-const lerProdutos = async (res: Response, contexto: string): Promise<unknown[]> => {
-  const corpo = await lerJson(res, contexto);
+async function lerProdutos(buscar: Buscar, url: string, contexto: string): Promise<unknown[]> {
+  const corpo = await buscarJson(buscar, url, contexto);
   if (!Array.isArray(corpo)) throw new ErroDeCatalogo(`${contexto}: a resposta não é uma lista de produtos`, null);
   return corpo;
-};
+}
 
 /** Lê produtos de uma loja VTEX: um produto, uma busca ou uma categoria. */
 export function vtexBusca(urlDaLoja: string, opcoes: OpcoesVtex = {}): FonteDeCatalogo {
   const origem = origemDe(urlDaLoja);
   const buscar = opcoes.buscar ?? fetchEducado();
   const base = `${origem}/api/catalog_system/pub/products/search`;
-  const cabecalhos = { headers: { accept: "application/json" } };
   const maxProdutos = Math.min(opcoes.maxProdutos ?? MAX_FROM, MAX_FROM);
 
   return {
@@ -96,7 +95,8 @@ export function vtexBusca(urlDaLoja: string, opcoes: OpcoesVtex = {}): FonteDeCa
     async ler() {
       if (opcoes.produto) {
         const url = `${base}/${encodeURIComponent(opcoes.produto)}/p`;
-        return (await lerProdutos(await buscar(url, cabecalhos), "produto vtex")).map((p) => produtoVtex(p, origem));
+        const lidos = await lerProdutos(buscar, url, "produto vtex");
+        return { produtos: lidos.map((p) => produtoVtex(p, origem)), avisos: [] };
       }
       const filtro = new URLSearchParams();
       if (opcoes.busca) filtro.set("ft", opcoes.busca);
@@ -106,11 +106,11 @@ export function vtexBusca(urlDaLoja: string, opcoes: OpcoesVtex = {}): FonteDeCa
         const pagina = new URLSearchParams(filtro);
         pagina.set("_from", String(de));
         pagina.set("_to", String(de + POR_PAGINA - 1));
-        const lote = await lerProdutos(await buscar(`${base}?${pagina}`, cabecalhos), "busca vtex");
+        const lote = await lerProdutos(buscar, `${base}?${pagina}`, "busca vtex");
         for (const p of lote) produtos.push(produtoVtex(p, origem));
-        if (lote.length < POR_PAGINA) break;
+        if (lote.length < POR_PAGINA) return { produtos, avisos: [] };
       }
-      return produtos;
+      return { produtos, avisos: [`parou em ${maxProdutos} produtos; estreite com --busca ou --categoria`] };
     },
   };
 }

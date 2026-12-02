@@ -94,6 +94,31 @@ describe("fetchEducado", () => {
     expect(chamadas.map((c) => new URL(c.url).pathname)).toEqual(["/robots.txt", "/products.json"]);
   });
 
+  it("proíbe tudo quando o robots.txt não responde (5xx), como manda a RFC 9309", async () => {
+    const { buscar, chamadas } = educado(
+      (url) => (url.endsWith("/robots.txt") ? new Response("", { status: 503 }) : new Response("ok")),
+      { robots: true, intervaloMs: 0, tentativas: 0 },
+    );
+    expect((await buscar("https://loja.exemplo/products.json")).status).toBe(STATUS_ROBOTS);
+    expect(chamadas).toHaveLength(1);
+  });
+
+  it("a espera de um 429 segura os outros pedidos ao mesmo host", async () => {
+    const respostas = [
+      new Response("", { status: 429, headers: { "retry-after": "3" } }),
+      new Response("a"),
+      new Response("b"),
+    ];
+    const { buscar, chamadas, agora } = educado(() => respostas.shift(), { intervaloMs: 0 });
+    const tempos: number[] = [];
+    await Promise.all([
+      buscar("https://a.exemplo/1").then(() => tempos.push(agora())),
+      buscar("https://a.exemplo/2").then(() => tempos.push(agora())),
+    ]);
+    expect(chamadas.map((c) => c.url)).toEqual(["https://a.exemplo/1", "https://a.exemplo/2", "https://a.exemplo/1"]);
+    expect(Math.min(...tempos)).toBeGreaterThanOrEqual(3000);
+  });
+
   it("não consulta o robots.txt num POST (Admin API)", async () => {
     const { buscar, chamadas } = educado(() => new Response("{}"), { robots: true, intervaloMs: 0 });
     await buscar("https://x.myshopify.com/admin/api/2025-10/graphql.json", { method: "POST" });

@@ -37,22 +37,22 @@ export interface ProdutoBruto {
   variantes: VarianteBruta[];
 }
 
+/** O que uma fonte leu, com avisos do que ela deixou de ler (limite de páginas, variantes demais). */
+export interface LeituraDeCatalogo {
+  produtos: ProdutoBruto[];
+  avisos: string[];
+}
+
 /** Lê o catálogo de uma loja. Cada plataforma tem a sua; todas devolvem o mesmo formato. */
 export interface FonteDeCatalogo {
   readonly plataforma: Plataforma;
-  ler(): Promise<ProdutoBruto[]>;
+  ler(): Promise<LeituraDeCatalogo>;
 }
 
 /** O item vendável da Loja que corresponde a um Tom. */
-export interface Variante {
-  externoId: string;
+export type Variante = Pick<VarianteBruta, "externoId" | "sku" | "ean" | "disponivel" | "precoCentavos" | "url"> & {
   produtoExternoId: string;
-  sku: string | null;
-  ean: string | null;
-  disponivel: boolean;
-  precoCentavos: number | null;
-  url: string;
-}
+};
 
 /** Uma cor de uma Linha, como a loja a publica, antes da Curadoria de cor. */
 export interface Tom {
@@ -86,6 +86,8 @@ export interface Importacao {
   linhas: Linha[];
   /** Produtos que o filtro de título casou e não viraram Tom (o padrão de código não casou). */
   ignorados: string[];
+  /** O que a leitura deixou de fora: limite de páginas, variantes além do teto da consulta. */
+  avisos: string[];
 }
 
 /**

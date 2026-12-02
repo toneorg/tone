@@ -4,7 +4,7 @@ import { XMLParser } from "fast-xml-parser";
 import { type Buscar, fetchEducado } from "../http/educado.ts";
 import { comecoComum, semSeparadorNoFim } from "../texto.ts";
 import { ErroDeCatalogo, type FonteDeCatalogo, type Imagem, type ProdutoBruto, type VarianteBruta } from "../tipos.ts";
-import { centavos, ean, type Json, lista, obj, texto, textoOuNulo } from "./comum.ts";
+import { centavosDeTexto, ean, type Json, lerTexto, lista, obj, texto, textoOuNulo } from "./comum.ts";
 
 export interface OpcoesFeed {
   buscar?: Buscar;
@@ -28,7 +28,7 @@ const valor = (no: unknown): string => texto(typeof no === "object" && no !== nu
 /** "79.90 BRL" em centavos. */
 const precoFeed = (item: Json): number | null => {
   const bruto = valor(campo(item, "sale_price")) || valor(campo(item, "price"));
-  return centavos(bruto.replace(",", ".").replace(/[^\d.]/g, ""));
+  return centavosDeTexto(bruto);
 };
 
 /** O link do item: texto (RSS) ou o `href` que o Atom põe em atributo e o parser descarta. */
@@ -105,8 +105,7 @@ export function feedGoogle(url: string, opcoes: OpcoesFeed = {}): FonteDeCatalog
     plataforma: "feed",
     async ler() {
       const res = await buscar(url, { headers: { accept: "application/xml, text/xml" } });
-      if (!res.ok) throw new ErroDeCatalogo(`feed: a loja respondeu ${res.status}`, res.status);
-      return produtosDoFeed(await res.text());
+      return { produtos: produtosDoFeed(await lerTexto(res, "feed")), avisos: [] };
     },
   };
 }

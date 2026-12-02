@@ -3,10 +3,13 @@
 //  - "produto": um produto por Tom, com o código no título (Dailus, alguns SKUs da Época).
 // Origem: toneorg/widget@542cd9e:server/catalog/normalize.ts (selectShades, os dois modelos).
 import { comecoComum, semAcento } from "./texto.ts";
-import type { Linha, Plataforma, ProdutoBruto, Tom, VarianteBruta } from "./tipos.ts";
+import type { Linha, Plataforma, ProdutoBruto, Tom, Variante, VarianteBruta } from "./tipos.ts";
 
 export interface OpcoesLinhas {
-  /** Expressão casada com o título do produto (sem diferenciar maiúsculas). Sem ela, vale `pareceBase`. */
+  /**
+   * Expressão casada com o título do produto (sem diferenciar maiúsculas). Sem ela, vale
+   * `pareceBase`, que pede mais de um Tom por produto: com `tonsPorProduto`, informe o título.
+   */
   titulo?: string;
   /** Cada Tom é um produto; todos os produtos que o título casa formam uma Linha só. */
   tonsPorProduto?: boolean;
@@ -38,10 +41,28 @@ export function separarRotulo(rotulo: string): { codigo: string; nome: string } 
   return { codigo: rotulo.trim(), nome: rotulo.trim() };
 }
 
+/** Uma variante do catálogo com o rótulo do Tom que ela vende. */
+interface EntradaDeTom {
+  rotulo: string;
+  produto: ProdutoBruto;
+  variante: VarianteBruta;
+}
+
+const paraVariante = ({ produto, variante }: EntradaDeTom): Variante => ({
+  externoId: variante.externoId,
+  produtoExternoId: produto.externoId,
+  sku: variante.sku,
+  ean: variante.ean,
+  disponivel: variante.disponivel,
+  precoCentavos: variante.precoCentavos,
+  url: variante.url,
+});
+
 /** Variantes do mesmo Tom (tamanhos, kits) viram um Tom só, com todas elas. */
-function tonsDasVariantes(entradas: { rotulo: string; produto: ProdutoBruto; variante: VarianteBruta }[]): Tom[] {
+function tonsDasVariantes(entradas: EntradaDeTom[]): Tom[] {
   const porRotulo = new Map<string, Tom>();
-  for (const { rotulo, produto, variante } of entradas) {
+  for (const entrada of entradas) {
+    const { rotulo, variante } = entrada;
     const chave = semAcento(rotulo).replace(/\s+/g, " ");
     let tom = porRotulo.get(chave);
     if (!tom) {
@@ -51,15 +72,7 @@ function tonsDasVariantes(entradas: { rotulo: string; produto: ProdutoBruto; var
     tom.ean ??= variante.ean;
     tom.hexPublicado ??= variante.hexPublicado;
     for (const imagem of variante.imagens) if (!tom.imagens.some((i) => i.url === imagem.url)) tom.imagens.push(imagem);
-    tom.variantes.push({
-      externoId: variante.externoId,
-      produtoExternoId: produto.externoId,
-      sku: variante.sku,
-      ean: variante.ean,
-      disponivel: variante.disponivel,
-      precoCentavos: variante.precoCentavos,
-      url: variante.url,
-    });
+    tom.variantes.push(paraVariante(entrada));
   }
   return [...porRotulo.values()];
 }
@@ -67,12 +80,13 @@ function tonsDasVariantes(entradas: { rotulo: string; produto: ProdutoBruto; var
 function linhaPorProduto(produtos: ProdutoBruto[], plataforma: Plataforma, opcoes: OpcoesLinhas): LinhasMontadas {
   const codigo = opcoes.codigo ? new RegExp(opcoes.codigo, "i") : null;
   const ignorados: string[] = [];
-  const entradas: { rotulo: string; produto: ProdutoBruto; variante: VarianteBruta }[] = [];
+  const entradas: EntradaDeTom[] = [];
   for (const produto of produtos) {
-    const variante = produto.variantes[0];
     const rotulo = codigo ? codigo.exec(produto.titulo)?.[1]?.trim() : produto.titulo;
-    if (variante && rotulo) entradas.push({ rotulo, produto, variante });
-    else ignorados.push(produto.titulo);
+    // Todas as variantes do produto (tamanhos, kits) são do mesmo Tom.
+    if (rotulo && produto.variantes.length > 0) {
+      for (const variante of produto.variantes) entradas.push({ rotulo, produto, variante });
+    } else ignorados.push(produto.titulo);
   }
   if (entradas.length === 0) return { linhas: [], ignorados };
   const primeiro = entradas[0]?.produto;
@@ -83,7 +97,7 @@ function linhaPorProduto(produtos: ProdutoBruto[], plataforma: Plataforma, opcoe
         marca: primeiro?.marca ?? null,
         plataforma,
         url: primeiro?.url ?? "",
-        produtoExternoIds: entradas.map((e) => e.produto.externoId),
+        produtoExternoIds: [...new Set(entradas.map((e) => e.produto.externoId))],
         tons: tonsDasVariantes(entradas),
       },
     ],

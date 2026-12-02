@@ -38,6 +38,8 @@ const PADRAO = {
 /** 451 é a resposta sintética para um caminho que o robots.txt da loja não permite. */
 export const STATUS_ROBOTS = 451;
 
+const PROIBE_TUDO: RegraRobots[] = [{ permite: false, padrao: /^/, tamanho: 0 }];
+
 const vaiDeNovo = (status: number) => status === 429 || (status >= 500 && status !== 501);
 
 /** Segundos do `Retry-After` (só a forma numérica), em ms. */
@@ -72,10 +74,15 @@ export function fetchEducado(opcoes: OpcoesEducado = {}): Buscar {
     return { ...init, headers, signal: init?.signal ?? AbortSignal.timeout(timeoutMs) };
   };
 
-  /** Um pedido na vez do host: espera o intervalo desde o último e marca o fim deste. */
-  const naVez = (host: string, pedir: () => Promise<Response>): Promise<Response> => {
+  const estadoDe = (host: string): Host => {
     const estado = hosts.get(host) ?? { proximo: Number.NEGATIVE_INFINITY, fila: Promise.resolve() };
     hosts.set(host, estado);
+    return estado;
+  };
+
+  /** Um pedido na vez do host: espera o intervalo desde o último e marca o fim deste. */
+  const naVez = (host: string, pedir: () => Promise<Response>): Promise<Response> => {
+    const estado = estadoDe(host);
     const vez = estado.fila.then(async () => {
       const espera = estado.proximo - agora();
       if (espera > 0) await dormir(espera);
@@ -105,16 +112,23 @@ export function fetchEducado(opcoes: OpcoesEducado = {}): Buscar {
         throw erro;
       }
       const pedida = res ? retryAfterMs(res) : null;
-      await dormir(Math.min(esperaMaximaMs, pedida ?? esperaMs * 2 ** tentativa));
+      await res?.body?.cancel().catch(() => {});
+      // A espera vale para o host inteiro: os outros pedidos a ele também aguardam na fila.
+      const estado = estadoDe(host);
+      estado.proximo = Math.max(
+        estado.proximo,
+        agora() + Math.min(esperaMaximaMs, pedida ?? esperaMs * 2 ** tentativa),
+      );
     }
   };
 
   const regrasDe = (origem: string): Promise<RegraRobots[]> => {
     let pendente = robots.get(origem);
     if (!pendente) {
+      // RFC 9309: robots.txt ausente (4xx) permite tudo; inalcançável (5xx, rede) proíbe tudo.
       pendente = comTentativas(`${origem}/robots.txt`)
-        .then(async (res) => (res.ok ? regrasRobots(await res.text()) : []))
-        .catch(() => []);
+        .then(async (res) => (res.ok ? regrasRobots(await res.text()) : res.status >= 500 ? PROIBE_TUDO : []))
+        .catch(() => PROIBE_TUDO);
       robots.set(origem, pendente);
     }
     return pendente;

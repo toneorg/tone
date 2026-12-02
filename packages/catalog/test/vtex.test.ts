@@ -9,7 +9,7 @@ const produtos = fixtureJson("vtex-epoca-vult.json") as unknown[];
 describe("vtexBusca", () => {
   it("lê a Vult Iconic Matte da Época com 20 Tons, EAN e código pela variação 'cor sku'", async () => {
     const { buscar, chamadas } = fetchFalso(() => json(produtos));
-    const lidos = await vtexBusca(EPOCA, { buscar, busca: "base vult" }).ler();
+    const { produtos: lidos } = await vtexBusca(EPOCA, { buscar, busca: "base vult" }).ler();
     const url = new URL(chamadas[0]!.url);
     expect(url.pathname).toBe("/api/catalog_system/pub/products/search");
     expect(url.searchParams.get("ft")).toBe("base vult");
@@ -30,7 +30,7 @@ describe("vtexBusca", () => {
 
   it("lê um produto pelo linkText", async () => {
     const { buscar, chamadas } = fetchFalso(() => json(produtos.slice(0, 1)));
-    const lidos = await vtexBusca(EPOCA, { buscar, produto: "base-liquida-vult-iconic-matte" }).ler();
+    const { produtos: lidos } = await vtexBusca(EPOCA, { buscar, produto: "base-liquida-vult-iconic-matte" }).ler();
     expect(chamadas[0]!.url).toBe(`${EPOCA}/api/catalog_system/pub/products/search/base-liquida-vult-iconic-matte/p`);
     expect(lidos).toHaveLength(1);
   });
@@ -41,7 +41,7 @@ describe("vtexBusca", () => {
       const de = Number(new URL(url).searchParams.get("_from"));
       return de === 0 ? json(Array(50).fill(um), 206) : json(Array(3).fill(um));
     });
-    const lidos = await vtexBusca(EPOCA, { buscar, categoria: "/1/4/" }).ler();
+    const { produtos: lidos } = await vtexBusca(EPOCA, { buscar, categoria: "/1/4/" }).ler();
     expect(lidos).toHaveLength(53);
     expect(chamadas.map((c) => new URL(c.url).searchParams.get("_from"))).toEqual(["0", "50"]);
     expect(new URL(chamadas[0]!.url).searchParams.get("fq")).toBe("C:/1/4/");
@@ -49,13 +49,14 @@ describe("vtexBusca", () => {
 
   it("para no teto de produtos", async () => {
     const { buscar, chamadas } = fetchFalso(() => json(Array(50).fill(produtos[0])));
-    await vtexBusca(EPOCA, { buscar, maxProdutos: 100 }).ler();
+    const { avisos } = await vtexBusca(EPOCA, { buscar, maxProdutos: 100 }).ler();
     expect(chamadas).toHaveLength(2);
+    expect(avisos[0]).toMatch(/parou em 100 produtos/);
   });
 
   it("monta uma Linha de um produto por Tom com o código tirado do título", async () => {
     const { buscar } = fetchFalso(() => json(produtos));
-    const lidos = await vtexBusca(EPOCA, { buscar, busca: "mega base" }).ler();
+    const { produtos: lidos } = await vtexBusca(EPOCA, { buscar, busca: "mega base" }).ler();
     const { linhas, ignorados } = montarLinhas(lidos, "vtex", {
       titulo: "Mega Base Matte|Iconic",
       tonsPorProduto: true,

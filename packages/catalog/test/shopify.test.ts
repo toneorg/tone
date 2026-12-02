@@ -11,7 +11,7 @@ describe("shopifyPublica", () => {
     const { buscar, chamadas } = fetchFalso((url) =>
       url.includes("/products.json") ? json({ products: produtosDe("shopify-vizzela-products.json") }) : undefined,
     );
-    const produtos = await shopifyPublica("https://www.vizzela.com.br/", { buscar }).ler();
+    const { produtos } = await shopifyPublica("https://www.vizzela.com.br/", { buscar }).ler();
     expect(chamadas.map((c) => c.url)).toEqual(["https://www.vizzela.com.br/products.json?limit=250&page=1"]);
 
     const { linhas } = montarLinhas(produtos, "shopify");
@@ -29,7 +29,7 @@ describe("shopifyPublica", () => {
 
   it("dá a cada variante a imagem ligada a ela e a galeria que a segue até a próxima", async () => {
     const { buscar } = fetchFalso(() => json({ products: produtosDe("shopify-vizzela-products.json") }));
-    const produtos = await shopifyPublica("https://www.vizzela.com.br", { buscar }).ler();
+    const { produtos } = await shopifyPublica("https://www.vizzela.com.br", { buscar }).ler();
     const fix = montarLinhas(produtos, "shopify").linhas[0]!;
     const urls = fix.tons[0]!.imagens.map((i) => i.url.replace(/^.*\/files\//, "").replace(/\?.*$/, ""));
     expect(urls[0]).toBe("1046-1.jpg");
@@ -40,7 +40,10 @@ describe("shopifyPublica", () => {
 
   it("lê um produto só pelo handle: Cover Up da Mari Maria com 41 Tons", async () => {
     const { buscar, chamadas } = fetchFalso(() => json(fixtureJson("shopify-marimaria-cover-up.json")));
-    const produtos = await shopifyPublica("https://www.marimariamakeup.com", { buscar, handle: "base-cover-up" }).ler();
+    const { produtos } = await shopifyPublica("https://www.marimariamakeup.com", {
+      buscar,
+      handle: "base-cover-up",
+    }).ler();
     expect(chamadas[0]!.url).toBe("https://www.marimariamakeup.com/products/base-cover-up.json");
     const { linhas } = montarLinhas(produtos, "shopify");
     expect(linhas[0]!.tons).toHaveLength(41);
@@ -50,7 +53,7 @@ describe("shopifyPublica", () => {
 
   it("separa código e nome dos Tons da Boca Rosa e ignora o esmalte", async () => {
     const { buscar } = fetchFalso(() => json({ products: produtosDe("shopify-bocarosa-products.json") }));
-    const produtos = await shopifyPublica("https://www.bocarosa.com.br", { buscar }).ler();
+    const { produtos } = await shopifyPublica("https://www.bocarosa.com.br", { buscar }).ler();
     const { linhas } = montarLinhas(produtos, "shopify");
     expect(linhas.map((l) => l.nome)).toEqual(["Base Líquida"]);
     expect(linhas[0]!.tons).toHaveLength(50);
@@ -63,9 +66,21 @@ describe("shopifyPublica", () => {
       const pagina = Number(new URL(url).searchParams.get("page"));
       return json({ products: todos.slice((pagina - 1) * 2, pagina * 2) });
     });
-    const produtos = await shopifyPublica("https://loja.exemplo", { buscar, porPagina: 2 }).ler();
+    const { produtos } = await shopifyPublica("https://loja.exemplo", { buscar, porPagina: 2 }).ler();
     expect(produtos).toHaveLength(5);
     expect(chamadas).toHaveLength(3);
+  });
+
+  it("avisa quando para no limite de páginas", async () => {
+    const um = produtosDe("shopify-vizzela-products.json")[0];
+    const { buscar } = fetchFalso(() => json({ products: [um, um] }));
+    const { produtos, avisos } = await shopifyPublica("https://loja.exemplo", {
+      buscar,
+      porPagina: 2,
+      maxPaginas: 2,
+    }).ler();
+    expect(produtos).toHaveLength(4);
+    expect(avisos).toEqual(["parou no limite de 2 páginas de 2 produtos"]);
   });
 
   it("explica quando a loja recusa", async () => {
@@ -81,7 +96,7 @@ describe("shopifyAdmin", () => {
   it("lê pela GraphQL com token, segue o cursor e traz o EAN do código de barras", async () => {
     const paginas = [fixtureJson("shopify-admin-pagina-1.json"), fixtureJson("shopify-admin-pagina-2.json")];
     const { buscar, chamadas } = fetchFalso(() => json(paginas.shift()));
-    const produtos = await shopifyAdmin({ loja: "vizzela.myshopify.com", token: "shpat_teste", buscar }).ler();
+    const { produtos } = await shopifyAdmin({ loja: "vizzela.myshopify.com", token: "shpat_teste", buscar }).ler();
 
     expect(chamadas).toHaveLength(2);
     expect(chamadas[0]!.url).toBe("https://vizzela.myshopify.com/admin/api/2025-10/graphql.json");
@@ -95,6 +110,31 @@ describe("shopifyAdmin", () => {
     expect(cor02).toMatchObject({ ean: null, disponivel: false, imagens: [] });
     expect(produtos[1]!.url).toBe("https://vizzela.myshopify.com/products/primer-grip-fix-vizzela");
     expect(produtos[1]!.variantes[0]!.imagens).toHaveLength(1);
+  });
+
+  it("espera e pede de novo quando a Admin API responde THROTTLED", async () => {
+    const throttled = {
+      errors: [{ message: "Throttled", extensions: { code: "THROTTLED" } }],
+      extensions: { cost: { requestedQueryCost: 560, throttleStatus: { currentlyAvailable: 60, restoreRate: 50 } } },
+    };
+    const respostas = [throttled, fixtureJson("shopify-admin-pagina-2.json")];
+    const { buscar, chamadas } = fetchFalso(() => json(respostas.shift()));
+    const esperas: number[] = [];
+    const dormir = async (ms: number) => {
+      esperas.push(ms);
+    };
+    const { produtos } = await shopifyAdmin({ loja: "x.myshopify.com", token: "t", buscar, dormir }).ler();
+    expect(chamadas).toHaveLength(2);
+    expect(esperas).toEqual([10_000]);
+    expect(produtos).toHaveLength(1);
+  });
+
+  it("avisa quando um produto tem mais variantes do que a consulta traz", async () => {
+    const pagina = fixtureJson("shopify-admin-pagina-2.json") as any;
+    pagina.data.products.nodes[0].variants.pageInfo = { hasNextPage: true };
+    const { buscar } = fetchFalso(() => json(pagina));
+    const { avisos } = await shopifyAdmin({ loja: "x.myshopify.com", token: "t", buscar }).ler();
+    expect(avisos).toEqual(["Primer Grip Fix - Vizzela: mais de 100 variantes, só as 100 primeiras foram lidas"]);
   });
 
   it("transforma erros da GraphQL em ErroDeCatalogo", async () => {

@@ -28,16 +28,30 @@ describe("escolherFonte", () => {
   });
 
   it("não conclui nada de uma recusa do /products.json", async () => {
-    const recusa = fetchFalso(() => new Response("", { status: 429 }));
-    await expect(escolherFonte({ url: "https://www.bocarosa.com.br" }, recusa.buscar)).rejects.toMatchObject({
-      status: 429,
-    });
+    for (const status of [401, 429, 503]) {
+      const recusa = fetchFalso(() => new Response("", { status }));
+      await expect(escolherFonte({ url: "https://www.bocarosa.com.br" }, recusa.buscar)).rejects.toMatchObject({
+        status,
+      });
+    }
   });
 
-  it("vai para VTEX com busca ou categoria e para a Admin API com token", async () => {
+  it("vai para VTEX com busca ou categoria, e a plataforma informada vence", async () => {
     expect((await escolherFonte({ url: "https://www.epoca.com.br", busca: "base" }, semRede)).plataforma).toBe("vtex");
-    const admin = await escolherFonte({ url: "https://loja.myshopify.com", token: "t" }, semRede);
-    expect(admin.plataforma).toBe("shopify");
+    const forcada = await escolherFonte({ url: "https://loja.exemplo", plataforma: "shopify", busca: "x" }, semRede);
+    expect(forcada.plataforma).toBe("shopify");
+  });
+
+  it("só manda o token para o domínio .myshopify.com", async () => {
+    const admin = fetchFalso(() => json(fixtureJson("shopify-admin-pagina-2.json")));
+    await (await escolherFonte({ url: "https://loja.myshopify.com", token: "t" }, admin.buscar)).ler();
+    expect(admin.chamadas[0]!.url).toBe("https://loja.myshopify.com/admin/api/2025-10/graphql.json");
+
+    const vtex = fetchFalso(() => json([]));
+    const url = "https://www.epocacosmeticos.com.br/base-liquida-vult-iconic-matte/p";
+    await (await escolherFonte({ url, token: "segredo" }, vtex.buscar)).ler();
+    expect(vtex.chamadas.some((c) => new Headers(c.init?.headers).has("x-shopify-access-token"))).toBe(false);
+    expect(vtex.chamadas[0]!.url).toContain("/api/catalog_system/pub/products/search/");
   });
 });
 
@@ -62,23 +76,33 @@ describe("importar", () => {
 });
 
 describe("lerArgumentos", () => {
-  it("lê URL e opções, aceita o -- do pnpm e pega o token do ambiente", () => {
+  it("lê URL e opções e aceita o -- do pnpm", () => {
     const pedido = lerArgumentos(
       ["--", "www.epocacosmeticos.com.br", "--busca", "base vult", "--linha", "Iconic", "--saida", "x.json"],
-      { SHOPIFY_ADMIN_TOKEN: "env" },
+      {},
     );
     expect(pedido).toMatchObject({
       url: "https://www.epocacosmeticos.com.br",
       busca: "base vult",
       titulo: "Iconic",
       saida: "x.json",
-      token: "env",
     });
   });
 
-  it("recusa falta de URL, plataforma desconhecida e --codigo sem --por-produto", () => {
+  it("recusa falta de URL, plataforma desconhecida, --codigo sem --por-produto e --por-produto sem --linha", () => {
     expect(() => lerArgumentos([])).toThrow(/URL/);
     expect(() => lerArgumentos(["https://a", "--plataforma", "woo"])).toThrow(/plataforma/);
     expect(() => lerArgumentos(["https://a", "--codigo", "(D\\d+)"])).toThrow(/por-produto/);
+    expect(() => lerArgumentos(["https://a", "--por-produto"])).toThrow(/--linha/);
+  });
+
+  it("recusa expressão inválida antes de baixar o catálogo", () => {
+    expect(() => lerArgumentos(["https://a", "--linha", "Base ("])).toThrow(/--linha: expressão inválida/);
+  });
+
+  it("só pega o token do ambiente para uma URL .myshopify.com", () => {
+    const env = { SHOPIFY_ADMIN_TOKEN: "env" };
+    expect(lerArgumentos(["https://loja.myshopify.com"], env).token).toBe("env");
+    expect(lerArgumentos(["https://www.epocacosmeticos.com.br"], env).token).toBeUndefined();
   });
 });

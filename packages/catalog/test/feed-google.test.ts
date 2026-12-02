@@ -38,7 +38,7 @@ describe("feed Google", () => {
 
   it("baixa o feed pela URL", async () => {
     const { buscar, chamadas } = fetchFalso(() => new Response(fixture("feed-google.xml")));
-    const produtos = await feedGoogle("https://loja.exemplo.com.br/feed.xml", { buscar }).ler();
+    const { produtos } = await feedGoogle("https://loja.exemplo.com.br/feed.xml", { buscar }).ler();
     expect(chamadas[0]!.url).toBe("https://loja.exemplo.com.br/feed.xml");
     expect(produtos).toHaveLength(2);
   });
