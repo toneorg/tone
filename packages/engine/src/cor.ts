@@ -70,13 +70,16 @@ export function labParaRgb({ l, a, b }: Lab): Rgb {
 export const hexParaLab = (hex: string): Lab => rgbParaLab(hexParaRgb(hex));
 export const labParaHex = (lab: Lab): string => rgbParaHex(labParaRgb(lab));
 
-/** Ângulo de matiz no plano a*b*, de 0 a 360. Em base, maior é mais dourado; menor, mais rosado. */
-export function matiz(lab: Lab): number {
-  const h = (Math.atan2(lab.b, lab.a) * 180) / Math.PI;
+const GRAU = Math.PI / 180;
+
+/** Ângulo de (a, b) em graus, de 0 a 360. */
+function anguloEmGraus(b: number, a: number): number {
+  const h = Math.atan2(b, a) / GRAU;
   return h < 0 ? h + 360 : h;
 }
 
-const GRAU = Math.PI / 180;
+/** Ângulo de matiz no plano a*b*, de 0 a 360. Em base, maior é mais dourado; menor, mais rosado. */
+export const matiz = (lab: Lab): number => anguloEmGraus(lab.b, lab.a);
 const POT7_25 = 25 ** 7;
 
 /** ΔE2000 (CIEDE2000, Sharma, Wu e Dalal 2005), com kL = kC = kH = 1. */
@@ -89,8 +92,8 @@ export function deltaE2000(x: Lab, y: Lab): number {
   const a2 = (1 + g) * y.a;
   const c1l = Math.hypot(a1, x.b);
   const c2l = Math.hypot(a2, y.b);
-  const h1 = matizLinha(x.b, a1);
-  const h2 = matizLinha(y.b, a2);
+  const h1 = anguloEmGraus(x.b, a1);
+  const h2 = anguloEmGraus(y.b, a2);
 
   const dL = y.l - x.l;
   const dC = c2l - c1l;
@@ -124,12 +127,6 @@ export function deltaE2000(x: Lab, y: Lab): number {
   const rt = -Math.sin(2 * dTheta * GRAU) * rc;
 
   return Math.sqrt((dL / sl) ** 2 + (dC / sc) ** 2 + (dH / sh) ** 2 + rt * (dC / sc) * (dH / sh));
-}
-
-function matizLinha(b: number, aLinha: number): number {
-  if (b === 0 && aLinha === 0) return 0;
-  const h = Math.atan2(b, aLinha) / GRAU;
-  return h < 0 ? h + 360 : h;
 }
 
 /**

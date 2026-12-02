@@ -1,9 +1,19 @@
 // Match Âncora → Tom (RF-301, RF-303, RF-304). Determinístico: mesma entrada, mesma saída,
 // qualquer que seja a ordem dos Tons na Linha.
 // Matriz de compatibilidade de Subtom adaptada de toneorg/widget@542cd9e:core/match.ts.
-import { corNaPele, deltaE2000, ESCURECIMENTO_SWATCH_PADRAO } from "./cor.ts";
-import { type MotivoSemTom, motivoDaAlternativa, porqueDaAncora, porqueSemTom } from "./porque.ts";
-import type { Confianca, Lab, Linha, Subtom, Tom } from "./tipos.ts";
+import { corNaPele, deltaE2000 } from "./cor.ts";
+import { type LadoDaComparacao, motivoDaAlternativa, porqueDaAncora, porqueSemTom } from "./porque.ts";
+import type {
+  Ancora,
+  Confianca,
+  Lab,
+  Linha,
+  MotivoSemTom,
+  Recomendacao,
+  Subtom,
+  Tom,
+  TomComDistancia,
+} from "./tipos.ts";
 
 // Valores iniciais, a recalibrar com Perguntas de acerto e Devoluções por tom (ADR 0004).
 
@@ -26,13 +36,16 @@ export const LIMITE_SEM_TOM_PADRAO = 7;
 
 const MAX_ALTERNATIVAS = 2;
 
-const CONFIANCA = {
-  alta: { maxDeltaE: 2.5, minCorDeReferencia: 0.7, minSubtom: 1 },
-  media: { maxDeltaE: 5, minCorDeReferencia: 0.4, minSubtom: 0.6 },
-} as const;
-
-/** Uma base que a Cliente já usa: a Linha (pelo nome que ela reconhece) e o Tom. */
-export type Ancora = { nomeDaLinha: string; tom: Tom };
+/** Da mais alta para a mais baixa; quem não cumpre nenhuma regra fica com Confiança baixa. */
+const REGRAS_DE_CONFIANCA: readonly {
+  nivel: Exclude<Confianca, "baixa">;
+  maxDeltaE: number;
+  minCorDeReferencia: number;
+  minSubtom: number;
+}[] = [
+  { nivel: "alta", maxDeltaE: 2.5, minCorDeReferencia: 0.7, minSubtom: 1 },
+  { nivel: "media", maxDeltaE: 5, minCorDeReferencia: 0.4, minSubtom: 0.6 },
+];
 
 export type OpcoesDoMatch = {
   /** L* que a cor de swatch escurece na pele (padrão 9). */
@@ -41,27 +54,7 @@ export type OpcoesDoMatch = {
   limiteSemTom?: number;
 };
 
-export type TomComDistancia = { tom: Tom; deltaE: number };
-export type Alternativa = TomComDistancia & { motivo: string };
-
-export type Recomendacao =
-  | {
-      tipo: "tom";
-      tom: Tom;
-      deltaE: number;
-      confianca: Confianca;
-      porque: string;
-      alternativas: Alternativa[];
-    }
-  | {
-      tipo: "sem_tom";
-      motivo: MotivoSemTom;
-      porque: string;
-      /** O Tom de menor ΔE2000, para quem quiser ver o mais perto que a Linha chega. */
-      maisProximo: TomComDistancia;
-    };
-
-type Candidato = TomComDistancia & { lab: Lab; compatibilidade: number; custo: number };
+type Candidato = TomComDistancia & { lado: LadoDaComparacao; compatibilidade: number; custo: number };
 
 /** Ordem total e estável: custo, depois distância, depois id. */
 function compararCandidatos(x: Candidato, y: Candidato): number {
@@ -70,21 +63,14 @@ function compararCandidatos(x: Candidato, y: Candidato): number {
 
 function confiancaDe(c: Candidato, ancora: Tom): Confianca {
   const corDeReferencia = Math.min(ancora.cor.confianca, c.tom.cor.confianca);
-  for (const nivel of ["alta", "media"] as const) {
-    const regra = CONFIANCA[nivel];
-    if (
-      c.deltaE <= regra.maxDeltaE &&
-      corDeReferencia >= regra.minCorDeReferencia &&
-      c.compatibilidade >= regra.minSubtom
-    ) {
-      return nivel;
-    }
-  }
-  return "baixa";
+  const regra = REGRAS_DE_CONFIANCA.find(
+    (r) => c.deltaE <= r.maxDeltaE && corDeReferencia >= r.minCorDeReferencia && c.compatibilidade >= r.minSubtom,
+  );
+  return regra?.nivel ?? "baixa";
 }
 
 function motivoSemTom(ancora: Lab, candidatos: Candidato[]): MotivoSemTom {
-  const claridades = candidatos.map((c) => c.lab.l);
+  const claridades = candidatos.map((c) => c.lado.lab.l);
   if (ancora.l < Math.min(...claridades)) return "ancora_mais_escura";
   if (ancora.l > Math.max(...claridades)) return "ancora_mais_clara";
   return "cor_distante";
@@ -96,16 +82,16 @@ function motivoSemTom(ancora: Lab, candidatos: Candidato[]): MotivoSemTom {
  */
 export function recomendarPorAncora(ancora: Ancora, linha: Linha, opcoes: OpcoesDoMatch = {}): Recomendacao {
   if (linha.tons.length === 0) throw new Error("linha_sem_tons");
-  const escurecimento = opcoes.escurecimentoSwatch ?? ESCURECIMENTO_SWATCH_PADRAO;
+  const { escurecimentoSwatch } = opcoes;
   const limite = opcoes.limiteSemTom ?? LIMITE_SEM_TOM_PADRAO;
-  const labDaAncora = corNaPele(ancora.tom.cor, escurecimento);
+  const ladoDaAncora = { lab: corNaPele(ancora.tom.cor, escurecimentoSwatch), subtom: ancora.tom.subtom };
   const nomeDaAncora = `${ancora.nomeDaLinha} ${ancora.tom.codigo}`;
 
   const candidatos: Candidato[] = linha.tons.map((tom) => {
-    const lab = corNaPele(tom.cor, escurecimento);
-    const deltaE = deltaE2000(labDaAncora, lab);
+    const lado = { lab: corNaPele(tom.cor, escurecimentoSwatch), subtom: tom.subtom };
+    const deltaE = deltaE2000(ladoDaAncora.lab, lado.lab);
     const compatibilidade = COMPATIBILIDADE_DE_SUBTOM[ancora.tom.subtom][tom.subtom];
-    return { tom, lab, deltaE, compatibilidade, custo: deltaE + PENALIDADE_DE_SUBTOM * (1 - compatibilidade) };
+    return { tom, lado, deltaE, compatibilidade, custo: deltaE + PENALIDADE_DE_SUBTOM * (1 - compatibilidade) };
   });
 
   const dentro = candidatos.filter((c) => c.deltaE <= limite).sort(compararCandidatos);
@@ -113,7 +99,7 @@ export function recomendarPorAncora(ancora: Ancora, linha: Linha, opcoes: Opcoes
   if (!escolhido) {
     const porDistancia = (x: Candidato, y: Candidato) => x.deltaE - y.deltaE || compararCandidatos(x, y);
     const maisProximo = candidatos.reduce((melhor, c) => (porDistancia(c, melhor) < 0 ? c : melhor));
-    const motivo = motivoSemTom(labDaAncora, candidatos);
+    const motivo = motivoSemTom(ladoDaAncora.lab, candidatos);
     return {
       tipo: "sem_tom",
       motivo,
@@ -122,17 +108,16 @@ export function recomendarPorAncora(ancora: Ancora, linha: Linha, opcoes: Opcoes
     };
   }
 
-  const ladoDoEscolhido = { lab: escolhido.lab, subtom: escolhido.tom.subtom };
   return {
     tipo: "tom",
     tom: escolhido.tom,
     deltaE: escolhido.deltaE,
     confianca: confiancaDe(escolhido, ancora.tom),
-    porque: porqueDaAncora(nomeDaAncora, { lab: labDaAncora, subtom: ancora.tom.subtom }, ladoDoEscolhido),
+    porque: porqueDaAncora(nomeDaAncora, ladoDaAncora, escolhido.lado),
     alternativas: resto.slice(0, MAX_ALTERNATIVAS).map((c) => ({
       tom: c.tom,
       deltaE: c.deltaE,
-      motivo: motivoDaAlternativa({ lab: c.lab, subtom: c.tom.subtom }, ladoDoEscolhido),
+      motivo: motivoDaAlternativa(c.lado, escolhido.lado),
     })),
   };
 }

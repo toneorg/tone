@@ -1,7 +1,7 @@
 // Templates do porquê (ADR 0002: o texto sai de templates, nunca de LLM).
 // Frases curtas, PT-BR, falando da base ("a sua Fit Me 220, que é um pouco mais clara").
 import { matiz } from "./cor.ts";
-import type { Lab, Subtom } from "./tipos.ts";
+import type { Lab, MotivoSemTom, Subtom } from "./tipos.ts";
 
 /** Diferença de L* abaixo da qual duas cores contam como igualmente claras. */
 const MESMA_CLAREZA_L = 1.5;
@@ -16,7 +16,7 @@ const CALOR: Record<Exclude<Subtom, "oliva">, number> = { frio: 0, neutro: 1, qu
 /** Um lado da comparação: a cor na pele e o Subtom curado. */
 export type LadoDaComparacao = { lab: Lab; subtom: Subtom };
 
-type Clareza = "igual" | "um_pouco_mais_clara" | "mais_clara" | "um_pouco_mais_escura" | "mais_escura";
+type Clareza = { tipo: "igual" } | { tipo: "diferente"; sentido: "clara" | "escura"; forte: boolean };
 type Temperatura =
   | { tipo: "igual" }
   | { tipo: "eixo"; sentido: "quente" | "fria"; forte: boolean }
@@ -24,10 +24,8 @@ type Temperatura =
 
 function clareza(de: LadoDaComparacao, para: LadoDaComparacao): Clareza {
   const dL = de.lab.l - para.lab.l;
-  if (Math.abs(dL) < MESMA_CLAREZA_L) return "igual";
-  const forte = Math.abs(dL) >= BEM_MAIS_CLARA_L;
-  if (dL > 0) return forte ? "mais_clara" : "um_pouco_mais_clara";
-  return forte ? "mais_escura" : "um_pouco_mais_escura";
+  if (Math.abs(dL) < MESMA_CLAREZA_L) return { tipo: "igual" };
+  return { tipo: "diferente", sentido: dL > 0 ? "clara" : "escura", forte: Math.abs(dL) >= BEM_MAIS_CLARA_L };
 }
 
 function temperatura(de: LadoDaComparacao, para: LadoDaComparacao): Temperatura {
@@ -41,12 +39,7 @@ function temperatura(de: LadoDaComparacao, para: LadoDaComparacao): Temperatura 
   return { tipo: "eixo", sentido: dh > 0 ? "quente" : "fria", forte: false };
 }
 
-const TEXTO_CLAREZA: Record<Exclude<Clareza, "igual">, string> = {
-  um_pouco_mais_clara: "um pouco mais clara",
-  mais_clara: "mais clara",
-  um_pouco_mais_escura: "um pouco mais escura",
-  mais_escura: "mais escura",
-};
+const intensidade = (forte: boolean, qualidade: string) => `${forte ? "" : "um pouco "}mais ${qualidade}`;
 
 /**
  * Porquê de uma Recomendação por Âncora: como a base que ela usa se compara ao Tom indicado.
@@ -56,8 +49,8 @@ export function porqueDaAncora(nomeDaAncora: string, ancora: LadoDaComparacao, t
   const c = clareza(ancora, tom);
   const t = temperatura(ancora, tom);
   const qualidades: string[] = [];
-  if (c !== "igual") qualidades.push(TEXTO_CLAREZA[c]);
-  if (t.tipo === "eixo") qualidades.push(`${t.forte ? "" : "um pouco "}mais ${t.sentido}`);
+  if (c.tipo === "diferente") qualidades.push(intensidade(c.forte, c.sentido));
+  if (t.tipo === "eixo") qualidades.push(intensidade(t.forte, t.sentido));
 
   const partes: string[] = [];
   if (qualidades.length > 0) partes.push(`é ${qualidades.join(" e ")}`);
@@ -71,15 +64,12 @@ export function porqueDaAncora(nomeDaAncora: string, ancora: LadoDaComparacao, t
  */
 export function motivoDaAlternativa(alternativa: LadoDaComparacao, recomendado: LadoDaComparacao): string {
   const c = clareza(alternativa, recomendado);
-  if (c === "um_pouco_mais_clara" || c === "mais_clara") return "Se você prefere mais claro.";
-  if (c === "um_pouco_mais_escura" || c === "mais_escura") return "Se você prefere mais escuro.";
+  if (c.tipo === "diferente") return `Se você prefere mais ${c.sentido === "clara" ? "claro" : "escuro"}.`;
   if (alternativa.subtom !== recomendado.subtom) return `Se você prefere um subtom ${alternativa.subtom}.`;
   const t = temperatura(alternativa, recomendado);
   if (t.tipo === "eixo") return `Se você prefere um pouco mais ${t.sentido === "quente" ? "quente" : "frio"}.`;
   return "Também pode servir.";
 }
-
-export type MotivoSemTom = "ancora_mais_escura" | "ancora_mais_clara" | "cor_distante";
 
 /** Porquê do Sem tom (RF-303): dizer com clareza, sem forçar um Tom. */
 export function porqueSemTom(nomeDaAncora: string, motivo: MotivoSemTom): string {
