@@ -72,7 +72,10 @@ export function motivoDaAlternativa(alternativa: LadoDaComparacao, recomendado: 
 }
 
 /** Porquê do Sem tom (RF-303): dizer com clareza, sem forçar um Tom. */
-export function porqueSemTom(nomeDaAncora: string, motivo: MotivoSemTom): string {
+export function porqueSemTom(nomeDaAncora: string, motivo: MotivoSemTom, perfilCorrigido = false): string {
+  if (perfilCorrigido) {
+    return "Considerando o que você contou depois da compra, esta base não tem um tom próximo o suficiente para você.";
+  }
   const abertura = "Esta base não tem um tom para você.";
   switch (motivo) {
     case "ancora_mais_escura":

@@ -115,7 +115,11 @@ export function recomendarPorAncora(ancora: Ancora, linha: Linha, opcoes: Opcoes
     return {
       tipo: "sem_tom",
       motivo,
-      porque: porqueSemTom(nomeDaAncora, motivo),
+      porque: porqueSemTom(
+        nomeDaAncora,
+        motivo,
+        alvo.lab.l !== ladoDaAncora.lab.l || alvo.subtom !== ladoDaAncora.subtom,
+      ),
       maisProximo: { tom: maisProximo.tom, deltaE: maisProximo.deltaE },
     };
   }
