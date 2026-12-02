@@ -15,3 +15,4 @@ export const Grupo = z.enum(GRUPOS);
 export type Grupo = z.infer<typeof Grupo>;
 
 export * from "./api.ts";
+export * from "./runtime.ts";

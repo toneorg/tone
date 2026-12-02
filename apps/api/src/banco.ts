@@ -3,6 +3,8 @@
 import postgres from "postgres";
 
 export type Sql = postgres.Sql;
+/** Conexão dentro de `sql.begin`: mesmas consultas, sem `begin`/`end`. */
+export type Transacao = postgres.TransactionSql;
 
 const HOSTS_LOCAIS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 

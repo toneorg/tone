@@ -8,13 +8,17 @@ import { secureHeaders } from "hono/secure-headers";
 import { codigoDoStatus, responderErro } from "./erros.ts";
 import type { Campos, Log } from "./log.ts";
 import { type DepsGuarda, guardaDaLoja } from "./rotas/guarda-loja.ts";
+import { rotasRuntime } from "./rotas/runtime.ts";
 import { rotasSaude } from "./rotas/saude.ts";
+import type { DadosRuntime } from "./runtime/dados.ts";
 import type { AmbienteApi, ContextoDaRequisicao } from "./tipos.ts";
 
 export type Deps = DepsGuarda & {
   log: Log;
   versao: string;
   bancoResponde: () => Promise<boolean>;
+  /** Consultas e escritas do runtime público. */
+  dados: DadosRuntime;
   /** Manda o erro para o Sentry, quando configurado. */
   relatarErro?: (erro: unknown, contexto: ContextoDaRequisicao) => void;
 };
@@ -67,6 +71,7 @@ export function criarApp(deps: Deps) {
 
   // Runtime público (docs/arquitetura.md): toda rota nova com a Loja na URL passa pela guarda.
   app.use("/v1/lojas/:loja/*", guardaDaLoja(deps));
+  app.route("/v1/lojas/:loja", rotasRuntime(deps));
 
   return app;
 }

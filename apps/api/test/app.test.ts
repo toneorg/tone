@@ -5,6 +5,7 @@ import { bancoResponde, conectar } from "../src/banco.ts";
 import type { Campos } from "../src/log.ts";
 import { repositorioLojas } from "../src/lojas/repositorio.ts";
 import { guardaDaLoja } from "../src/rotas/guarda-loja.ts";
+import { dadosRuntime } from "../src/runtime/dados.ts";
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
 import type { ContextoDaRequisicao } from "../src/tipos.ts";
 
@@ -35,6 +36,7 @@ function montar(extra: Partial<Deps> = {}) {
     log: { info: registrar("info"), erro: registrar("erro") },
     versao: "abc123",
     bancoResponde: () => bancoResponde(sql),
+    dados: dadosRuntime(sql),
     lojas: repositorioLojas(sql),
     limite: limites(100, 100),
     origensTone: ["https://widget.tone.test"],
@@ -96,12 +98,12 @@ describe("erros", () => {
 describe("log por requisição", () => {
   it("uma linha com request_id, rota, status, duração e Loja, sem query string", async () => {
     const { app, linhas } = montar();
-    await app.request("/v1/lojas/app-ativa/produto?visitante=v-123", { headers: { "X-Request-Id": "req-3" } });
+    await app.request("/v1/lojas/app-ativa/nada?visitante=v-123", { headers: { "X-Request-Id": "req-3" } });
     const linha = linhas.find((l) => l.msg === "requisicao");
     expect(linha).toMatchObject({
       request_id: "req-3",
       metodo: "GET",
-      caminho: "/v1/lojas/app-ativa/produto",
+      caminho: "/v1/lojas/app-ativa/nada",
       status: 404,
       loja: "app-ativa",
     });
@@ -112,7 +114,7 @@ describe("log por requisição", () => {
 
 describe("guarda do runtime público", () => {
   const preflight = (origem: string, loja = "app-ativa") =>
-    montar().app.request(`/v1/lojas/${loja}/produto`, {
+    montar().app.request(`/v1/lojas/${loja}/nada`, {
       method: "OPTIONS",
       headers: { Origin: origem, "Access-Control-Request-Method": "GET" },
     });
@@ -160,7 +162,7 @@ describe("guarda do runtime público", () => {
   it("limita por IP e Loja e diz quando tentar de novo", async () => {
     const { app } = montar({ limite: limites(100, 2) });
     const chamar = (ip: string, loja = "app-ativa") =>
-      app.request(`/v1/lojas/${loja}/produto`, { headers: { "Fly-Client-IP": ip } });
+      app.request(`/v1/lojas/${loja}/nada`, { headers: { "Fly-Client-IP": ip } });
     expect((await chamar("1.1.1.1")).status).toBe(404);
     expect((await chamar("1.1.1.1")).status).toBe(404);
     const barrada = await chamar("1.1.1.1");
@@ -168,7 +170,7 @@ describe("guarda do runtime público", () => {
     expect(Number(barrada.headers.get("retry-after"))).toBeGreaterThan(0);
     expect(await codigo(barrada)).toBe("limite_de_requisicoes");
     expect((await chamar("2.2.2.2")).status).toBe(404);
-    // Mesmo IP em outra Loja passa a guarda e cai no 404 da rota (ainda não existe).
+    // Mesmo IP em outra Loja passa a guarda e cai no 404 da rota (que não existe).
     expect(await codigo(await chamar("1.1.1.1", "app-outra"))).toBe("nao_encontrado");
   });
 
@@ -195,7 +197,7 @@ describe("guarda do runtime público", () => {
   });
 
   it("marca Vary: Origin também sem Origin e na recusa", async () => {
-    const r = await montar().app.request("/v1/lojas/app-ativa/produto");
+    const r = await montar().app.request("/v1/lojas/app-ativa/nada");
     expect(r.headers.get("vary")).toBe("Origin");
     expect((await preflight("https://encerrada.com.br")).headers.get("vary")).toBe("Origin");
   });

@@ -21,6 +21,14 @@ export const CodigoErro = z.enum([
   "origem_nao_permitida",
   "nao_encontrado",
   "loja_nao_encontrada",
+  /** Produto sem Linha mapeada (ou Linha inativa): o loader não mostra o Botão. */
+  "produto_nao_encontrado",
+  /** Linha que não é da Loja, inativa ou sem Tom curado. */
+  "linha_nao_encontrada",
+  /** Tom da Âncora fora da Biblioteca de âncoras e da Loja, ou sem Cor de referência. */
+  "ancora_nao_encontrada",
+  /** Sem Perfil salvo (sem consentimento, apagado ou vencido). */
+  "perfil_nao_encontrado",
   "corpo_grande_demais",
   "limite_de_requisicoes",
   "erro_interno",

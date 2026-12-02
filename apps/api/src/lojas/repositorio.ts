@@ -2,7 +2,13 @@
 import type { Sql } from "../banco.ts";
 
 /** O que o runtime público precisa saber de uma Loja para aceitar a chamada. */
-export type LojaPublica = { id: string; slug: string; dominios: string[] };
+export type LojaPublica = {
+  id: string;
+  slug: string;
+  dominios: string[];
+  /** Fração de Visitantes no Grupo de controle, 0 a 50 (`lojas.controle_pct`, ADR 0006). */
+  controlePct: number;
+};
 
 export type RepositorioLojas = {
   /** Loja em Onboarding ou ativa com esse slug; pausada, encerrada ou inexistente dá `null`. */
@@ -13,7 +19,7 @@ export function repositorioLojas(sql: Sql): RepositorioLojas {
   return {
     async publicaPorSlug(slug) {
       const [loja] = await sql<LojaPublica[]>`
-        select id, slug, dominios from public.lojas
+        select id, slug, dominios, controle_pct as "controlePct" from public.lojas
         where slug = ${slug} and status in ('onboarding', 'ativa')`;
       return loja ?? null;
     },
