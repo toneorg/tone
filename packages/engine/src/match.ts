@@ -4,6 +4,7 @@
 import { corNaPele, deltaE2000 } from "./cor.ts";
 import { type LadoDaComparacao, motivoDaAlternativa, porqueDaAncora, porqueSemTom } from "./porque.ts";
 import type {
+  AjusteDoPerfil,
   Ancora,
   Confianca,
   Lab,
@@ -52,13 +53,18 @@ export type OpcoesDoMatch = {
   escurecimentoSwatch?: number;
   /** ΔE2000 acima do qual a Linha não tem Tom para ela (padrão 7). */
   limiteSemTom?: number;
+  /** Correção do Perfil vinda das Perguntas de acerto: desloca o alvo a partir da Âncora. */
+  ajuste?: AjusteDoPerfil;
 };
 
 type Candidato = TomComDistancia & { lado: LadoDaComparacao; compatibilidade: number; custo: number };
 
+/** Desempate final de qualquer ordenação de Tons, para o resultado não depender da ordem de entrada. */
+export const compararPorId = (x: Tom, y: Tom): number => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+
 /** Ordem total e estável: custo, depois distância, depois id. */
 function compararCandidatos(x: Candidato, y: Candidato): number {
-  return x.custo - y.custo || x.deltaE - y.deltaE || (x.tom.id < y.tom.id ? -1 : x.tom.id > y.tom.id ? 1 : 0);
+  return x.custo - y.custo || x.deltaE - y.deltaE || compararPorId(x.tom, y.tom);
 }
 
 function confiancaDe(c: Candidato, ancora: Tom): Confianca {
@@ -78,7 +84,9 @@ function motivoSemTom(ancora: Lab, candidatos: Candidato[]): MotivoSemTom {
 
 /**
  * Recomenda o Tom da Linha mais próximo em cor (ΔE2000 sobre a cor na pele) da Âncora, pesando a
- * compatibilidade de Subtom. Sem tom quando até o Tom mais próximo passa do limite.
+ * compatibilidade de Subtom. Sem tom quando até o Tom mais próximo passa do limite. Com `ajuste`, o
+ * alvo é a Âncora deslocada em L* e, se for o caso, com outro Subtom; o porquê segue comparando com
+ * a Âncora de verdade.
  */
 export function recomendarPorAncora(ancora: Ancora, linha: Linha, opcoes: OpcoesDoMatch = {}): Recomendacao {
   if (linha.tons.length === 0) throw new Error("linha_sem_tons");
@@ -86,11 +94,15 @@ export function recomendarPorAncora(ancora: Ancora, linha: Linha, opcoes: Opcoes
   const limite = opcoes.limiteSemTom ?? LIMITE_SEM_TOM_PADRAO;
   const ladoDaAncora = { lab: corNaPele(ancora.tom.cor, escurecimentoSwatch), subtom: ancora.tom.subtom };
   const nomeDaAncora = `${ancora.nomeDaLinha} ${ancora.tom.codigo}`;
+  const alvo = {
+    lab: { ...ladoDaAncora.lab, l: ladoDaAncora.lab.l + (opcoes.ajuste?.deltaL ?? 0) },
+    subtom: opcoes.ajuste?.subtom ?? ladoDaAncora.subtom,
+  };
 
   const candidatos: Candidato[] = linha.tons.map((tom) => {
     const lado = { lab: corNaPele(tom.cor, escurecimentoSwatch), subtom: tom.subtom };
-    const deltaE = deltaE2000(ladoDaAncora.lab, lado.lab);
-    const compatibilidade = COMPATIBILIDADE_DE_SUBTOM[ancora.tom.subtom][tom.subtom];
+    const deltaE = deltaE2000(alvo.lab, lado.lab);
+    const compatibilidade = COMPATIBILIDADE_DE_SUBTOM[alvo.subtom][tom.subtom];
     return { tom, lado, deltaE, compatibilidade, custo: deltaE + PENALIDADE_DE_SUBTOM * (1 - compatibilidade) };
   });
 
@@ -99,7 +111,7 @@ export function recomendarPorAncora(ancora: Ancora, linha: Linha, opcoes: Opcoes
   if (!escolhido) {
     const porDistancia = (x: Candidato, y: Candidato) => x.deltaE - y.deltaE || compararCandidatos(x, y);
     const maisProximo = candidatos.reduce((melhor, c) => (porDistancia(c, melhor) < 0 ? c : melhor));
-    const motivo = motivoSemTom(ladoDaAncora.lab, candidatos);
+    const motivo = motivoSemTom(alvo.lab, candidatos);
     return {
       tipo: "sem_tom",
       motivo,
