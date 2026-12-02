@@ -104,3 +104,31 @@ describe("Recomendação a partir do Perfil", () => {
     expect(() => recomendarParaPerfil({ ancora: null, quiz: null, ajuste: AJUSTE_NULO }, infallible)).toThrow();
   });
 });
+
+// Regressão #47: a cor-alvo corrigida pode ficar fora da Linha mesmo quando a
+// Âncora original é idêntica a um Tom. O porquê não deve atribuir o desvio à Âncora.
+describe("Sem tom após correção do Perfil", () => {
+  it.each([-9, 9])("não diz que a Âncora original está fora da Linha após ajuste %s", (deltaL) => {
+    const tom: Tom = {
+      id: "tom-neutro",
+      codigo: "N",
+      nome: "Neutro",
+      profundidade: 1,
+      subtom: "neutro",
+      cor: { lab: { l: 60, a: 10, b: 20 }, origem: "medicao", confianca: 1 },
+    };
+    const perfil: Perfil = {
+      ancora: { nomeDaLinha: "Base de referência", tom },
+      quiz: null,
+      ajuste: { deltaL, subtom: null },
+    };
+    const r = recomendarParaPerfil(
+      perfil,
+      { id: "linha", nome: "Base", tons: [tom] },
+      { limiteSemTom: 1 },
+    ).recomendacao;
+    expect(r.tipo).toBe("sem_tom");
+    expect(r.porque).not.toContain("A sua Base de referência N é mais");
+    expect(r.porque).toContain("depois da compra");
+  });
+});
