@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./mensagens": "./src/mensagens.ts"
+    "./mensagens": "./src/mensagens.ts",
+    "./loader": "./src/loader.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p ."

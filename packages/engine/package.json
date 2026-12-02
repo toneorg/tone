@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Motor de Recomendação: puro, sem I/O (ADR 0002)",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./sorteio": "./src/sorteio.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p ."
