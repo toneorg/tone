@@ -43,11 +43,11 @@ Formas exatas (zod) em `packages/contracts/src/runtime.ts`; todas as respostas s
 - `GET /v1/lojas/{loja}/produto?handle=|id=` → `{linha, tons[{…, variantes[{id, sku, em_estoque}]}]}`, ou 404 `produto_nao_encontrado` (sem Botão).
 - `GET /v1/lojas/{loja}/ancoras?q=` → `{linhas[{id, nome, marca, tons}]}`: Linhas ativas da Biblioteca de âncoras + da Loja, só Tons com Cor de referência.
 - `POST /v1/lojas/{loja}/recomendacoes` → `{visitante, cliente?, linha, consentimento, entrada: {tipo: ancora, tom} | {tipo: quiz, respostas} | {tipo: perfil}}` → 201 `{id, via, resultado: tom | tons | sem_tom, perfil_salvo}`. Grava a Recomendação, o Perfil (só com consentimento), a Recomendação cobrada (1 por Linha por Visitante por dia, fuso de São Paulo) e a ruptura (evento `ruptura`) quando o Tom está sem estoque.
-- `GET /v1/lojas/{loja}/perfil?visitante=&cliente=&linha=` → `{ancora, quiz, selo}` (Selo inline calculado na hora) / `DELETE` (corpo ou query `visitante`, `cliente`) → 204.
+- `GET /v1/lojas/{loja}/perfil?visitante=&linha=` → `{ancora, quiz, selo}` (Selo inline calculado na hora) / `DELETE` (corpo ou query `visitante`) → 204. O `cliente` (id da cliente logada) é guardado no Visitante, sem trocar um vínculo existente, mas ainda não abre nem apaga Perfil: o id cru é adivinhável; isso espera o id assinado pela Loja (app embed).
 - `GET /v1/acerto/pendente?visitante=&cliente=` / `POST /v1/acerto` → Pergunta de acerto elegível e resposta.
 - `POST /v1/lojas/{loja}/eventos` → `{visitante, eventos[≤50]{tipo, linha?, recomendacao?}}` → 202 · `POST /v1/lojas/{loja}/pedidos` (`tone.ordered`) → `{visitante, cliente?, pedido, itens[{variante|sku, qtd, preco}], moeda?, total?}` → 201 `{id, novo, atribuidos}` (200 na repetição).
 - O grupo do Visitante é sorteado na API na primeira vez que ela o vê (`sortearGrupo(visitante, lojas.id, controle_pct)`, o mesmo hash do loader, com o **id** da Loja) e fica guardado.
-- Apagar o Perfil apaga o Visitante com Perfil, Recomendações e eventos; os Pedidos ficam sem Visitante, sem cliente e sem atribuição, contando só no grupo para o Uplift. Perfis sem uso há 180 dias saem num job diário da API.
+- Apagar o Perfil apaga o Visitante com Perfil, Recomendações e eventos; os Pedidos ficam sem Visitante, sem cliente e sem atribuição, contando só no grupo para o Uplift. Perfis sem uso há 180 dias saem num job diário da API, que também tira a Âncora citada das Recomendações mais velhas que isso.
 
 **Shopify**: `GET /shopify/auth`, `/shopify/callback` (OAuth); `POST /shopify/webhooks` (HMAC) para `orders/create`, `fulfillments/create`, `fulfillments/update`, `app/uninstalled`, `customers/data_request`, `customers/redact`, `shop/redact`.
 

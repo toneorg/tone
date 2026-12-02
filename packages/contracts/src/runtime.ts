@@ -132,9 +132,11 @@ export type RespostaRecomendacao = z.infer<typeof RespostaRecomendacao>;
 
 // ── GET | DELETE /v1/lojas/{loja}/perfil ─────────────────────────────────────
 
-export const ConsultaPerfil = z
-  .object({ visitante: IdVisitante.optional(), cliente: IdCliente.optional(), linha: z.uuid().optional() })
-  .refine((q) => q.visitante || q.cliente, { message: "visitante ou cliente" });
+/**
+ * Perfil do Visitante. Achar pela cliente logada (RF-401) fica para quando o id dela vier assinado
+ * pela Loja (app embed da Shopify): o id cru é adivinhável e abriria o Perfil de outra pessoa.
+ */
+export const ConsultaPerfil = z.object({ visitante: IdVisitante, linha: z.uuid().optional() });
 
 export const RespostaPerfil = z.object({
   ancora: z.object({ linha: LinhaPublica, tom: TomPublico }).nullable(),
@@ -144,10 +146,8 @@ export const RespostaPerfil = z.object({
 });
 export type RespostaPerfil = z.infer<typeof RespostaPerfil>;
 
-/** "Apagar meus dados" (RF-404): o Visitante e, se informada, todo Visitante ligado à cliente logada. */
-export const PedidoApagarPerfil = z
-  .object({ visitante: IdVisitante.optional(), cliente: IdCliente.optional() })
-  .refine((q) => q.visitante || q.cliente, { message: "visitante ou cliente" });
+/** "Apagar meus dados" (RF-404): o Visitante, com Perfil, Recomendações e eventos. */
+export const PedidoApagarPerfil = z.object({ visitante: IdVisitante });
 
 // ── POST /v1/lojas/{loja}/eventos ────────────────────────────────────────────
 

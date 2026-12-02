@@ -88,11 +88,11 @@ export function rotasRuntime(deps: { dados: DadosRuntime }) {
   });
 
   app.delete("/perfil", async (c) => {
-    // Visitante e cliente podem vir no corpo ou na query (fetch com DELETE nem sempre leva corpo).
-    const bruto = await c.req.json().catch(() => c.req.query());
-    const r = PedidoApagarPerfil.safeParse(bruto);
+    // O Visitante pode vir no corpo ou na query (fetch com DELETE nem sempre leva corpo).
+    const doCorpo = await c.req.json().catch(() => ({}));
+    const r = PedidoApagarPerfil.safeParse({ ...c.req.query(), ...doCorpo });
     if (!r.success) return invalida(c);
-    await dados.apagarPerfil(lojaDa(c).id, r.data);
+    await dados.apagarPerfil(lojaDa(c).id, r.data.visitante);
     return c.body(null, 204);
   });
 

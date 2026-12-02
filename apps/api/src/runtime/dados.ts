@@ -53,8 +53,6 @@ export type PerfilSalvo = {
   correcoes: unknown;
 };
 
-export type QuemPergunta = { visitante?: string; cliente?: string };
-
 export type NovaRecomendacao = RecomendacaoNoBanco & {
   visitante: string;
   cliente?: string;
@@ -102,7 +100,13 @@ function linhaDaLoja(l: LinhaDoBanco): LinhaDaLoja {
   };
 }
 
-/** Grupo guardado do Visitante; na primeira vez, o sorteio (ADR 0006) com o % atual da Loja. */
+/** Renova a retenção do Perfil a cada uso (RF-402). */
+const renovar = (sql: Sql | Transacao, lojaId: string, visitante: string) => sql`
+  update public.perfis set expira_em = now() + ${RETENCAO_DO_PERFIL}::interval
+  where loja_id = ${lojaId} and visitante_id = ${visitante}`;
+
+/**
+ * Grupo guardado do Visitante; na primeira vez, o sorteio (ADR 0006) com o % atual da Loja. */
 async function garantirVisitante(
   sql: Sql | Transacao,
   loja: LojaPublica,
@@ -113,7 +117,7 @@ async function garantirVisitante(
     insert into public.visitantes (loja_id, id, grupo, cliente_externo_id)
     values (${loja.id}, ${visitante}, ${sortearGrupo(visitante, loja.id, loja.controlePct)}, ${cliente ?? null})
     on conflict (loja_id, id) do update
-      set visto_em = now(), cliente_externo_id = coalesce(excluded.cliente_externo_id, visitantes.cliente_externo_id)
+      set visto_em = now(), cliente_externo_id = coalesce(visitantes.cliente_externo_id, excluded.cliente_externo_id)
     returning grupo`;
   if (!v) throw new Error("visitante_nao_gravado");
   return v.grupo;
@@ -223,26 +227,21 @@ export function dadosRuntime(sql: Sql) {
     },
 
     /**
-     * Perfil em vigor do Visitante; sem ele, o da cliente logada (RF-401), o mais recente. Perfil
-     * vencido não conta, mesmo antes do job de retenção apagar.
+     * Perfil em vigor do Visitante. Perfil vencido não conta, mesmo antes do job de retenção apagar.
+     * Achar pela cliente logada (RF-401) espera um id de cliente assinado pela Loja: o id cru é
+     * adivinhável e abriria o Perfil de outra pessoa.
      */
-    async perfil(lojaId: string, quem: QuemPergunta): Promise<PerfilSalvo | null> {
+    async perfil(lojaId: string, visitante: string): Promise<PerfilSalvo | null> {
       const [p] = await sql<PerfilSalvo[]>`
-        select p.visitante_id as "visitanteId", p.ancora_tom_id as "ancoraTomId", p.quiz, p.correcoes
-        from public.perfis p
-        join public.visitantes v on v.loja_id = p.loja_id and v.id = p.visitante_id
-        where p.loja_id = ${lojaId} and p.expira_em > now()
-          and (p.visitante_id = ${quem.visitante ?? null} or v.cliente_externo_id = ${quem.cliente ?? null})
-        order by (p.visitante_id = ${quem.visitante ?? null}) desc nulls last, p.atualizado_em desc
-        limit 1`;
+        select visitante_id as "visitanteId", ancora_tom_id as "ancoraTomId", quiz, correcoes
+        from public.perfis
+        where loja_id = ${lojaId} and visitante_id = ${visitante} and expira_em > now()`;
       return p ?? null;
     },
 
     /** Uso do Perfil: renova a retenção de 180 dias (RF-402). */
     async renovarPerfil(lojaId: string, visitante: string): Promise<void> {
-      await sql`
-        update public.perfis set expira_em = now() + ${RETENCAO_DO_PERFIL}::interval
-        where loja_id = ${lojaId} and visitante_id = ${visitante}`;
+      await renovar(sql, lojaId, visitante);
     },
 
     /**
@@ -262,9 +261,7 @@ export function dadosRuntime(sql: Sql) {
               set consentido_em = excluded.consentido_em, ancora_tom_id = excluded.ancora_tom_id,
                   quiz = excluded.quiz, correcoes = '[]', expira_em = now() + ${RETENCAO_DO_PERFIL}::interval`;
         } else if (r.perfil.acao === "renovar") {
-          await tx`
-            update public.perfis set expira_em = now() + ${RETENCAO_DO_PERFIL}::interval
-            where loja_id = ${loja.id} and visitante_id = ${r.perfil.visitante}`;
+          await renovar(tx, loja.id, r.perfil.visitante);
         }
 
         const inserir = (cobrar: boolean) => tx<{ id: string; cobrada: boolean }[]>`
@@ -304,21 +301,16 @@ export function dadosRuntime(sql: Sql) {
     },
 
     /**
-     * "Apagar meus dados" (RF-404): apaga o Visitante (e, com `cliente`, todo Visitante ligado a ela),
-     * o que leva junto Perfil, Recomendações e eventos. Os Pedidos ficam, sem Visitante, sem cliente e
+     * "Apagar meus dados" (RF-404): apaga o Visitante, o que leva junto Perfil, Recomendações e eventos. Os Pedidos ficam, sem Visitante, sem cliente e
      * sem atribuição: contam só no grupo, para o Uplift (decisão padrão desta issue). O contador da
      * Faixa (`uso_mensal`) não muda.
      */
-    async apagarPerfil(lojaId: string, quem: QuemPergunta): Promise<number> {
+    async apagarPerfil(lojaId: string, visitante: string): Promise<number> {
       return sql.begin(async (tx) => {
-        const alvo = tx`
-          select id from public.visitantes
-          where loja_id = ${lojaId} and (id = ${quem.visitante ?? null} or cliente_externo_id = ${quem.cliente ?? null})`;
         await tx`
           update public.pedidos set cliente_externo_id = null
-          where loja_id = ${lojaId} and cliente_externo_id is not null
-            and (visitante_id in (${alvo}) or cliente_externo_id = ${quem.cliente ?? null})`;
-        const apagados = await tx`delete from public.visitantes where loja_id = ${lojaId} and id in (${alvo})`;
+          where loja_id = ${lojaId} and visitante_id = ${visitante} and cliente_externo_id is not null`;
+        const apagados = await tx`delete from public.visitantes where loja_id = ${lojaId} and id = ${visitante}`;
         return apagados.count;
       });
     },
@@ -400,10 +392,18 @@ export function dadosRuntime(sql: Sql) {
       });
     },
 
-    /** Retenção (RF-402): apaga os Perfis sem uso há 180 dias. Devolve quantos. */
+    /**
+     * Retenção (RF-402): apaga os Perfis sem uso há 180 dias e tira a Âncora citada das Recomendações
+     * mais velhas que isso (ela é dado do Perfil). Devolve quantos Perfis saíram.
+     */
     async apagarPerfisVencidos(): Promise<number> {
-      const r = await sql`delete from public.perfis where expira_em <= now()`;
-      return r.count;
+      return sql.begin(async (tx) => {
+        const r = await tx`delete from public.perfis where expira_em <= now()`;
+        await tx`
+          update public.recomendacoes set ancora_tom_id = null
+          where ancora_tom_id is not null and criado_em < now() - ${RETENCAO_DO_PERFIL}::interval`;
+        return r.count;
+      });
     },
   };
 }

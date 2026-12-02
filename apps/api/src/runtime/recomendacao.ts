@@ -10,7 +10,7 @@ import type {
 } from "@tone/contracts";
 import { AJUSTE_NULO, type Perfil, type RecomendacaoDoPerfil, recomendarParaPerfil } from "@tone/engine";
 import type { LojaPublica } from "../lojas/repositorio.ts";
-import type { AncoraNaLoja, DadosRuntime, LinhaDaLoja, PerfilSalvo, QuemPergunta, TomNaLoja } from "./dados.ts";
+import type { AncoraNaLoja, DadosRuntime, LinhaDaLoja, PerfilSalvo, TomNaLoja } from "./dados.ts";
 import { ajusteDasCorrecoes, recomendacaoParaBanco } from "./mapeadores.ts";
 
 export type Falha = { erro: CodigoErro; status: 404 };
@@ -123,7 +123,7 @@ export async function recomendar(
     if (consentimento) acaoNoPerfil = { acao: "gravar", ancoraTomId: null, quiz: entrada.respostas };
   } else {
     // Perfil salvo só existe com consentimento dado antes; usar é renovar a retenção.
-    const salvo = await dados.perfil(loja.id, { visitante: pedido.visitante, cliente: pedido.cliente });
+    const salvo = await dados.perfil(loja.id, pedido.visitante);
     const doMotor = salvo && (await perfilDoMotor(dados, loja.id, salvo));
     if (!salvo || !doMotor) return falha("perfil_nao_encontrado");
     perfil = doMotor.perfil;
@@ -133,6 +133,8 @@ export async function recomendar(
 
   const r = recomendarParaPerfil(perfil, linha.motor);
   const [principal] = tonsIndicados(r);
+  // O resultado sai antes de gravar: falha ao montá-lo não deixa Recomendação cobrada para trás.
+  const corpo = await resultado(dados, loja.id, perfil, linha, r);
   const gravada = await dados.registrarRecomendacao(loja, {
     ...recomendacaoParaBanco(r),
     visitante: pedido.visitante,
@@ -146,7 +148,7 @@ export async function recomendar(
   return {
     id: gravada.id,
     via: r.via,
-    resultado: await resultado(dados, loja.id, perfil, linha, r),
+    resultado: corpo,
     perfil_salvo: acaoNoPerfil.acao !== "nada",
   };
 }
@@ -169,8 +171,8 @@ export async function seloDoPerfil(
 }
 
 /** `GET /v1/lojas/{loja}/perfil`: Perfil em vigor (renovado pelo uso) e, com Linha, o Selo inline. */
-export async function lerPerfil(dados: DadosRuntime, lojaId: string, quem: QuemPergunta & { linha?: string }) {
-  const salvo = await dados.perfil(lojaId, quem);
+export async function lerPerfil(dados: DadosRuntime, lojaId: string, quem: { visitante: string; linha?: string }) {
+  const salvo = await dados.perfil(lojaId, quem.visitante);
   if (!salvo) return null;
   const doMotor = await perfilDoMotor(dados, lojaId, salvo);
   if (!doMotor) return null;

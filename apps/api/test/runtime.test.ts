@@ -292,7 +292,7 @@ describe("POST recomendacoes", () => {
 });
 
 describe("GET | DELETE perfil", () => {
-  it("devolve o Perfil e o Selo inline da Linha; acha pela cliente logada em outro aparelho", async () => {
+  it("devolve o Perfil e o Selo inline da Linha; id de cliente sem assinatura não abre Perfil de ninguém", async () => {
     const visitante = novoVisitante();
     await recomendar({ visitante, cliente: "cliente-42", entrada: { tipo: "ancora", tom: tom(4, 1) } });
     const r = await chamar(`/perfil?visitante=${visitante}&linha=${LINHA}`);
@@ -302,11 +302,17 @@ describe("GET | DELETE perfil", () => {
     expect(perfil.ancora?.linha.nome).toBe("Pele Perfeita");
     expect(perfil.selo?.tons.map((t) => t.id)).toEqual([SEM_ESTOQUE]);
 
-    const outroAparelho = RespostaPerfil.parse(
-      await (await chamar(`/perfil?visitante=${novoVisitante()}&cliente=cliente-42`)).json(),
-    );
-    expect(outroAparelho.ancora?.tom.id).toBe(tom(4, 1));
-    expect(outroAparelho.selo).toBeNull();
+    expect(RespostaPerfil.parse(await (await chamar(`/perfil?visitante=${visitante}`)).json()).selo).toBeNull();
+    expect((await chamar(`/perfil?visitante=${novoVisitante()}&cliente=cliente-42`)).status).toBe(404);
+    expect((await chamar("/perfil?cliente=cliente-42")).status).toBe(400);
+  });
+
+  it("outro Visitante não troca a cliente ligada a um Visitante", async () => {
+    const visitante = novoVisitante();
+    await recomendar({ visitante, cliente: "cliente-dona", entrada: { tipo: "ancora", tom: tom(4, 1) } });
+    await recomendar({ visitante, cliente: "cliente-intrusa", entrada: { tipo: "ancora", tom: tom(4, 1) } });
+    const [v] = await sql`select cliente_externo_id from public.visitantes where id = ${visitante}`;
+    expect(v?.cliente_externo_id).toBe("cliente-dona");
   });
 
   it("Selo é nulo quando a Linha não tem Tom para ela", async () => {
@@ -331,7 +337,7 @@ describe("GET | DELETE perfil", () => {
     });
     expect(RespostaPedido.parse(await pedido.json()).atribuidos).toBe(1);
 
-    const r = await postar("/perfil", { visitante, cliente: "cliente-apagar" }, "DELETE");
+    const r = await chamar(`/perfil?visitante=${visitante}`, { method: "DELETE" });
     expect(r.status).toBe(204);
     expect(await sql`select 1 from public.perfis where visitante_id = ${visitante}`).toHaveLength(0);
     expect(await sql`select 1 from public.recomendacoes where id = ${corpo.id}`).toHaveLength(0);
@@ -340,18 +346,22 @@ describe("GET | DELETE perfil", () => {
       from public.pedidos p join public.pedido_itens i on i.pedido_id = p.id
       where p.externo_id = ${`ped-${visitante}`}`;
     expect(p).toEqual({ visitante_id: null, cliente_externo_id: null, grupo: "tone", recomendacao_id: null });
-    expect((await chamar(`/perfil?cliente=cliente-apagar`)).status).toBe(404);
+    expect((await chamar(`/perfil?visitante=${visitante}`)).status).toBe(404);
+    expect((await postar("/perfil", {}, "DELETE")).status).toBe(400);
   });
 
-  it("a retenção apaga o Perfil sem uso há 180 dias, que já não era servido", async () => {
+  it("a retenção apaga o Perfil sem uso há 180 dias, que já não era servido, e a Âncora das Recomendações velhas", async () => {
     const visitante = novoVisitante();
-    await recomendar({ visitante, entrada: { tipo: "ancora", tom: tom(4, 1) } });
+    const { corpo } = await recomendar({ visitante, entrada: { tipo: "ancora", tom: tom(4, 1) } });
+    await sql`update public.recomendacoes set criado_em = now() - interval '181 days' where id = ${corpo.id}`;
     await sql`update public.perfis set expira_em = now() - interval '1 second' where visitante_id = ${visitante}`;
     expect((await chamar(`/perfil?visitante=${visitante}`)).status).toBe(404);
     const log: unknown[] = [];
     await passarRetencao(dados, { info: (msg, c) => log.push({ msg, ...c }), erro: () => {} });
     expect(await sql`select 1 from public.perfis where visitante_id = ${visitante}`).toHaveLength(0);
     expect(log).toContainEqual(expect.objectContaining({ msg: "retencao_perfis" }));
+    const [rec] = await sql`select ancora_tom_id, tom_id from public.recomendacoes where id = ${corpo.id}`;
+    expect(rec).toEqual({ ancora_tom_id: null, tom_id: SEM_ESTOQUE });
   });
 
   it("uso do Perfil renova a retenção", async () => {
