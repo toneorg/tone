@@ -1,0 +1,45 @@
+// Leitura de Lojas para o runtime público.
+import type { Sql } from "../banco.ts";
+
+/** O que o runtime público precisa saber de uma Loja para aceitar a chamada. */
+export type LojaPublica = { id: string; slug: string; dominios: string[] };
+
+export type RepositorioLojas = {
+  /** Loja em Onboarding ou ativa com esse slug; pausada, encerrada ou inexistente dá `null`. */
+  publicaPorSlug(slug: string): Promise<LojaPublica | null>;
+};
+
+export function repositorioLojas(sql: Sql): RepositorioLojas {
+  return {
+    async publicaPorSlug(slug) {
+      const [loja] = await sql<LojaPublica[]>`
+        select id, slug, dominios from public.lojas
+        where slug = ${slug} and status in ('onboarding', 'ativa')`;
+      return loja ?? null;
+    },
+  };
+}
+
+/**
+ * Guarda as respostas do repositório por `validadeMs` (Loja encontrada ou não), para o CORS não ir
+ * ao banco a cada requisição. Mudança de domínio ou de status vale em até `validadeMs`.
+ */
+export function comCache(
+  repo: RepositorioLojas,
+  validadeMs: number,
+  agora: () => number = Date.now,
+  maxEntradas = 1_000,
+): RepositorioLojas {
+  const cache = new Map<string, { loja: LojaPublica | null; expira: number }>();
+  return {
+    async publicaPorSlug(slug) {
+      const t = agora();
+      const guardada = cache.get(slug);
+      if (guardada && guardada.expira > t) return guardada.loja;
+      const loja = await repo.publicaPorSlug(slug);
+      if (cache.size >= maxEntradas) cache.clear();
+      cache.set(slug, { loja, expira: t + validadeMs });
+      return loja;
+    },
+  };
+}

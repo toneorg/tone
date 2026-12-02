@@ -11,3 +11,5 @@ export type Confianca = z.infer<typeof Confianca>;
 /** Grupo do Visitante no sorteio do Grupo de controle (ADR 0006). */
 export const Grupo = z.enum(["tone", "controle"]);
 export type Grupo = z.infer<typeof Grupo>;
+
+export * from "./api.ts";

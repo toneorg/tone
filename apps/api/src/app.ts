@@ -1,0 +1,76 @@
+// O app Hono da API: middlewares comuns, tratamento de erro e rotas. Sem I/O próprio: banco, log e
+// Sentry chegam por `deps`, para os testes montarem o app com o que quiserem.
+import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
+import { HTTPException } from "hono/http-exception";
+import { requestId } from "hono/request-id";
+import { secureHeaders } from "hono/secure-headers";
+import { codigoDoStatus, responderErro } from "./erros.ts";
+import type { Log } from "./log.ts";
+import { type DepsGuarda, guardaDaLoja } from "./rotas/guarda-loja.ts";
+import { rotasSaude } from "./rotas/saude.ts";
+import type { AmbienteApi } from "./tipos.ts";
+
+export type ContextoDoErro = { requestId: string; metodo: string; caminho: string; loja?: string };
+
+export type Deps = DepsGuarda & {
+  log: Log;
+  versao: string;
+  bancoResponde: () => Promise<boolean>;
+  /** Manda o erro para o Sentry, quando configurado. */
+  relatarErro?: (erro: unknown, contexto: ContextoDoErro) => void;
+};
+
+/** Maior corpo aceito. Os do runtime público (eventos em lote, Recomendação) são bem menores. */
+const MAX_CORPO = 256 * 1024;
+
+export function criarApp(deps: Deps) {
+  const app = new Hono<AmbienteApi>();
+
+  app.use(requestId());
+  app.use(async (c, next) => {
+    const inicio = performance.now();
+    await next();
+    deps.log.info("requisicao", {
+      request_id: c.get("requestId"),
+      metodo: c.req.method,
+      caminho: c.req.path,
+      status: c.res.status,
+      ms: Math.round(performance.now() - inicio),
+      loja: c.get("loja")?.slug,
+    });
+  });
+  // `/l/{loja}.js` é carregado por <script> na página da Loja: o recurso precisa valer entre origens.
+  app.use(secureHeaders({ crossOriginResourcePolicy: "cross-origin" }));
+  app.use(bodyLimit({ maxSize: MAX_CORPO, onError: (c) => responderErro(c, "corpo_grande_demais", 413) }));
+
+  app.onError((erro, c) => {
+    if (erro instanceof HTTPException && erro.status < 500) {
+      return responderErro(c, codigoDoStatus(erro.status), erro.status);
+    }
+    const contexto: ContextoDoErro = {
+      requestId: c.get("requestId"),
+      metodo: c.req.method,
+      caminho: c.req.path,
+      loja: c.get("loja")?.slug,
+    };
+    deps.log.erro("erro_nao_tratado", {
+      request_id: contexto.requestId,
+      metodo: contexto.metodo,
+      caminho: contexto.caminho,
+      loja: contexto.loja,
+      tipo: erro instanceof Error ? erro.name : typeof erro,
+      mensagem: erro instanceof Error ? erro.message : undefined,
+    });
+    deps.relatarErro?.(erro, contexto);
+    return responderErro(c, "erro_interno", 500);
+  });
+  app.notFound((c) => responderErro(c, "nao_encontrado", 404));
+
+  app.route("/", rotasSaude(deps));
+
+  // Runtime público (docs/arquitetura.md): toda rota nova com a Loja na URL passa pela guarda.
+  app.use("/v1/lojas/:loja/*", guardaDaLoja(deps));
+
+  return app;
+}

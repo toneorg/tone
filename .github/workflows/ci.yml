@@ -26,6 +26,19 @@ jobs:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Os testes da API rodam contra um Postgres (apps/api/test/banco-global.ts).
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,7 +73,12 @@ jobs:
         run: pnpm typecheck
 
       - name: Testes
+        env:
+          URL_BANCO_TESTES: postgresql://postgres:postgres@localhost:5432/postgres
         run: pnpm test
+
+      - name: Build da API
+        run: pnpm --filter @tone/api build
 
   banco:
     # Migrations num Postgres 17 puro (com compat-supabase.sql) e asserções de isolamento por Loja.
