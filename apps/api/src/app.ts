@@ -1,28 +1,34 @@
 // O app Hono da API: middlewares comuns, tratamento de erro e rotas. Sem I/O próprio: banco, log e
 // Sentry chegam por `deps`, para os testes montarem o app com o que quiserem.
-import { Hono } from "hono";
+import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { HTTPException } from "hono/http-exception";
 import { requestId } from "hono/request-id";
 import { secureHeaders } from "hono/secure-headers";
 import { codigoDoStatus, responderErro } from "./erros.ts";
-import type { Log } from "./log.ts";
+import type { Campos, Log } from "./log.ts";
 import { type DepsGuarda, guardaDaLoja } from "./rotas/guarda-loja.ts";
 import { rotasSaude } from "./rotas/saude.ts";
-import type { AmbienteApi } from "./tipos.ts";
-
-export type ContextoDoErro = { requestId: string; metodo: string; caminho: string; loja?: string };
+import type { AmbienteApi, ContextoDaRequisicao } from "./tipos.ts";
 
 export type Deps = DepsGuarda & {
   log: Log;
   versao: string;
   bancoResponde: () => Promise<boolean>;
   /** Manda o erro para o Sentry, quando configurado. */
-  relatarErro?: (erro: unknown, contexto: ContextoDoErro) => void;
+  relatarErro?: (erro: unknown, contexto: ContextoDaRequisicao) => void;
 };
 
 /** Maior corpo aceito. Os do runtime público (eventos em lote, Recomendação) são bem menores. */
 const MAX_CORPO = 256 * 1024;
+
+function contextoDaRequisicao(c: Context<AmbienteApi>): ContextoDaRequisicao {
+  return { requestId: c.get("requestId"), metodo: c.req.method, caminho: c.req.path, loja: c.get("loja")?.slug };
+}
+
+function camposDoLog({ requestId, ...resto }: ContextoDaRequisicao): Campos {
+  return { request_id: requestId, ...resto };
+}
 
 export function criarApp(deps: Deps) {
   const app = new Hono<AmbienteApi>();
@@ -32,12 +38,9 @@ export function criarApp(deps: Deps) {
     const inicio = performance.now();
     await next();
     deps.log.info("requisicao", {
-      request_id: c.get("requestId"),
-      metodo: c.req.method,
-      caminho: c.req.path,
+      ...camposDoLog(contextoDaRequisicao(c)),
       status: c.res.status,
       ms: Math.round(performance.now() - inicio),
-      loja: c.get("loja")?.slug,
     });
   });
   // `/l/{loja}.js` é carregado por <script> na página da Loja: o recurso precisa valer entre origens.
@@ -48,19 +51,12 @@ export function criarApp(deps: Deps) {
     if (erro instanceof HTTPException && erro.status < 500) {
       return responderErro(c, codigoDoStatus(erro.status), erro.status);
     }
-    const contexto: ContextoDoErro = {
-      requestId: c.get("requestId"),
-      metodo: c.req.method,
-      caminho: c.req.path,
-      loja: c.get("loja")?.slug,
-    };
+    const contexto = contextoDaRequisicao(c);
+    // Sem a mensagem: a do Postgres repete o valor recebido (ex.: um id de Visitante). O SQLSTATE basta.
     deps.log.erro("erro_nao_tratado", {
-      request_id: contexto.requestId,
-      metodo: contexto.metodo,
-      caminho: contexto.caminho,
-      loja: contexto.loja,
+      ...camposDoLog(contexto),
       tipo: erro instanceof Error ? erro.name : typeof erro,
-      mensagem: erro instanceof Error ? erro.message : undefined,
+      codigo: (erro as { code?: unknown }).code?.toString(),
     });
     deps.relatarErro?.(erro, contexto);
     return responderErro(c, "erro_interno", 500);

@@ -25,6 +25,5 @@ export function cabecalhosCors(origem: string): Record<string, string> {
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Expose-Headers": "X-Request-Id",
     "Access-Control-Max-Age": "600",
-    Vary: "Origin",
   };
 }

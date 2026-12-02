@@ -37,7 +37,9 @@ export function comCache(
       const guardada = cache.get(slug);
       if (guardada && guardada.expira > t) return guardada.loja;
       const loja = await repo.publicaPorSlug(slug);
-      if (cache.size >= maxEntradas) cache.clear();
+      cache.delete(slug);
+      // Cheio: sai a entrada mais antiga (o Map guarda a ordem de inserção), não o cache todo.
+      if (cache.size >= maxEntradas) cache.delete(cache.keys().next().value ?? "");
       cache.set(slug, { loja, expira: t + validadeMs });
       return loja;
     },

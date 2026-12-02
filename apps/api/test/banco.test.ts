@@ -68,4 +68,21 @@ describe("comCache", () => {
     await repo.publicaPorSlug("a");
     expect(chamadas).toEqual(["a", "b", "a"]);
   });
+
+  it("cheio, descarta a entrada mais antiga em vez de esvaziar tudo", async () => {
+    const chamadas: string[] = [];
+    const repo = comCache(
+      {
+        async publicaPorSlug(slug) {
+          chamadas.push(slug);
+          return null;
+        },
+      },
+      60_000,
+      () => 0,
+      2,
+    );
+    for (const slug of ["a", "b", "c", "c", "b", "a"]) await repo.publicaPorSlug(slug);
+    expect(chamadas).toEqual(["a", "b", "c", "a"]);
+  });
 });

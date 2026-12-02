@@ -24,7 +24,6 @@ export const CodigoErro = z.enum([
   "corpo_grande_demais",
   "limite_de_requisicoes",
   "erro_interno",
-  "indisponivel",
 ]);
 export type CodigoErro = z.infer<typeof CodigoErro>;
 

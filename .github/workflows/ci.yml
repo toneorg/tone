@@ -77,8 +77,19 @@ jobs:
           URL_BANCO_TESTES: postgresql://postgres:postgres@localhost:5432/postgres
         run: pnpm test
 
-      - name: Build da API
-        run: pnpm --filter @tone/api build
+      - name: Build e fumaça da API
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+          PORT: "8080"
+        run: |
+          pnpm --filter @tone/api build
+          node apps/api/dist/main.js &
+          for i in $(seq 1 20); do
+            if curl -fsS localhost:8080/health | grep -q '"status":"ok"'; then kill %1; exit 0; fi
+            sleep 0.5
+          done
+          echo "o bundle da API não respondeu /health" >&2
+          exit 1
 
   banco:
     # Migrations num Postgres 17 puro (com compat-supabase.sql) e asserções de isolamento por Loja.

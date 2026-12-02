@@ -1,7 +1,7 @@
 // Sentry (RNF-15), só quando SENTRY_DSN está definido. Sem dados pessoais: nada de IP, cabeçalho,
 // corpo ou query string; o erro vai com request_id, rota e Loja.
 import * as Sentry from "@sentry/node";
-import type { ContextoDoErro } from "./app.ts";
+import type { ContextoDaRequisicao } from "./tipos.ts";
 
 export function iniciarSentry(opcoes: { dsn: string; ambiente: string; versao: string }) {
   Sentry.init({
@@ -25,7 +25,7 @@ export function iniciarSentry(opcoes: { dsn: string; ambiente: string; versao: s
     },
   });
   return {
-    relatarErro(erro: unknown, contexto: ContextoDoErro) {
+    relatarErro(erro: unknown, contexto: ContextoDaRequisicao) {
       Sentry.captureException(erro, {
         tags: {
           request_id: contexto.requestId,

@@ -20,8 +20,9 @@ concurrency:
 
 jobs:
   api:
+    # Só `main`: à mão, só a partir de main; automático, só com o CI verde de um push.
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -33,9 +34,21 @@ jobs:
           ref: ${{ env.SHA }}
           persist-credentials: false
 
+      # Os CIs de dois pushes seguidos podem terminar fora de ordem: só sobe se o commit ainda é a
+      # ponta de main, para nunca voltar a produção para uma versão anterior.
+      - name: Commit ainda é a ponta de main?
+        id: ponta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ponta=$(gh api "repos/${{ github.repository }}/commits/main" --jq .sha)
+          if [ "$ponta" = "$SHA" ]; then echo "deploy=sim" >> "$GITHUB_OUTPUT"; else echo "main já está em $ponta; pulando $SHA"; fi
+
       - uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
+        if: steps.ponta.outputs.deploy == 'sim'
 
       - name: Deploy no Fly
+        if: steps.ponta.outputs.deploy == 'sim'
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
         run: >-
@@ -43,6 +56,7 @@ jobs:
           --remote-only --ha=false --build-arg VERSAO="$SHA"
 
       - name: Conferir /health
+        if: steps.ponta.outputs.deploy == 'sim'
         run: |
           for i in 1 2 3 4 5 6; do
             if curl -fsS https://tone-api.fly.dev/health | grep -q "\"versao\":\"$SHA\""; then exit 0; fi

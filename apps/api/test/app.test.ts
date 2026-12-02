@@ -1,11 +1,12 @@
 import { RespostaErro, RespostaSaude } from "@tone/contracts";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
-import { type ContextoDoErro, criarApp, type Deps } from "../src/app.ts";
+import { criarApp, type Deps } from "../src/app.ts";
 import { bancoResponde, conectar } from "../src/banco.ts";
 import type { Campos } from "../src/log.ts";
 import { repositorioLojas } from "../src/lojas/repositorio.ts";
 import { guardaDaLoja } from "../src/rotas/guarda-loja.ts";
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
+import type { ContextoDaRequisicao } from "../src/tipos.ts";
 
 const sql = conectar(inject("urlBanco"), { max: 2 });
 
@@ -13,24 +14,29 @@ beforeAll(async () => {
   await sql`
     insert into public.lojas (slug, nome, dominios, plataforma, status) values
       ('app-ativa', 'Ativa', '{ativa.com.br,www.ativa.com.br}', 'shopify', 'ativa'),
-      ('app-encerrada', 'Encerrada', '{encerrada.com.br}', 'outra', 'encerrada')`;
+      ('app-encerrada', 'Encerrada', '{encerrada.com.br}', 'outra', 'encerrada'),
+      ('app-outra', 'Outra', '{outra.com.br}', 'vtex', 'ativa')`;
 });
 afterAll(() => sql.end());
 
+const limites = (porIp: number, porLoja: number) => ({
+  porIp: new LimiteDeRequisicoes(porIp, 60_000),
+  porLoja: new LimiteDeRequisicoes(porLoja, 60_000),
+});
 const codigo = async (r: Response) => RespostaErro.parse(await r.json()).erro;
 
 type Linha = { nivel: string; msg: string } & Campos;
 
 function montar(extra: Partial<Deps> = {}) {
   const linhas: Linha[] = [];
-  const erros: { erro: unknown; contexto: ContextoDoErro }[] = [];
+  const erros: { erro: unknown; contexto: ContextoDaRequisicao }[] = [];
   const registrar = (nivel: string) => (msg: string, campos?: Campos) => linhas.push({ nivel, msg, ...campos });
   const app = criarApp({
     log: { info: registrar("info"), erro: registrar("erro") },
     versao: "abc123",
     bancoResponde: () => bancoResponde(sql),
     lojas: repositorioLojas(sql),
-    limite: new LimiteDeRequisicoes(100, 60_000),
+    limite: limites(100, 100),
     origensTone: ["https://widget.tone.test"],
     relatarErro: (erro, contexto) => erros.push({ erro, contexto }),
     ...extra,
@@ -142,7 +148,7 @@ describe("guarda do runtime público", () => {
     const { app } = montar();
     app.get(
       "/v1/teste",
-      guardaDaLoja({ lojas: repositorioLojas(sql), limite: new LimiteDeRequisicoes(10, 60_000), origensTone: [] }),
+      guardaDaLoja({ lojas: repositorioLojas(sql), limite: limites(10, 10), origensTone: [] }),
       (c) => c.json({ loja: c.get("loja")?.slug }),
     );
     const r = await app.request("/v1/teste?loja=app-ativa", { headers: { Origin: "https://ativa.com.br" } });
@@ -152,8 +158,9 @@ describe("guarda do runtime público", () => {
   });
 
   it("limita por IP e Loja e diz quando tentar de novo", async () => {
-    const { app } = montar({ limite: new LimiteDeRequisicoes(2, 60_000) });
-    const chamar = (ip: string) => app.request("/v1/lojas/app-ativa/produto", { headers: { "Fly-Client-IP": ip } });
+    const { app } = montar({ limite: limites(100, 2) });
+    const chamar = (ip: string, loja = "app-ativa") =>
+      app.request(`/v1/lojas/${loja}/produto`, { headers: { "Fly-Client-IP": ip } });
     expect((await chamar("1.1.1.1")).status).toBe(404);
     expect((await chamar("1.1.1.1")).status).toBe(404);
     const barrada = await chamar("1.1.1.1");
@@ -161,5 +168,35 @@ describe("guarda do runtime público", () => {
     expect(Number(barrada.headers.get("retry-after"))).toBeGreaterThan(0);
     expect(await codigo(barrada)).toBe("limite_de_requisicoes");
     expect((await chamar("2.2.2.2")).status).toBe(404);
+    // Mesmo IP em outra Loja passa a guarda e cai no 404 da rota (ainda não existe).
+    expect(await codigo(await chamar("1.1.1.1", "app-outra"))).toBe("nao_encontrado");
+  });
+
+  it("limita por IP antes de ir ao banco, para quem varre slugs inventados", async () => {
+    const consultas: string[] = [];
+    const lojas = repositorioLojas(sql);
+    const { app } = montar({
+      limite: limites(3, 100),
+      lojas: {
+        publicaPorSlug: (slug) => {
+          consultas.push(slug);
+          return lojas.publicaPorSlug(slug);
+        },
+      },
+    });
+    const status = [];
+    for (const n of [1, 2, 3, 4, 5]) {
+      status.push(
+        (await app.request(`/v1/lojas/inventada-${n}/x`, { headers: { "Fly-Client-IP": "3.3.3.3" } })).status,
+      );
+    }
+    expect(status).toEqual([404, 404, 404, 429, 429]);
+    expect(consultas).toHaveLength(3);
+  });
+
+  it("marca Vary: Origin também sem Origin e na recusa", async () => {
+    const r = await montar().app.request("/v1/lojas/app-ativa/produto");
+    expect(r.headers.get("vary")).toBe("Origin");
+    expect((await preflight("https://encerrada.com.br")).headers.get("vary")).toBe("Origin");
   });
 });
