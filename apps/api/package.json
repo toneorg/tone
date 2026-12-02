@@ -5,8 +5,8 @@
   "type": "module",
   "description": "API da tone (Hono no Fly): runtime público, Shopify, painel e Admin tone",
   "scripts": {
-    "dev": "pnpm --filter @tone/loader build && tsx watch --env-file-if-exists=.env src/main.ts",
-    "build": "node build.mjs",
+    "dev": "pnpm --filter @tone/loader --filter @tone/widget build && tsx watch --env-file-if-exists=.env src/main.ts",
+    "build": "pnpm --filter @tone/widget build && node build.mjs",
     "start": "node dist/main.js",
     "migrar": "tsx --env-file-if-exists=.env src/migrar.ts",
     "carga": "tsx --env-file-if-exists=.env scripts/carga.ts",
@@ -23,6 +23,7 @@
     "zod": "^4.1.0"
   },
   "devDependencies": {
+    "@tone/widget": "workspace:*",
     "esbuild": "^0.28.2"
   }
 }

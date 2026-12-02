@@ -11,6 +11,7 @@ import { dadosRuntime } from "./runtime/dados.ts";
 import { agendarRetencao } from "./runtime/retencao.ts";
 import { LimiteDeRequisicoes } from "./seguranca/limite.ts";
 import { iniciarSentry } from "./sentry.ts";
+import { lerWidget, pastasDoWidget } from "./widget.ts";
 
 const config = lerConfig();
 const log = criarLog();
@@ -30,6 +31,13 @@ if (codigoDoLoader === null) {
   log.erro("loader_ausente", { dica: "pnpm --filter @tone/loader build" });
 }
 
+// O Widget em `/w/` (issue #19): o build da API sempre o inclui, então produção também não sobe sem ele.
+const arquivosDoWidget = lerWidget(pastasDoWidget(config.pastaWidget));
+if (arquivosDoWidget === null) {
+  if (config.ambiente === "production") throw new Error("Widget (index.html) não encontrado");
+  log.erro("widget_ausente", { dica: "pnpm --filter @tone/widget build" });
+}
+
 const app = criarApp({
   log,
   versao: config.versao,
@@ -39,6 +47,13 @@ const app = criarApp({
     codigo: codigoDoLoader ?? "",
     urlApi: config.urlApi,
     urlWidget: config.urlWidget,
+    erros: config.errosNavegador,
+    limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
+  },
+  widget: {
+    arquivos: arquivosDoWidget,
+    urlApi: config.urlApi,
+    erros: config.errosNavegador,
     limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
   },
   lojas: comCache(repositorioLojas(sql), 60_000),
@@ -51,7 +66,12 @@ const app = criarApp({
 });
 
 const servidor = serve({ fetch: app.fetch, port: config.porta, hostname: "0.0.0.0" }, ({ port }) =>
-  log.info("api_no_ar", { porta: port, versao: config.versao, sentry: Boolean(sentry) }),
+  log.info("api_no_ar", {
+    porta: port,
+    versao: config.versao,
+    sentry: Boolean(sentry),
+    sentry_navegador: Boolean(config.errosNavegador),
+  }),
 );
 
 /** Espera as requisições em andamento por até 10 s (o Fly mata em 15 s, `kill_timeout`). */

@@ -43,6 +43,12 @@ export const CONFIG_DE_EXEMPLO = {
     textos: { botao: "Descubra seu tom" },
   },
   seletores: { botao: "form[action*='/cart/add']", posicao: "depois" },
+  erros: {
+    dsn: "https://0123456789abcdef0123456789abcdef@o0.ingest.us.sentry.io/0",
+    amostra: 0.1,
+    versao: "0123456789abcdef0123456789abcdef01234567",
+    ambiente: "production",
+  },
 };
 
 export async function medir(bundle) {

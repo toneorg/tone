@@ -1,6 +1,7 @@
 // Config que a API embute em `/l/{loja}.js` (RF-101, issue #16). Só tipos, sem zod: o loader tem
 // orçamento de 15 KB gzip. A API monta este objeto a partir de `lojas` (aparencia, seletores,
 // controle_pct) e das URLs públicas dela e do Widget.
+import type { ConfigDeErros } from "./erros.ts";
 import type { TemaDoWidget } from "./mensagens.ts";
 
 /** Plataformas da coluna `lojas.plataforma`. Só a Shopify tem adapter próprio no MVP. */
@@ -33,4 +34,17 @@ export interface ConfigDoLoader {
   controle_pct: number;
   tema: TemaDoWidget;
   seletores: SeletoresDaLoja;
+  /** Erros do loader para o Sentry (`@tone/contracts/erros`); ausente = desligado. */
+  erros?: ConfigDeErros;
+}
+
+/**
+ * Config que a API põe no `index.html` do Widget (`<meta name="tone-config" content="{json}">`,
+ * apps/api/src/rotas/widget.ts), para o mesmo build servir em qualquer endereço.
+ */
+export interface ConfigDaPaginaDoWidget {
+  /** Origem pública da API (sem barra no fim). */
+  api: string;
+  /** Erros do Widget para o Sentry; ausente = desligado. */
+  erros?: ConfigDeErros;
 }

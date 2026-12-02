@@ -16,9 +16,16 @@ kill_timeout = "15s"
   NODE_ENV = "production"
   PORT = "8080"
   NODE_EXTRA_CA_CERTS = "/app/certs/supabase-root-2021.crt"
-  # Embutida no loader (`/l/{loja}.js`). URL_WIDGET entra quando o Widget (#17) tiver endereço;
-  # sem ela o loader sai desligado.
+  # Embutida no loader (`/l/{loja}.js`) e no index.html do Widget.
   URL_API = "https://tone-api.fly.dev"
+  # O Widget é servido pela própria API em /w/ (issue #19) até haver CDN no subdomínio: aí basta
+  # trocar estas duas (docs/arquitetura.md, "Estáticos"). A origem do Widget precisa estar em
+  # ORIGENS_TONE para o POST/DELETE dele passar na guarda da Loja.
+  URL_WIDGET = "https://tone-api.fly.dev/w/"
+  ORIGENS_TONE = "https://tone-api.fly.dev"
+  # Erros do loader e do Widget para o Sentry: SENTRY_DSN_NAVEGADOR (DSN público, pode ficar aqui)
+  # quando o projeto do navegador existir na org tone-hq. Vazio = desligado.
+  SENTRY_AMOSTRA_NAVEGADOR = "0.1"
 
 [http_service]
   internal_port = 8080

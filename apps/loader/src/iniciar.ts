@@ -24,6 +24,7 @@ import { generico } from "./adapters/generico.ts";
 import { shopify } from "./adapters/shopify.ts";
 import type { Adapter } from "./adapters/tipos.ts";
 import { hostDoBotao, mostrarBotao, observarVisto } from "./botao.ts";
+import { relatarErro } from "./erros.ts";
 import { criarEventos, type Eventos, postarTexto } from "./eventos.ts";
 import { esquecerGrupo, grupoProvisorio, guardarGrupo } from "./grupo.ts";
 import { corpoDoPedido, type PedidoDaPagina } from "./pedido.ts";
@@ -58,7 +59,8 @@ export const protegido =
   (...args: A): R | undefined => {
     try {
       return fn(...args);
-    } catch {
+    } catch (e) {
+      relatarErro(e, "protegido");
       return senao; // nunca deixa um erro da tone chegar à página da Loja
     }
   };
