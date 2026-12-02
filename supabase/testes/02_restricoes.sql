@@ -33,6 +33,20 @@ select testes.espera_erro($$
   update public.perfis set quiz = '{"respostas": {"Skin_Tone": 3}}' where visitante_id = 'visitante-b-1'
 $$, '23514', 'Nem aninhado nem com outra caixa');
 select testes.espera_erro($$
+  update public.perfis set quiz = '{"pele": "clara"}' where visitante_id = 'visitante-b-1'
+$$, '23514', 'Perfil não guarda a chave "pele" sozinha');
+select testes.espera_erro($$
+  update public.perfis set quiz = '{"escalaMonk": 5}' where visitante_id = 'visitante-b-1'
+$$, '23514', 'Perfil não guarda escala de pele');
+select testes.afirma(
+  testes.linhas_afetadas($$
+    update public.perfis
+       set quiz = '{"sol": "bronzeia", "joias": "douradas", "tipoDePele": "oleosa", "basesFicam": "claras", "cobertura": "media"}'
+     where visitante_id = 'visitante-b-1'
+  $$) = 1,
+  'Perfil guarda as 5 respostas do Quiz do motor, inclusive tipoDePele (RF-204)'
+);
+select testes.espera_erro($$
   insert into public.lojas_shopify (loja_id, shop, token_cifrado)
   select id, 'loja-c.myshopify.com', 'v1:iv-c:cifrado-c' from public.lojas where slug = 'loja-a'
 $$, '23505', 'Uma instalação Shopify por Loja');

@@ -2,7 +2,7 @@
 // Convenções por marca em docs/pesquisa/dados-de-cor.md; [I] = inferido, a conferir na Curadoria de cor.
 // Mapa de Subtom proposto: F/R/C → frio; N → neutro; Q/A/W/V → quente; oliva só por curadoria.
 // Cada marca lê só as suas letras; o leitor genérico não lê F (ver LETRAS_GENERICAS).
-import type { Subtom } from "@tone/contracts";
+import type { Subtom } from "@tone/engine";
 import { semAcento } from "./texto.ts";
 
 /** O que o código diz de um Tom: uma chave que ordena por profundidade e, às vezes, o Subtom. */
