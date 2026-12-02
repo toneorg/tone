@@ -138,7 +138,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Studio Fix Fluid'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('MAC')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Eudora Niina Secrets Hidra Glow: 17 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -164,7 +165,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Niina Secrets Hidra Glow'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Eudora')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Dior Forever Skin Wear: 17 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -190,7 +192,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Forever Skin Wear'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Dior')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Guerlain Terracotta Le Teint: 30 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -229,7 +232,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Terracotta Le Teint'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Guerlain')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Catharine Hill Angel Wings Alta Cobertura: 10 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -248,7 +252,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Angel Wings Alta Cobertura'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Catharine Hill')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Payot Matte Alta Cobertura: 9 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -266,7 +271,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Matte Alta Cobertura'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Payot')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Lancôme Teint Idole Ultra Wear: 38 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -313,7 +319,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Teint Idole Ultra Wear'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Lancôme')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Boca Rosa Base Líquida Matte: 50 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -372,7 +379,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Base Líquida Matte'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Boca Rosa')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Estée Lauder Double Wear: 30 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -411,7 +419,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Double Wear'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Estée Lauder')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Shiseido Synchro Skin Radiant Lifting: 19 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -439,7 +448,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Synchro Skin Radiant Lifting'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Shiseido')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Océane Skin Foundation: 11 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -459,7 +469,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Skin Foundation'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Océane')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Boca Rosa Stick Pele: 50 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -518,7 +529,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Stick Pele'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Boca Rosa')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Fran by Franciny Ehlke Base Matte: 12 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -539,7 +551,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Base Matte'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Fran by Franciny Ehlke')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Bruna Tavares BT Skin: 16 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -564,7 +577,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'BT Skin'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Bruna Tavares')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Too Faced Born This Way: 20 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -593,7 +607,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Born This Way'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Too Faced')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Vizzela Fix: 18 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -620,7 +635,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Fix'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Vizzela')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Vizzela Satin: 18 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -647,7 +663,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Satin'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Vizzela')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Bruna Tavares BT Air Skin: 30 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -686,7 +703,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'BT Air Skin'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Bruna Tavares')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Bauny Be Easy: 12 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -707,7 +725,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Be Easy'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Bauny')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Dailus Cover Fix: 12 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -728,7 +747,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Cover Fix'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Dailus')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Mari Maria Cover Up: 41 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -778,7 +798,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Cover Up'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Mari Maria')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Maybelline SuperStay Active Wear: 14 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -801,7 +822,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'SuperStay Active Wear'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Maybelline')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Vult Iconic Matte: 20 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -830,7 +852,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Iconic Matte'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Vult')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Mari Maria Hype Up: 11 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -850,7 +873,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Hype Up'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Mari Maria')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Tirtir Mask Fit Red Cushion: 29 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -888,7 +912,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Mask Fit Red Cushion'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Tirtir')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Maybelline Fit Me Matte: 15 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -912,7 +937,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Fit Me Matte'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Maybelline')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Dailus Ultra Cobertura: 12 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -933,7 +959,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Ultra Cobertura'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Dailus')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Ruby Kisses Super Fixo: 14 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -956,7 +983,8 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Super Fixo'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Ruby Kisses')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
 -- Revlon ColorStay Pele Mista a Oleosa: 10 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
@@ -975,4 +1003,5 @@ from (values
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'ColorStay Pele Mista a Oleosa'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Revlon')
-on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url;
+on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);

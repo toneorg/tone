@@ -60,7 +60,8 @@ ${linhas}
 ) as v (${colunas})
 join public.linhas l on l.loja_id is null and l.nome = ${literal(linha.nome)}
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower(${literal(linha.marca)})
-on conflict (linha_id, codigo) do update set ${atualiza};`;
+on conflict (linha_id, codigo) do update set ${atualiza}
+where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);`;
 }
 
 /** O SQL inteiro da semente, determinístico (mesma semente, mesmo texto). */

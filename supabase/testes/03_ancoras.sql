@@ -43,6 +43,8 @@ select testes.afirma(
 -- A Curadoria de cor pode ativar uma Linha; outra carga preserva essa decisão.
 update public.linhas set ativa = true
 where id = (select id from public.linhas where loja_id is null order by nome limit 1);
+update public.tons set hex = '#123456'
+where linha_id in (select id from public.linhas where loja_id is null and ativa);
 
 -- De novo: nada duplica.
 \ir ../semente/ancoras.sql
@@ -50,6 +52,13 @@ where id = (select id from public.linhas where loja_id is null order by nome lim
 select testes.afirma(
   (select count(*) from public.linhas where loja_id is null and ativa) = 1,
   'Outra carga preserva a ativação feita pela Curadoria de cor'
+);
+select testes.afirma(
+  not exists (
+    select 1 from public.tons t join public.linhas l on l.id = t.linha_id
+    where l.loja_id is null and l.ativa and t.hex <> '#123456'
+  ),
+  'Outra carga não sobrescreve a Cor de referência de uma Linha já aprovada'
 );
 
 select testes.afirma(
