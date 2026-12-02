@@ -35,7 +35,12 @@ const app = criarApp({
   versao: config.versao,
   bancoResponde: () => bancoResponde(sql),
   dados,
-  loader: { codigo: codigoDoLoader ?? "", urlApi: config.urlApi, urlWidget: config.urlWidget },
+  loader: {
+    codigo: codigoDoLoader ?? "",
+    urlApi: config.urlApi,
+    urlWidget: config.urlWidget,
+    limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
+  },
   lojas: comCache(repositorioLojas(sql), 60_000),
   limite: {
     porIp: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),

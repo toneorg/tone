@@ -8,6 +8,7 @@
 // Adaptado de toneorg/widget@542cd9e:loader/src/button.ts.
 import type { SeletoresDaLoja } from "@tone/contracts/loader";
 import type { TemaDoWidget } from "@tone/contracts/mensagens";
+import { consultar } from "./dom.ts";
 
 export const ATRIBUTO_ESPACO = "data-tone-botao";
 const ATRIBUTO_HOST = "data-tone-host";
@@ -18,15 +19,6 @@ const ESTILO = `:host{all:initial;display:block}
 button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:${ALTURA_PX}px;padding:0 20px;font:600 16px/1.2 var(--f);color:var(--t);background:var(--c);border-radius:var(--r);cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
 small{font-weight:400;opacity:.75;margin-left:8px;font-size:12px}`;
-
-function consultar(seletor: string | undefined): Element | null {
-  if (!seletor) return null;
-  try {
-    return document.querySelector(seletor);
-  } catch {
-    return null;
-  }
-}
 
 /** O espaço reservado pelo tema, se houver. */
 export const espacoReservado = (): HTMLElement | null => document.querySelector<HTMLElement>(`[${ATRIBUTO_ESPACO}]`);

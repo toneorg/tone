@@ -165,12 +165,31 @@ describe("Botão na PDP", () => {
 });
 
 describe("Widget", () => {
-  async function abrir() {
-    const chamadas = montarPagina({ visitante: "visitante-fixo-1" });
+  async function abrir(opcoes: Partial<Parameters<typeof montarPagina>[0]> = {}) {
+    const chamadas = montarPagina({ visitante: "visitante-fixo-1", ...opcoes });
     await iniciar(config({ controle_pct: 0 }));
     botaoNaPagina()!.click();
     return chamadas;
   }
+
+  /** Abre, recebe `pronto` e limpa o `iniciar` das mensagens gravadas. */
+  async function abrirPronto(opcoes: Partial<Parameters<typeof montarPagina>[0]> = {}) {
+    const chamadas = await abrir(opcoes);
+    const iframe = espionarIframe();
+    doWidget({ tone: 1, tipo: "pronto" });
+    iframe.mensagens.length = 0;
+    return { chamadas, iframe };
+  }
+
+  const carrinho = (extra: Record<string, unknown> = {}) => ({
+    tone: 1,
+    tipo: "carrinho",
+    pedido: "p1",
+    variante: "4002",
+    recomendacao: REC,
+    quantidade: 1,
+    ...extra,
+  });
 
   it("abre o iframe com loja, visitante, linha e cliente; responde pronto com iniciar", async () => {
     const w = window as unknown as { ShopifyAnalytics: { meta: { page: Record<string, unknown> } } };
@@ -203,6 +222,15 @@ describe("Widget", () => {
     expect(iframeDoWidget()).toBeTruthy();
   });
 
+  it("ignora carrinho antes de pronto", async () => {
+    const chamadas = await abrir();
+    const iframe = espionarIframe();
+    doWidget(carrinho());
+    await esperar();
+    expect(iframe.mensagens).toEqual([]);
+    expect(chamadas.some((c) => c.url.includes("cart/add"))).toBe(false);
+  });
+
   it("fechar remove o iframe e devolve a rolagem", async () => {
     await abrir();
     espionarIframe();
@@ -224,17 +252,15 @@ describe("Widget", () => {
   });
 
   it("recomendacao vira tone:recomendacao na página", async () => {
-    await abrir();
-    espionarIframe();
+    await abrirPronto();
     doWidget({ tone: 1, tipo: "recomendacao", recomendacao: REC, linha: LINHA, tom: "t1" });
     const ev = dataLayer().find((e) => e.event === "tone:recomendacao") as unknown as { tone: unknown };
     expect(ev.tone).toEqual({ linha: LINHA, recomendacao: REC, tom: "t1", grupo: "tone" });
   });
 
   it("carrinho: /cart/add.js com _tone_rec, /cart/update.js com _tone_vid e _tone_rec, e responde ok", async () => {
-    const chamadas = await abrir();
-    const iframe = espionarIframe();
-    doWidget({ tone: 1, tipo: "carrinho", pedido: "p1", variante: "4002", recomendacao: REC, quantidade: 1 });
+    const { chamadas, iframe } = await abrirPronto();
+    doWidget(carrinho());
     await esperar();
     await esperar();
     expect(chamadas.find((c) => c.url === "/cart/add.js")?.corpo).toEqual({
@@ -249,16 +275,58 @@ describe("Widget", () => {
     expect(eventosEnviados(chamadas)).toEqual(["botao_elegivel", "widget_aberto", "carrinho"]);
   });
 
-  it("carrinho esgotado (422) responde sem_estoque", async () => {
-    montarPagina({ visitante: "visitante-fixo-1", carrinho: { add: 422, update: 200 } });
+  it("usa Shopify.routes.root (loja com idioma no caminho)", async () => {
+    const chamadas = montarPagina({ visitante: "visitante-fixo-1" });
+    (window as unknown as { Shopify: unknown }).Shopify = { routes: { root: "/en" } };
     await iniciar(config({ controle_pct: 0 }));
-    botaoNaPagina()!.click();
-    const iframe = espionarIframe();
-    doWidget({ tone: 1, tipo: "carrinho", pedido: "p2", variante: "4002", recomendacao: REC, quantidade: 1 });
+    expect(chamadas.some((c) => c.url === "/en/cart/update.js")).toBe(true);
+    delete (window as unknown as { Shopify?: unknown }).Shopify;
+  });
+
+  it("carrinho esgotado (422) responde sem_estoque", async () => {
+    const { iframe } = await abrirPronto({ carrinho: { add: 422, update: 200 } });
+    doWidget(carrinho({ pedido: "p2" }));
     await esperar();
     expect(iframe.mensagens).toEqual([
       { tone: 1, tipo: "carrinho_resultado", pedido: "p2", ok: false, erro: "sem_estoque" },
     ]);
+  });
+
+  it("item adicionado com falha só nos atributos ainda é ok (não duplica numa nova tentativa)", async () => {
+    const { iframe } = await abrirPronto({ carrinho: { add: 200, update: 500 } });
+    doWidget(carrinho());
+    await esperar();
+    await esperar();
+    expect(iframe.mensagens).toEqual([{ tone: 1, tipo: "carrinho_resultado", pedido: "p1", ok: true }]);
+  });
+
+  it("pedido de carrinho com campos fora da forma responde falha sem chamar a Shopify", async () => {
+    const { chamadas, iframe } = await abrirPronto();
+    for (const extra of [{ recomendacao: "x" }, { quantidade: 0 }, { quantidade: 1.5 }, { variante: "a b" }]) {
+      doWidget(carrinho(extra));
+    }
+    await esperar();
+    expect(iframe.mensagens).toHaveLength(4);
+    expect(iframe.mensagens.every((m) => (m as { ok: boolean }).ok === false)).toBe(true);
+    expect(chamadas.some((c) => c.url.includes("cart/add"))).toBe(false);
+  });
+});
+
+describe("_tone_vid no carrinho", () => {
+  it("uma vez por carrinho: grava de novo quando o cookie cart muda", async () => {
+    const chamadas = montarPagina({ visitante: visitanteNoGrupo("tone", 0) });
+    // Só o valor que a página lê; sem mexer no jar de cookies do happy-dom.
+    const cookie = (valor: string) => Object.defineProperty(document, "cookie", { configurable: true, value: valor });
+    cookie("cart=c1");
+    await iniciar(config({ controle_pct: 0 }));
+    delete (window as unknown as { tone?: unknown }).tone;
+    await iniciar(config({ controle_pct: 0 }));
+    expect(chamadas.filter((c) => c.url === "/cart/update.js")).toHaveLength(1);
+    cookie("_ga=1; cart=c2");
+    delete (window as unknown as { tone?: unknown }).tone;
+    await iniciar(config({ controle_pct: 0 }));
+    expect(chamadas.filter((c) => c.url === "/cart/update.js")).toHaveLength(2);
+    delete (document as unknown as { cookie?: string }).cookie;
   });
 });
 
@@ -299,6 +367,16 @@ describe("window.tone.ordered", () => {
     expect(await tone.ordered({ orderId: 1, items: [{ qty: 1, price: 1 }] })).toBe(false);
     expect(await tone.ordered(null)).toBe(false);
     expect(chamadas).toEqual([]);
+  });
+
+  it("tone.q.push depois do script carregar também funciona (snippet atrasado não quebra a página)", async () => {
+    const chamadas = montarPagina({ visitante: "visitante-fixo-1", meta: { page: { pageType: "thank_you" } } });
+    await iniciar(config());
+    const w = window as unknown as { tone: { q: { push(c: unknown[]): void } } };
+    expect(() => w.tone.q.push(["ordered", { orderId: "B2", items: [{ sku: "X", qty: 1, price: 5 }] }])).not.toThrow();
+    expect(() => w.tone.q.push(["desconhecido"])).not.toThrow();
+    await esperar();
+    expect(chamadas.filter((c) => c.url.endsWith("/pedidos"))).toHaveLength(1);
   });
 
   it("executa chamadas enfileiradas antes do script carregar", async () => {

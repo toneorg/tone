@@ -11,13 +11,17 @@ import { compress } from "hono/compress";
 import { z } from "zod";
 import { responderErro } from "../erros.ts";
 import type { LojaPublica, RepositorioLojas } from "../lojas/repositorio.ts";
-import type { LimiteDeRequisicoes } from "../seguranca/limite.ts";
+import { LimiteDeRequisicoes } from "../seguranca/limite.ts";
 import type { AmbienteApi } from "../tipos.ts";
 
 export type DepsLoader = {
   lojas: RepositorioLojas;
-  limite: { porIp: LimiteDeRequisicoes };
   loader: {
+    /**
+     * Por IP, separado do runtime: muitas Clientes atrás do mesmo NAT carregam o script em toda
+     * página e não podem gastar a cota de `produto`/`eventos`. Padrão: 600 por minuto.
+     */
+    limite?: LimiteDeRequisicoes;
     /** O bundle minificado (`apps/loader/dist/loader.js`), lido uma vez na partida. */
     codigo: string;
     /** Origem pública da API; sem ela, a da requisição. */
@@ -94,6 +98,7 @@ export function configDoLoader(loja: LojaPublica, urls: { api: string; widget: s
 
 export function rotasLoader(deps: DepsLoader) {
   const app = new Hono<AmbienteApi>();
+  const limite = deps.loader.limite ?? new LimiteDeRequisicoes(600, 60_000);
 
   // Sem CDN na frente ainda (docs/decisoes.md): a própria API comprime (o orçamento é em gzip).
   app.get("/l/:arquivo", compress(), async (c) => {
@@ -102,8 +107,8 @@ export function rotasLoader(deps: DepsLoader) {
     if (!slug.success) return responderErro(c, "loja_nao_encontrada", 404);
 
     const ip = c.req.header("fly-client-ip") ?? "sem-ip";
-    if (!deps.limite.porIp.contar(ip)) {
-      c.header("Retry-After", String(deps.limite.porIp.segundosAteLiberar(ip)));
+    if (!limite.contar(ip)) {
+      c.header("Retry-After", String(limite.segundosAteLiberar(ip)));
       return responderErro(c, "limite_de_requisicoes", 429);
     }
 

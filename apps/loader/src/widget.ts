@@ -53,6 +53,7 @@ export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
   document.body.append(camada);
 
   let aberto = true;
+  let pronto = false;
   const responder = (m: MensagemDoLoader) => frame.contentWindow?.postMessage(m, origem);
 
   const fechar = (): void => {
@@ -71,13 +72,14 @@ export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
     if (e.origin !== origem || e.source !== frame.contentWindow || !ehMensagemDoWidget(e.data)) return;
     const msg = e.data;
     if (msg.tipo === "pronto") {
+      pronto = true;
       clearTimeout(espera);
       // O Widget desenha o próprio fundo a partir daqui.
       camada.style.background = "transparent";
       responder({ tone: PROTOCOLO_TONE, tipo: "iniciar", tema: o.tema, abrir_em: "inicio" });
       frame.focus();
     } else if (msg.tipo === "fechar") fechar();
-    else o.aoReceber(msg, responder);
+    else if (pronto) o.aoReceber(msg, responder); // nada de carrinho antes do `iniciar`
   };
   // Esc com o foco ainda na página (antes do Widget pegar o foco).
   const aoTeclar = (e: KeyboardEvent): void => {

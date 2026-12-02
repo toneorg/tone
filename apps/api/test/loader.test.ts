@@ -25,7 +25,7 @@ const LOJA: LojaPublica = {
 /** Captura a config: o "bundle" de mentira guarda `TONE_CONFIG` num global. */
 const BUNDLE = "globalThis.__config = TONE_CONFIG;";
 
-function montar(extra: Partial<Deps> = {}, porIp = 100) {
+function montar(extra: Partial<Deps> = {}, porIpNoLoader = 100) {
   const consultas: string[] = [];
   const app = criarApp({
     log: { info: () => {}, erro: () => {} },
@@ -38,9 +38,14 @@ function montar(extra: Partial<Deps> = {}, porIp = 100) {
         return slug === LOJA.slug ? LOJA : null;
       },
     },
-    limite: { porIp: new LimiteDeRequisicoes(porIp, 60_000), porLoja: new LimiteDeRequisicoes(100, 60_000) },
+    limite: { porIp: new LimiteDeRequisicoes(1, 60_000), porLoja: new LimiteDeRequisicoes(1, 60_000) },
     origensTone: [],
-    loader: { codigo: BUNDLE, urlApi: "https://api.tone.test/", urlWidget: "https://widget.tone.test" },
+    loader: {
+      codigo: BUNDLE,
+      urlApi: "https://api.tone.test/",
+      urlWidget: "https://widget.tone.test",
+      limite: new LimiteDeRequisicoes(porIpNoLoader, 60_000),
+    },
     ...extra,
   });
   return { app, consultas };
@@ -109,7 +114,7 @@ describe("GET /l/{loja}.js", () => {
     expect(consultas).toEqual(["outra"]);
   });
 
-  it("limite por IP", async () => {
+  it("limite por IP próprio (o do runtime, aqui 1/min, não conta)", async () => {
     const { app } = montar({}, 1);
     expect((await app.request("/l/marca.js")).status).toBe(200);
     const r = await app.request("/l/marca.js");

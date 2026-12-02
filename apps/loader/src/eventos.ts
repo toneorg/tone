@@ -5,7 +5,10 @@ import type { TipoDeEvento } from "@tone/contracts";
 import type { Grupo } from "@tone/engine";
 
 /** Eventos que a Loja recebe na página (RF-106), sempre com o prefixo `tone:`. */
-export type EventoDaPagina = "botao_visto" | "widget_aberto" | "recomendacao" | "carrinho" | "pedido";
+export type EventoDaPagina =
+  | Extract<TipoDeEvento, "botao_visto" | "widget_aberto" | "carrinho">
+  | "recomendacao"
+  | "pedido";
 
 export type DadosDoEvento = { linha?: string; recomendacao?: string; tom?: string; pedido?: string };
 
@@ -15,20 +18,24 @@ const ESPERA_MS = 1000;
 /** `MAX_EVENTOS_POR_LOTE` do contrato da API. */
 const MAX_POR_LOTE = 50;
 
-/**
- * POST sem preflight: `text/plain` mantém a requisição "simples" (a API lê o JSON assim mesmo).
- * `sendBeacon` sobrevive à saída da página; sem ele, `fetch` com `keepalive`.
- */
+/** POST sem preflight: `text/plain` mantém a requisição "simples" (a API lê o JSON assim mesmo). */
+export const postarTexto = (url: string, corpo: unknown): Promise<Response> =>
+  fetch(url, {
+    method: "POST",
+    body: JSON.stringify(corpo),
+    keepalive: true,
+    credentials: "omit",
+    headers: { "Content-Type": "text/plain" },
+  });
+
+/** `sendBeacon` sobrevive à saída da página; sem ele, `fetch` com `keepalive`. */
 function enviar(url: string, corpo: unknown): void {
-  const texto = JSON.stringify(corpo);
   try {
-    if (navigator.sendBeacon?.(url, new Blob([texto], { type: "text/plain" }))) return;
+    if (navigator.sendBeacon?.(url, new Blob([JSON.stringify(corpo)], { type: "text/plain" }))) return;
   } catch {
     // cai para o fetch
   }
-  fetch(url, { method: "POST", body: texto, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(
-    () => {},
-  );
+  postarTexto(url, corpo).catch(() => {});
 }
 
 export function criarEventos(ctx: { api: string; loja: string; visitante: string; grupo: Grupo }) {
@@ -50,32 +57,39 @@ export function criarEventos(ctx: { api: string; loja: string; visitante: string
     if (document.visibilityState === "hidden") descarregar();
   });
 
+  /** Entra no próximo lote para a API. */
+  const registrar = (tipo: TipoDeEvento, dados: Omit<Pendente, "tipo"> = {}): void => {
+    fila.push({ tipo, ...dados });
+    if (fila.length >= MAX_POR_LOTE) descarregar();
+    else timer ??= setTimeout(descarregar, ESPERA_MS);
+  };
+
+  /** Avisa a página da Loja: `dataLayer.push` (GTM/GA) e `postMessage` na própria janela. */
+  const pagina = (nome: EventoDaPagina, dados: DadosDoEvento = {}): void => {
+    const event = `tone:${nome}`;
+    const tone = { ...dados, grupo: ctx.grupo };
+    try {
+      const w = window as unknown as { dataLayer?: unknown[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event, tone });
+    } catch {
+      // dataLayer de terceiro quebrado: segue sem ele
+    }
+    try {
+      window.postMessage({ event, tone }, location.origin);
+    } catch {
+      // origem opaca (ex.: about:blank): sem postMessage
+    }
+  };
+
   return {
-    /** Entra no próximo lote para a API. */
-    registrar(tipo: TipoDeEvento, dados: Omit<Pendente, "tipo"> = {}): void {
-      fila.push({ tipo, ...dados });
-      if (fila.length >= MAX_POR_LOTE) descarregar();
-      else timer ??= setTimeout(descarregar, ESPERA_MS);
+    registrar,
+    pagina,
+    /** Para a API e para a página, quando o evento existe nos dois lados. */
+    emitir(tipo: TipoDeEvento & EventoDaPagina, dados: Omit<Pendente, "tipo"> = {}): void {
+      registrar(tipo, dados);
+      pagina(tipo, dados);
     },
-
-    /** Avisa a página da Loja: `dataLayer.push` (GTM/GA) e `postMessage` na própria janela. */
-    pagina(nome: EventoDaPagina, dados: DadosDoEvento = {}): void {
-      const event = `tone:${nome}`;
-      const tone = { ...dados, grupo: ctx.grupo };
-      try {
-        const w = window as unknown as { dataLayer?: unknown[] };
-        w.dataLayer = w.dataLayer || [];
-        w.dataLayer.push({ event, tone });
-      } catch {
-        // dataLayer de terceiro quebrado: segue sem ele
-      }
-      try {
-        window.postMessage({ event, tone }, location.origin);
-      } catch {
-        // origem opaca (ex.: about:blank): sem postMessage
-      }
-    },
-
     descarregar,
   };
 }
