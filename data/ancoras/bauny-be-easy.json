@@ -1,0 +1,341 @@
+{
+  "slug": "bauny-be-easy",
+  "marca": "Bauny",
+  "nome": "Be Easy",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:44:29.079Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "10",
+      "nome": "10",
+      "ean": "7898713922794",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852596/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836237512100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131465",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "20",
+      "nome": "20",
+      "ean": "7898713922800",
+      "posicao": 1,
+      "profundidade": 0.091,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852663/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836253443570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131466",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "30",
+      "nome": "30",
+      "ean": "7898713922817",
+      "posicao": 2,
+      "profundidade": 0.182,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852659/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836252313370000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131467",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "40",
+      "nome": "40",
+      "ean": "7898713922824",
+      "posicao": 3,
+      "profundidade": 0.273,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852655/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836248413230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131468",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "50",
+      "nome": "50",
+      "ean": "7898713922831",
+      "posicao": 4,
+      "profundidade": 0.364,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852648/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836247499230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131469",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "60",
+      "nome": "60",
+      "ean": "7898713922848",
+      "posicao": 5,
+      "profundidade": 0.455,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852626/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836246889770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131470",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "70",
+      "nome": "70",
+      "ean": "7898713922855",
+      "posicao": 6,
+      "profundidade": 0.545,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852622/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836246357530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131471",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "80",
+      "nome": "80",
+      "ean": "7898713922862",
+      "posicao": 7,
+      "profundidade": 0.636,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852618/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836245673000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131472",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "90",
+      "nome": "90",
+      "ean": "7898713922879",
+      "posicao": 8,
+      "profundidade": 0.727,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852614/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836245028570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131473",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "100",
+      "nome": "100",
+      "ean": "7898713922886",
+      "posicao": 9,
+      "profundidade": 0.818,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852610/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836244117900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131474",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "110",
+      "nome": "110",
+      "ean": "7898713922893",
+      "posicao": 10,
+      "profundidade": 0.909,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852606/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836243501030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131475",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "120",
+      "nome": "120",
+      "ean": "7898713922909",
+      "posicao": 11,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#d39f90",
+        "lab": {
+          "l": 69.96,
+          "a": 17.14,
+          "b": 15.2
+        },
+        "origem": "swatch",
+        "confianca": 0.45,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/852600/7898713922794-7898713922800-7898713922817-7898713922824-7898713922831-7898713922848-7898713922855-7898713922862-7898713922879-7898713922886-7898713922893-7898713922909.jpg?v=638836242666870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-tint-liquida-bauny-be-easy-fps20-35g/p?skuId=131476",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:44:29.079Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    }
+  ]
+}

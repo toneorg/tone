@@ -1,0 +1,397 @@
+{
+  "slug": "maybelline-superstay-active-wear",
+  "marca": "Maybelline",
+  "nome": "SuperStay Active Wear",
+  "notas": [
+    "Profundidade pelo número que a Maybelline dá ao mesmo nome na Super Stay Full Coverage (Ulta, via The Pudding foundation-names/allShades.csv, jan/2021); \"Fair Ivory\" lá aparece como \"Fairy Ivory\"."
+  ],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:46:26.057Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "Fair Ivory",
+      "nome": "Fair Ivory",
+      "ean": "0041554559392",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#fde1d6",
+        "lab": {
+          "l": 91.5,
+          "a": 7.87,
+          "b": 8.89
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095151/base-matte-maybelline-superstay-fair-ivory--3-.jpg?v=638949483670930000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=75766",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Porcelain",
+      "nome": "Porcelain",
+      "ean": "0041554541403",
+      "posicao": 1,
+      "profundidade": 0.077,
+      "subtom": null,
+      "cor": {
+        "hex": "#fde1d5",
+        "lab": {
+          "l": 91.48,
+          "a": 7.72,
+          "b": 9.38
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095134/base-matte-maybelline-superstay-pocelain--1---1---3-.jpg?v=638949483668730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=52841",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NaturaL Ivory",
+      "nome": "NaturaL Ivory",
+      "ean": "0041554541410",
+      "posicao": 2,
+      "profundidade": 0.154,
+      "subtom": null,
+      "cor": {
+        "hex": "#fbd5c8",
+        "lab": {
+          "l": 88.1,
+          "a": 11.28,
+          "b": 11.35
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1100139/base-matte-maybelline-superstay-natural-ivory---1---3-.jpg?v=638950885196030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=167551",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Classic Ivory",
+      "nome": "Classic Ivory",
+      "ean": "0041554541427",
+      "posicao": 3,
+      "profundidade": 0.231,
+      "subtom": null,
+      "cor": {
+        "hex": "#f3cdba",
+        "lab": {
+          "l": 85.13,
+          "a": 10.53,
+          "b": 14.44
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095054/base-matte-maybelline-ny-superstay-classic-ivory--1---3-.jpg?v=638949483656630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=52831",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Warm Nude",
+      "nome": "Warm Nude",
+      "ean": "0041554541434",
+      "posicao": 4,
+      "profundidade": 0.308,
+      "subtom": null,
+      "cor": {
+        "hex": "#f2ba95",
+        "lab": {
+          "l": 79.71,
+          "a": 15.43,
+          "b": 26.55
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4237919/base-matte-maybelline-superstay-warm-nude--1---3-.jpg?v=639305442186200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=52832",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Buff Beige",
+      "nome": "Buff Beige",
+      "ean": "41554541441",
+      "posicao": 5,
+      "profundidade": 0.385,
+      "subtom": null,
+      "cor": {
+        "hex": "#f3b69a",
+        "lab": {
+          "l": 78.95,
+          "a": 18.5,
+          "b": 22.88
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095072/base-matte-maybelline-superstay-buff-beige--3---3-.jpg?v=638949483659000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=52833",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Natural Beige",
+      "nome": "Natural Beige",
+      "ean": "0041554541458",
+      "posicao": 6,
+      "profundidade": 0.462,
+      "subtom": null,
+      "cor": {
+        "hex": "#f2c4a3",
+        "lab": {
+          "l": 82.38,
+          "a": 11.83,
+          "b": 22.77
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4238016/base-matte-maybelline-superstay-natural-beige--1---3-.jpg?v=639305443309730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=52834",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "Sun Beige",
+      "nome": "Sun Beige",
+      "ean": "0041554541465",
+      "posicao": 7,
+      "profundidade": 0.538,
+      "subtom": null,
+      "cor": {
+        "hex": "#eaae8a",
+        "lab": {
+          "l": 75.82,
+          "a": 17.44,
+          "b": 27.05
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095090/base-matte-maybelline-superstay-sun-beige--1---3-.jpg?v=638949483661500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=52835",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Golden",
+      "nome": "Golden",
+      "ean": "0041554541472",
+      "posicao": 8,
+      "profundidade": 0.615,
+      "subtom": null,
+      "cor": {
+        "hex": "#e09777",
+        "lab": {
+          "l": 68.98,
+          "a": 23.81,
+          "b": 27.99
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095099/base-matte-maybelline-superstay-golden--1---3-.jpg?v=638949483662500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=52836",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Toffee",
+      "nome": "Toffee",
+      "ean": "0041554541496",
+      "posicao": 9,
+      "profundidade": 0.692,
+      "subtom": null,
+      "cor": {
+        "hex": "#e6a98a",
+        "lab": {
+          "l": 74.21,
+          "a": 18.54,
+          "b": 24.81
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095117/base-matte-maybelline-superstay-toffee--1---3-.jpg?v=638949483665730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=52838",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "Golden Caramel",
+      "nome": "Golden Caramel",
+      "ean": "041554559422",
+      "posicao": 10,
+      "profundidade": 0.769,
+      "subtom": null,
+      "cor": {
+        "hex": "#db9c69",
+        "lab": {
+          "l": 69.37,
+          "a": 17.8,
+          "b": 35.91
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095159/base-matte-maybelline-superstay-golden-caramel--3-.jpg?v=638949483671700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=75767",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Mocha",
+      "nome": "Mocha",
+      "ean": "41554541533",
+      "posicao": 11,
+      "profundidade": 0.846,
+      "subtom": null,
+      "cor": {
+        "hex": "#ba6731",
+        "lab": {
+          "l": 52.25,
+          "a": 28.97,
+          "b": 43.8
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095143/base-matte-maybelline-ny-superstay-24h-mocha--3-.jpg?v=638949483669830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=52843",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Deep Bronze",
+      "nome": "Deep Bronze",
+      "ean": "0041554559446",
+      "posicao": 12,
+      "profundidade": 0.923,
+      "subtom": null,
+      "cor": {
+        "hex": "#a76241",
+        "lab": {
+          "l": 48.68,
+          "a": 24.72,
+          "b": 30.54
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095167/base-matte-maybelline-superstay-deep--3-.jpg?v=638949483672970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=75768",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "Java",
+      "nome": "Java",
+      "ean": "0041554559453",
+      "posicao": 13,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#945536",
+        "lab": {
+          "l": 42.85,
+          "a": 23.13,
+          "b": 29.09
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1095175/base-matte-maybelline-superstay-java--3-.jpg?v=638949483673730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-maybelline-ny-superstay-24h/p?skuId=75769",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:46:26.057Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

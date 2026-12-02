@@ -1,0 +1,314 @@
+{
+  "slug": "mari-maria-hype-up",
+  "marca": "Mari Maria",
+  "nome": "Hype Up",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T18:07:13.858Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "H1",
+      "nome": "H1",
+      "ean": "7898767911751",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#f9b992",
+        "lab": {
+          "l": 80.3,
+          "a": 18.29,
+          "b": 28.91
+        },
+        "origem": "swatch",
+        "confianca": 0.92,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399076/base-multifuncional-matte-mari-maria-makeup-hype-up--7-.jpg?v=639050431060170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207474",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "H2",
+      "nome": "H2",
+      "ean": "7898767911768",
+      "posicao": 1,
+      "profundidade": 0.1,
+      "subtom": null,
+      "cor": {
+        "hex": "#ee9a6f",
+        "lab": {
+          "l": 71.07,
+          "a": 27.24,
+          "b": 35.51
+        },
+        "origem": "swatch",
+        "confianca": 0.97,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399112/base-multifuncional-matte-mari-maria-makeup-hype-up--2-.jpg?v=639050433913770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207475",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "H3",
+      "nome": "H3",
+      "ean": "7898767911775",
+      "posicao": 2,
+      "profundidade": 0.2,
+      "subtom": null,
+      "cor": {
+        "hex": "#f9ad75",
+        "lab": {
+          "l": 76.95,
+          "a": 21.63,
+          "b": 39.73
+        },
+        "origem": "swatch",
+        "confianca": 0.97,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399118/base-multifuncional-matte-mari-maria-makeup-hype-up--2-.jpg?v=639050434737030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207476",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "H4",
+      "nome": "H4",
+      "ean": "7898767911782",
+      "posicao": 3,
+      "profundidade": 0.3,
+      "subtom": null,
+      "cor": {
+        "hex": "#f49a5b",
+        "lab": {
+          "l": 71.66,
+          "a": 27.77,
+          "b": 46.43
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399124/base-multifuncional-matte-mari-maria-makeup-hype-up--2-.jpg?v=639050435685200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207477",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "H5",
+      "nome": "H5",
+      "ean": "7898767911799",
+      "posicao": 4,
+      "profundidade": 0.4,
+      "subtom": null,
+      "cor": {
+        "hex": "#aa5a26",
+        "lab": {
+          "l": 47.13,
+          "a": 28.75,
+          "b": 43.22
+        },
+        "origem": "swatch",
+        "confianca": 0.94,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399130/base-multifuncional-matte-mari-maria-makeup-hype-up--5-.jpg?v=639050436469100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207478",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "H6",
+      "nome": "H6",
+      "ean": "7898767911805",
+      "posicao": 5,
+      "profundidade": 0.5,
+      "subtom": null,
+      "cor": {
+        "hex": "#9b4d22",
+        "lab": {
+          "l": 41.67,
+          "a": 29.48,
+          "b": 38.91
+        },
+        "origem": "swatch",
+        "confianca": 0.67,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399138/base-multifuncional-matte-mari-maria-makeup-hype-up--3-.jpg?v=639050437864270000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207479",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "H7",
+      "nome": "H7",
+      "ean": "7898767911812",
+      "posicao": 6,
+      "profundidade": 0.6,
+      "subtom": null,
+      "cor": {
+        "hex": "#9d511b",
+        "lab": {
+          "l": 43,
+          "a": 28.06,
+          "b": 43.65
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1403161/base-multifuncional-matte-mari-maria-makeup-hype-up--2-.jpg?v=639053006654630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207480",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "H8",
+      "nome": "H8",
+      "ean": "7898767911829",
+      "posicao": 7,
+      "profundidade": 0.7,
+      "subtom": null,
+      "cor": {
+        "hex": "#762b03",
+        "lab": {
+          "l": 28.34,
+          "a": 31.32,
+          "b": 38.61
+        },
+        "origem": "swatch",
+        "confianca": 0.93,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399144/base-multifuncional-matte-mari-maria-makeup-hype-up--4-.jpg?v=639050438534500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207481",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "H9",
+      "nome": "H9",
+      "ean": "7898767911836",
+      "posicao": 8,
+      "profundidade": 0.8,
+      "subtom": null,
+      "cor": {
+        "hex": "#3a0302",
+        "lab": {
+          "l": 8.7,
+          "a": 26.32,
+          "b": 12.82
+        },
+        "origem": "swatch",
+        "confianca": 0.6,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399150/base-multifuncional-matte-mari-maria-makeup-hype-up--7-.jpg?v=639050439185470000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207482",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "H10",
+      "nome": "H10",
+      "ean": "7898767911843",
+      "posicao": 9,
+      "profundidade": 0.9,
+      "subtom": null,
+      "cor": {
+        "hex": "#daac9c",
+        "lab": {
+          "l": 74.13,
+          "a": 14.54,
+          "b": 14.65
+        },
+        "origem": "swatch",
+        "confianca": 0.2,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399158/base-multifuncional-matte-mari-maria-makeup-hype-up--5-.jpg?v=639050439186570000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207483",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "H11",
+      "nome": "H11",
+      "ean": "7898767911850",
+      "posicao": 10,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#280701",
+        "lab": {
+          "l": 5.48,
+          "a": 15.8,
+          "b": 8.21
+        },
+        "origem": "swatch",
+        "confianca": 0.54,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399162/base-multifuncional-matte-mari-maria-makeup-hype-up--13-.jpg?v=639053006271000000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-matte-mari-maria-makeup-hype-up/p?skuId=207484",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:07:13.858Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

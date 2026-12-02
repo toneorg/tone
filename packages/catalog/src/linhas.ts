@@ -35,11 +35,11 @@ export function pareceBase(produto: ProdutoBruto): boolean {
 }
 
 /**
- * "01 - Magnólia" → código "01", nome "Magnólia"; "Cor 01 - Bege" → "Cor 01", "Bege". O código vai
- * até o primeiro traço, mesmo com espaço dentro. Sem traço, o rótulo é os dois.
+ * "01 - Magnólia" e "Cor 01 - Bege" separam código e nome. O código antes do
+ * traço contém um número: em "C-01" (Fran) o traço é do próprio código.
  */
 export function separarRotulo(rotulo: string): { codigo: string; nome: string } {
-  const partes = /^(.+?)\s*[-–—]\s*(.+)$/.exec(rotulo.trim());
+  const partes = /^(.*?\d\S*?)\s*[-–—]\s*(.+)$/.exec(rotulo.trim());
   if (partes?.[1] && partes[2]) return { codigo: partes[1], nome: partes[2].trim() };
   return { codigo: rotulo.trim(), nome: rotulo.trim() };
 }

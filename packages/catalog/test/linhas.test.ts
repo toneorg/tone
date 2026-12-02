@@ -44,6 +44,8 @@ describe("separarRotulo", () => {
     expect(separarRotulo("MM01N")).toEqual({ codigo: "MM01N", nome: "MM01N" });
     expect(separarRotulo("Cor 01")).toEqual({ codigo: "Cor 01", nome: "Cor 01" });
     expect(separarRotulo("Cor 01 - Bege")).toEqual({ codigo: "Cor 01", nome: "Bege" });
+    expect(separarRotulo("C-01")).toEqual({ codigo: "C-01", nome: "C-01" });
+    expect(separarRotulo("1- Magnólia")).toEqual({ codigo: "1", nome: "Magnólia" });
   });
 });
 

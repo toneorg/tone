@@ -1,0 +1,1043 @@
+{
+  "slug": "lancome-teint-idole-ultra-wear",
+  "marca": "Lancôme",
+  "nome": "Teint Idole Ultra Wear",
+  "notas": ["Subtom pela letra [I]: C → frio, N → neutro, W → quente."],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:27:16.800Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "105W",
+      "nome": "105W",
+      "ean": "3614273792349",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#fecba8",
+        "lab": {
+          "l": 85.37,
+          "a": 13.26,
+          "b": 24.15
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3018251/3614273792349_02.jpg?v=639232616194500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77618",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "115C",
+      "nome": "115C",
+      "ean": "3614273792387",
+      "posicao": 1,
+      "profundidade": 0.027,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#f3c6a5",
+        "lab": {
+          "l": 83,
+          "a": 11.41,
+          "b": 22.58
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3018341/3614273792387_02--1-.jpg?v=639232644847730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77619",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "205C",
+      "nome": "205C",
+      "ean": "3614273792462",
+      "posicao": 2,
+      "profundidade": 0.054,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#ffc7a2",
+        "lab": {
+          "l": 84.34,
+          "a": 15.11,
+          "b": 26.2
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3018363/3614273792462_02.jpg?v=639232644733370000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77620",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "210C",
+      "nome": "210C",
+      "ean": "3614273792486",
+      "posicao": 3,
+      "profundidade": 0.081,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#e7bfa0",
+        "lab": {
+          "l": 79.97,
+          "a": 9.95,
+          "b": 20.96
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4203213/3614273792486_02--1-.jpg?v=639304568677600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77621",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "220C",
+      "nome": "220C",
+      "ean": "3614273792493",
+      "posicao": 4,
+      "profundidade": 0.108,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#e7ba9b",
+        "lab": {
+          "l": 78.8,
+          "a": 11.96,
+          "b": 21.93
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4203200/3614273792493_02.jpg?v=639304568974600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77622",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "225N",
+      "nome": "225N",
+      "ean": "3614273792509",
+      "posicao": 5,
+      "profundidade": 0.135,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#febc99",
+        "lab": {
+          "l": 81.5,
+          "a": 19.43,
+          "b": 27
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019841/3614273792509_02.jpg?v=639232808456070000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77623",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "235N",
+      "nome": "235N",
+      "ean": "3614273792523",
+      "posicao": 6,
+      "profundidade": 0.162,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#ecbb9a",
+        "lab": {
+          "l": 79.55,
+          "a": 13.08,
+          "b": 23.54
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019967/3614273792523_02.jpg?v=639232818306100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=78487",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "245C",
+      "nome": "245C",
+      "ean": "3614273792547",
+      "posicao": 7,
+      "profundidade": 0.189,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#f2c09a",
+        "lab": {
+          "l": 81.11,
+          "a": 13.03,
+          "b": 25.83
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019865/3614273792547_02.jpg?v=639232811386030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77624",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "250W",
+      "nome": "250W",
+      "ean": "3614273792554",
+      "posicao": 8,
+      "profundidade": 0.216,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e1b592",
+        "lab": {
+          "l": 76.76,
+          "a": 11.09,
+          "b": 23.69
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4203227/3614273792554_02.jpg?v=639304571004770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77625",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "305N",
+      "nome": "305N",
+      "ean": "3614273792578",
+      "posicao": 9,
+      "profundidade": 0.243,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#efbe99",
+        "lab": {
+          "l": 80.4,
+          "a": 12.6,
+          "b": 25.5
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019937/3614273792578_02.jpg?v=639232815569570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77626",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "315C",
+      "nome": "315C",
+      "ean": "3614273792585",
+      "posicao": 10,
+      "profundidade": 0.27,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#deab86",
+        "lab": {
+          "l": 73.75,
+          "a": 14.05,
+          "b": 26.22
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019949/3614273792585_02.jpg?v=639232816047900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77627",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "320C",
+      "nome": "320C",
+      "ean": "3614273792592",
+      "posicao": 11,
+      "profundidade": 0.297,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#f9bb9b",
+        "lab": {
+          "l": 80.72,
+          "a": 18.36,
+          "b": 24.85
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019955/3614273792592_02.jpg?v=639232816524300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77628",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "325C",
+      "nome": "325C",
+      "ean": "3614273792608",
+      "posicao": 12,
+      "profundidade": 0.324,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#ebad87",
+        "lab": {
+          "l": 75.74,
+          "a": 17.78,
+          "b": 28.6
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019961/3614273792608_02.jpg?v=639232816949570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77629",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "330N",
+      "nome": "330N",
+      "ean": "3614273792615",
+      "posicao": 13,
+      "profundidade": 0.351,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#dba686",
+        "lab": {
+          "l": 72.27,
+          "a": 15.29,
+          "b": 23.97
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019982/3614273792615_02.jpg?v=639232821973030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77630",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "345N",
+      "nome": "345N",
+      "ean": "3614273792639",
+      "posicao": 14,
+      "profundidade": 0.378,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e9b48a",
+        "lab": {
+          "l": 77.02,
+          "a": 13.97,
+          "b": 28.88
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020032/3614273792639_02.jpg?v=639232828837500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=78488",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "350N",
+      "nome": "350N",
+      "ean": "3614273792646",
+      "posicao": 15,
+      "profundidade": 0.405,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e3b68e",
+        "lab": {
+          "l": 77.11,
+          "a": 10.89,
+          "b": 26.24
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019988/3614273792646_02.jpg?v=639232822482570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77631",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "400W",
+      "nome": "400W",
+      "ean": "3614273792660",
+      "posicao": 16,
+      "profundidade": 0.432,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e6b789",
+        "lab": {
+          "l": 77.64,
+          "a": 11.06,
+          "b": 29.88
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019994/3614273792660_02.jpg?v=639232822917000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77632",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "405W",
+      "nome": "405W",
+      "ean": "3614273792677",
+      "posicao": 17,
+      "profundidade": 0.459,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#b67847",
+        "lab": {
+          "l": 55.9,
+          "a": 19.44,
+          "b": 36.46
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020170/3614273792677_02.jpg?v=639232838606370000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133672",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "410N",
+      "nome": "410N",
+      "ean": "3614273792684",
+      "posicao": 18,
+      "profundidade": 0.486,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#c98653",
+        "lab": {
+          "l": 61.89,
+          "a": 20.35,
+          "b": 38.04
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020176/3614273792684_02.jpg?v=639232839094070000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133673",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "415W",
+      "nome": "415W",
+      "ean": "3614273792691",
+      "posicao": 19,
+      "profundidade": 0.514,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#ce8f64",
+        "lab": {
+          "l": 64.72,
+          "a": 19.06,
+          "b": 32.23
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020268/3614273792691_02.jpg?v=639232844175530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77633",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "420W",
+      "nome": "420W",
+      "ean": "3614273792707",
+      "posicao": 20,
+      "profundidade": 0.541,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#ce9367",
+        "lab": {
+          "l": 65.73,
+          "a": 17.2,
+          "b": 32.13
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020282/3614273792707_02.jpg?v=639232844590900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77634",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "425C",
+      "nome": "425C",
+      "ean": "3614273792714",
+      "posicao": 21,
+      "profundidade": 0.568,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#ce8f64",
+        "lab": {
+          "l": 64.7,
+          "a": 19.12,
+          "b": 32.23
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020182/3614273792714_02.jpg?v=639232839553530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133674",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "430C",
+      "nome": "430C",
+      "ean": "3614273792721",
+      "posicao": 22,
+      "profundidade": 0.595,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#c88c6a",
+        "lab": {
+          "l": 63.41,
+          "a": 18.78,
+          "b": 27.25
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020288/3614273792721_02.jpg?v=639232845093170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77635",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "435C",
+      "nome": "435C",
+      "ean": "3614273792738",
+      "posicao": 23,
+      "profundidade": 0.622,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#c88c6a",
+        "lab": {
+          "l": 63.41,
+          "a": 18.78,
+          "b": 27.25
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020294/3614273792738_02.jpg?v=639232846618000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77636",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "440N",
+      "nome": "440N",
+      "ean": "3614273792745",
+      "posicao": 24,
+      "profundidade": 0.649,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#a4653a",
+        "lab": {
+          "l": 49,
+          "a": 21.34,
+          "b": 34.75
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020300/3614273792745_02.jpg?v=639232847190900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77637",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "445N",
+      "nome": "445N",
+      "ean": "3614273792752",
+      "posicao": 25,
+      "profundidade": 0.676,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#a1663e",
+        "lab": {
+          "l": 48.8,
+          "a": 19.68,
+          "b": 32.12
+        },
+        "origem": "swatch",
+        "confianca": 0.99,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020306/3614273792752_02.jpg?v=639232847887070000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77638",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "450W",
+      "nome": "450W",
+      "ean": "3614273792769",
+      "posicao": 26,
+      "profundidade": 0.703,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#ad724a",
+        "lab": {
+          "l": 53.4,
+          "a": 18.96,
+          "b": 31.46
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020312/3614273792769_02.jpg?v=639232848364130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77639",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "455W",
+      "nome": "455W",
+      "ean": "3614273792776",
+      "posicao": 27,
+      "profundidade": 0.73,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#9b6948",
+        "lab": {
+          "l": 49.02,
+          "a": 16.16,
+          "b": 26.51
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020188/3614273792776_02.jpg?v=639232839995870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133675",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "500C",
+      "nome": "500C",
+      "ean": "3614273792783",
+      "posicao": 28,
+      "profundidade": 0.757,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#935735",
+        "lab": {
+          "l": 43.07,
+          "a": 21.48,
+          "b": 30.15
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375697/base-liquida-lancome-teint-idole-ultra-wear--5-.jpg?v=639038451505600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133676",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "505N",
+      "nome": "505N",
+      "ean": "3614273792790",
+      "posicao": 29,
+      "profundidade": 0.784,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#86593c",
+        "lab": {
+          "l": 42.06,
+          "a": 15.22,
+          "b": 24.23
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020351/3614273792790_02.jpg?v=639232852951300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77640",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "510N",
+      "nome": "510N",
+      "ean": "3614273792806",
+      "posicao": 30,
+      "profundidade": 0.811,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#a4653a",
+        "lab": {
+          "l": 48.89,
+          "a": 21.17,
+          "b": 34.63
+        },
+        "origem": "swatch",
+        "confianca": 0.99,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020397/3614273792806_02.jpg?v=639232853584700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77641",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["l_fora_da_ordem", "cor_repetida"]
+    },
+    {
+      "codigo": "515W",
+      "nome": "515W",
+      "ean": "3614273792813",
+      "posicao": 31,
+      "profundidade": 0.838,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#805333",
+        "lab": {
+          "l": 39.59,
+          "a": 15.39,
+          "b": 26.18
+        },
+        "origem": "swatch",
+        "confianca": 0.99,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020411/3614273792813_02.jpg?v=639232854255100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77642",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "520W",
+      "nome": "520W",
+      "ean": "3614273792820",
+      "posicao": 32,
+      "profundidade": 0.865,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#805333",
+        "lab": {
+          "l": 39.59,
+          "a": 15.39,
+          "b": 26.18
+        },
+        "origem": "swatch",
+        "confianca": 0.99,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020417/3614273792820_02.jpg?v=639232855139200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77643",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "530W",
+      "nome": "530W",
+      "ean": "3614273792837",
+      "posicao": 33,
+      "profundidade": 0.892,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#7b4929",
+        "lab": {
+          "l": 36.3,
+          "a": 17.96,
+          "b": 28.13
+        },
+        "origem": "swatch",
+        "confianca": 0.99,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020064/3614273792837_02.jpg?v=639232832210730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133677",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "535N",
+      "nome": "535N",
+      "ean": "3614273792844",
+      "posicao": 34,
+      "profundidade": 0.919,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#6e4028",
+        "lab": {
+          "l": 31.97,
+          "a": 17.49,
+          "b": 23
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020423/3614273792844_02.jpg?v=639232855835400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77644",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "540C",
+      "nome": "540C",
+      "ean": "3614273792851",
+      "posicao": 35,
+      "profundidade": 0.946,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#6b4634",
+        "lab": {
+          "l": 33.47,
+          "a": 13.52,
+          "b": 17.2
+        },
+        "origem": "swatch",
+        "confianca": 0.99,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020429/3614273792851_02.jpg?v=639232856530900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=77645",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "555C",
+      "nome": "555C",
+      "ean": "3614274213966",
+      "posicao": 36,
+      "profundidade": 0.973,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#4d200f",
+        "lab": {
+          "l": 18.61,
+          "a": 19.95,
+          "b": 20.96
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020098/3614274213966_02.jpg?v=639232833235530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133678",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "560C",
+      "nome": "560C",
+      "ean": "3614274213973",
+      "posicao": 37,
+      "profundidade": 1,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#442314",
+        "lab": {
+          "l": 17.78,
+          "a": 14.1,
+          "b": 16.81
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3020112/3614274213973_02.jpg?v=639232833705200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-lancome-teint-idole-ultra-wear/p?skuId=133679",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:27:16.800Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

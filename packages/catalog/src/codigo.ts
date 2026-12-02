@@ -45,9 +45,12 @@ const porPadrao =
     return { chave: Number(m[1].replace(",", ".")), subtom: letras[m[2]?.toUpperCase() ?? ""] ?? null };
   };
 
-/** Primeiro número do código e, se colada nele, a letra do Subtom ("130N", "MM04A", "Cor 07"). */
+/**
+ * Primeiro número do código e, se colada nele, a letra do Subtom ("130N", "MM04A", "Cor 07"). O
+ * número vai inteiro: "24Ww" não vira 2.
+ */
 export const leitorGenerico: LeitorDeCodigo = porPadrao(
-  /(\d+(?:[.,]\d+)?)\s*([A-Za-z])?(?![A-Za-z])/,
+  /(?<!\d|\d[.,])(\d+(?:[.,]\d+)?)(?!\d|[.,]\d)\s*([A-Za-z])?(?![A-Za-z])/,
   LETRAS_GENERICAS,
 );
 
@@ -77,6 +80,47 @@ const brunaTavares: LeitorDeCodigo = (codigo) => {
   return { chave: FAIXAS.indexOf(m[1].toUpperCase()) * 1000 + Number(m[2]), subtom: null };
 };
 
+/**
+ * MAC: NC15, NW20, N4.5, C3.5. NC (dourado) → quente, NW (rosado) → frio, N → neutro [I]; C fica para a
+ * Curadoria de cor (a MAC o descreve ora como frio, ora como oliva). N e C de um dígito (N4, C3.5) estão
+ * noutra escala que NC e NW (NC5…NC65): sem Profundidade pelo código.
+ */
+const MAC_SUBTOM: LetrasDeSubtom = { NC: "quente", NW: "frio", N: "neutro" };
+const mac: LeitorDeCodigo = (codigo) => {
+  const m = /\b(NC|NW|N|C)\s*(\d+(?:[.,]\d+)?)/i.exec(codigo);
+  if (!m?.[1] || !m[2]) return NADA;
+  const prefixo = m[1].toUpperCase();
+  const numero = Number(m[2].replace(",", "."));
+  const outraEscala = (prefixo === "N" || prefixo === "C") && numero < 10;
+  return { chave: outraEscala ? null : numero, subtom: MAC_SUBTOM[prefixo] ?? null };
+};
+
+/** Dior: "2 Warm Peach", "0 Neutral", "2 Cool Rosy" (Neutral → neutro, Cool → frio, Warm → quente, Olive → oliva). */
+const PALAVRAS_DIOR: ReadonlyArray<[RegExp, Subtom]> = [
+  [/olive/, "oliva"],
+  [/warm/, "quente"],
+  [/cool/, "frio"],
+  [/neutral/, "neutro"],
+];
+const dior: LeitorDeCodigo = (codigo) => {
+  const m = /(\d+(?:[.,]\d+)?)\s*([A-Za-z]+)?(?:\s+([A-Za-z]+))?/.exec(codigo);
+  if (!m?.[1]) return NADA;
+  const palavras = `${m[2] ?? ""} ${m[3] ?? ""}`.toLowerCase();
+  const subtom = PALAVRAS_DIOR.find(([palavra]) => palavra.test(palavras))?.[1] ?? null;
+  return { chave: Number(m[1].replace(",", ".")), subtom };
+};
+
+/** Tirtir: 17C, 21N, 23W (C frio, N neutro, W quente); a letra repetida ("24Ww") é a mesma. */
+const tirtir = porPadrao(/(\d{2})\s*([CNW])/i, { C: "frio", N: "neutro", W: "quente" });
+
+/** Fran by Franciny Ehlke: C-01…C-04, M-01…, E-01… (claro, médio, escuro [I]); só profundidade. */
+const FAIXAS_FRAN = ["C", "M", "E"];
+const fran: LeitorDeCodigo = (codigo) => {
+  const m = /\b([CME])\s*-?\s*(\d+)\b/i.exec(codigo);
+  if (!m?.[1] || !m[2]) return NADA;
+  return { chave: FAIXAS_FRAN.indexOf(m[1].toUpperCase()) * 100 + Number(m[2]), subtom: null };
+};
+
 /** Leitor por marca, pelo nome normalizado. Sem marca conhecida, o genérico. */
 export const LEITORES: ReadonlyArray<[RegExp, LeitorDeCodigo]> = [
   [/\bvult\b/, vult],
@@ -87,6 +131,10 @@ export const LEITORES: ReadonlyArray<[RegExp, LeitorDeCodigo]> = [
   [/\bboca ?rosa\b/, soNumero],
   [/\boceane\b/, soNumero],
   [/\bvizzela\b/, soNumero],
+  [/\bm\.?a\.?c\b/, mac],
+  [/\bdior\b/, dior],
+  [/\btirtir\b/, tirtir],
+  [/\bfran\b|\bfranciny\b/, fran],
 ];
 
 /** O leitor da marca da Linha (pela marca ou, sem ela, pelo nome da Linha). */
@@ -116,3 +164,9 @@ export function normalizarCodigos<T extends { codigo: string }>(
     subtom,
   }));
 }
+
+/** Chave para juntar o mesmo Tom entre fontes: o código sem espaço e em maiúsculas ("NC 15" = "nc15"). */
+export const chavePorTexto = (codigo: string): string => codigo.replace(/\s+/g, "").toUpperCase();
+
+/** Chave só pelo número do código, sem zeros à esquerda: "MM01N" e "01" são o mesmo Tom. */
+export const chavePorNumero = (codigo: string): string => /\d+/.exec(codigo)?.[0]?.replace(/^0+(?=\d)/, "") ?? "";

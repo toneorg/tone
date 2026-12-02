@@ -1,0 +1,476 @@
+{
+  "slug": "dior-forever-skin-wear",
+  "marca": "Dior",
+  "nome": "Forever Skin Wear",
+  "notas": ["Subtom pela palavra do código [I]: Neutral → neutro, Cool (Rosy) → frio, Warm (Peach) → quente."],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:24:12.463Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "0 Neutral",
+      "nome": "0 Neutral",
+      "ean": "3348901792585",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#fedbc5",
+        "lab": {
+          "l": 89.84,
+          "a": 8.87,
+          "b": 15.35
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541063/2.3348901792585.jpg?v=639084262153870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207888",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1 Neutral",
+      "nome": "1 Neutral",
+      "ean": "3348901792486",
+      "posicao": 1,
+      "profundidade": 0.091,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#ffceb3",
+        "lab": {
+          "l": 86.34,
+          "a": 13.53,
+          "b": 19.98
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541047/2.3348901792486.jpg?v=639084261579100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207890",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "1.5 Neutral",
+      "nome": "1.5 Neutral",
+      "ean": "3348901792578",
+      "posicao": 2,
+      "profundidade": 0.182,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#fdd0b3",
+        "lab": {
+          "l": 86.63,
+          "a": 11.74,
+          "b": 20.36
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541055/2.3348901792578.jpg?v=639084261752670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207889",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2 Cool Rosy",
+      "nome": "2 Cool Rosy",
+      "ean": "3348901792516",
+      "posicao": 3,
+      "profundidade": 0.273,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#f0c5ab",
+        "lab": {
+          "l": 82.63,
+          "a": 11.55,
+          "b": 19
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541031/2.3348901792516.jpg?v=639084260829430000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207892",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2 Neutral",
+      "nome": "2 Neutral",
+      "ean": "3348901792721",
+      "posicao": 4,
+      "profundidade": 0.273,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e9c6aa",
+        "lab": {
+          "l": 82.13,
+          "a": 8.08,
+          "b": 18.6
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4190206/2.3348901792721.jpg?v=639304341393770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207893",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2 Warm",
+      "nome": "2 Warm",
+      "ean": "3348901792707",
+      "posicao": 5,
+      "profundidade": 0.273,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#ebc09e",
+        "lab": {
+          "l": 80.65,
+          "a": 10.72,
+          "b": 23.2
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541015/2.3348901792707.jpg?v=639084259671700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207894",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2 Warm Peach",
+      "nome": "2 Warm Peach",
+      "ean": "3348901792745",
+      "posicao": 6,
+      "profundidade": 0.273,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#eec3aa",
+        "lab": {
+          "l": 81.83,
+          "a": 11.62,
+          "b": 18.48
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540990/2.3348901792745.jpg?v=639084258800500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207895",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "2.5 Neutral",
+      "nome": "2.5 Neutral",
+      "ean": "3348901792684",
+      "posicao": 7,
+      "profundidade": 0.364,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#fdc6a8",
+        "lab": {
+          "l": 84,
+          "a": 15.46,
+          "b": 22.42
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4190246/2.3348901792684.jpg?v=639304342691000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207891",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "3 Neutral",
+      "nome": "3 Neutral",
+      "ean": "3348901792325",
+      "posicao": 8,
+      "profundidade": 0.455,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e1b392",
+        "lab": {
+          "l": 76.29,
+          "a": 11.92,
+          "b": 23.26
+        },
+        "origem": "swatch",
+        "confianca": 0.88,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540998/2.3348901792325.jpg?v=639084258812600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207896",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3 Warm",
+      "nome": "3 Warm",
+      "ean": "3348901792332",
+      "posicao": 9,
+      "profundidade": 0.455,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#fab790",
+        "lab": {
+          "l": 79.81,
+          "a": 19.66,
+          "b": 29.5
+        },
+        "origem": "swatch",
+        "confianca": 0.91,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541006/2.3348901792332.jpg?v=639084258816500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207897",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "3 Warm Peach",
+      "nome": "3 Warm Peach",
+      "ean": "3348901792356",
+      "posicao": 10,
+      "profundidade": 0.455,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#e3b292",
+        "lab": {
+          "l": 76.27,
+          "a": 13.38,
+          "b": 22.97
+        },
+        "origem": "swatch",
+        "confianca": 0.98,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540923/2.3348901792356.jpg?v=639084256371900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207898",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4 Neutral",
+      "nome": "4 Neutral",
+      "ean": "3348901792400",
+      "posicao": 11,
+      "profundidade": 0.545,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#f3aa7d",
+        "lab": {
+          "l": 75.63,
+          "a": 21.8,
+          "b": 33.8
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540939/2.3348901792400.jpg?v=639084256373800000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207900",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "4.5 Neutral",
+      "nome": "4.5 Neutral",
+      "ean": "3348901792363",
+      "posicao": 12,
+      "profundidade": 0.636,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e8935c",
+        "lab": {
+          "l": 68.5,
+          "a": 26.92,
+          "b": 42.01
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540931/2.3348901792363.jpg?v=639084256373170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207899",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "5 Neutral",
+      "nome": "5 Neutral",
+      "ean": "3348901792448",
+      "posicao": 13,
+      "profundidade": 0.727,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d57b46",
+        "lab": {
+          "l": 60.54,
+          "a": 30.49,
+          "b": 43.6
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540947/2.3348901792448.jpg?v=639084256374570000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207901",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "6 Neutral",
+      "nome": "6 Neutral",
+      "ean": "3348901793100",
+      "posicao": 14,
+      "profundidade": 0.818,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#ad6d48",
+        "lab": {
+          "l": 52.26,
+          "a": 21.52,
+          "b": 31.24
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540955/2.3348901793100.jpg?v=639084256375200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207902",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "7 Neutral",
+      "nome": "7 Neutral",
+      "ean": "3348901793131",
+      "posicao": 15,
+      "profundidade": 0.909,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#af5f3e",
+        "lab": {
+          "l": 49.07,
+          "a": 29.49,
+          "b": 32.95
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540963/2.3348901793131.jpg?v=639084256375830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207903",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "8 Neutral",
+      "nome": "8 Neutral",
+      "ean": "3348901793155",
+      "posicao": 16,
+      "profundidade": 1,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#9d5235",
+        "lab": {
+          "l": 43.45,
+          "a": 28.55,
+          "b": 30.69
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1540971/2.3348901793155.jpg?v=639084256376430000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-dior-forever-skin-wear-30ml/p?skuId=207904",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:24:12.463Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

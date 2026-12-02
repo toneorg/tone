@@ -1,0 +1,287 @@
+{
+  "slug": "revlon-colorstay-mista-oleosa",
+  "marca": "Revlon",
+  "nome": "ColorStay Pele Mista a Oleosa",
+  "notas": ["A Época vende um produto por Tom; só o número do Tom é código (o nome varia no título)."],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:52:45.281Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "180",
+      "nome": "180",
+      "ean": "309974700030",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#d4ab88",
+        "lab": {
+          "l": 72.9,
+          "a": 9.8,
+          "b": 24.04
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/942134/17539095699062.jpg?v=638896222008000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-revlon-colorstay-combination-oily-skin-fps-15-sand-beige-180-30ml-99784/p?skuId=123496",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "200",
+      "nome": "200",
+      "ean": "309974700047",
+      "posicao": 1,
+      "profundidade": 0.111,
+      "subtom": null,
+      "cor": {
+        "hex": "#dcb18f",
+        "lab": {
+          "l": 75.28,
+          "a": 10.84,
+          "b": 23.28
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/756017/17391361674198.jpg?v=638749727245330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/revlon-colorstay-base-liq-oily-skin-nude-200-30ml-283801/p?skuId=294883",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "220",
+      "nome": "220",
+      "ean": "309974700054",
+      "posicao": 2,
+      "profundidade": 0.222,
+      "subtom": null,
+      "cor": {
+        "hex": "#d19d77",
+        "lab": {
+          "l": 68.69,
+          "a": 14.78,
+          "b": 27.34
+        },
+        "origem": "swatch",
+        "confianca": 0.55,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/824107/17440540104509.jpg?v=638797378182970000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/revlon-colorstay-make-up-combination-oily-skin-220-natural-beige-fps-15---base-liquida-30ml-105535/p?skuId=129660",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "250",
+      "nome": "250",
+      "ean": "309974700078",
+      "posicao": 3,
+      "profundidade": 0.333,
+      "subtom": null,
+      "cor": {
+        "hex": "#d4a881",
+        "lab": {
+          "l": 72.02,
+          "a": 11.08,
+          "b": 26.15
+        },
+        "origem": "swatch",
+        "confianca": 0.56,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/660356/17268389221995.jpg?v=638624587466730000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/revlon-colorstay-makeup-for-combination-oily-skin-250-fresh-beige---base-matte-30ml-73913/p?skuId=96591",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "300",
+      "nome": "300",
+      "ean": "309974700085",
+      "posicao": 4,
+      "profundidade": 0.444,
+      "subtom": null,
+      "cor": {
+        "hex": "#dba782",
+        "lab": {
+          "l": 72.44,
+          "a": 14.34,
+          "b": 26.53
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/987480/17561415780081.jpg?v=638919238576830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/revlon-colorstay-base-liq-oily-skin--golden-beige-300-30ml-284847/p?skuId=296008",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "310",
+      "nome": "310",
+      "ean": "309974700092",
+      "posicao": 5,
+      "profundidade": 0.556,
+      "subtom": null,
+      "cor": {
+        "hex": "#aa825e",
+        "lab": {
+          "l": 57.39,
+          "a": 10.65,
+          "b": 25.44
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/998987/17571271708480.jpg?v=638929566165000000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-colorstay-24-horas-pele-mista-a-oleosa-fps15-warm-golden-310-revlon-30ml-131233/p?skuId=157359",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "320",
+      "nome": "320",
+      "ean": "309974700108",
+      "posicao": 6,
+      "profundidade": 0.667,
+      "subtom": null,
+      "cor": {
+        "hex": "#c78c64",
+        "lab": {
+          "l": 63.19,
+          "a": 17.82,
+          "b": 30.35
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1161925/17571271625083.jpg?v=638972215436400000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-colorstay-24-horas-pele-mista-a-oleosa-fps15-true-beige-320-revlon-30ml-155488/p?skuId=181827",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "330",
+      "nome": "330",
+      "ean": "309974700115",
+      "posicao": 7,
+      "profundidade": 0.778,
+      "subtom": null,
+      "cor": {
+        "hex": "#bd804f",
+        "lab": {
+          "l": 58.94,
+          "a": 18.28,
+          "b": 36.1
+        },
+        "origem": "swatch",
+        "confianca": 0.54,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3120651/17879919761488.jpg?v=639245664962030000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/revlon-colorstay-base-liq-oily-skin-natural-tan-330-30ml-284122/p?skuId=295184",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "360",
+      "nome": "360",
+      "ean": "309974700146",
+      "posicao": 8,
+      "profundidade": 0.889,
+      "subtom": null,
+      "cor": {
+        "hex": "#b87e4e",
+        "lab": {
+          "l": 57.69,
+          "a": 17.17,
+          "b": 34.99
+        },
+        "origem": "swatch",
+        "confianca": 0.53,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3120645/17879919293494.jpg?v=639245664956670000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/revlon-colorstay-base-liq-oily-skin-golden-carame-360-30ml-284117/p?skuId=295180",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "400",
+      "nome": "400",
+      "ean": "309974700177",
+      "posicao": 9,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#a86f3c",
+        "lab": {
+          "l": 51.88,
+          "a": 17.74,
+          "b": 36.96
+        },
+        "origem": "swatch",
+        "confianca": 0.51,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3120642/17879919184349.jpg?v=639245664956200000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/revlon-colorstay-base-liq-oily-skin-caramel-400-30ml-284115/p?skuId=295177",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:52:45.281Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "slug": "vizzela-fix",
+  "marca": "Vizzela",
+  "nome": "Fix",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:41:25.869Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "01",
+      "nome": "01",
+      "ean": "7908517901731",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#d4b99c",
+        "lab": {
+          "l": 76.74,
+          "a": 5.24,
+          "b": 18.28
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579954/base-liquida-vizzela-soft-matte-fix--5-.jpg?v=638355765043130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81334",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "02",
+      "nome": "02",
+      "ean": "7908517901748",
+      "posicao": 1,
+      "profundidade": 0.059,
+      "subtom": null,
+      "cor": {
+        "hex": "#deb790",
+        "lab": {
+          "l": 76.93,
+          "a": 8.63,
+          "b": 25.12
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579962/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355768018830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81335",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "03",
+      "nome": "03",
+      "ean": "7908517901755",
+      "posicao": 2,
+      "profundidade": 0.118,
+      "subtom": null,
+      "cor": {
+        "hex": "#daae7d",
+        "lab": {
+          "l": 73.97,
+          "a": 9.68,
+          "b": 31.22
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579966/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355769638470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81336",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "04",
+      "nome": "04",
+      "ean": "7908517901762",
+      "posicao": 3,
+      "profundidade": 0.176,
+      "subtom": null,
+      "cor": {
+        "hex": "#dba579",
+        "lab": {
+          "l": 71.79,
+          "a": 14.49,
+          "b": 30.52
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579972/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355772827970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81337",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "05",
+      "nome": "05",
+      "ean": "7908517901779",
+      "posicao": 4,
+      "profundidade": 0.235,
+      "subtom": null,
+      "cor": {
+        "hex": "#d3a778",
+        "lab": {
+          "l": 71.45,
+          "a": 10.07,
+          "b": 30.44
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579979/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355774548230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81338",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "06",
+      "nome": "06",
+      "ean": "7908517901786",
+      "posicao": 5,
+      "profundidade": 0.294,
+      "subtom": null,
+      "cor": {
+        "hex": "#ce9d74",
+        "lab": {
+          "l": 68.39,
+          "a": 13.02,
+          "b": 28.48
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579987/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355776007330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81339",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "07",
+      "nome": "07",
+      "ean": "7908517901793",
+      "posicao": 6,
+      "profundidade": 0.353,
+      "subtom": null,
+      "cor": {
+        "hex": "#cc9668",
+        "lab": {
+          "l": 66.25,
+          "a": 14.8,
+          "b": 32.14
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579993/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355777798800000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81340",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "08",
+      "nome": "08",
+      "ean": "7908517901809",
+      "posicao": 7,
+      "profundidade": 0.412,
+      "subtom": null,
+      "cor": {
+        "hex": "#d59a70",
+        "lab": {
+          "l": 68.34,
+          "a": 17.09,
+          "b": 30.71
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579917/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355729722500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81341",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "09",
+      "nome": "09",
+      "ean": "7908517901816",
+      "posicao": 8,
+      "profundidade": 0.471,
+      "subtom": null,
+      "cor": {
+        "hex": "#cc906b",
+        "lab": {
+          "l": 64.84,
+          "a": 18.36,
+          "b": 28.68
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/580003/base-liquida-vizzela-soft-matte-fix--4-.jpg?v=638355779139470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81342",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "10",
+      "nome": "10",
+      "ean": "7908517901823",
+      "posicao": 9,
+      "profundidade": 0.529,
+      "subtom": null,
+      "cor": {
+        "hex": "#ca8d61",
+        "lab": {
+          "l": 63.73,
+          "a": 18.23,
+          "b": 32.64
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579921/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355731280230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81343",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "11",
+      "nome": "11",
+      "ean": "7908517901830",
+      "posicao": 10,
+      "profundidade": 0.588,
+      "subtom": null,
+      "cor": {
+        "hex": "#ca8d61",
+        "lab": {
+          "l": 63.73,
+          "a": 18.23,
+          "b": 32.64
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/580008/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355780858370000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81344",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "12",
+      "nome": "12",
+      "ean": "7908517901847",
+      "posicao": 11,
+      "profundidade": 0.647,
+      "subtom": null,
+      "cor": {
+        "hex": "#c58a5e",
+        "lab": {
+          "l": 62.39,
+          "a": 17.53,
+          "b": 32.44
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/580015/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355783392100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81345",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "13",
+      "nome": "13",
+      "ean": "7908517901854",
+      "posicao": 12,
+      "profundidade": 0.706,
+      "subtom": null,
+      "cor": {
+        "hex": "#c78759",
+        "lab": {
+          "l": 61.82,
+          "a": 19.58,
+          "b": 34.48
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/580019/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355784790970000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81346",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "14",
+      "nome": "14",
+      "ean": "7908517901861",
+      "posicao": 13,
+      "profundidade": 0.765,
+      "subtom": null,
+      "cor": {
+        "hex": "#c07f57",
+        "lab": {
+          "l": 59.04,
+          "a": 20.89,
+          "b": 31.91
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579807/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355681147230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81347",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "15",
+      "nome": "15",
+      "ean": "7908517901878",
+      "posicao": 14,
+      "profundidade": 0.824,
+      "subtom": null,
+      "cor": {
+        "hex": "#9f6246",
+        "lab": {
+          "l": 47.69,
+          "a": 21.74,
+          "b": 26.23
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579913/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355726909330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81348",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "16",
+      "nome": "16",
+      "ean": "7908517901885",
+      "posicao": 15,
+      "profundidade": 0.882,
+      "subtom": null,
+      "cor": {
+        "hex": "#8f4f36",
+        "lab": {
+          "l": 40.73,
+          "a": 24.39,
+          "b": 26.35
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/580025/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355786432730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81349",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "17",
+      "nome": "17",
+      "ean": "7908517901892",
+      "posicao": 16,
+      "profundidade": 0.941,
+      "subtom": null,
+      "cor": {
+        "hex": "#733c28",
+        "lab": {
+          "l": 31.88,
+          "a": 22.12,
+          "b": 22.91
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579927/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355733398170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81350",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "18",
+      "nome": "18",
+      "ean": "7908517901908",
+      "posicao": 17,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#633621",
+        "lab": {
+          "l": 27.85,
+          "a": 17.95,
+          "b": 21.74
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/579803/base-liquida-vizzela-soft-matte-fix--3-.jpg?v=638355678350230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-vizzela-soft-matte-fix/p?skuId=81351",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:41:25.869Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

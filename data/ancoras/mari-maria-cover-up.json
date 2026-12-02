@@ -1,0 +1,1131 @@
+{
+  "slug": "mari-maria-cover-up",
+  "marca": "Mari Maria",
+  "nome": "Cover Up",
+  "notas": ["Subtom pela letra [I]: N neutro, R rosado → frio, A amarelado e V → quente; O sem Subtom."],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T18:02:37.223Z"
+    },
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T18:02:37.223Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "01",
+      "nome": "01",
+      "ean": "7898964681204",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffcaa8",
+        "lab": {
+          "l": 85.17,
+          "a": 14.25,
+          "b": 24.15
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536414/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563952800000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75503",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "02",
+      "nome": "02",
+      "ean": "7898964681211",
+      "posicao": 1,
+      "profundidade": 0.025,
+      "subtom": null,
+      "cor": {
+        "hex": "#fec192",
+        "lab": {
+          "l": 82.53,
+          "a": 16.1,
+          "b": 32.12
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536418/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563953430000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75504",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "03",
+      "nome": "03",
+      "ean": "7898964681228",
+      "posicao": 2,
+      "profundidade": 0.05,
+      "subtom": null,
+      "cor": {
+        "hex": "#fdbf96",
+        "lab": {
+          "l": 82.03,
+          "a": 17.18,
+          "b": 29.33
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536422/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563953600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75505",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "04",
+      "nome": "04",
+      "ean": "7898964681235",
+      "posicao": 3,
+      "profundidade": 0.075,
+      "subtom": null,
+      "cor": {
+        "hex": "#fdb288",
+        "lab": {
+          "l": 78.76,
+          "a": 22.56,
+          "b": 32.36
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536426/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563953730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75506",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "05",
+      "nome": "05",
+      "ean": "7898964681242",
+      "posicao": 4,
+      "profundidade": 0.1,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffbc8f",
+        "lab": {
+          "l": 81.41,
+          "a": 18.8,
+          "b": 32.22
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536430/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563953900000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75507",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "06",
+      "nome": "06",
+      "ean": "7898964681259",
+      "posicao": 5,
+      "profundidade": 0.125,
+      "subtom": null,
+      "cor": {
+        "hex": "#f0ad80",
+        "lab": {
+          "l": 76.05,
+          "a": 19.31,
+          "b": 32.79
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536434/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563954200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75508",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "07",
+      "nome": "07",
+      "ean": "7898964681266",
+      "posicao": 6,
+      "profundidade": 0.15,
+      "subtom": null,
+      "cor": {
+        "hex": "#e69e76",
+        "lab": {
+          "l": 71.27,
+          "a": 22.35,
+          "b": 31.67
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536438/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563954370000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75509",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "08",
+      "nome": "08",
+      "ean": "7898964681273",
+      "posicao": 7,
+      "profundidade": 0.175,
+      "subtom": null,
+      "cor": {
+        "hex": "#f7a677",
+        "lab": {
+          "l": 75.07,
+          "a": 24.96,
+          "b": 36.41
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536442/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563954530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75510",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "09",
+      "nome": "09",
+      "ean": "7898964681280",
+      "posicao": 8,
+      "profundidade": 0.2,
+      "subtom": null,
+      "cor": {
+        "hex": "#edac82",
+        "lab": {
+          "l": 75.53,
+          "a": 18.85,
+          "b": 30.98
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536446/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563954700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75511",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "10",
+      "nome": "10",
+      "ean": "7898964681297",
+      "posicao": 9,
+      "profundidade": 0.225,
+      "subtom": null,
+      "cor": {
+        "hex": "#e19971",
+        "lab": {
+          "l": 69.46,
+          "a": 22.56,
+          "b": 31.89
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536458/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563954830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75512",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "11",
+      "nome": "11",
+      "ean": "7898964681303",
+      "posicao": 10,
+      "profundidade": 0.25,
+      "subtom": null,
+      "cor": {
+        "hex": "#ea9a67",
+        "lab": {
+          "l": 70.59,
+          "a": 24.79,
+          "b": 38.85
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536462/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563955170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75513",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "12",
+      "nome": "12",
+      "ean": "7898964681310",
+      "posicao": 11,
+      "profundidade": 0.275,
+      "subtom": null,
+      "cor": {
+        "hex": "#dc905f",
+        "lab": {
+          "l": 66.51,
+          "a": 23.83,
+          "b": 37.65
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536469/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563955300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75514",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "13",
+      "nome": "13",
+      "ean": "7898964681327",
+      "posicao": 12,
+      "profundidade": 0.3,
+      "subtom": null,
+      "cor": {
+        "hex": "#e59153",
+        "lab": {
+          "l": 67.68,
+          "a": 26.12,
+          "b": 45.51
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536473/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563955470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75515",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "14",
+      "nome": "14",
+      "ean": "7898964681334",
+      "posicao": 13,
+      "profundidade": 0.325,
+      "subtom": null,
+      "cor": {
+        "hex": "#d77e44",
+        "lab": {
+          "l": 61.47,
+          "a": 29.6,
+          "b": 45.51
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536477/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563955630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75516",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "15",
+      "nome": "15",
+      "ean": "7898964681341",
+      "posicao": 14,
+      "profundidade": 0.35,
+      "subtom": null,
+      "cor": {
+        "hex": "#cc7b4e",
+        "lab": {
+          "l": 59.49,
+          "a": 27.33,
+          "b": 37.66
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536481/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563955770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75517",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "16",
+      "nome": "16",
+      "ean": "7898964681358",
+      "posicao": 15,
+      "profundidade": 0.375,
+      "subtom": null,
+      "cor": {
+        "hex": "#de7f47",
+        "lab": {
+          "l": 62.65,
+          "a": 32.08,
+          "b": 45.58
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536485/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563955930000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75518",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "17",
+      "nome": "17",
+      "ean": "7898964681365",
+      "posicao": 16,
+      "profundidade": 0.4,
+      "subtom": null,
+      "cor": {
+        "hex": "#c5622b",
+        "lab": {
+          "l": 52.71,
+          "a": 35.86,
+          "b": 47.66
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536489/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563956100000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75519",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "18",
+      "nome": "18",
+      "ean": "7898964681372",
+      "posicao": 17,
+      "profundidade": 0.425,
+      "subtom": null,
+      "cor": {
+        "hex": "#b76432",
+        "lab": {
+          "l": 51.17,
+          "a": 29.39,
+          "b": 42.03
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536493/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563956230000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75520",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "19",
+      "nome": "19",
+      "ean": "7898964681389",
+      "posicao": 18,
+      "profundidade": 0.45,
+      "subtom": null,
+      "cor": {
+        "hex": "#a8551f",
+        "lab": {
+          "l": 45.53,
+          "a": 30.42,
+          "b": 44.74
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536497/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563956870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75521",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "20",
+      "nome": "20",
+      "ean": "7898964681396",
+      "posicao": 19,
+      "profundidade": 0.475,
+      "subtom": null,
+      "cor": {
+        "hex": "#9b5927",
+        "lab": {
+          "l": 44.61,
+          "a": 22.99,
+          "b": 39.41
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536501/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563957200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75522",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "21",
+      "nome": "21",
+      "ean": "7898964681402",
+      "posicao": 20,
+      "profundidade": 0.5,
+      "subtom": null,
+      "cor": {
+        "hex": "#824519",
+        "lab": {
+          "l": 36.13,
+          "a": 22.7,
+          "b": 36.54
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536505/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563957330000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75523",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "22",
+      "nome": "22",
+      "ean": "7898964681419",
+      "posicao": 21,
+      "profundidade": 0.525,
+      "subtom": null,
+      "cor": {
+        "hex": "#874427",
+        "lab": {
+          "l": 36.81,
+          "a": 26.16,
+          "b": 30.07
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536509/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563957500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75524",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "23",
+      "nome": "23",
+      "ean": "7898964681426",
+      "posicao": 22,
+      "profundidade": 0.55,
+      "subtom": null,
+      "cor": {
+        "hex": "#6b381b",
+        "lab": {
+          "l": 29.5,
+          "a": 20.01,
+          "b": 27.52
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536513/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563957670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75525",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "24",
+      "nome": "24",
+      "ean": "7898964681433",
+      "posicao": 23,
+      "profundidade": 0.575,
+      "subtom": null,
+      "cor": {
+        "hex": "#492310",
+        "lab": {
+          "l": 18.61,
+          "a": 16.24,
+          "b": 20.34
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/536518/base-liquida-matte-mari-maria-cover-up--3-.jpg?v=638865563957800000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up/p?skuId=75526",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "MM25A",
+      "nome": "MM25A",
+      "ean": "7898964681440",
+      "posicao": 24,
+      "profundidade": 0.6,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#a45a33",
+        "lab": {
+          "l": 46.24,
+          "a": 26.81,
+          "b": 35.23
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829726/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804228436300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127304",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM26V",
+      "nome": "MM26V",
+      "ean": "7898964681457",
+      "posicao": 25,
+      "profundidade": 0.625,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#793812",
+        "lab": {
+          "l": 31.68,
+          "a": 25.5,
+          "b": 34.96
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829728/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804228436470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127305",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "MM27O",
+      "nome": "MM27O",
+      "ean": "7898964681464",
+      "posicao": 26,
+      "profundidade": 0.65,
+      "subtom": null,
+      "cor": {
+        "hex": "#91512c",
+        "lab": {
+          "l": 41.46,
+          "a": 23.15,
+          "b": 32.84
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829730/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804228436470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127306",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM28R",
+      "nome": "MM28R",
+      "ean": "7898964681471",
+      "posicao": 27,
+      "profundidade": 0.675,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#954b25",
+        "lab": {
+          "l": 40.49,
+          "a": 27.84,
+          "b": 36.07
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829732/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804228436470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127307",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM29A",
+      "nome": "MM29A",
+      "ean": "7898964681488",
+      "posicao": 28,
+      "profundidade": 0.7,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#924d24",
+        "lab": {
+          "l": 40.49,
+          "a": 25.6,
+          "b": 36.21
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829734/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804228436600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127308",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM30O",
+      "nome": "MM30O",
+      "ean": "7898964681495",
+      "posicao": 29,
+      "profundidade": 0.725,
+      "subtom": null,
+      "cor": {
+        "hex": "#87512d",
+        "lab": {
+          "l": 39.85,
+          "a": 19.15,
+          "b": 30.25
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829736/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804228436600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127309",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM31A",
+      "nome": "MM31A",
+      "ean": "7898964681501",
+      "posicao": 30,
+      "profundidade": 0.75,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#6e340a",
+        "lab": {
+          "l": 28.87,
+          "a": 23.3,
+          "b": 35.48
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829738/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804228436770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127310",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM32V",
+      "nome": "MM32V",
+      "ean": "7898964681518",
+      "posicao": 31,
+      "profundidade": 0.775,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#7a391d",
+        "lab": {
+          "l": 32.15,
+          "a": 26.27,
+          "b": 29.9
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829750/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251141670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127311",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "MM33V",
+      "nome": "MM33V",
+      "ean": "7898964681525",
+      "posicao": 32,
+      "profundidade": 0.8,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#742d0f",
+        "lab": {
+          "l": 28.45,
+          "a": 29.44,
+          "b": 33.27
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829752/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251141670000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127312",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM34N",
+      "nome": "MM34N",
+      "ean": "7898964681532",
+      "posicao": 33,
+      "profundidade": 0.825,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#642807",
+        "lab": {
+          "l": 24.4,
+          "a": 25.57,
+          "b": 32.24
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829754/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251141830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127313",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM35N",
+      "nome": "MM35N",
+      "ean": "7898964681549",
+      "posicao": 34,
+      "profundidade": 0.85,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#601f03",
+        "lab": {
+          "l": 21.85,
+          "a": 28.24,
+          "b": 30.71
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829756/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251141830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127314",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM36O",
+      "nome": "MM36O",
+      "ean": "7898964681556",
+      "posicao": 35,
+      "profundidade": 0.875,
+      "subtom": null,
+      "cor": {
+        "hex": "#6d3d21",
+        "lab": {
+          "l": 31.17,
+          "a": 18.24,
+          "b": 25.75
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829758/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251141830000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127315",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "MM37N",
+      "nome": "MM37N",
+      "ean": "7898964681563",
+      "posicao": 36,
+      "profundidade": 0.9,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#431707",
+        "lab": {
+          "l": 14.6,
+          "a": 20.15,
+          "b": 19.18
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829760/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251142000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127316",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM38V",
+      "nome": "MM38V",
+      "ean": "7898964681570",
+      "posicao": 37,
+      "profundidade": 0.925,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#321008",
+        "lab": {
+          "l": 9.52,
+          "a": 16.52,
+          "b": 11.48
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829762/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251142000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127317",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM39O",
+      "nome": "MM39O",
+      "ean": "7898964681587",
+      "posicao": 38,
+      "profundidade": 0.95,
+      "subtom": null,
+      "cor": {
+        "hex": "#38160d",
+        "lab": {
+          "l": 12.21,
+          "a": 15.94,
+          "b": 13.18
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829764/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251142000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127318",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "MM40V",
+      "nome": "MM40V",
+      "ean": "7898964681594",
+      "posicao": 39,
+      "profundidade": 0.975,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#361d19",
+        "lab": {
+          "l": 13.91,
+          "a": 11.71,
+          "b": 7.99
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829766/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251142130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127319",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "MM41N",
+      "nome": "MM41N",
+      "ean": "7898964681600",
+      "posicao": 40,
+      "profundidade": 1,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#381f1a",
+        "lab": {
+          "l": 14.93,
+          "a": 11.46,
+          "b": 8.55
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/829768/base-liquida-matte-mari-maria-cover-up-35g--2-.jpg.jpg?v=638804251142130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-matte-mari-maria-cover-up-35g/p?skuId=127320",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T18:02:37.223Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    }
+  ]
+}

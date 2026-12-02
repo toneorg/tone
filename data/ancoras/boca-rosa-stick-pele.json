@@ -1,0 +1,1367 @@
+{
+  "slug": "boca-rosa-stick-pele",
+  "marca": "Boca Rosa",
+  "nome": "Stick Pele",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:33:57.789Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "BR01",
+      "nome": "BR01",
+      "ean": "7908847800001",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7c6ac",
+        "lab": {
+          "l": 81.96,
+          "a": 7.71,
+          "b": 17.14
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729283/STICKPELE-BR01-7908847800001-TXT-jpg.jpg?v=638724519985500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85990",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "BR02",
+      "nome": "BR02",
+      "ean": "7908847800018",
+      "posicao": 1,
+      "profundidade": 0.02,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729294/BOCAROSA-MURACA4904-jpg.jpg?v=639193145511800000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85991",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR03",
+      "nome": "BR03",
+      "ean": "7908847800025",
+      "posicao": 2,
+      "profundidade": 0.041,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08e",
+        "lab": {
+          "l": 76.16,
+          "a": 15.57,
+          "b": 25.29
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4194652/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639304447673500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85992",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "BR04",
+      "nome": "BR04",
+      "ean": "7908847800032",
+      "posicao": 3,
+      "profundidade": 0.061,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729310/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145512430000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85993",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR05",
+      "nome": "BR05",
+      "ean": "7908847800049",
+      "posicao": 4,
+      "profundidade": 0.082,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729318/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145512730000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85994",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR06",
+      "nome": "BR06",
+      "ean": "7908847800056",
+      "posicao": 5,
+      "profundidade": 0.102,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729326/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145513030000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85995",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR07",
+      "nome": "BR07",
+      "ean": "7908847800063",
+      "posicao": 6,
+      "profundidade": 0.122,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729334/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145513670000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85996",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR08",
+      "nome": "BR08",
+      "ean": "7908847800070",
+      "posicao": 7,
+      "profundidade": 0.143,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729342/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145514130000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85997",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR09",
+      "nome": "BR09",
+      "ean": "7908847800087",
+      "posicao": 8,
+      "profundidade": 0.163,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729350/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145514470000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85998",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR10",
+      "nome": "BR10",
+      "ean": "7908847800094",
+      "posicao": 9,
+      "profundidade": 0.184,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729358/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145514600000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=85999",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR11",
+      "nome": "BR11",
+      "ean": "7908847800100",
+      "posicao": 10,
+      "profundidade": 0.204,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729366/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145514930000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86000",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR12",
+      "nome": "BR12",
+      "ean": "7908847800117",
+      "posicao": 11,
+      "profundidade": 0.224,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729374/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145515230000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86001",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR13",
+      "nome": "BR13",
+      "ean": "7908847800124",
+      "posicao": 12,
+      "profundidade": 0.245,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729382/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145515530000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86002",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR14",
+      "nome": "BR14",
+      "ean": "7908847800131",
+      "posicao": 13,
+      "profundidade": 0.265,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729390/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145515870000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86003",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR15",
+      "nome": "BR15",
+      "ean": "7908847800148",
+      "posicao": 14,
+      "profundidade": 0.286,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729398/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145516170000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86004",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR16",
+      "nome": "BR16",
+      "ean": "7908847800155",
+      "posicao": 15,
+      "profundidade": 0.306,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729406/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145516330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86005",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR17",
+      "nome": "BR17",
+      "ean": "7908847800162",
+      "posicao": 16,
+      "profundidade": 0.327,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729414/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145516630000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86006",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR18",
+      "nome": "BR18",
+      "ean": "7908847800179",
+      "posicao": 17,
+      "profundidade": 0.347,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729422/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145516970000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86007",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR19",
+      "nome": "BR19",
+      "ean": "7908847800186",
+      "posicao": 18,
+      "profundidade": 0.367,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729430/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145517900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86008",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR20",
+      "nome": "BR20",
+      "ean": "7908847800193",
+      "posicao": 19,
+      "profundidade": 0.388,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729438/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145518200000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86009",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR21",
+      "nome": "BR21",
+      "ean": "7908847800209",
+      "posicao": 20,
+      "profundidade": 0.408,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729446/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145518500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86010",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR22",
+      "nome": "BR22",
+      "ean": "7908847800216",
+      "posicao": 21,
+      "profundidade": 0.429,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729454/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145518670000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86011",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR23",
+      "nome": "BR23",
+      "ean": "7908847800223",
+      "posicao": 22,
+      "profundidade": 0.449,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729462/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145519500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86012",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR24",
+      "nome": "BR24",
+      "ean": "7908847800230",
+      "posicao": 23,
+      "profundidade": 0.469,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729470/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145519800000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86013",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR25",
+      "nome": "BR25",
+      "ean": "7908847800247",
+      "posicao": 24,
+      "profundidade": 0.49,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729478/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145520430000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86014",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR26",
+      "nome": "BR26",
+      "ean": "7908847800254",
+      "posicao": 25,
+      "profundidade": 0.51,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729486/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145520730000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86015",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR27",
+      "nome": "BR27",
+      "ean": "7908847800261",
+      "posicao": 26,
+      "profundidade": 0.531,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729494/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145521070000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86016",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR28",
+      "nome": "BR28",
+      "ean": "7908847800278",
+      "posicao": 27,
+      "profundidade": 0.551,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729502/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145521200000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86017",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR29",
+      "nome": "BR29",
+      "ean": "7908847800285",
+      "posicao": 28,
+      "profundidade": 0.571,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729510/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145521530000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86018",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR30",
+      "nome": "BR30",
+      "ean": "7908847800292",
+      "posicao": 29,
+      "profundidade": 0.592,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729518/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145522300000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86019",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR31",
+      "nome": "BR31",
+      "ean": "7908847800308",
+      "posicao": 30,
+      "profundidade": 0.612,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729526/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145522600000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86020",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR32",
+      "nome": "BR32",
+      "ean": "7908847800315",
+      "posicao": 31,
+      "profundidade": 0.633,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729534/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145522930000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86021",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR33",
+      "nome": "BR33",
+      "ean": "7908847800322",
+      "posicao": 32,
+      "profundidade": 0.653,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729542/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145523230000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86022",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR34",
+      "nome": "BR34",
+      "ean": "7908847800339",
+      "posicao": 33,
+      "profundidade": 0.673,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729550/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145523570000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86023",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR35",
+      "nome": "BR35",
+      "ean": "7908847800346",
+      "posicao": 34,
+      "profundidade": 0.694,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729558/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145524030000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86024",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR36",
+      "nome": "BR36",
+      "ean": "7908847800353",
+      "posicao": 35,
+      "profundidade": 0.714,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729566/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145524330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86025",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR37",
+      "nome": "BR37",
+      "ean": "7908847800360",
+      "posicao": 36,
+      "profundidade": 0.735,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729574/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145524500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86026",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR38",
+      "nome": "BR38",
+      "ean": "7908847800377",
+      "posicao": 37,
+      "profundidade": 0.755,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729582/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145524800000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86027",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR39",
+      "nome": "BR39",
+      "ean": "7908847800384",
+      "posicao": 38,
+      "profundidade": 0.776,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729590/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145525100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86028",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR40",
+      "nome": "BR40",
+      "ean": "7908847800391",
+      "posicao": 39,
+      "profundidade": 0.796,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729598/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145525270000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86029",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR41",
+      "nome": "BR41",
+      "ean": "7908847800407",
+      "posicao": 40,
+      "profundidade": 0.816,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729606/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145525600000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86030",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR42",
+      "nome": "BR42",
+      "ean": "7908847800414",
+      "posicao": 41,
+      "profundidade": 0.837,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729614/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145525900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86031",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR43",
+      "nome": "BR43",
+      "ean": "7908847800421",
+      "posicao": 42,
+      "profundidade": 0.857,
+      "subtom": null,
+      "cor": {
+        "hex": "#e7b08d",
+        "lab": {
+          "l": 76.12,
+          "a": 15.53,
+          "b": 25.59
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729622/base-multifuncional-boca-rosa-stick-pele--8--jpg.jpg?v=639193145526070000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86032",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "BR44",
+      "nome": "BR44",
+      "ean": "7908847800438",
+      "posicao": 43,
+      "profundidade": 0.878,
+      "subtom": null,
+      "cor": {
+        "hex": "#753613",
+        "lab": {
+          "l": 30.56,
+          "a": 25.17,
+          "b": 33.34
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729627/STICKPELE-BR44-7908847800438-TXT-jpg.jpg?v=638724520010030000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86033",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "BR45",
+      "nome": "BR45",
+      "ean": "7908847800445",
+      "posicao": 44,
+      "profundidade": 0.898,
+      "subtom": null,
+      "cor": {
+        "hex": "#6d2f16",
+        "lab": {
+          "l": 27.69,
+          "a": 25.84,
+          "b": 28.29
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729635/STICKPELE-BR45-7908847800445-TXT-jpg.jpg?v=638724520010500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86034",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "BR46",
+      "nome": "BR46",
+      "ean": "7908847800452",
+      "posicao": 45,
+      "profundidade": 0.918,
+      "subtom": null,
+      "cor": {
+        "hex": "#341711",
+        "lab": {
+          "l": 11.81,
+          "a": 13.76,
+          "b": 10.47
+        },
+        "origem": "swatch",
+        "confianca": 0.4,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729643/STICKPELE-BR46-7908847800452-TXT-jpg.jpg?v=638724520011130000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86035",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "BR47",
+      "nome": "BR47",
+      "ean": "7908847800469",
+      "posicao": 46,
+      "profundidade": 0.939,
+      "subtom": null,
+      "cor": {
+        "hex": "#3f160f",
+        "lab": {
+          "l": 13.55,
+          "a": 19.29,
+          "b": 14.32
+        },
+        "origem": "swatch",
+        "confianca": 0.4,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729651/STICKPELE-BR47-7908847800469-TXT-jpg.jpg?v=638724520011600000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86036",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "BR48",
+      "nome": "BR48",
+      "ean": "7908847800476",
+      "posicao": 47,
+      "profundidade": 0.959,
+      "subtom": null,
+      "cor": {
+        "hex": "#3c1b0c",
+        "lab": {
+          "l": 14.24,
+          "a": 14.74,
+          "b": 16.25
+        },
+        "origem": "swatch",
+        "confianca": 0.4,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729659/STICKPELE-BR48-7908847800476-TXT-jpg.jpg?v=638724520011900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86037",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "BR49",
+      "nome": "BR49",
+      "ean": "7908847800483",
+      "posicao": 48,
+      "profundidade": 0.98,
+      "subtom": null,
+      "cor": {
+        "hex": "#391d13",
+        "lab": {
+          "l": 14.36,
+          "a": 12.34,
+          "b": 12.89
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729667/STICKPELE-BR49-7908847800483-TXT-jpg.jpg?v=638724520012370000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86038",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "BR50",
+      "nome": "BR50",
+      "ean": "7908847800490",
+      "posicao": 49,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#301d19",
+        "lab": {
+          "l": 13.09,
+          "a": 8.81,
+          "b": 6.48
+        },
+        "origem": "swatch",
+        "confianca": 0.4,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/729675/STICKPELE_BR50_7908847800490-TXT.jpg.jpg?v=638724520013000000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-multifuncional-boca-rosa-stick-pele/p?skuId=86039",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:33:57.789Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

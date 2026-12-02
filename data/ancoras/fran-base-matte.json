@@ -1,0 +1,341 @@
+{
+  "slug": "fran-base-matte",
+  "marca": "Fran by Franciny Ehlke",
+  "nome": "Base Matte",
+  "notas": ["Profundidade pela faixa (C claro, M médio, E escuro [I]) e depois pelo número."],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:38:37.547Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "C-01",
+      "nome": "C-01",
+      "ean": "7898969501248",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#fed5bc",
+        "lab": {
+          "l": 88.2,
+          "a": 10.69,
+          "b": 17.88
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471822/base-matte-fran-by-franciny-ehlke-c-01-3.jpg?v=637776146490000000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66392",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "C-02",
+      "nome": "C-02",
+      "ean": "7898969501279",
+      "posicao": 1,
+      "profundidade": 0.091,
+      "subtom": null,
+      "cor": {
+        "hex": "#fecda0",
+        "lab": {
+          "l": 85.74,
+          "a": 11.26,
+          "b": 29.14
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471829/base-matte-fran-by-franciny-ehlke-c-02-3.jpg?v=637776150817470000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66393",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "C-03",
+      "nome": "C-03",
+      "ean": "7898969501286",
+      "posicao": 2,
+      "profundidade": 0.182,
+      "subtom": null,
+      "cor": {
+        "hex": "#fec37d",
+        "lab": {
+          "l": 82.69,
+          "a": 13.09,
+          "b": 43.11
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471834/base-matte-fran-by-franciny-ehlke-c-03-3.jpg?v=637776162535030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66394",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "C-04",
+      "nome": "C-04",
+      "ean": "7898969501293",
+      "posicao": 3,
+      "profundidade": 0.273,
+      "subtom": null,
+      "cor": {
+        "hex": "#feae6a",
+        "lab": {
+          "l": 77.5,
+          "a": 22.26,
+          "b": 46.26
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471839/base-matte-fran-by-franciny-ehlke-c-04-3.jpg?v=637776164525530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66395",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M-01",
+      "nome": "M-01",
+      "ean": "7898969501316",
+      "posicao": 4,
+      "profundidade": 0.364,
+      "subtom": null,
+      "cor": {
+        "hex": "#f6b269",
+        "lab": {
+          "l": 77.55,
+          "a": 17.06,
+          "b": 46.56
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471846/base-matte-fran-by-franciny-ehlke-m-01-3.jpg?v=637776169829030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66396",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M-02",
+      "nome": "M-02",
+      "ean": "7898969501323",
+      "posicao": 5,
+      "profundidade": 0.455,
+      "subtom": null,
+      "cor": {
+        "hex": "#de9159",
+        "lab": {
+          "l": 66.92,
+          "a": 23.64,
+          "b": 41.17
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471855/base-matte-fran-by-franciny-ehlke-m-02-3.jpg?v=637776189958200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66397",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M-03",
+      "nome": "M-03",
+      "ean": "7898969501330",
+      "posicao": 6,
+      "profundidade": 0.545,
+      "subtom": null,
+      "cor": {
+        "hex": "#e18844",
+        "lab": {
+          "l": 64.94,
+          "a": 28.56,
+          "b": 49.81
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471875/base-matte-fran-by-franciny-ehlke-m-03-3.jpg?v=637776695233200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66398",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M-04",
+      "nome": "M-04",
+      "ean": "7898969501354",
+      "posicao": 7,
+      "profundidade": 0.636,
+      "subtom": null,
+      "cor": {
+        "hex": "#d37436",
+        "lab": {
+          "l": 58.6,
+          "a": 32.22,
+          "b": 49.15
+        },
+        "origem": "swatch",
+        "confianca": 0.6,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471880/base-matte-fran-by-franciny-ehlke-m-04-4.jpg?v=637776696900530000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66399",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "E-01",
+      "nome": "E-01",
+      "ean": "7898969501361",
+      "posicao": 8,
+      "profundidade": 0.727,
+      "subtom": null,
+      "cor": {
+        "hex": "#b75925",
+        "lab": {
+          "l": 48.6,
+          "a": 34.7,
+          "b": 45.93
+        },
+        "origem": "swatch",
+        "confianca": 0.17,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471885/base-matte-fran-by-franciny-ehlke-e-01-3.jpg?v=637776700623230000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66400",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "E-02",
+      "nome": "E-02",
+      "ean": "7898969501385",
+      "posicao": 9,
+      "profundidade": 0.818,
+      "subtom": null,
+      "cor": {
+        "hex": "#d47535",
+        "lab": {
+          "l": 58.96,
+          "a": 32.25,
+          "b": 49.87
+        },
+        "origem": "swatch",
+        "confianca": 0.6,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471934/base-matte-fran-by-franciny-ehlke-e-02-3.jpg?v=637776977822430000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66401",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "E-03",
+      "nome": "E-03",
+      "ean": "7898969501392",
+      "posicao": 10,
+      "profundidade": 0.909,
+      "subtom": null,
+      "cor": {
+        "hex": "#9a5011",
+        "lab": {
+          "l": 42.23,
+          "a": 26.79,
+          "b": 46.65
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/589647/base-matte-fran-by-franciny-ehlke-e-03--3-.jpg?v=638411780674200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66402",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "E-04",
+      "nome": "E-04",
+      "ean": "7898969501408",
+      "posicao": 11,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#61210f",
+        "lab": {
+          "l": 22.54,
+          "a": 28.37,
+          "b": 26.72
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/471895/base-matte-fran-by-franciny-ehlke-e-04-3.jpg?v=637776706441530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-fran-by-franciny-ehlke/p?skuId=66403",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:38:37.547Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

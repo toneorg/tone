@@ -1,0 +1,1870 @@
+{
+  "slug": "mac-studio-fix-fluid",
+  "marca": "MAC",
+  "nome": "Studio Fix Fluid",
+  "notas": [
+    "Subtom pelo prefixo [I]: NC (dourado) → quente, NW (rosado) → frio, N → neutro; C sem Subtom (a MAC o descreve ora como frio, ora como oliva).",
+    "N e C de um dígito (N4, C3.5) estão noutra escala que NC e NW: sem Profundidade pelo código."
+  ],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:16:42.377Z"
+    },
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:16:42.377Z"
+    },
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:16:42.377Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "NC10",
+      "nome": "NC10",
+      "ean": "0773602643264",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d8b29b",
+        "lab": {
+          "l": 75.33,
+          "a": 10.38,
+          "b": 16.91
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606221/0773602643264-textura.jpg?v=639305394390470000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83917",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "NW10",
+      "nome": "NW10",
+      "ean": "0773602643202",
+      "posicao": 1,
+      "profundidade": 0,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#e6ba9f",
+        "lab": {
+          "l": 78.72,
+          "a": 12.03,
+          "b": 19.66
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606260/0773602643202-textura.jpg?v=639305394393600000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83925",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC12",
+      "nome": "NC12",
+      "ean": "0773602643387",
+      "posicao": 2,
+      "profundidade": 0.031,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d8b3a0",
+        "lab": {
+          "l": 75.69,
+          "a": 10.53,
+          "b": 14.73
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605604/773602643387_5.jpg?v=639305394398200000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83941",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC13",
+      "nome": "NC13",
+      "ean": "0773602643394",
+      "posicao": 3,
+      "profundidade": 0.063,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#daa67f",
+        "lab": {
+          "l": 72.17,
+          "a": 14.18,
+          "b": 27.56
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606229/0773602643394-textura.jpg?v=639305394398500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83942",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW13",
+      "nome": "NW13",
+      "ean": "0773602643219",
+      "posicao": 4,
+      "profundidade": 0.063,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#e5af93",
+        "lab": {
+          "l": 75.72,
+          "a": 15.98,
+          "b": 21.98
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606267/0773602643219-textura.jpg?v=639305394391400000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83919",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC15",
+      "nome": "NC15",
+      "ean": "773602642861",
+      "posicao": 5,
+      "profundidade": 0.094,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d6a27a",
+        "lab": {
+          "l": 70.56,
+          "a": 14.22,
+          "b": 28.25
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4228141/773602642861_5.jpg?v=639305398148800000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83906",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW15",
+      "nome": "NW15",
+      "ean": "0773602642984",
+      "posicao": 6,
+      "profundidade": 0.094,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#d0916e",
+        "lab": {
+          "l": 65.58,
+          "a": 19.74,
+          "b": 28.1
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606275/0773602642984-textura.jpg?v=639305394389530000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83914",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC16",
+      "nome": "NC16",
+      "ean": "0773602643417",
+      "posicao": 7,
+      "profundidade": 0.125,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d5ab85",
+        "lab": {
+          "l": 72.87,
+          "a": 10.18,
+          "b": 25.37
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605618/773602643417_5.jpg?v=639305394396900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83935",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC17",
+      "nome": "NC17",
+      "ean": "0773602643400",
+      "posicao": 8,
+      "profundidade": 0.156,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#cba380",
+        "lab": {
+          "l": 69.79,
+          "a": 9.91,
+          "b": 23.78
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605625/773602643400_5.jpg?v=639305394394370000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83928",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC18",
+      "nome": "NC18",
+      "ean": "0773602643424",
+      "posicao": 9,
+      "profundidade": 0.188,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#df9d7b",
+        "lab": {
+          "l": 70.34,
+          "a": 20.56,
+          "b": 27.6
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606236/0773602643424-textura.jpg?v=639305394388270000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83911",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW18",
+      "nome": "NW18",
+      "ean": "0773602643127",
+      "posicao": 10,
+      "profundidade": 0.188,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#d38f6c",
+        "lab": {
+          "l": 65.42,
+          "a": 21.85,
+          "b": 29.04
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606282/0773602643127-textura.jpg?v=639305394395770000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83931",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC20",
+      "nome": "NC20",
+      "ean": "0773602642878",
+      "posicao": 11,
+      "profundidade": 0.219,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d59268",
+        "lab": {
+          "l": 66.3,
+          "a": 20.66,
+          "b": 32.39
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4226533/0773602642878-textura.jpg?v=639305395443600000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83907",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "NW20",
+      "nome": "NW20",
+      "ean": "0773602642991",
+      "posicao": 12,
+      "profundidade": 0.219,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#c78a6b",
+        "lab": {
+          "l": 62.83,
+          "a": 19.57,
+          "b": 25.89
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606290/base-matte-mac-studio-fix-fluid--1-.jpg?v=639305394388900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83913",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NW22",
+      "nome": "NW22",
+      "ean": "0773602643134",
+      "posicao": 13,
+      "profundidade": 0.25,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#d29169",
+        "lab": {
+          "l": 65.73,
+          "a": 20.07,
+          "b": 31.06
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604446/773602643134_5.jpg?v=639305394396100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83932",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem", "cor_repetida"]
+    },
+    {
+      "codigo": "NC25",
+      "nome": "NC25",
+      "ean": "0773602642885",
+      "posicao": 14,
+      "profundidade": 0.281,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d59268",
+        "lab": {
+          "l": 66.3,
+          "a": 20.66,
+          "b": 32.39
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4226659/0773602642878-textura.jpg?v=639305396320230000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83908",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["cor_repetida"]
+    },
+    {
+      "codigo": "NW25",
+      "nome": "NW25",
+      "ean": "0773602643004",
+      "posicao": 15,
+      "profundidade": 0.281,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#b47c5b",
+        "lab": {
+          "l": 56.95,
+          "a": 17.92,
+          "b": 26.73
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604994/0773602643004-1.jpg?v=639305394391870000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83920",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC27",
+      "nome": "NC27",
+      "ean": "0773602643431",
+      "posicao": 16,
+      "profundidade": 0.313,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d19570",
+        "lab": {
+          "l": 66.69,
+          "a": 18.17,
+          "b": 28.48
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604436/773602643431_5.jpg?v=639305394390930000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83918",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC30",
+      "nome": "NC30",
+      "ean": "773602642892",
+      "posicao": 17,
+      "profundidade": 0.344,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#c89673",
+        "lab": {
+          "l": 66.01,
+          "a": 14.29,
+          "b": 25.76
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606252/0773602642892-textura.jpg?v=638496759976070000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83909",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW30",
+      "nome": "NW30",
+      "ean": "0773602643011",
+      "posicao": 18,
+      "profundidade": 0.344,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#be8568",
+        "lab": {
+          "l": 60.54,
+          "a": 18.38,
+          "b": 24.38
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604948/0773602643011-textura.jpg?v=638491410107800000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83936",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NW33",
+      "nome": "NW33",
+      "ean": "0773602643141",
+      "posicao": 19,
+      "profundidade": 0.375,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#9c6348",
+        "lab": {
+          "l": 47.57,
+          "a": 20.08,
+          "b": 24.85
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605006/0773602643141-1.jpg?v=638491476880900000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=83954",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC35",
+      "nome": "NC35",
+      "ean": "0773602642908",
+      "posicao": 20,
+      "profundidade": 0.406,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#c99073",
+        "lab": {
+          "l": 64.65,
+          "a": 17.98,
+          "b": 23.96
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604429/773602642908_5.jpg?v=638490367871700000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83910",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW35",
+      "nome": "NW35",
+      "ean": "0773602643028",
+      "posicao": 21,
+      "profundidade": 0.406,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#b26948",
+        "lab": {
+          "l": 51.88,
+          "a": 25.98,
+          "b": 30.88
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604405/773602643028_5.jpg?v=638489861026370000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83940",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC37",
+      "nome": "NC37",
+      "ean": "0773602642915",
+      "posicao": 22,
+      "profundidade": 0.438,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#cc845e",
+        "lab": {
+          "l": 61.78,
+          "a": 23.7,
+          "b": 31.8
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604663/0773602642915-textura.jpg?v=638490691693700000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83921",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC38",
+      "nome": "NC38",
+      "ean": "0773602643448",
+      "posicao": 23,
+      "profundidade": 0.469,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#c39269",
+        "lab": {
+          "l": 64.31,
+          "a": 13.37,
+          "b": 28.89
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604777/0773602643448-textura.jpg?v=638491284063330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83943",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "C40",
+      "nome": "C40",
+      "ean": "0773602643523",
+      "posicao": 24,
+      "profundidade": 0.5,
+      "subtom": null,
+      "cor": {
+        "hex": "#d28e67",
+        "lab": {
+          "l": 64.99,
+          "a": 21.56,
+          "b": 31.2
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605582/773602643523_5.jpg?v=639305394392330000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83922",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC40",
+      "nome": "NC40",
+      "ean": "0773602642922",
+      "posicao": 25,
+      "profundidade": 0.5,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#c78562",
+        "lab": {
+          "l": 61.48,
+          "a": 21.47,
+          "b": 29.15
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604433/773602642922_5.jpg?v=638490371897800000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83912",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW40",
+      "nome": "NW40",
+      "ean": "0773602643035",
+      "posicao": 26,
+      "profundidade": 0.5,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#98603f",
+        "lab": {
+          "l": 46.18,
+          "a": 19.28,
+          "b": 28.15
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604955/0773602643035-textura.jpg?v=638491412829700000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83948",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC42",
+      "nome": "NC42",
+      "ean": "0773602642939",
+      "posicao": 27,
+      "profundidade": 0.531,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#a86946",
+        "lab": {
+          "l": 50.54,
+          "a": 21.62,
+          "b": 30.05
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604670/0773602642939-textura.jpg?v=638490695673400000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83916",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NW43",
+      "nome": "NW43",
+      "ean": "0773602643042",
+      "posicao": 28,
+      "profundidade": 0.563,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#8b5237",
+        "lab": {
+          "l": 40.9,
+          "a": 21.03,
+          "b": 25.84
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604810/0773602643042-textura.jpg?v=638491296524070000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=85291",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC44",
+      "nome": "NC44",
+      "ean": "0773602642946",
+      "posicao": 29,
+      "profundidade": 0.594,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#ce8660",
+        "lab": {
+          "l": 62.52,
+          "a": 23.61,
+          "b": 31.75
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604390/base-matte-mac-studio-fix-fluid--3-.jpg?v=638489843035100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83927",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW44",
+      "nome": "NW44",
+      "ean": "0773602643158",
+      "posicao": 30,
+      "profundidade": 0.594,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#744732",
+        "lab": {
+          "l": 34.9,
+          "a": 16.94,
+          "b": 20.62
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604818/0773602643158-textura.jpg?v=638491298944430000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=85290",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "C45",
+      "nome": "C45",
+      "ean": "0773602643530",
+      "posicao": 31,
+      "profundidade": 0.625,
+      "subtom": null,
+      "cor": {
+        "hex": "#b98c62",
+        "lab": {
+          "l": 61.61,
+          "a": 11.8,
+          "b": 29.01
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604687/0773602643530-textura.jpg?v=638490703133530000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83923",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC45",
+      "nome": "NC45",
+      "ean": "0773602642953",
+      "posicao": 32,
+      "profundidade": 0.625,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#ce805a",
+        "lab": {
+          "l": 61.05,
+          "a": 26.35,
+          "b": 33.15
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604397/773602642953_5.jpg?v=638489849213200000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=83933",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW45",
+      "nome": "NW45",
+      "ean": "0773602643059",
+      "posicao": 33,
+      "profundidade": 0.625,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#814d35",
+        "lab": {
+          "l": 38.26,
+          "a": 19.38,
+          "b": 23.43
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604677/0773602643059-textura.jpg?v=638490698369730000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=85278",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC45.5",
+      "nome": "NC45.5",
+      "ean": "0773602643455",
+      "posicao": 34,
+      "profundidade": 0.656,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#b07857",
+        "lab": {
+          "l": 55.43,
+          "a": 18.09,
+          "b": 26.91
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604911/773602643455_5.jpg?v=638491331135200000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=83950",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC46",
+      "nome": "NC46",
+      "ean": "0773602643271",
+      "posicao": 35,
+      "profundidade": 0.688,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#af6b48",
+        "lab": {
+          "l": 51.95,
+          "a": 23.68,
+          "b": 30.88
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604918/773602643271_5.jpg?v=638491333980270000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=83949",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW46",
+      "nome": "NW46",
+      "ean": "0773602643165",
+      "posicao": 36,
+      "profundidade": 0.688,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#7d4427",
+        "lab": {
+          "l": 35.29,
+          "a": 21.8,
+          "b": 27.93
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604825/0773602643165-textura.jpg?v=638491300944270000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85287",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC47",
+      "nome": "NC47",
+      "ean": "0773602643288",
+      "posicao": 37,
+      "profundidade": 0.719,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#bc714a",
+        "lab": {
+          "l": 55.07,
+          "a": 25.88,
+          "b": 33.99
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604925/0773602643288-textura.jpg?v=638491335774470000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=83951",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NW47",
+      "nome": "NW47",
+      "ean": "0773602643066",
+      "posicao": 38,
+      "profundidade": 0.719,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#734426",
+        "lab": {
+          "l": 33.82,
+          "a": 17.22,
+          "b": 26.42
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604832/0773602643066-textura.jpg?v=638491303363730000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85279",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW48",
+      "nome": "NW48",
+      "ean": "0773602643172",
+      "posicao": 39,
+      "profundidade": 0.75,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#7c4830",
+        "lab": {
+          "l": 36.24,
+          "a": 19.69,
+          "b": 23.68
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604870/0773602643172-textura.jpg?v=638491309333000000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85285",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC50",
+      "nome": "NC50",
+      "ean": "0773602642960",
+      "posicao": 40,
+      "profundidade": 0.781,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#8e5538",
+        "lab": {
+          "l": 42.05,
+          "a": 20.68,
+          "b": 26.78
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604933/0773602642960-textura.jpg?v=638491338737630000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=83944",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NW50",
+      "nome": "NW50",
+      "ean": "0773602643073",
+      "posicao": 41,
+      "profundidade": 0.781,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#7f4c2f",
+        "lab": {
+          "l": 37.64,
+          "a": 18.65,
+          "b": 26.08
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604878/0773602643073-textura.jpg?v=638491311925170000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85283",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NW53",
+      "nome": "NW53",
+      "ean": "773602643462",
+      "posicao": 42,
+      "profundidade": 0.813,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#75462c",
+        "lab": {
+          "l": 34.69,
+          "a": 17.4,
+          "b": 23.94
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604885/0773602643462-textura.jpg?v=638491314323800000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85280",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "C55",
+      "nome": "C55",
+      "ean": "773602643547",
+      "posicao": 43,
+      "profundidade": 0.844,
+      "subtom": null,
+      "cor": {
+        "hex": "#7f4b33",
+        "lab": {
+          "l": 37.45,
+          "a": 19.5,
+          "b": 23.55
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604983/0773602643547-textura.jpg?v=638491422314770000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85129",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC55",
+      "nome": "NC55",
+      "ean": "0773602642977",
+      "posicao": 44,
+      "profundidade": 0.844,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#835033",
+        "lab": {
+          "l": 39.25,
+          "a": 18.34,
+          "b": 25.9
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604941/0773602642977-textura.jpg?v=638491407809430000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=83952",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NW55",
+      "nome": "NW55",
+      "ean": "0773602643080",
+      "posicao": 45,
+      "profundidade": 0.844,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#643928",
+        "lab": {
+          "l": 28.87,
+          "a": 17.17,
+          "b": 18.69
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604892/0773602643080-textura.jpg?v=638491315959100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85289",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW57",
+      "nome": "NW57",
+      "ean": "773602643479",
+      "posicao": 46,
+      "profundidade": 0.875,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#4c2b1c",
+        "lab": {
+          "l": 21.39,
+          "a": 13.61,
+          "b": 16.05
+        },
+        "origem": "swatch",
+        "confianca": 0.36,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604789/0773602643479-textura.jpg?v=638491287915470000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85284",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC58",
+      "nome": "NC58",
+      "ean": "0773602643349",
+      "posicao": 47,
+      "profundidade": 0.906,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#865034",
+        "lab": {
+          "l": 39.67,
+          "a": 19.75,
+          "b": 25.93
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604796/0773602643349-textura.jpg?v=638491290611230000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85282",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NW58",
+      "nome": "NW58",
+      "ean": "0773602643189",
+      "posicao": 48,
+      "profundidade": 0.906,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#542e21",
+        "lab": {
+          "l": 23.5,
+          "a": 15.86,
+          "b": 15.71
+        },
+        "origem": "swatch",
+        "confianca": 0.36,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604899/0773602643189-textura.jpg?v=638491323308100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85286",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC60",
+      "nome": "NC60",
+      "ean": "773602643363",
+      "posicao": 49,
+      "profundidade": 0.938,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#3b2318",
+        "lab": {
+          "l": 16.51,
+          "a": 9.89,
+          "b": 12.21
+        },
+        "origem": "swatch",
+        "confianca": 0.36,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604803/0773602643363-textura.jpg?v=638491292369100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85281",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NW60",
+      "nome": "NW60",
+      "ean": "773602643356",
+      "posicao": 50,
+      "profundidade": 0.938,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#3f221c",
+        "lab": {
+          "l": 16.92,
+          "a": 13.01,
+          "b": 9.89
+        },
+        "origem": "swatch",
+        "confianca": 0.37,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605025/0773602643356-textura.jpg?v=638491484256100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=85288",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "NC63",
+      "nome": "NC63",
+      "ean": "773602686575",
+      "posicao": 51,
+      "profundidade": 0.969,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#562a1f",
+        "lab": {
+          "l": 22.77,
+          "a": 19.14,
+          "b": 16.22
+        },
+        "origem": "swatch",
+        "confianca": 0.36,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604976/0773602686575-textura.jpg?v=638491420500830000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85130",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NC65",
+      "nome": "NC65",
+      "ean": "773602686551",
+      "posicao": 52,
+      "profundidade": 1,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#482a1f",
+        "lab": {
+          "l": 20.57,
+          "a": 12.62,
+          "b": 12.83
+        },
+        "origem": "swatch",
+        "confianca": 0.36,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604969/0773602686551-textura.jpg?v=638491418737130000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85131",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "NW65",
+      "nome": "NW65",
+      "ean": "773602686582",
+      "posicao": 53,
+      "profundidade": 1,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#36211c",
+        "lab": {
+          "l": 15.19,
+          "a": 9.33,
+          "b": 7.55
+        },
+        "origem": "swatch",
+        "confianca": 0.47,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604456/773602686582_1.jpg?v=638490404348730000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-escuros/p?skuId=85277",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "C3.5",
+      "nome": "C3.5",
+      "ean": "0773602643257",
+      "posicao": 54,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#d19e7f",
+        "lab": {
+          "l": 69.14,
+          "a": 14.91,
+          "b": 23.56
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/603758/c3--1-.jpg?v=639305394392800000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83924",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "C4",
+      "nome": "C4",
+      "ean": "0773602643301",
+      "posicao": 55,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#d79f7a",
+        "lab": {
+          "l": 69.93,
+          "a": 16.25,
+          "b": 27.48
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606202/0773602643301-textura.jpg?v=639305394394830000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83929",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "C4.5",
+      "nome": "C4.5",
+      "ean": "0773602643240",
+      "posicao": 56,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#cf9c7d",
+        "lab": {
+          "l": 68.41,
+          "a": 14.96,
+          "b": 23.62
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604455/773602643240_5.jpg?v=638490398329000000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83938",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "C5",
+      "nome": "C5",
+      "ean": "0773602643233",
+      "posicao": 57,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#d89a71",
+        "lab": {
+          "l": 68.68,
+          "a": 18.4,
+          "b": 30.69
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604710/0773602643233-textura.jpg?v=638491249684400000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83947",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "C5.5",
+      "nome": "C5.5",
+      "ean": "773602643226",
+      "posicao": 58,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#d29169",
+        "lab": {
+          "l": 65.73,
+          "a": 20.03,
+          "b": 31.06
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604730/0773602643226-textura.jpg?v=638491264433270000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83953",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade", "cor_repetida"]
+    },
+    {
+      "codigo": "C8",
+      "nome": "C8",
+      "ean": "0773602643318",
+      "posicao": 59,
+      "profundidade": null,
+      "subtom": null,
+      "cor": {
+        "hex": "#ae6d43",
+        "lab": {
+          "l": 52.22,
+          "a": 21.7,
+          "b": 33.95
+        },
+        "origem": "swatch",
+        "confianca": 0.38,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604962/0773602643318-textura.jpg?v=638491415130500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid/p?skuId=83955",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "N4",
+      "nome": "N4",
+      "ean": "0773602643325",
+      "posicao": 60,
+      "profundidade": null,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#daad98",
+        "lab": {
+          "l": 74.23,
+          "a": 13.43,
+          "b": 17.03
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605574/773602643325_5.jpg?v=639305394397530000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83939",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "N4.5",
+      "nome": "N4.5",
+      "ean": "0773602643486",
+      "posicao": 61,
+      "profundidade": null,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e1ad95",
+        "lab": {
+          "l": 74.85,
+          "a": 15.75,
+          "b": 19.72
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/606212/0773602643486-textura.jpg?v=639305394394070000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83926",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "N4.75",
+      "nome": "N4.75",
+      "ean": "0773602643493",
+      "posicao": 62,
+      "profundidade": null,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d7ab90",
+        "lab": {
+          "l": 73.28,
+          "a": 12.31,
+          "b": 20.01
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605589/773602643493_5.jpg?v=639305394390170000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83915",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "N5",
+      "nome": "N5",
+      "ean": "0773602643332",
+      "posicao": 63,
+      "profundidade": null,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#e2ab84",
+        "lab": {
+          "l": 74.17,
+          "a": 15.23,
+          "b": 27.9
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604744/0773602643332-textura.jpg?v=639305394397230000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83937",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "N6",
+      "nome": "N6",
+      "ean": "0773602643509",
+      "posicao": 64,
+      "profundidade": null,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#d89c77",
+        "lab": {
+          "l": 69.26,
+          "a": 17.92,
+          "b": 28.2
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604445/773602643509_5.jpg?v=639305394395300000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83930",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "N6.5",
+      "nome": "N6.5",
+      "ean": "0773602643516",
+      "posicao": 65,
+      "profundidade": null,
+      "subtom": "neutro",
+      "cor": {
+        "hex": "#dda17d",
+        "lab": {
+          "l": 71.11,
+          "a": 17.79,
+          "b": 27.54
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/604451/773602643516_5.jpg?v=639305394396570000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83934",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    },
+    {
+      "codigo": "NC5",
+      "nome": "NC5",
+      "ean": "0773602643370",
+      "posicao": 66,
+      "profundidade": null,
+      "subtom": "quente",
+      "cor": {
+        "hex": "#d8b29b",
+        "lab": {
+          "l": 75.33,
+          "a": 10.36,
+          "b": 16.95
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605597/773602643370_5.jpg?v=639305394398970000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83945",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade", "cor_repetida"]
+    },
+    {
+      "codigo": "NW5",
+      "nome": "NW5",
+      "ean": "0773602686568",
+      "posicao": 67,
+      "profundidade": null,
+      "subtom": "frio",
+      "cor": {
+        "hex": "#e8c4ac",
+        "lab": {
+          "l": 81.63,
+          "a": 9.16,
+          "b": 16.86
+        },
+        "origem": "swatch",
+        "confianca": 0.39,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/605643/773602686568_5.jpg?v=639305394399470000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-matte-mac-studio-fix-fluid-tons-claros/p?skuId=83946",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:16:42.377Z"
+      },
+      "suspeitas": ["sem_profundidade"]
+    }
+  ]
+}

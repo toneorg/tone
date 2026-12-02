@@ -1,0 +1,456 @@
+{
+  "slug": "bruna-tavares-bt-skin",
+  "marca": "Bruna Tavares",
+  "nome": "BT Skin",
+  "notas": [],
+  "fontes": [
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-claros/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:39:30.944Z"
+    },
+    {
+      "loja": "Época Cosméticos",
+      "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-02T17:39:30.944Z"
+    }
+  ],
+  "tons": [
+    {
+      "codigo": "F10",
+      "nome": "F10",
+      "ean": "7908985912215",
+      "posicao": 0,
+      "profundidade": 0,
+      "subtom": null,
+      "cor": {
+        "hex": "#edccc5",
+        "lab": {
+          "l": 84.64,
+          "a": 10.49,
+          "b": 7.89
+        },
+        "origem": "swatch",
+        "confianca": 0.35,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/429857/base-liquida-bt-skin-f10--3-.jpg?v=638897518491000000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-claros/p?skuId=59704",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "F20",
+      "nome": "F20",
+      "ean": "7908985911850",
+      "posicao": 1,
+      "profundidade": 0.067,
+      "subtom": null,
+      "cor": {
+        "hex": "#fce3d5",
+        "lab": {
+          "l": 91.99,
+          "a": 6.22,
+          "b": 10.22
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/429859/base-liquida-bt-skin-f20--1-.jpg?v=638897518491130000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-claros/p?skuId=59705",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "F30",
+      "nome": "F30",
+      "ean": "7908985911881",
+      "posicao": 2,
+      "profundidade": 0.133,
+      "subtom": null,
+      "cor": {
+        "hex": "#fbd2b3",
+        "lab": {
+          "l": 86.9,
+          "a": 9.91,
+          "b": 20.88
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/429839/base-liquida-bt-skin-f30--3-.jpg?v=638897518489600000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-claros/p?skuId=59700",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "F40",
+      "nome": "F40",
+      "ean": "7908985911874",
+      "posicao": 3,
+      "profundidade": 0.2,
+      "subtom": null,
+      "cor": {
+        "hex": "#fedeac",
+        "lab": {
+          "l": 89.97,
+          "a": 3.97,
+          "b": 28.78
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/429843/base-liquida-bt-skin-f40--2-.jpg?v=638897518490070000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-claros/p?skuId=59701",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "F50",
+      "nome": "F50",
+      "ean": "7908985912253",
+      "posicao": 4,
+      "profundidade": 0.267,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffd4aa",
+        "lab": {
+          "l": 87.58,
+          "a": 9.26,
+          "b": 26.59
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/429863/base-liquida-bt-skin-f50--1-.jpg?v=638897518491300000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-claros/p?skuId=59706",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "F60",
+      "nome": "F60",
+      "ean": "7908985912208",
+      "posicao": 5,
+      "profundidade": 0.333,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffd8a4",
+        "lab": {
+          "l": 88.49,
+          "a": 6.98,
+          "b": 30.5
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/429847/base-liquida-bt-skin-f60--1-.jpg?v=638897518490530000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-claros/p?skuId=59702",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L10",
+      "nome": "L10",
+      "ean": "7908985911867",
+      "posicao": 6,
+      "profundidade": 0.4,
+      "subtom": null,
+      "cor": {
+        "hex": "#fed8b1",
+        "lab": {
+          "l": 88.69,
+          "a": 7.72,
+          "b": 24.18
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/429851/base-liquida-bt-skin-l10--1-.jpg?v=638897518490700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-claros/p?skuId=59703",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L20",
+      "nome": "L20",
+      "ean": "7908985912284",
+      "posicao": 7,
+      "profundidade": 0.467,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffc49b",
+        "lab": {
+          "l": 83.46,
+          "a": 15.9,
+          "b": 28.58
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/429997/base-liquida-bt-skin-l20--2-.jpg?v=637549005837770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p?skuId=59707",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L30",
+      "nome": "L30",
+      "ean": "7908985912314",
+      "posicao": 8,
+      "profundidade": 0.533,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffca99",
+        "lab": {
+          "l": 84.89,
+          "a": 12.94,
+          "b": 31.62
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/430001/base-liquida-bt-skin-l30--2-.jpg?v=637549006565700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p?skuId=59708",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L40",
+      "nome": "L40",
+      "ean": "7908985911904",
+      "posicao": 9,
+      "profundidade": 0.6,
+      "subtom": null,
+      "cor": {
+        "hex": "#feba77",
+        "lab": {
+          "l": 80.54,
+          "a": 17.26,
+          "b": 43.41
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/430005/base-liquida-bt-skin-l40--2-.jpg?v=637549007214730000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p?skuId=59709",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L50",
+      "nome": "L50",
+      "ean": "7908985912307",
+      "posicao": 10,
+      "profundidade": 0.667,
+      "subtom": null,
+      "cor": {
+        "hex": "#ffaf70",
+        "lab": {
+          "l": 77.97,
+          "a": 23.26,
+          "b": 43.71
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/430029/base-liquida-bt-skin-l50--2-.jpg?v=637549012635200000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p?skuId=59715",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "L60",
+      "nome": "L60",
+      "ean": "7908985911898",
+      "posicao": 11,
+      "profundidade": 0.733,
+      "subtom": null,
+      "cor": {
+        "hex": "#f1a573",
+        "lab": {
+          "l": 74.1,
+          "a": 22.76,
+          "b": 37.14
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/430009/base-liquida-bt-skin-l60--2-.jpg?v=637549008387700000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p?skuId=59710",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M10",
+      "nome": "M10",
+      "ean": "7908985912222",
+      "posicao": 12,
+      "profundidade": 0.8,
+      "subtom": null,
+      "cor": {
+        "hex": "#eba270",
+        "lab": {
+          "l": 72.64,
+          "a": 21.67,
+          "b": 36.79
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/430013/base-liquida-bt-skin-m10--2-.jpg?v=637549009109500000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p?skuId=59711",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M20",
+      "nome": "M20",
+      "ean": "7908985911935",
+      "posicao": 13,
+      "profundidade": 0.867,
+      "subtom": null,
+      "cor": {
+        "hex": "#e59266",
+        "lab": {
+          "l": 68.16,
+          "a": 26.92,
+          "b": 36.44
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/430017/base-liquida-bt-skin-m20--2-.jpg?v=637549009797170000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p?skuId=59712",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M30",
+      "nome": "M30",
+      "ean": "7908985912260",
+      "posicao": 14,
+      "profundidade": 0.933,
+      "subtom": null,
+      "cor": {
+        "hex": "#e3915d",
+        "lab": {
+          "l": 67.45,
+          "a": 25.9,
+          "b": 40.22
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/430021/base-liquida-bt-skin-m30--2-.jpg?v=637549010456030000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p?skuId=59713",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "M40",
+      "nome": "M40",
+      "ean": "7908985911911",
+      "posicao": 15,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#d3753f",
+        "lab": {
+          "l": 58.9,
+          "a": 32.48,
+          "b": 44.88
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/430025/base-liquida-bt-skin-m40--2-.jpg?v=637549011775770000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Época Cosméticos",
+        "url": "https://www.epocacosmeticos.com.br/base-liquida-bt-skin-tons-medios/p?skuId=59714",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-02T17:39:30.944Z"
+      },
+      "suspeitas": []
+    }
+  ]
+}

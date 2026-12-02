@@ -36,6 +36,35 @@ describe("leitores de código por marca", () => {
     expect(ler("Vizzela", "Cor 12")).toEqual({ chave: 12, subtom: null });
   });
 
+  it("MAC: NC → quente, NW → frio, N → neutro, C sem Subtom; N e C de um dígito sem Profundidade", () => {
+    expect(ler("MAC", "NC15")).toEqual({ chave: 15, subtom: "quente" });
+    expect(ler("MAC", "NW45")).toEqual({ chave: 45, subtom: "frio" });
+    expect(ler("MAC", "NC45.5")).toEqual({ chave: 45.5, subtom: "quente" });
+    expect(ler("MAC", "N4.5")).toEqual({ chave: null, subtom: "neutro" });
+    expect(ler("MAC", "C40")).toEqual({ chave: 40, subtom: null });
+    expect(ler("MAC", "NC5")).toEqual({ chave: 5, subtom: "quente" });
+  });
+
+  it("Dior: número e a palavra do Subtom", () => {
+    expect(ler("Dior", "2 Cool Rosy")).toEqual({ chave: 2, subtom: "frio" });
+    expect(ler("Dior", "1.5 Neutral")).toEqual({ chave: 1.5, subtom: "neutro" });
+    expect(ler("Dior", "3 Warm Peach")).toEqual({ chave: 3, subtom: "quente" });
+    expect(ler("Dior", "4 Warm Olive")).toEqual({ chave: 4, subtom: "oliva" });
+  });
+
+  it("Tirtir: dois dígitos e C, N ou W, mesmo com a letra repetida", () => {
+    expect(ler("Tirtir", "17C Porcelain")).toEqual({ chave: 17, subtom: "frio" });
+    expect(ler("Tirtir", "24Ww Soft Beige")).toEqual({ chave: 24, subtom: "quente" });
+  });
+
+  it("Fran: faixa C, M, E e depois o número", () => {
+    const c4 = ler("Fran by Franciny Ehlke", "C-04").chave ?? 0;
+    const m1 = ler("Fran by Franciny Ehlke", "M-01").chave ?? 0;
+    const e1 = ler("Fran by Franciny Ehlke", "E-01").chave ?? 0;
+    expect(c4).toBeLessThan(m1);
+    expect(m1).toBeLessThan(e1);
+  });
+
   it("acha a marca também pelo nome da Linha, e cai no genérico sem marca conhecida", () => {
     expect(leitorDaMarca(null, "Base Líquida Vult Iconic Matte")("110F")).toEqual({ chave: 110, subtom: "frio" });
     expect(leitorDaMarca("Marca Nova")).toBe(leitorGenerico);
@@ -51,6 +80,12 @@ describe("leitorGenerico", () => {
     // F é "frio" na Vult e faixa "Fair" em outras marcas: sem marca conhecida, não diz Subtom.
     expect(leitorGenerico("120F")).toEqual({ chave: 120, subtom: null });
     expect(leitorGenerico("Bege Claro")).toEqual({ chave: null, subtom: null });
+    // O número vai inteiro: "24Ww" não vira 2.
+    expect(leitorGenerico("24Ww")).toEqual({ chave: null, subtom: null });
+    // Pontuação depois do número não é casa decimal.
+    expect(leitorGenerico("Cor 01, Bege")).toEqual({ chave: 1, subtom: null });
+    expect(leitorGenerico("120. Bege")).toEqual({ chave: 120, subtom: null });
+    expect(leitorGenerico("Cor 12.")).toEqual({ chave: 12, subtom: null });
   });
 });
 
