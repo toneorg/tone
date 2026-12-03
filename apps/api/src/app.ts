@@ -7,6 +7,7 @@ import { requestId } from "hono/request-id";
 import { secureHeaders } from "hono/secure-headers";
 import { codigoDoStatus, responderErro } from "./erros.ts";
 import type { Campos, Log } from "./log.ts";
+import { type DepsDevolucoes, rotasDevolucoes } from "./rotas/devolucoes.ts";
 import { type DepsGuarda, guardaDaLoja } from "./rotas/guarda-loja.ts";
 import { type DepsLoader, rotasLoader } from "./rotas/loader.ts";
 import { rotasRuntime } from "./rotas/runtime.ts";
@@ -31,6 +32,8 @@ export type Deps = DepsGuarda & {
   widget?: DepsWidget["widget"];
   /** App Shopify (OAuth e webhooks); sem ele, `/shopify/*` responde 404. */
   shopify?: DepsShopify["shopify"];
+  /** Devoluções por tom (token de API da Loja ou sessão do painel); sem ele, `/v1/devolucoes` responde 404. */
+  devolucoes?: DepsDevolucoes["devolucoes"];
   /** Manda o erro para o Sentry, quando configurado. */
   relatarErro?: (erro: unknown, contexto: ContextoDaRequisicao) => void;
 };
@@ -87,6 +90,7 @@ export function criarApp(deps: Deps) {
   app.route("/", rotasLoader(deps));
   app.route("/", rotasWidget({ lojas: deps.lojas, widget: deps.widget ?? { arquivos: null } }));
   if (deps.shopify) app.route("/", rotasShopify({ log: deps.log, shopify: deps.shopify }));
+  if (deps.devolucoes) app.route("/v1/devolucoes", rotasDevolucoes({ devolucoes: deps.devolucoes }));
 
   // Runtime público (docs/arquitetura.md): toda rota nova com a Loja na URL passa pela guarda.
   app.use("/v1/lojas/:loja/*", guardaDaLoja(deps));

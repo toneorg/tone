@@ -58,7 +58,13 @@ Formas exatas (zod) em `packages/contracts/src/runtime.ts`; todas as respostas s
 
 **Shopify** (app "tone", `apps/shopify`, issue #21): `GET /shopify/auth` (URL do app: confere o HMAC da query quando vem e manda para `/admin/oauth/authorize` com os escopos e um `state` guardado em cookie assinado, 10 min), `GET /shopify/callback` (HMAC + `state`, troca o código pelo token offline, cifra com AES-256-GCM, grava em `lojas_shopify`, grava a URL do loader no metafield do app `tone.loader` e redireciona ao editor de tema com `activateAppId={client_id}/loader`); `POST /shopify/webhooks` (HMAC do corpo com o client secret) para `orders/create`, `fulfillments/create`, `fulfillments/update` (#22), `app/uninstalled`, `customers/data_request`, `customers/redact`, `shop/redact` (#23, ver Privacidade na Shopify acima). Sem `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET` e `SHOPIFY_CHAVE_TOKEN`, as rotas não existem.
 
-**Lojista** (JWT Supabase, Loja do usuário): `GET /v1/painel/resultados?de=&ate=`, `/tons`, `/ancoras`, `GET|PUT /aparencia`, `/instalacao`, `/equipe`, `/uso`; `POST /v1/devolucoes` (também por token de API da Loja) e upload CSV.
+**Lojista** (JWT Supabase, Loja do usuário): `GET /v1/painel/resultados?de=&ate=`, `/tons`, `/ancoras`, `GET|PUT /aparencia`, `/instalacao`, `/equipe`, `/uso`.
+
+**Devoluções por tom** (issue #26, `apps/api/src/rotas/devolucoes.ts`, contratos em `packages/contracts/src/devolucoes.ts`). `Authorization: Bearer` com o token de API da Loja (`tone_sk_…`, sistema da Loja; a Loja é a do token) ou com o access token do Supabase Auth (painel; a Loja vem de `?loja={slug}`, que pode faltar quando o Lojista só tem uma; Lojista só na própria, Admin tone em qualquer uma, pela mesma regra de `usuarios_loja`/`admins_tone` do RLS). A sessão aceita chave assimétrica pelo JWKS de `SUPABASE_URL` e HS256 com `SUPABASE_JWT_SECRET` (Supabase local); sem os dois, só o token de API. 401 sem credencial válida, 403 sem acesso à Loja.
+- `POST /v1/devolucoes` → `{pedido, variante | sku, motivo, data}` (`motivo`: `mais_claro`, `mais_escuro`, `subtom`, `outro`; `data` `AAAA-MM-DD`) → 201 `{id, nova, evidencia}` (200 quando o item já tinha Devolução e ela foi trocada), 422 `pedido_nao_encontrado` | `item_nao_encontrado`.
+- `POST /v1/devolucoes/csv` → corpo `text/csv` ou campo `arquivo` (multipart), até 5.000 linhas e 256 KB → 200 `{linhas, novas, atualizadas, com_evidencia, erros[{linha, erro, campo?}]}`; as linhas válidas entram mesmo com erro em outras. Cabeçalho com `pedido`, `motivo`, `data` e `variante` e/ou `sku`, em qualquer ordem; separador `,` ou `;`; motivo sem caixa nem acento ("Mais claro"); data `AAAA-MM-DD` ou `DD/MM/AAAA`. Erros por linha: `campo_invalido` (com o campo), `pedido_nao_encontrado`, `item_nao_encontrado`, `item_repetido` (vale a última linha do item). Exemplo: `docs/exemplos/devolucoes.csv`.
+- `pedido` é o id do pedido na plataforma (`pedidos.externo_id`; na Shopify, o número longo da URL do pedido no admin, não o `#1001`). Token novo: `pnpm --filter @tone/api token-api -- --loja {slug} --nome {uso}` (imprime uma vez; o banco guarda o SHA-256 em `private.tokens_api`), até a tela do Admin tone (#31).
+- Devoluções da Shopify não são lidas: os motivos de devolução dela pedem o escopo `read_returns` e nenhum diz mais claro ou mais escuro; reembolso (`read_orders`) não tem motivo. Fica CSV e API.
 
 **Admin tone** (JWT com papel admin): CRUD de Lojas e config do script; importação de catálogo; mapeamento; Curadoria de cor; Biblioteca de âncoras.
 
@@ -93,7 +99,10 @@ Formas exatas (zod) em `packages/contracts/src/runtime.ts`; todas as respostas s
 4. Cartão no canto → `POST /v1/lojas/{loja}/acerto` (`exibida`, `fechada` ou `respondida`) → a resposta grava em `acertos`, corrige o Perfil ("mais clara", "mais escura", Subtom; só se o Perfil não foi refeito depois da Recomendação, e renova os 180 dias), grava evidência Âncora→Tom (+1 "ficou certo", −1 as outras, nada em "ainda não usei"; só Recomendação por Âncora) e conta no Acerto de tom.
 
 ### Devolução por tom
-API ou CSV → casa com Pedido + Variante → grava; prevalece sobre a Pergunta de acerto do mesmo item.
+API ou CSV → casa com Pedido (`externo_id`) + item (variante na plataforma ou SKU da Variante) → grava uma por item (mandar de novo troca motivo e data). Sem item casado, não grava e diz por quê.
+- Motivo de tom (`mais_claro`, `mais_escuro`, `subtom`) num item atribuído a Recomendação por Âncora → evidência −1 para (Tom da Âncora, Tom comprado), e a evidência da Pergunta de acerto do mesmo item sai (a Devolução prevalece, RF-702). `outro` não diz nada do Tom: sem evidência, e a Pergunta do item continua valendo.
+- Acerto de tom (`acertoDeTom` em `apps/api/src/devolucoes/repositorio.ts`, para o painel #28): por item atribuído, Devolução de tom = errado e prevalece; senão a Pergunta de acerto (`certo` = certo, correções = errado; `ainda_nao_usei` não entra). Cada item (Pedido + Variante) conta uma vez.
+- Apagamento: a Devolução sai em cascata com o item (`customers/redact`, `shop/redact`); a evidência fica sem o item.
 
 ## Modelo de dados (Postgres)
 
@@ -116,6 +125,7 @@ API ou CSV → casa com Pedido + Variante → grava; prevalece sobre a Pergunta 
 | `acertos` | pedido_item_id, exibicoes, ultima_exibicao, resposta?, respondido_em, fechado |
 | `devolucoes` | pedido_item_id, motivo, data, origem (`api`/`csv`) |
 | `evidencias` | ancora_tom_id, tom_id, sinal (+1/−1), origem, em |
+| `private.tokens_api` | loja_id, nome, prefixo, hash (SHA-256), revogado_em; só a API lê |
 | `uso_mensal` | loja_id, mes, recomendacoes_cobradas |
 
 Migrations em `supabase/migrations`. Isolamento por Loja com RLS em todas as tabelas: as consultas do painel rodam na API como `authenticated` com o JWT do Lojista (só a própria Loja; Admin tone vê todas); runtime, webhooks e Admin usam a service role. Perfis e evidências não chegam ao Lojista; o token da Shopify é cifrado pela API e nenhum papel do painel lê a coluna. Agregados com mínimo de 20 Clientes por célula.

@@ -10,6 +10,7 @@
     "start": "node dist/main.js",
     "migrar": "tsx --env-file-if-exists=.env src/migrar.ts",
     "carga": "tsx --env-file-if-exists=.env scripts/carga.ts",
+    "token-api": "tsx --env-file-if-exists=.env scripts/token-api.ts",
     "loja-dev": "tsx scripts/loja-dev/loja-dev.ts",
     "typecheck": "tsc --noEmit -p ."
   },

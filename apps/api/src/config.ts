@@ -67,6 +67,13 @@ const Ambiente = z.object({
       .transform(lerChave)
       .optional(),
   ),
+  /**
+   * Supabase Auth do painel (issue #26; ADR 0005): URL do projeto (JWKS das chaves assimétricas e
+   * emissor) e, para o Supabase local ou chave legada, o JWT secret (HS256). Sem nenhum dos dois, as
+   * rotas autenticadas só aceitam o token de API da Loja.
+   */
+  SUPABASE_URL: z.preprocess(vazioComoAusente, z.url({ protocol: /^https?$/ }).optional()),
+  SUPABASE_JWT_SECRET: z.preprocess(vazioComoAusente, z.string().min(32).optional()),
 });
 
 export type Config = {
@@ -86,6 +93,8 @@ export type Config = {
   errosNavegador: ConfigDeErros | undefined;
   /** App Shopify; ausente = rotas `/shopify/*` desligadas. */
   shopify: { clienteId: string; segredo: string; chaveToken: Buffer } | undefined;
+  /** Sessão do painel (Supabase Auth); ausente = só token de API nas rotas autenticadas. */
+  supabaseAuth: { url: string | undefined; segredo: string | undefined } | undefined;
 };
 
 /** Lê e valida o ambiente. Falha com a lista de variáveis erradas, sem mostrar os valores. */
@@ -116,5 +125,7 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
       e.SHOPIFY_CLIENT_ID && e.SHOPIFY_CLIENT_SECRET && e.SHOPIFY_CHAVE_TOKEN
         ? { clienteId: e.SHOPIFY_CLIENT_ID, segredo: e.SHOPIFY_CLIENT_SECRET, chaveToken: e.SHOPIFY_CHAVE_TOKEN }
         : undefined,
+    supabaseAuth:
+      e.SUPABASE_URL || e.SUPABASE_JWT_SECRET ? { url: e.SUPABASE_URL, segredo: e.SUPABASE_JWT_SECRET } : undefined,
   };
 }

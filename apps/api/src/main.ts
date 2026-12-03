@@ -4,13 +4,16 @@ import { serve } from "@hono/node-server";
 import { criarApp } from "./app.ts";
 import { bancoResponde, conectar } from "./banco.ts";
 import { lerConfig } from "./config.ts";
+import { repositorioDevolucoes } from "./devolucoes/repositorio.ts";
 import { caminhosDoLoader, lerLoader } from "./loader.ts";
 import { criarLog } from "./log.ts";
+import { repositorioAcesso } from "./lojas/acesso.ts";
 import { comCache, repositorioLojas } from "./lojas/repositorio.ts";
 import { dadosAcerto } from "./runtime/acerto.ts";
 import { dadosRuntime } from "./runtime/dados.ts";
 import { agendarRetencao } from "./runtime/retencao.ts";
 import { LimiteDeRequisicoes } from "./seguranca/limite.ts";
+import { verificadorSupabase } from "./seguranca/sessao.ts";
 import { iniciarSentry } from "./sentry.ts";
 import { repositorioInstalacoes } from "./shopify/instalacoes.ts";
 import { repositorioPedidosShopify } from "./shopify/pedidos.ts";
@@ -87,6 +90,13 @@ const app = criarApp({
   },
   origensTone: config.origensTone,
   shopify,
+  // Devoluções por tom (issue #26): token de API da Loja sempre; sessão do painel com o Supabase Auth.
+  devolucoes: {
+    repositorio: repositorioDevolucoes(sql),
+    acesso: repositorioAcesso(sql),
+    sessao: config.supabaseAuth ? verificadorSupabase(config.supabaseAuth) : undefined,
+    limite: new LimiteDeRequisicoes(config.limitePorMinuto, 60_000),
+  },
   relatarErro: sentry?.relatarErro,
 });
 
@@ -97,6 +107,7 @@ const servidor = serve({ fetch: app.fetch, port: config.porta, hostname: "0.0.0.
     sentry: Boolean(sentry),
     sentry_navegador: Boolean(config.errosNavegador),
     shopify: Boolean(shopify),
+    sessao_painel: Boolean(config.supabaseAuth),
   }),
 );
 

@@ -16,6 +16,7 @@ export type Grupo = z.infer<typeof Grupo>;
 
 export * from "./acerto.ts";
 export * from "./api.ts";
+export * from "./devolucoes.ts";
 export type * from "./loader.ts";
 export * from "./mensagens.ts";
 export * from "./runtime.ts";
