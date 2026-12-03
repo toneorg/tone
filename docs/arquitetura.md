@@ -76,6 +76,10 @@ Formas exatas (zod) em `packages/contracts/src/runtime.ts`; todas as respostas s
 - Shopify: `orders/create` → lê `note_attributes` + itens + customer id → Pedido; atribuído se contém a Variante recomendada para aquele Visitante/Recomendação.
 - Script: `tone.ordered()` na página de obrigado com o id de Visitante do cookie.
 - Grupo do Visitante gravado no Pedido para o Uplift.
+- Item atribuído: Variante de um Tom (ou alternativa) recomendado ao Visitante. Vale primeiro a Recomendação de `_tone_rec` (propriedade da linha ou atributo do carrinho); sem ela, a mais recente na janela de 30 dias.
+- Webhook e script usam a mesma chave (id do pedido da Shopify): o webhook é a fonte da verdade e assume um Pedido que o script gravou antes; o script depois não duplica.
+- Cliente que apagou os dados: o Pedido entra só com o grupo (sorteio por hash do id), sem Visitante, cliente nem atribuição; o Visitante não é recriado.
+- Reconciliação diária (timer na API, 5 min depois de subir e a cada 24 h): pedidos criados nas últimas 48 h de cada Loja instalada, pela Admin GraphQL, gravados pelo mesmo caminho do webhook; completa também a data de entregue.
 
 ### Pergunta de acerto
 1. `fulfillments/*` grava "entregue" quando houver rastreio.

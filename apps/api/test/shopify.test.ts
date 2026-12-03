@@ -13,6 +13,7 @@ import { assinarConsulta, assinarCorpo, consultaAssinada } from "../src/seguranc
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
 import { VERSAO_ADMIN } from "../src/shopify/admin.ts";
 import { repositorioInstalacoes, slugDoShop } from "../src/shopify/instalacoes.ts";
+import { repositorioPedidosShopify } from "../src/shopify/pedidos.ts";
 
 const CHAVE = lerChave(Buffer.alloc(32, 7).toString("base64"));
 const SEGREDO = "segredo-do-app";
@@ -135,6 +136,7 @@ const app = criarApp({
     chaveToken: CHAVE,
     urlApi: "https://api.tone.test/",
     instalacoes: repositorioInstalacoes(sql),
+    pedidos: repositorioPedidosShopify(sql),
     buscar: shopifyFalsa,
   },
 });
