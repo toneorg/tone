@@ -61,6 +61,18 @@ importers:
         specifier: ^0.28.2
         version: 0.28.2
 
+  apps/e2e:
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.65.2
+        version: 1.65.2
+      '@tone/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
+      postgres:
+        specifier: ^3.4.10
+        version: 3.4.10
+
   apps/loader:
     dependencies:
       '@tone/contracts':

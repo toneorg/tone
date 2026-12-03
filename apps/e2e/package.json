@@ -1,0 +1,17 @@
+{
+  "name": "@tone/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ponta a ponta no navegador: API, loader e Widget de verdade numa Loja Shopify de mentira",
+  "scripts": {
+    "e2e": "pnpm --filter @tone/api build && playwright test",
+    "e2e:sem-build": "playwright test",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tone/engine": "workspace:*",
+    "postgres": "^3.4.10"
+  }
+}

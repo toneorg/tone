@@ -1,6 +1,6 @@
 name: ci
 
-# Jobs em Linux (`ci` e `banco`), execução antiga cancelada quando chega commit novo, rascunho não roda,
+# Jobs em Linux (`ci`, `widget`, `banco` e `e2e`), execução antiga cancelada quando chega commit novo, rascunho não roda,
 # gitleaks pelo binário. Cada app/pacote acrescenta seus passos aqui quando precisar (e2e, tamanho do loader).
 
 on:
@@ -169,3 +169,56 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
         run: node scripts/db/testar.mjs
+
+  e2e:
+    # Ponta a ponta com a pilha de verdade (apps/e2e, issue #20): API buildada contra um banco
+    # descartável neste Postgres, loader de `/l/{loja}.js`, Widget de `/w/` e uma Loja Shopify de
+    # mentira em outra origem. 360 px em Chromium e WebKit.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar
+        run: pnpm install --frozen-lockfile
+
+      - name: Navegadores do Playwright
+        run: pnpm --filter @tone/e2e exec playwright install --with-deps chromium webkit
+
+      - name: Fluxos ponta a ponta
+        env:
+          URL_BANCO_TESTES: postgresql://postgres:postgres@localhost:5432/postgres
+        run: pnpm --filter @tone/e2e e2e
+
+      # Também quando passa: um teste que falhou e passou na repetição deixa o trace aqui.
+      - name: Traces do Playwright e log da API
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: e2e-test-results
+          path: |
+            apps/e2e/test-results/
+            apps/e2e/logs/
+          retention-days: 7
