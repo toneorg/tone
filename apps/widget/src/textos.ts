@@ -1,17 +1,19 @@
 // Textos do Widget em PT-BR, a Cliente é "ela" (RNF-16). A Loja pode trocar os que estão aqui pelo
 // `tema.textos` (RF-206, RF-804); chave desconhecida, vazia ou longa demais é ignorada.
+import { TEXTOS_PADRAO as DA_LOJA } from "@tone/contracts/tema";
 
+// Os que o painel deixa a Loja trocar vêm de `@tone/contracts/tema`, os mesmos da prévia da Aparência.
 export const TEXTOS_PADRAO = {
-  titulo_inicio: "Descubra seu tom nesta base",
-  lead_inicio: "Diga qual base você já usa e gosta, ou responda 5 perguntas rápidas. Sem foto, leva um minuto.",
+  titulo_inicio: DA_LOJA.titulo_inicio,
+  lead_inicio: DA_LOJA.lead_inicio,
   consentimento: "Pode guardar minhas respostas nesta loja para a próxima visita.",
-  botao_comecar: "Começar",
-  botao_carrinho: "Adicionar ao carrinho",
+  botao_comecar: DA_LOJA.botao_comecar,
+  botao_carrinho: DA_LOJA.botao_carrinho,
   /** Link da política de privacidade do Widget (texto final em #35). */
   politica_url: "https://heytone.app/privacidade",
 };
 
-export type Textos = typeof TEXTOS_PADRAO;
+export type Textos = Record<keyof typeof TEXTOS_PADRAO, string>;
 
 const MAX = 240;
 

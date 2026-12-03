@@ -8,12 +8,12 @@
 // Adaptado de toneorg/widget@542cd9e:loader/src/button.ts.
 import type { SeletoresDaLoja } from "@tone/contracts/loader";
 import type { TemaDoWidget } from "@tone/contracts/mensagens";
+import { TEXTOS_PADRAO } from "@tone/contracts/tema";
 import { consultar } from "./dom.ts";
 
 export const ATRIBUTO_ESPACO = "data-tone-botao";
 const ATRIBUTO_HOST = "data-tone-host";
 export const ALTURA_PX = 48;
-const TEXTO_PADRAO = "Descubra seu tom";
 
 const ESTILO = `:host{all:initial;display:block}
 button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:${ALTURA_PX}px;padding:0 20px;font:600 16px/1.2 var(--f);color:var(--t);background:var(--c);border-radius:var(--r);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -55,7 +55,7 @@ export function mostrarBotao(
   const botao = document.createElement("button");
   botao.type = "button";
   botao.setAttribute("aria-haspopup", "dialog");
-  botao.textContent = tema.textos.botao || TEXTO_PADRAO;
+  botao.textContent = tema.textos.botao || TEXTOS_PADRAO.botao;
   const selo = document.createElement("small");
   selo.textContent = "por tone";
   botao.append(selo);

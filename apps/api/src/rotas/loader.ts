@@ -4,13 +4,12 @@
 // Widget. Sem URL do Widget configurada, a Loja recebe um script que não faz nada.
 import { SlugLoja } from "@tone/contracts";
 import type { ConfigDeErros } from "@tone/contracts/erros";
-import type { ConfigDoLoader, SeletoresDaLoja } from "@tone/contracts/loader";
-import type { TemaDoWidget } from "@tone/contracts/mensagens";
+import type { ConfigDoLoader } from "@tone/contracts/loader";
 import { montarScript, SCRIPT_DESLIGADO } from "@tone/loader/servir";
 import { Hono } from "hono";
 import { compress } from "hono/compress";
-import { z } from "zod";
 import { responderErro } from "../erros.ts";
+import { seletoresDaLoja, temaDaAparencia } from "../lojas/aparencia.ts";
 import type { LojaPublica, RepositorioLojas } from "../lojas/repositorio.ts";
 import { LimiteDeRequisicoes } from "../seguranca/limite.ts";
 import type { AmbienteApi } from "../tipos.ts";
@@ -36,55 +35,6 @@ export type DepsLoader = {
 
 /** Cache curto de CDN e navegador: Aparência salva aparece em até 5 minutos. */
 const CACHE = "public, max-age=300";
-
-const TEMA_PADRAO: TemaDoWidget = {
-  cor_primaria: "#292420",
-  cor_texto_primaria: "#ffffff",
-  fonte: null,
-  raio_px: 8,
-  textos: {},
-};
-
-const Cor = z.string().regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
-/** Família de fonte em CSS: letras, números, espaço, vírgula, hífen e aspas. Nada de `;` ou `(`. */
-const Fonte = z
-  .string()
-  .max(120)
-  .regex(/^[\w\s,'"-]+$/);
-const Seletor = z.string().min(1).max(300);
-
-/**
- * `lojas.aparencia` é jsonb livre (o painel, #20, define a forma final): cada campo inválido ou
- * ausente cai no padrão, campo por campo, para uma Aparência meio errada não desligar a Loja.
- */
-const Aparencia = z.object({
-  cor_primaria: Cor.catch(TEMA_PADRAO.cor_primaria),
-  cor_texto_primaria: Cor.catch(TEMA_PADRAO.cor_texto_primaria),
-  fonte: Fonte.nullable().catch(null),
-  raio_px: z.number().int().min(0).max(48).catch(TEMA_PADRAO.raio_px),
-  textos: z.record(z.string().max(40), z.string().max(200)).catch({}),
-});
-
-const Seletores = z.object({
-  botao: Seletor.optional().catch(undefined),
-  posicao: z.enum(["antes", "depois"]).optional().catch(undefined),
-  produto: Seletor.optional().catch(undefined),
-});
-
-/** Sem as chaves `undefined`, para o JSON embutido não carregar ruído. */
-const semVazios = <T extends object>(o: T): T =>
-  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
-
-/** O jsonb como objeto; array, nulo ou escalar viram `{}`. */
-const objeto = (v: unknown): object => (typeof v === "object" && v !== null && !Array.isArray(v) ? v : {});
-
-export function temaDaAparencia(aparencia: unknown): TemaDoWidget {
-  return Aparencia.parse(objeto(aparencia));
-}
-
-export function seletoresDaLoja(seletores: unknown): SeletoresDaLoja {
-  return semVazios(Seletores.parse(objeto(seletores)));
-}
 
 export function configDoLoader(
   loja: LojaPublica,

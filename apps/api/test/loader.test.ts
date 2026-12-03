@@ -7,8 +7,8 @@ import type { ConfigDoLoader } from "@tone/contracts/loader";
 import { describe, expect, it } from "vitest";
 import { criarApp, type Deps } from "../src/app.ts";
 import { caminhosDoLoader, lerLoader } from "../src/loader.ts";
+import { seletoresDaLoja, temaDaAparencia } from "../src/lojas/aparencia.ts";
 import type { LojaPublica } from "../src/lojas/repositorio.ts";
-import { seletoresDaLoja, temaDaAparencia } from "../src/rotas/loader.ts";
 import type { DadosRuntime } from "../src/runtime/dados.ts";
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
 
@@ -135,7 +135,7 @@ describe("GET /l/{loja}.js", () => {
 });
 
 describe("Aparência e seletores da Loja", () => {
-  it("campo inválido cai no padrão, campo por campo", () => {
+  it("campo inválido cai no padrão, campo por campo; raio grande demais fica no máximo", () => {
     expect(
       temaDaAparencia({
         cor_primaria: "red;background:url(x)",
@@ -144,7 +144,7 @@ describe("Aparência e seletores da Loja", () => {
         raio_px: 500,
         textos: { botao: 1 },
       }),
-    ).toEqual({ cor_primaria: "#292420", cor_texto_primaria: "#000", fonte: null, raio_px: 8, textos: {} });
+    ).toEqual({ cor_primaria: "#292420", cor_texto_primaria: "#000", fonte: null, raio_px: 24, textos: {} });
     expect(temaDaAparencia(null).cor_primaria).toBe("#292420");
     expect(temaDaAparencia({ fonte: "'Host Grotesk', sans-serif" }).fonte).toBe("'Host Grotesk', sans-serif");
   });

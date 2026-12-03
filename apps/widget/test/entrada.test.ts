@@ -1,8 +1,9 @@
+import { contraste } from "@tone/contracts/tema";
 import { describe, expect, it, vi } from "vitest";
 import { criarApi, ErroApi } from "../src/api.ts";
 import { falhaDa, SEM_CONEXAO } from "../src/erros.ts";
 import { lerParametros } from "../src/parametros.ts";
-import { aplicarTema, contraste, TEMA_PADRAO } from "../src/tema.ts";
+import { aplicarTema, TEMA_PADRAO } from "../src/tema.ts";
 import { lerTextos, TEXTOS_PADRAO } from "../src/textos.ts";
 
 const LINHA = "0b7c1f7e-2a4b-4c55-9d1e-3f2a1b0c9d8e";
