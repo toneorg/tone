@@ -2,6 +2,7 @@
 // do fly.toml ([env]) e dos segredos do Fly; em desenvolvimento, de apps/api/.env.
 import { type ConfigDeErros, destinoDoDsn } from "@tone/contracts/erros";
 import { z } from "zod";
+import { lerChave } from "./seguranca/cifra.ts";
 
 const vazioComoAusente = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 
@@ -51,6 +52,21 @@ const Ambiente = z.object({
   WIDGET_DIR: z.preprocess(vazioComoAusente, z.string().optional()),
   /** Requisições por minuto de um IP numa Loja no runtime público. */
   LIMITE_POR_MINUTO: z.coerce.number().int().min(1).default(120),
+  /**
+   * App Shopify (issue #21): client id (público, no fly.toml), client secret (segredo do Fly; também
+   * assina os webhooks) e a chave AES-256 do token, 32 bytes em base64 (segredo do Fly). Sem os três,
+   * as rotas `/shopify/*` ficam fora do ar.
+   */
+  SHOPIFY_CLIENT_ID: z.preprocess(vazioComoAusente, z.string().optional()),
+  SHOPIFY_CLIENT_SECRET: z.preprocess(vazioComoAusente, z.string().optional()),
+  SHOPIFY_CHAVE_TOKEN: z.preprocess(
+    vazioComoAusente,
+    z
+      .string()
+      .refine((v) => Buffer.from(v, "base64").length === 32, "32 bytes em base64")
+      .transform(lerChave)
+      .optional(),
+  ),
 });
 
 export type Config = {
@@ -68,6 +84,8 @@ export type Config = {
   pastaWidget: string | undefined;
   /** Erros do navegador (loader e Widget); ausente = desligado. */
   errosNavegador: ConfigDeErros | undefined;
+  /** App Shopify; ausente = rotas `/shopify/*` desligadas. */
+  shopify: { clienteId: string; segredo: string; chaveToken: Buffer } | undefined;
 };
 
 /** Lê e valida o ambiente. Falha com a lista de variáveis erradas, sem mostrar os valores. */
@@ -94,5 +112,9 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     errosNavegador: e.SENTRY_DSN_NAVEGADOR
       ? { dsn: e.SENTRY_DSN_NAVEGADOR, amostra: e.SENTRY_AMOSTRA_NAVEGADOR, versao: e.VERSAO, ambiente: e.NODE_ENV }
       : undefined,
+    shopify:
+      e.SHOPIFY_CLIENT_ID && e.SHOPIFY_CLIENT_SECRET && e.SHOPIFY_CHAVE_TOKEN
+        ? { clienteId: e.SHOPIFY_CLIENT_ID, segredo: e.SHOPIFY_CLIENT_SECRET, chaveToken: e.SHOPIFY_CHAVE_TOKEN }
+        : undefined,
   };
 }

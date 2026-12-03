@@ -1,6 +1,7 @@
 # API da tone no Fly (ADR 0005). Deploy pela raiz do repo (.github/workflows/deploy.yml):
 #   flyctl deploy . --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
-# Segredos (fly secrets): DATABASE_URL (pooler do Supabase em modo sessão), SENTRY_DSN (opcional).
+# Segredos (fly secrets): DATABASE_URL (pooler do Supabase em modo sessão), SENTRY_DSN (opcional),
+# SHOPIFY_CLIENT_SECRET (app Shopify, issue #21) e SHOPIFY_CHAVE_TOKEN (AES-256 do token, 32 bytes base64).
 # Adaptado de toneorg/extension@3169641:fly.toml.
 app = "tone-api"
 # São Paulo: perto das Clientes (Recomendação p95 ≤ 300 ms) e do Postgres (Supabase sa-east-1).
@@ -26,6 +27,8 @@ kill_timeout = "15s"
   # Erros do loader e do Widget para o Sentry: SENTRY_DSN_NAVEGADOR (DSN público, pode ficar aqui)
   # quando o projeto do navegador existir na org tone-hq. Vazio = desligado.
   SENTRY_AMOSTRA_NAVEGADOR = "0.1"
+  # App Shopify "tone" (apps/shopify/shopify.app.toml): o client id é público.
+  SHOPIFY_CLIENT_ID = "ea1374ab612eb2979b8c035547055adf"
 
 [http_service]
   internal_port = 8080

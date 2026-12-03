@@ -1,0 +1,35 @@
+# App Shopify da tone (RF-102, issue #21): não listado, sem tela no admin. O OAuth e os webhooks são
+# da API (apps/api/src/rotas/shopify.ts); aqui ficam a config do app e a extensão de tema.
+# Publicar config + extensão: `pnpm --filter @tone/shopify deploy` (Shopify CLI logado na org Tone).
+# O client secret nunca entra aqui: fica nos segredos do Fly (SHOPIFY_CLIENT_SECRET).
+
+client_id = "ea1374ab612eb2979b8c035547055adf"
+name = "tone"
+handle = "heytone"
+# A Shopify abre esta URL depois de instalar e quando o Lojista abre o app no admin: a API manda
+# para o OAuth e, na volta, para o editor de tema com o app embed ligado.
+application_url = "https://tone-api.fly.dev/shopify/auth"
+embedded = false
+
+[access_scopes]
+# Só leitura (RF-102): catálogo (importação, RF-902), pedidos e entregas (#22). O metafield do app que
+# guarda a URL do loader não pede escopo. Mudar aqui = mudar ESCOPOS em apps/api/src/rotas/shopify.ts.
+scopes = "read_products,read_orders,read_fulfillments"
+
+[auth]
+redirect_urls = [ "https://tone-api.fly.dev/shopify/callback" ]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "https://tone-api.fly.dev/shopify/webhooks"
+
+  # Obrigatórios de GDPR. Por enquanto a API só confirma o recebimento; o apagamento é a issue #23.
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "https://tone-api.fly.dev/shopify/webhooks"
+
+[pos]
+embedded = false

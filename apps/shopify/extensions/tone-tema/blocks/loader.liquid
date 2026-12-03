@@ -1,0 +1,19 @@
+{%- comment -%}
+  App embed da tone (RF-102): carrega o loader da Loja em todas as páginas, sem script colado no tema.
+  A URL (`/l/{loja}.js`) é gravada pela API no metafield do app durante o OAuth; sem ela, nada sai.
+  `window.toneShopify.cliente` é o id da cliente logada (G18), lido pelo adapter Shopify do loader.
+  O nome do arquivo é o handle do deep link `activateAppId` (BLOCO_EMBED em apps/api/src/rotas/shopify.ts).
+{%- endcomment -%}
+{%- assign tone_loader = app.metafields.tone.loader.value -%}
+{%- if tone_loader != blank -%}
+  <script>window.toneShopify = { cliente: {{ customer.id | json }} };</script>
+  <script src="{{ tone_loader | escape }}" async></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "tone",
+  "target": "head",
+  "settings": []
+}
+{% endschema %}

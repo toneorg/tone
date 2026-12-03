@@ -1,0 +1,6 @@
+# Extensão de tema da tone (RF-102): app embed que carrega o loader em todas as páginas
+# (blocks/loader.liquid) e app block opcional que reserva os espaços do Botão e do Selo inline na
+# página de produto (blocks/espacos.liquid).
+name = "tone-tema"
+type = "theme"
+uid = "ee598ee0-4b07-7ae0-9af2-33f41185a2bd9725d7ed"

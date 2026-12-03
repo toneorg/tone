@@ -398,6 +398,23 @@ describe("Widget", () => {
     expect(iframe.origens).toEqual(["https://widget.tone.test"]);
   });
 
+  it("prefere o customer.id que o app embed expõe em window.toneShopify", async () => {
+    const w = window as unknown as {
+      ShopifyAnalytics: { meta: { page: Record<string, unknown> } };
+      toneShopify?: { cliente: string };
+    };
+    montarPagina({ visitante: "visitante-fixo-2" });
+    w.ShopifyAnalytics.meta.page.customerId = 777;
+    w.toneShopify = { cliente: "888" };
+    try {
+      await iniciar(config({ controle_pct: 0 }));
+      botaoNaPagina()!.click();
+      expect(new URL(iframeDoWidget()!.src).searchParams.get("cliente")).toBe("888");
+    } finally {
+      delete w.toneShopify;
+    }
+  });
+
   it("ignora mensagens de outra origem ou de outra janela", async () => {
     await abrir();
     const iframe = espionarIframe();

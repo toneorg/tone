@@ -1,0 +1,10 @@
+{
+  "name": "@tone/shopify",
+  "version": "0.0.0",
+  "private": true,
+  "description": "App Shopify não listado: config (shopify.app.toml) e extensão de tema (app embed + app block)",
+  "scripts": {
+    "deploy": "npx -y @shopify/cli@5.2.0 app deploy --allow-updates --no-input",
+    "info": "npx -y @shopify/cli@5.2.0 app info"
+  }
+}
