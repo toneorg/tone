@@ -2,6 +2,7 @@
 // para de aceitar conexões, termina as que estão abertas e fecha o banco.
 import { serve } from "@hono/node-server";
 import { repositorioCatalogo } from "./admin/catalogo.ts";
+import { repositorioCuradoria } from "./admin/curadoria.ts";
 import { repositorioImportacao } from "./admin/gravar-importacao.ts";
 import { repositorioLojasDoAdmin } from "./admin/lojas.ts";
 import { criarApp } from "./app.ts";
@@ -143,6 +144,8 @@ const app = criarApp({
             : undefined,
           urlApi: config.urlApi,
           aoSalvarConfig: (slug) => lojas.esquecer(slug),
+          // Curadoria de cor e Biblioteca de âncoras (issue #32).
+          curadoria: repositorioCuradoria(sql),
         },
         log,
       }
