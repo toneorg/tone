@@ -14,6 +14,7 @@ export type Confianca = z.infer<typeof Confianca>;
 export const Grupo = z.enum(GRUPOS);
 export type Grupo = z.infer<typeof Grupo>;
 
+export * from "./acerto.ts";
 export * from "./api.ts";
 export type * from "./loader.ts";
 export * from "./mensagens.ts";

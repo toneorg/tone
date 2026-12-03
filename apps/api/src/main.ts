@@ -7,6 +7,7 @@ import { lerConfig } from "./config.ts";
 import { caminhosDoLoader, lerLoader } from "./loader.ts";
 import { criarLog } from "./log.ts";
 import { comCache, repositorioLojas } from "./lojas/repositorio.ts";
+import { dadosAcerto } from "./runtime/acerto.ts";
 import { dadosRuntime } from "./runtime/dados.ts";
 import { agendarRetencao } from "./runtime/retencao.ts";
 import { LimiteDeRequisicoes } from "./seguranca/limite.ts";
@@ -65,6 +66,7 @@ const app = criarApp({
   versao: config.versao,
   bancoResponde: () => bancoResponde(sql),
   dados,
+  acertos: dadosAcerto(sql),
   loader: {
     codigo: codigoDoLoader ?? "",
     urlApi: config.urlApi,

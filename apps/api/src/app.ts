@@ -13,6 +13,7 @@ import { rotasRuntime } from "./rotas/runtime.ts";
 import { rotasSaude } from "./rotas/saude.ts";
 import { type DepsShopify, rotasShopify } from "./rotas/shopify.ts";
 import { type DepsWidget, rotasWidget } from "./rotas/widget.ts";
+import type { DadosAcerto } from "./runtime/acerto.ts";
 import type { DadosRuntime } from "./runtime/dados.ts";
 import type { AmbienteApi, ContextoDaRequisicao } from "./tipos.ts";
 
@@ -22,6 +23,8 @@ export type Deps = DepsGuarda & {
   bancoResponde: () => Promise<boolean>;
   /** Consultas e escritas do runtime público. */
   dados: DadosRuntime;
+  /** Pergunta de acerto; sem ela, `acerto/*` responde 404. */
+  acertos?: DadosAcerto;
   /** Bundle e URLs públicas para `/l/{loja}.js`. */
   loader: DepsLoader["loader"];
   /** Build do Widget e config da página para `/w/`; sem ele, `/w/` responde 404. */
