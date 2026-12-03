@@ -11,12 +11,29 @@ export type TomDaAncora = {
   posicao: number;
   profundidade: number | null;
   subtom: string | null;
-  cor: { hex: string; lab: { l: number; a: number; b: number }; origem: string; confianca: number; swatchUrl: string };
+  cor: {
+    hex: string;
+    lab: { l: number; a: number; b: number };
+    origem: string;
+    confianca: number;
+    swatchUrl: string | null;
+  };
 };
 
 export type LinhaDaAncora = { slug: string; marca: string; nome: string; tons: TomDaAncora[] };
 
-export type LojaDev = { slug: string; nome: string; shop: string; controlePct: number };
+/**
+ * A Loja como entra em `lojas`. `dominios` são os hosts aceitos no CORS e no `frame-ancestors` do Widget;
+ * `status`, quando dito, é imposto a cada execução (sem ele, a Loja nova nasce em Onboarding e o status
+ * de uma Loja que já existe não muda). O loader serve Lojas em Onboarding e ativas.
+ */
+export type LojaDev = {
+  slug: string;
+  nome: string;
+  dominios: string[];
+  controlePct: number;
+  status?: "onboarding" | "ativa";
+};
 
 /** Produto criado na Shopify, já com os ids numéricos que o loader vê (`ShopifyAnalytics.meta`). */
 export type ProdutoNaShopify = {
@@ -74,9 +91,12 @@ join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower(${literal(li
 where l.loja_id = ${lojaPorSlug(loja)} and l.nome = ${literal(linha.nome)}`;
 
 function sqlDaLoja(loja: LojaDev): string {
-  const colunas = ["nome", "dominios", "plataforma", "controle_pct"];
-  return `insert into public.lojas (slug, nome, dominios, plataforma, controle_pct)
-values (${literal(loja.slug)}, ${literal(loja.nome)}, array[${literal(loja.shop)}], 'shopify', ${literal(loja.controlePct)})
+  const comStatus = loja.status !== undefined;
+  const colunas = ["nome", "dominios", "plataforma", "controle_pct", ...(comStatus ? ["status"] : [])];
+  const dominios = `array[${loja.dominios.map(literal).join(", ")}]::text[]`;
+  const status = comStatus ? `, ${literal(loja.status ?? null)}` : "";
+  return `insert into public.lojas (slug, ${colunas.join(", ")})
+values (${literal(loja.slug)}, ${literal(loja.nome)}, ${dominios}, 'shopify', ${literal(loja.controlePct)}${status})
 on conflict (slug) ${atualizarSeDiferente("lojas", colunas)};`;
 }
 
