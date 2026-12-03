@@ -1,14 +1,22 @@
 name: deploy
 
-# API no Fly (apps/api/fly.toml) a cada push em `main` que passou no CI: o deploy espera o workflow
-# `ci` terminar verde no mesmo commit. As migrations rodam no release_command do Fly; se falharem,
-# a versão nova não entra. Depois, confere o /health. Também dá para rodar à mão (workflow_dispatch).
+# API no Fly (apps/api/fly.toml) a cada push em `main` que mexe no que vai para produção (API, loader,
+# Widget, pacotes, migrations). O CI roda no PR, não de novo no main, para poupar minutos: o PR tem de
+# estar atualizado com o main antes do merge. As migrations rodam no release_command do Fly; se
+# falharem, a versão nova não entra. Depois, confere o /health. Também dá para rodar à mão.
 
 on:
-  workflow_run:
-    workflows: [ci]
-    types: [completed]
+  push:
     branches: [main]
+    paths:
+      - "apps/api/**"
+      - "apps/loader/**"
+      - "apps/widget/**"
+      - "packages/**"
+      - "supabase/migrations/**"
+      - "pnpm-lock.yaml"
+      - ".nvmrc"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -20,22 +28,19 @@ concurrency:
 
 jobs:
   api:
-    # Só `main`: à mão, só a partir de main; automático, só com o CI verde de um push.
-    if: >-
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
-      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      SHA: ${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.SHA }}
           persist-credentials: false
 
-      # Os CIs de dois pushes seguidos podem terminar fora de ordem: só sobe se o commit ainda é a
-      # ponta de main, para nunca voltar a produção para uma versão anterior.
+      # Dois pushes seguidos: só sobe se o commit ainda é a ponta de main, para nunca voltar a
+      # produção para uma versão anterior.
       - name: Commit ainda é a ponta de main?
         id: ponta
         env:
