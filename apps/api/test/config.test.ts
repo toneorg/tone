@@ -44,6 +44,18 @@ describe("lerConfig", () => {
     );
   });
 
+  it("liga o convite de equipe só com a URL e a chave secreta do Supabase", () => {
+    const chave = "sb_secret_0123456789abcdefghij";
+    const url = "https://projeto.supabase.co";
+    expect(lerConfig({ DATABASE_URL: URL_BANCO, SUPABASE_CHAVE_SECRETA: chave }).authAdmin).toBeUndefined();
+    expect(lerConfig({ DATABASE_URL: URL_BANCO, SUPABASE_URL: url }).authAdmin).toBeUndefined();
+    expect(
+      lerConfig({ DATABASE_URL: URL_BANCO, SUPABASE_URL: url, SUPABASE_CHAVE_SECRETA: chave, URL_PAINEL: "" })
+        .authAdmin,
+    ).toEqual({ url, chave, urlPainel: undefined });
+    expect(() => lerConfig({ DATABASE_URL: URL_BANCO, URL_PAINEL: "painel.heytone.app" })).toThrow(/URL_PAINEL/);
+  });
+
   it("falha dizendo quais variáveis estão erradas, sem mostrar os valores", () => {
     expect(() => lerConfig({})).toThrow(/DATABASE_URL/);
     const erro = (() => {

@@ -1,7 +1,8 @@
 # API da tone no Fly (ADR 0005). Deploy pela raiz do repo (.github/workflows/deploy.yml):
 #   flyctl deploy . --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
 # Segredos (fly secrets): DATABASE_URL (pooler do Supabase em modo sessão), SENTRY_DSN (opcional),
-# SHOPIFY_CLIENT_SECRET (app Shopify, issue #21) e SHOPIFY_CHAVE_TOKEN (AES-256 do token, 32 bytes base64).
+# SHOPIFY_CLIENT_SECRET (app Shopify, issue #21), SHOPIFY_CHAVE_TOKEN (AES-256 do token, 32 bytes base64)
+# e SUPABASE_CHAVE_SECRETA (chave `sb_secret_…` do projeto: convite de equipe do painel, issue #27).
 # Adaptado de toneorg/extension@3169641:fly.toml.
 app = "tone-api"
 # São Paulo: perto das Clientes (Recomendação p95 ≤ 300 ms) e do Postgres (Supabase sa-east-1).
@@ -29,6 +30,10 @@ kill_timeout = "15s"
   SENTRY_AMOSTRA_NAVEGADOR = "0.1"
   # App Shopify "tone" (apps/shopify/shopify.app.toml): o client id é público.
   SHOPIFY_CLIENT_ID = "ea1374ab612eb2979b8c035547055adf"
+  # Sessão do painel (issue #27): o projeto assina com ES256, então basta a URL (JWKS e emissor).
+  SUPABASE_URL = "https://hultzvpwvcaylganuwds.supabase.co"
+  # URL_PAINEL: o domínio do painel na Vercel, para o link do e-mail de convite voltar a /entrar.
+  # Vazio, o convite volta para a Site URL do projeto Supabase.
 
 [http_service]
   internal_port = 8080

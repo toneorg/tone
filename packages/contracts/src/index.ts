@@ -19,4 +19,5 @@ export * from "./api.ts";
 export * from "./devolucoes.ts";
 export type * from "./loader.ts";
 export * from "./mensagens.ts";
+export * from "./painel.ts";
 export * from "./runtime.ts";

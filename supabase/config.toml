@@ -39,7 +39,7 @@ port = 54434
 [auth]
 enabled = true
 site_url = "http://127.0.0.1:3000"
-additional_redirect_urls = ["http://localhost:3000"]
+additional_redirect_urls = ["http://localhost:3000/**", "http://127.0.0.1:3000/**"]
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
 refresh_token_reuse_interval = 10
@@ -49,10 +49,22 @@ enable_anonymous_sign_ins = false
 enable_manual_linking = false
 minimum_password_length = 8
 
+# `enable_signup` aqui liga o login por e-mail (provedor), não o cadastro: com `false` o Auth recusa
+# todo link de entrada ("Email logins are disabled"). O cadastro livre fica desligado em [auth].
 [auth.email]
-enable_signup = false
+enable_signup = true
 double_confirm_changes = true
 enable_confirmations = false
+
+# E-mails do painel em PT-BR, com link `token_hash` para /auth/confirmar (apps/painel). No projeto de
+# produção, os mesmos textos vão em Authentication → Emails (passo manual, issue #27).
+[auth.email.template.invite]
+subject = "Seu acesso ao painel da tone"
+content_path = "./supabase/templates/convite.html"
+
+[auth.email.template.magic_link]
+subject = "Seu link para entrar no painel da tone"
+content_path = "./supabase/templates/entrada.html"
 
 # Não usados pela tone.
 [realtime]

@@ -8,6 +8,8 @@ import { repositorioDevolucoes } from "./devolucoes/repositorio.ts";
 import { caminhosDoLoader, lerLoader } from "./loader.ts";
 import { criarLog } from "./log.ts";
 import { repositorioAcesso } from "./lojas/acesso.ts";
+import { authAdminDoSupabase } from "./lojas/auth-admin.ts";
+import { repositorioEquipe } from "./lojas/equipe.ts";
 import { comCache, repositorioLojas } from "./lojas/repositorio.ts";
 import { dadosAcerto } from "./runtime/acerto.ts";
 import { dadosRuntime } from "./runtime/dados.ts";
@@ -68,6 +70,9 @@ const reconciliacao = shopify
     })
   : undefined;
 
+const acesso = repositorioAcesso(sql);
+const sessao = config.supabaseAuth ? verificadorSupabase(config.supabaseAuth) : undefined;
+
 const app = criarApp({
   log,
   versao: config.versao,
@@ -97,10 +102,23 @@ const app = criarApp({
   // Devoluções por tom (issue #26): token de API da Loja sempre; sessão do painel com o Supabase Auth.
   devolucoes: {
     repositorio: repositorioDevolucoes(sql),
-    acesso: repositorioAcesso(sql),
-    sessao: config.supabaseAuth ? verificadorSupabase(config.supabaseAuth) : undefined,
+    acesso,
+    sessao,
     limite: new LimiteDeRequisicoes(config.limitePorMinuto, 60_000),
   },
+  // Painel (issue #27): Lojas do usuário e equipe; convite só com a chave secreta do Supabase.
+  painel: sessao
+    ? {
+        sessao,
+        acesso,
+        equipe: repositorioEquipe(sql),
+        auth: config.authAdmin ? authAdminDoSupabase(config.authAdmin) : undefined,
+        limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
+        // Cada convite pode criar conta e mandar e-mail: 20 por hora por usuário.
+        limiteConvite: new LimiteDeRequisicoes(20, 60 * 60_000),
+        log,
+      }
+    : undefined,
   relatarErro: sentry?.relatarErro,
 });
 
@@ -112,6 +130,7 @@ const servidor = serve({ fetch: app.fetch, port: config.porta, hostname: "0.0.0.
     sentry_navegador: Boolean(config.errosNavegador),
     shopify: Boolean(shopify),
     sessao_painel: Boolean(config.supabaseAuth),
+    convite_equipe: Boolean(config.authAdmin),
   }),
 );
 

@@ -1,0 +1,5 @@
+<!-- Link de entrada do painel (/entrar). Volta para o /auth/confirmar de onde foi pedido (emailRedirectTo,
+     que precisa estar nas URLs de redirecionamento do projeto). -->
+<h2>Seu link para entrar no painel da tone</h2>
+<p><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email">Entrar no painel</a></p>
+<p>O link vale por uma hora e funciona uma vez. Se não foi você que pediu, pode ignorar este e-mail.</p>

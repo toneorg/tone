@@ -74,6 +74,14 @@ const Ambiente = z.object({
    */
   SUPABASE_URL: z.preprocess(vazioComoAusente, z.url({ protocol: /^https?$/ }).optional()),
   SUPABASE_JWT_SECRET: z.preprocess(vazioComoAusente, z.string().min(32).optional()),
+  /**
+   * Chave secreta do projeto Supabase (`sb_secret_…` ou a `service_role` legada; segredo do Fly):
+   * cria a conta de quem é convidado para a equipe (issue #27). Sem ela (ou sem SUPABASE_URL),
+   * convidar responde 503 e o resto do painel funciona.
+   */
+  SUPABASE_CHAVE_SECRETA: z.preprocess(vazioComoAusente, z.string().min(20).optional()),
+  /** URL do painel, para o link do e-mail de convite (ex.: `https://painel.heytone.app`). */
+  URL_PAINEL: z.preprocess(vazioComoAusente, z.url({ protocol: /^https?$/ }).optional()),
 });
 
 export type Config = {
@@ -95,6 +103,8 @@ export type Config = {
   shopify: { clienteId: string; segredo: string; chaveToken: Buffer } | undefined;
   /** Sessão do painel (Supabase Auth); ausente = só token de API nas rotas autenticadas. */
   supabaseAuth: { url: string | undefined; segredo: string | undefined } | undefined;
+  /** API de admin do Supabase Auth (convite de equipe); ausente = convite desligado. */
+  authAdmin: { url: string; chave: string; urlPainel: string | undefined } | undefined;
 };
 
 /** Lê e valida o ambiente. Falha com a lista de variáveis erradas, sem mostrar os valores. */
@@ -127,5 +137,9 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
         : undefined,
     supabaseAuth:
       e.SUPABASE_URL || e.SUPABASE_JWT_SECRET ? { url: e.SUPABASE_URL, segredo: e.SUPABASE_JWT_SECRET } : undefined,
+    authAdmin:
+      e.SUPABASE_URL && e.SUPABASE_CHAVE_SECRETA
+        ? { url: e.SUPABASE_URL, chave: e.SUPABASE_CHAVE_SECRETA, urlPainel: e.URL_PAINEL }
+        : undefined,
   };
 }
