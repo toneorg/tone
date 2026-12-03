@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  AcaoNoAcerto,
   Grupo,
   LoteDeEventos,
+  OPCOES_DE_ACERTO,
   PedidoDeRecomendacao,
   PedidoDoScript,
   RespostaErro,
@@ -66,5 +68,30 @@ describe("contracts", () => {
     const pedido = { visitante: "visitante-1", pedido: "1001", itens: [{ qtd: 1, preco: 10 }] };
     expect(PedidoDoScript.safeParse(pedido).success).toBe(false);
     expect(PedidoDoScript.parse({ ...pedido, itens: [{ sku: "B-01", qtd: 1, preco: 10 }] }).moeda).toBe("BRL");
+  });
+});
+
+describe("Pergunta de acerto", () => {
+  const base = { visitante: "visitante-1234", item: "00000000-0000-4000-8000-000000000001" };
+
+  it("respostas de um toque são as do banco, na ordem do cartão (RF-604)", () => {
+    expect(OPCOES_DE_ACERTO).toEqual([
+      "certo",
+      "mais_claro",
+      "mais_escuro",
+      "subtom_amarelado",
+      "subtom_rosado",
+      "subtom_acinzentado",
+      "ainda_nao_usei",
+    ]);
+  });
+
+  it("ação exige resposta só quando respondida", () => {
+    expect(AcaoNoAcerto.safeParse({ ...base, acao: "exibida" }).success).toBe(true);
+    expect(AcaoNoAcerto.safeParse({ ...base, acao: "fechada" }).success).toBe(true);
+    expect(AcaoNoAcerto.safeParse({ ...base, acao: "respondida", resposta: "mais_claro" }).success).toBe(true);
+    expect(AcaoNoAcerto.safeParse({ ...base, acao: "respondida" }).success).toBe(false);
+    expect(AcaoNoAcerto.safeParse({ ...base, acao: "respondida", resposta: "nps" }).success).toBe(false);
+    expect(AcaoNoAcerto.safeParse({ ...base, acao: "vista" }).success).toBe(false);
   });
 });

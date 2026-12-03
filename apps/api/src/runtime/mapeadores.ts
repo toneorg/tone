@@ -45,6 +45,8 @@ export type TomDoBanco = {
 export const SUBTOM_SEM_CURADORIA: Subtom = "neutro";
 
 const ehSubtom = (v: string | null): v is Subtom => SUBTONS.includes(v as Subtom);
+/** O Subtom curado do Tom, ou o de quem ainda não passou pela Curadoria de cor. */
+export const subtomDoBanco = (v: string | null): Subtom => (ehSubtom(v) ? v : SUBTOM_SEM_CURADORIA);
 const ehOrigem = (v: string | null): v is OrigemDaCor => ORIGENS_DA_COR.includes(v as OrigemDaCor);
 
 /**
@@ -59,7 +61,7 @@ export function tomDoBanco(t: TomDoBanco, profundidadePorPosicao = 0): Tom | nul
     codigo: t.codigo,
     nome: t.nome ?? t.codigo,
     profundidade: t.profundidade ?? profundidadePorPosicao,
-    subtom: ehSubtom(t.subtom) ? t.subtom : SUBTOM_SEM_CURADORIA,
+    subtom: subtomDoBanco(t.subtom),
     cor: { lab: { l: t.lab_l, a: t.lab_a, b: t.lab_b }, origem: t.cor_origem, confianca: t.cor_confianca ?? 0 },
   };
 }
@@ -86,8 +88,12 @@ export function tomPublico(t: TomDoBanco): TomPublico {
  */
 export type CorrecaoNoBanco = { resposta: RespostaDeAcertoNoBanco; subtom: Subtom; em: string };
 
-/** Grava uma resposta da Pergunta de acerto como item de `perfis.correcoes` (para a rota de acerto). */
-export function correcaoParaBanco(resposta: RespostaDeAcerto, tomComprado: Tom, em: Date): CorrecaoNoBanco {
+/** Grava uma resposta da Pergunta de acerto como item de `perfis.correcoes` (rota de acerto). */
+export function correcaoParaBanco(
+  resposta: RespostaDeAcerto,
+  tomComprado: Pick<Tom, "subtom">,
+  em: Date,
+): CorrecaoNoBanco {
   return { resposta: respostaDeAcertoParaBanco(resposta), subtom: tomComprado.subtom, em: em.toISOString() };
 }
 

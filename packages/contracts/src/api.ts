@@ -29,6 +29,8 @@ export const CodigoErro = z.enum([
   "ancora_nao_encontrada",
   /** Sem Perfil salvo (sem consentimento, apagado ou vencido). */
   "perfil_nao_encontrado",
+  /** Nenhuma Pergunta de acerto pendente para o Visitante (ou o item não está pendente). */
+  "acerto_nao_encontrado",
   "corpo_grande_demais",
   "limite_de_requisicoes",
   "erro_interno",
