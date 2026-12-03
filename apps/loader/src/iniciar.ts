@@ -32,6 +32,7 @@ import { esquecerGrupo, grupoGuardado, grupoProvisorio, guardarGrupo } from "./g
 import { corpoDoPedido, type PedidoDaPagina } from "./pedido.ts";
 import { buscar, comPrazo } from "./rede.ts";
 import { esconderSelo, mostrarSelo } from "./selo.ts";
+import { UUID } from "./validar.ts";
 import { idDoVisitante } from "./visitante.ts";
 import { abrirWidget } from "./widget.ts";
 
@@ -56,7 +57,6 @@ export type Tone = {
 type JanelaComTone = { tone?: { versao?: number; q?: unknown } };
 
 /** Campos que vão para `/cart/add.js` e para o lote de eventos (um uuid errado derruba o lote). */
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const carrinhoValido = (m: MensagemCarrinho): boolean =>
   typeof m.variante === "string" &&
   /^[\w:/.-]{1,128}$/.test(m.variante) &&
@@ -153,10 +153,12 @@ function controlarSelo(o: {
       );
   });
   const atualizar = (): void => {
-    void comPrazo((sinal) => buscar<RespostaVisitante>(o.urlVisitante, sinal)).then((r) => {
-      const v = visitanteValido(r);
-      desenhar(v?.grupo === "tone" ? v.selo : null);
-    });
+    comPrazo((sinal) => buscar<RespostaVisitante>(o.urlVisitante, sinal))
+      .then((r) => {
+        const v = visitanteValido(r);
+        desenhar(v?.grupo === "tone" ? v.selo : null);
+      })
+      .catch((e) => relatarErro(e, "selo"));
   };
   return { desenhar, atualizar };
 }

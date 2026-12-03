@@ -11,12 +11,13 @@ import type { TemaDoWidget } from "@tone/contracts/mensagens";
 import { protegido } from "./erros.ts";
 import { enviar, postarTexto } from "./eventos.ts";
 import { buscar, comPrazo } from "./rede.ts";
+import { CLIENTE, UUID } from "./validar.ts";
 
 export const ATRIBUTO_HOST_ACERTO = "data-tone-acerto-host";
 /** Depois da resposta, o agradecimento fica isto na tela e o cartão some. */
 export const AGRADECIMENTO_MS = 4000;
 
-/** As respostas de um toque (RF-604), na ordem do cartão. Os Subtons ficam num grupo próprio. */
+/** O texto de cada resposta de um toque (RF-604). */
 const ROTULOS: Record<OpcaoDeAcerto, string> = {
   certo: "Ficou certo",
   mais_claro: "Mais clara que minha pele",
@@ -27,10 +28,16 @@ const ROTULOS: Record<OpcaoDeAcerto, string> = {
   ainda_nao_usei: "Ainda não usei",
 };
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** A ordem do cartão; a lista interna é o grupo "Subtom estranho". Os testes conferem que cobre todas. */
+export const ORDEM_DO_CARTAO: (OpcaoDeAcerto | OpcaoDeAcerto[])[] = [
+  "certo",
+  "mais_claro",
+  "mais_escuro",
+  ["subtom_amarelado", "subtom_rosado", "subtom_acinzentado"],
+  "ainda_nao_usei",
+];
+
 const HEX = /^#[0-9a-f]{3,8}$/i;
-/** Mesma regra de `IdCliente` em @tone/contracts: fora dela, a API recusaria a consulta inteira. */
-const CLIENTE = /^[A-Za-z0-9_:.-]{1,64}$/;
 
 // Posição no host (estilo inline vence o CSS da Loja); o resto no shadow root.
 const POSICAO =
@@ -125,7 +132,6 @@ export function mostrarCartaoDeAcerto(
   const status = el("p", { role: "status" });
 
   const opcoes = el("div");
-  const subtom = el("fieldset", {}, el("legend", {}, "Subtom estranho:"));
   const responder = (opcao: OpcaoDeAcerto) =>
     protegido((): void => {
       if (respondida) return;
@@ -138,13 +144,15 @@ export function mostrarCartaoDeAcerto(
       timer = setTimeout(sair, AGRADECIMENTO_MS);
       aoAgir(opcao);
     });
-  for (const opcao of Object.keys(ROTULOS) as OpcaoDeAcerto[]) {
+  const botao = (opcao: OpcaoDeAcerto): HTMLButtonElement => {
     const b = el("button", { type: "button" }, ROTULOS[opcao]);
     b.addEventListener("click", responder(opcao));
-    if (opcao.startsWith("subtom_")) {
-      subtom.append(b);
-      if (opcao === "subtom_acinzentado") opcoes.append(subtom);
-    } else opcoes.append(b);
+    return b;
+  };
+  for (const item of ORDEM_DO_CARTAO) {
+    opcoes.append(
+      Array.isArray(item) ? el("fieldset", {}, el("legend", {}, "Subtom estranho:"), ...item.map(botao)) : botao(item),
+    );
   }
 
   const cartao = el(
@@ -157,7 +165,9 @@ export function mostrarCartaoDeAcerto(
   );
   // Esc só com o foco no cartão: a tecla segue sendo da Loja no resto da página.
   cartao.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") fechar();
+    if (e.key !== "Escape") return;
+    e.stopPropagation(); // o Esc fecha só o cartão, não um menu da Loja junto
+    fechar();
   });
 
   const raiz = host.attachShadow({ mode: "open" });

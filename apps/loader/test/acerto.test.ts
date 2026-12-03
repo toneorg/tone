@@ -1,9 +1,12 @@
 // O cartão da Pergunta de acerto (issue #25): aparece só com 200, conta a exibição uma vez, responde
 // com um toque, fecha pelo X ou Esc e some com erro, prazo ou Grupo de controle.
+
+import { IdCliente, OPCOES_DE_ACERTO } from "@tone/contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AGRADECIMENTO_MS } from "../src/acerto.ts";
+import { AGRADECIMENTO_MS, ORDEM_DO_CARTAO } from "../src/acerto.ts";
 import { iniciar } from "../src/iniciar.ts";
 import { PRAZO_MS } from "../src/rede.ts";
+import { CLIENTE } from "../src/validar.ts";
 import {
   acertoPendente,
   cartaoDeAcerto,
@@ -138,6 +141,18 @@ describe("Cartão da Pergunta de acerto: quando aparece", () => {
   });
 });
 
+describe("Cartão da Pergunta de acerto: contrato", () => {
+  it("o cartão mostra todas as respostas do contrato, cada uma uma vez, na ordem dele", () => {
+    expect(ORDEM_DO_CARTAO.flat()).toEqual(OPCOES_DE_ACERTO);
+  });
+
+  it("a regra do id da cliente é a mesma do contrato", () => {
+    for (const id of ["123456", "gid://shopify/Customer/1", "a.b-c_d:e", "", "x y", "x".repeat(65), "ç"]) {
+      expect(CLIENTE.test(id), id).toBe(IdCliente.safeParse(id).success);
+    }
+  });
+});
+
 describe("Cartão da Pergunta de acerto: o que ela faz", () => {
   it("um toque responde com a opção, agradece e some; não volta nesta página", async () => {
     const chamadas = await comCartao();
@@ -188,6 +203,16 @@ describe("Cartão da Pergunta de acerto: o que ela faz", () => {
     botao("Ficou certo")?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     expect(cartaoDeAcerto()).toBeNull();
     expect(acoes(chamadas).at(-1)?.corpo).toMatchObject({ acao: "fechada" });
+  });
+
+  it("o Esc do cartão não chega à página da Loja (não fecha um menu dela junto)", async () => {
+    await comCartao();
+    const daLoja = vi.fn();
+    document.addEventListener("keydown", daLoja);
+    botao("Ficou certo")?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, composed: true }));
+    document.removeEventListener("keydown", daLoja);
+    expect(cartaoDeAcerto()).toBeNull();
+    expect(daLoja).not.toHaveBeenCalled();
   });
 
   it("depois de responder, o X só tira o agradecimento (não manda fechada)", async () => {
