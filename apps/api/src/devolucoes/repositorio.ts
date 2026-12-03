@@ -23,19 +23,23 @@ export type ResultadoDevolucao =
   | { ok: true; id: string; nova: boolean; evidencia: boolean }
   | { ok: false; erro: Extract<ErroDeDevolucao, "pedido_nao_encontrado" | "item_nao_encontrado"> };
 
-/** Acerto de tom de uma Loja num período de Pedidos. `fracao` nula sem item avaliado. */
-export type AcertoDeTom = { certos: number; avaliados: number; fracao: number | null };
+/**
+ * Acerto de tom de uma Loja num período de Pedidos. `fracao` nula sem item avaliado. `clientes`: as
+ * Clientes distintas por trás dos itens avaliados (Visitante, ou o Pedido sem Visitante), para o
+ * mínimo por célula do painel (RF-805).
+ */
+export type AcertoDeTom = { certos: number; avaliados: number; clientes: number; fracao: number | null };
 
 export type RepositorioDevolucoes = {
   /** Grava as Devoluções numa transação; o resultado vem na mesma ordem da entrada. */
   registrar(lojaId: string, devolucoes: CorpoDevolucao[], origem: OrigemDevolucao): Promise<ResultadoDevolucao[]>;
   /**
-   * Acerto de tom (CONTEXT.md) dos Pedidos atribuídos criados em `[de, ate)`: por item atribuído,
+   * Acerto de tom (CONTEXT.md) dos Pedidos atribuídos criados em `[inicio, fim)` (ISO 8601): por item atribuído,
    * a Devolução com motivo de tom conta como errado e prevalece; senão vale a Pergunta de acerto
    * (`certo` conta como certo, as correções como errado). `ainda_nao_usei`, sem resposta e Devolução
    * `outro` sem resposta não entram. Cada item conta uma vez (Pedido + Variante, RF-702).
    */
-  acertoDeTom(lojaId: string, periodo?: { de?: string; ate?: string }): Promise<AcertoDeTom>;
+  acertoDeTom(lojaId: string, intervalo?: { inicio?: string; fim?: string }): Promise<AcertoDeTom>;
 };
 
 /** O que se grava de um item do Pedido. */
@@ -124,28 +128,30 @@ export function repositorioDevolucoes(sql: Sql): RepositorioDevolucoes {
         });
       }),
 
-    async acertoDeTom(lojaId, periodo = {}) {
-      const [r] = await sql<{ certos: number; avaliados: number }[]>`
+    async acertoDeTom(lojaId, { inicio = null, fim = null } = {}) {
+      const [r] = await sql<{ certos: number; avaliados: number; clientes: number }[]>`
         with itens as (
           select case
             when d.motivo = any (${MOTIVOS_DE_TOM as string[]}::text[]) then false
             when a.resposta = 'certo' then true
             when a.resposta is not null and a.resposta <> 'ainda_nao_usei' then false
-          end as certo
+          end as certo,
+          coalesce(p.visitante_id, p.id::text) as cliente
           from public.pedido_itens pi
           join public.pedidos p on p.loja_id = pi.loja_id and p.id = pi.pedido_id
           left join public.devolucoes d on d.pedido_item_id = pi.id
           left join public.acertos a on a.pedido_item_id = pi.id
           where pi.loja_id = ${lojaId} and pi.recomendacao_id is not null
-            and (${periodo.de ?? null}::timestamptz is null or p.criado_em >= ${periodo.de ?? null}::timestamptz)
-            and (${periodo.ate ?? null}::timestamptz is null or p.criado_em < ${periodo.ate ?? null}::timestamptz)
+            and (${inicio}::timestamptz is null or p.criado_em >= ${inicio}::timestamptz)
+            and (${fim}::timestamptz is null or p.criado_em < ${fim}::timestamptz)
         )
         select (count(*) filter (where certo))::int as certos,
-               (count(*) filter (where certo is not null))::int as avaliados
+               (count(*) filter (where certo is not null))::int as avaliados,
+               (count(distinct cliente) filter (where certo is not null))::int as clientes
         from itens`;
       const certos = r?.certos ?? 0;
       const avaliados = r?.avaliados ?? 0;
-      return { certos, avaliados, fracao: avaliados ? certos / avaliados : null };
+      return { certos, avaliados, clientes: r?.clientes ?? 0, fracao: avaliados ? certos / avaliados : null };
     },
   };
 }

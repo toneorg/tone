@@ -8,7 +8,10 @@ import { usePathname } from "next/navigation";
  * Seções da Loja no painel. #28 (Resultados), #29 (Tons e âncoras) e #30 (Aparência e instalação)
  * entram nesta lista, cada uma com a sua pasta em `app/[loja]/`.
  */
-const SECOES = [{ caminho: "equipe", nome: "Equipe" }] as const;
+const SECOES = [
+  { caminho: "resultados", nome: "Resultados" },
+  { caminho: "equipe", nome: "Equipe" },
+] as const;
 
 export function NavLoja({ loja }: { loja: string }) {
   const atual = usePathname();

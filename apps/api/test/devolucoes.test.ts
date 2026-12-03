@@ -117,7 +117,7 @@ const evidencias = (itens: string[]) => sql<{ origem: string; sinal: number; ped
 describe("CSV de Devoluções por tom", () => {
   it("importa o CSV de exemplo e reflete no Acerto de tom, com a Devolução prevalecendo", async () => {
     const loja = await semear("dev-exemplo");
-    expect(await repositorio.acertoDeTom(loja.id)).toEqual({ certos: 3, avaliados: 3, fracao: 1 });
+    expect(await repositorio.acertoDeTom(loja.id)).toEqual({ certos: 3, avaliados: 3, clientes: 1, fracao: 1 });
 
     const res = await enviarCsv(loja.token, await readFile(CSV_EXEMPLO, "utf8"));
     expect(res.status).toBe(200);
@@ -125,7 +125,7 @@ describe("CSV de Devoluções por tom", () => {
 
     // Itens 1-3 com motivo de tom contam como errados (o 1 apesar do "certo"); o 4 (`outro`) segue
     // a Pergunta de acerto; o 5 não tem Devolução.
-    expect(await repositorio.acertoDeTom(loja.id)).toEqual({ certos: 2, avaliados: 5, fracao: 0.4 });
+    expect(await repositorio.acertoDeTom(loja.id)).toEqual({ certos: 2, avaliados: 5, clientes: 1, fracao: 0.4 });
 
     const gravadas =
       await sql`select motivo, data::text, origem from public.devolucoes where loja_id = ${loja.id} order by motivo`;
@@ -151,7 +151,7 @@ describe("CSV de Devoluções por tom", () => {
     const de_novo = await enviarCsv(loja.token, await readFile(CSV_EXEMPLO, "utf8"));
     expect(await de_novo.json()).toMatchObject({ novas: 0, atualizadas: 4, com_evidencia: 3 });
     expect(await evidencias(loja.itens)).toHaveLength(3);
-    expect(await repositorio.acertoDeTom(loja.id)).toEqual({ certos: 2, avaliados: 5, fracao: 0.4 });
+    expect(await repositorio.acertoDeTom(loja.id)).toEqual({ certos: 2, avaliados: 5, clientes: 1, fracao: 0.4 });
   });
 
   it("relata o erro de cada linha e grava as válidas", async () => {

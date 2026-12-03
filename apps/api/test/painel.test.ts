@@ -6,10 +6,12 @@ import { Jwt } from "hono/utils/jwt";
 import { afterAll, describe, expect, inject, it } from "vitest";
 import { criarApp } from "../src/app.ts";
 import { conectar } from "../src/banco.ts";
+import { repositorioDevolucoes } from "../src/devolucoes/repositorio.ts";
 import { repositorioAcesso } from "../src/lojas/acesso.ts";
 import { authAdminDoSupabase, cabecalhosDaChave, ErroAuthAdmin } from "../src/lojas/auth-admin.ts";
 import { repositorioEquipe } from "../src/lojas/equipe.ts";
 import { repositorioLojas } from "../src/lojas/repositorio.ts";
+import { repositorioResultados } from "../src/resultados/repositorio.ts";
 import { dadosRuntime } from "../src/runtime/dados.ts";
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
 import { verificadorSupabase } from "../src/seguranca/sessao.ts";
@@ -49,6 +51,7 @@ const painel = {
   sessao: verificadorSupabase({ segredo: SEGREDO_JWT }),
   acesso: repositorioAcesso(sql),
   equipe: repositorioEquipe(sql),
+  resultados: repositorioResultados(sql, repositorioDevolucoes(sql)),
   auth,
   limite: new LimiteDeRequisicoes(10_000, 60_000),
   limiteConvite: new LimiteDeRequisicoes(10_000, 60_000),
