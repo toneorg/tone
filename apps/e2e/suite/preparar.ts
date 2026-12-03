@@ -5,11 +5,10 @@
 //  3. a API buildada (`node apps/api/dist/main.js`, em produção: exige o loader e o Widget no build),
 //     com a URL pública da API e do Widget em `API_URL` e o log em `logs/api.log`.
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
-import { createWriteStream, existsSync, mkdirSync } from "node:fs";
+import { createWriteStream, existsSync, mkdirSync, type WriteStream } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import postgres from "postgres";
-import { API_LOCAL, API_URL, PORTA_API, URL_SERVIDOR_BANCO, VAR_URL_BANCO } from "./ambiente.ts";
+import { API_LOCAL, API_URL, conectar, PORTA_API, URL_SERVIDOR_BANCO, VAR_URL_BANCO } from "./ambiente.ts";
 import { semear } from "./semente.ts";
 
 const raiz = join(import.meta.dirname, "..", "..", "..");
@@ -18,13 +17,13 @@ const logs = join(import.meta.dirname, "..", "logs");
 
 async function criarBanco(): Promise<{ nome: string; url: string }> {
   const nome = `tone_e2e_${process.pid}`;
-  const servidor = postgres(URL_SERVIDOR_BANCO, { max: 1, onnotice: () => {} });
+  const servidor = conectar(URL_SERVIDOR_BANCO);
   try {
     await servidor.unsafe(`create database ${nome}`);
   } catch (e) {
-    throw new Error(
-      `Postgres fora do ar (${(e as Error).message}). Rode \`pnpm db:start\` ou defina URL_BANCO_TESTES.`,
-    );
+    const fora = ["ECONNREFUSED", "ENOTFOUND"].includes((e as { code?: string }).code ?? "");
+    if (!fora) throw e;
+    throw new Error("Postgres fora do ar. Rode `pnpm db:start` ou defina URL_BANCO_TESTES.", { cause: e });
   } finally {
     await servidor.end();
   }
@@ -34,13 +33,13 @@ async function criarBanco(): Promise<{ nome: string; url: string }> {
 }
 
 async function apagarBanco(nome: string): Promise<void> {
-  const servidor = postgres(URL_SERVIDOR_BANCO, { max: 1, onnotice: () => {} });
+  const servidor = conectar(URL_SERVIDOR_BANCO);
   await servidor.unsafe(`drop database if exists ${nome} with (force)`);
   await servidor.end();
 }
 
 async function prepararBanco(url: string): Promise<void> {
-  const sql = postgres(url, { max: 1, onnotice: () => {} });
+  const sql = conectar(url);
   try {
     await sql.unsafe(await readFile(join(raiz, "supabase", "testes", "compat-supabase.sql"), "utf8"));
     const migrar = spawnSync(process.execPath, [join(dist, "migrar.js")], {
@@ -52,6 +51,15 @@ async function prepararBanco(url: string): Promise<void> {
   } finally {
     await sql.end();
   }
+}
+
+/** Outra API (uma execução morta, um `dev`) na mesma porta faria a suíte rodar contra outro banco. */
+async function portaLivre(): Promise<void> {
+  const ocupada = await fetch(`${API_LOCAL}/health`).then(
+    () => true,
+    () => false,
+  );
+  if (ocupada) throw new Error(`a porta ${PORTA_API} já responde: pare o que está nela ou defina E2E_PORTA_API`);
 }
 
 async function esperarApi(api: ChildProcess): Promise<void> {
@@ -68,9 +76,7 @@ async function esperarApi(api: ChildProcess): Promise<void> {
   throw new Error(`a API não respondeu /health (veja ${join(logs, "api.log")})`);
 }
 
-function subirApi(urlBanco: string): ChildProcess {
-  mkdirSync(logs, { recursive: true });
-  const log = createWriteStream(join(logs, "api.log"));
+function subirApi(urlBanco: string, log: WriteStream): ChildProcess {
   const api = spawn(process.execPath, [join(dist, "main.js")], {
     env: {
       ...process.env,
@@ -97,26 +103,34 @@ export default async function preparar() {
   if (!existsSync(join(dist, "main.js")) || !existsSync(join(dist, "widget", "index.html"))) {
     throw new Error("API sem build: pnpm --filter @tone/api build (ou pnpm --filter @tone/e2e e2e)");
   }
+  await portaLivre();
   const banco = await criarBanco();
+  mkdirSync(logs, { recursive: true });
+  const log = createWriteStream(join(logs, "api.log"));
   let api: ChildProcess | undefined;
+  const derrubar = async () => {
+    if (api) await pararApi(api);
+    log.end();
+    await apagarBanco(banco.nome);
+  };
   try {
     await prepararBanco(banco.url);
-    api = subirApi(banco.url);
+    api = subirApi(banco.url, log);
     await esperarApi(api);
   } catch (e) {
-    api?.kill();
-    await apagarBanco(banco.nome);
+    await derrubar();
     throw e;
   }
   process.env[VAR_URL_BANCO] = banco.url;
+  return derrubar;
+}
 
-  return async () => {
-    const processo = api;
-    if (processo && processo.exitCode === null) {
-      const saiu = new Promise((resolve) => processo.once("exit", resolve));
-      processo.kill("SIGTERM");
-      await saiu;
-    }
-    await apagarBanco(banco.nome);
-  };
+/** SIGTERM (a API fecha em até ~15 s); se não sair em 20 s, SIGKILL. */
+async function pararApi(api: ChildProcess): Promise<void> {
+  if (api.exitCode !== null || api.signalCode !== null) return;
+  const saiu = new Promise((resolve) => api.once("exit", resolve));
+  api.kill("SIGTERM");
+  const prazo = setTimeout(() => api.kill("SIGKILL"), 20_000);
+  await saiu;
+  clearTimeout(prazo);
 }

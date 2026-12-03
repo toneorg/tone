@@ -4,8 +4,8 @@
 import { test as base, type Page, type TestInfo } from "@playwright/test";
 import type { Grupo } from "@tone/engine";
 import { sortearGrupo } from "@tone/engine/sorteio";
-import postgres, { type Sql } from "postgres";
-import { LOJA_URL, VAR_URL_BANCO } from "./ambiente.ts";
+import type { Sql } from "postgres";
+import { conectar, LOJA_URL, VAR_URL_BANCO } from "./ambiente.ts";
 import { ligarRede } from "./rede.ts";
 import { LOJA, type Produto } from "./semente.ts";
 
@@ -28,7 +28,7 @@ export const test = base.extend<{ rede: undefined }, { banco: Sql }>({
     async ({}, use) => {
       const url = process.env[VAR_URL_BANCO];
       if (!url) throw new Error(`${VAR_URL_BANCO} ausente: o globalSetup (suite/preparar.ts) não rodou`);
-      const sql = postgres(url, { max: 2, onnotice: () => {} });
+      const sql = conectar(url, 2);
       await use(sql);
       await sql.end();
     },

@@ -13,9 +13,13 @@ export async function encaminharParaApi(route: Route): Promise<void> {
   try {
     const resposta = await route.fetch({ url: `${API_LOCAL}${url.pathname}${url.search}`, maxRedirects: 0 });
     await route.fulfill({ response: resposta });
-  } catch {
-    // A página fechou com a requisição no meio do caminho (fim do teste): nada a fazer.
+  } catch (e) {
     await route.abort().catch(() => {});
+    // A página fechou ou o teste acabou com a requisição no meio do caminho: nada a fazer. Qualquer
+    // outra falha (a API local caiu, por exemplo) não pode passar por "falha segura" em silêncio.
+    if (!/closed|disposed|test ended/i.test((e as Error).message)) {
+      throw new Error(`API local não respondeu ${url.pathname} (veja apps/e2e/logs/api.log)`, { cause: e });
+    }
   }
 }
 

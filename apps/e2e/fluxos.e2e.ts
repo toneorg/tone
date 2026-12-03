@@ -3,7 +3,7 @@
 // ou com erro.
 import type { FrameLocator, Page, Route } from "@playwright/test";
 import type { Sql } from "postgres";
-import { API_URL } from "./suite/ambiente.ts";
+import { API_URL, LOJA_DE_MENTIRA } from "./suite/ambiente.ts";
 import { encaminharParaApi } from "./suite/rede.ts";
 import { ANCORA, GLOW, LOJA, MATTE, TOM_ESPERADO } from "./suite/semente.ts";
 import {
@@ -134,10 +134,21 @@ test("Grupo de controle: sem Botão nem Selo (mesmo com Perfil), com botao_elegi
   // O loader decidiu (o evento sai depois da resposta da API) e o carrinho ganhou `_tone_vid`.
   await expect.poll(() => eventos(banco, visitante)).toEqual(["botao_elegivel:controle"]);
   await expect.poll(async () => (await carrinho(page)).attributes).toEqual({ _tone_vid: visitante });
-  await expect(page.locator("[data-tone-host]")).toHaveCount(0);
-  await expect(page.locator("[data-tone-selo-host]")).toHaveCount(0);
+  // Mais uma janela de lote (1 s): nenhum `botao_visto`/`selo_visto` chegou depois.
+  await page.waitForTimeout(JANELA_DO_LOTE_MS);
+  expect(await eventos(banco, visitante)).toEqual(["botao_elegivel:controle"]);
+  await nadaDaTone(page);
   expect(await page.evaluate(() => (window as unknown as { tone?: { grupo: string } }).tone?.grupo)).toBe("controle");
 });
+
+/** O loader manda os eventos em lotes de 1 s (apps/loader/src/eventos.ts), com folga. */
+const JANELA_DO_LOTE_MS = 1_500;
+
+async function nadaDaTone(page: Page): Promise<void> {
+  await expect(page.locator("[data-tone-host]")).toHaveCount(0);
+  await expect(page.locator("[data-tone-selo-host]")).toHaveCount(0);
+  await expect(page.locator("[data-tone-widget]")).toHaveCount(0);
+}
 
 /** Erros no console que não vêm da tone: os da página da Loja e exceções não tratadas. */
 function errosDaLoja(page: Page): string[] {
@@ -170,11 +181,8 @@ const falhas: {
   {
     nome: "API lenta (> 2 s)",
     preparar: (page) => page.route(`${API_URL}/v1/**`, atrasar(2_500)),
-    // O loader desiste em 2 s; espera a resposta que chegaria depois disso.
-    esperar: async (page) => {
-      await page.waitForEvent("requestfailed", (r) => r.url().includes("/produto"));
-      await page.waitForTimeout(1_000);
-    },
+    // O loader desiste em 2 s (as duas buscas juntas, com um prazo só) e não espera mais nada.
+    esperar: (page) => page.waitForEvent("requestfailed", (r) => r.url().includes("/produto")),
   },
   {
     nome: "API com erro 500",
@@ -184,6 +192,7 @@ const falhas: {
       ),
     esperar: async (page) => {
       await page.waitForResponse((r) => r.url().includes("/visitante"));
+      // Sem sinal do loader para "decidiu não mostrar": uma folga para ele tratar a resposta.
       await page.waitForTimeout(500);
     },
   },
@@ -191,6 +200,8 @@ const falhas: {
 
 for (const falha of falhas) {
   test(`Falha segura: ${falha.nome} → nada da tone aparece e a Loja segue funcionando`, async ({ page }, info) => {
+    // O tema, o script e o carrinho conferidos aqui são os da Loja de mentira.
+    test.skip(!LOJA_DE_MENTIRA, "só na Loja de mentira");
     const erros = errosDaLoja(page);
     await usarVisitante(page, visitanteNoGrupo("tone", info));
     await falha.preparar(page);
@@ -198,9 +209,7 @@ for (const falha of falhas) {
     await abrirPdp(page, MATTE);
     await esperar;
 
-    await expect(page.locator("[data-tone-host]")).toHaveCount(0);
-    await expect(page.locator("[data-tone-selo-host]")).toHaveCount(0);
-    await expect(page.locator("[data-tone-widget]")).toHaveCount(0);
+    await nadaDaTone(page);
     // Os espaços reservados pelo tema continuam do mesmo tamanho (sem deslocar a página).
     expect((await page.locator("[data-tone-botao]").boundingBox())?.height).toBe(48);
     expect((await page.locator("[data-tone-selo]").boundingBox())?.height).toBe(44);

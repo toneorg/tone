@@ -11,6 +11,8 @@
 //   E2E_PORTA_API  porta da API local (padrão 4310).
 //   URL_BANCO_TESTES  Postgres onde a suíte cria o banco descartável (padrão: `pnpm db:start`).
 
+import postgres from "postgres";
+
 export const LOJA_URL = (process.env.E2E_LOJA_URL ?? "https://loja.tone.test").replace(/\/+$/, "");
 export const API_URL = (process.env.E2E_API_URL ?? "https://api.tone.test").replace(/\/+$/, "");
 export const PORTA_API = Number(process.env.E2E_PORTA_API ?? 4310);
@@ -23,3 +25,6 @@ export const LOJA_DE_MENTIRA = !process.env.E2E_LOJA_URL;
 
 /** Banco descartável desta execução: o globalSetup grava aqui, os workers herdam o ambiente. */
 export const VAR_URL_BANCO = "E2E_URL_BANCO";
+
+/** Conexão com o Postgres da suíte, sem os avisos (`notice`) das migrations. */
+export const conectar = (url: string, max = 1) => postgres(url, { max, onnotice: () => {} });

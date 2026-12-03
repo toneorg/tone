@@ -212,8 +212,9 @@ jobs:
           URL_BANCO_TESTES: postgresql://postgres:postgres@localhost:5432/postgres
         run: pnpm --filter @tone/e2e e2e
 
+      # Também quando passa: um teste que falhou e passou na repetição deixa o trace aqui.
       - name: Traces do Playwright e log da API
-        if: failure()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: e2e-test-results
