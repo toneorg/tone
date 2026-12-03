@@ -8,10 +8,12 @@ import { Jwt } from "hono/utils/jwt";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
 import { criarApp } from "../src/app.ts";
 import { conectar } from "../src/banco.ts";
+import { repositorioDevolucoes } from "../src/devolucoes/repositorio.ts";
 import { repositorioAcesso } from "../src/lojas/acesso.ts";
 import { repositorioEquipe } from "../src/lojas/equipe.ts";
 import { repositorioLojas } from "../src/lojas/repositorio.ts";
 import { repositorioTonsEAncoras } from "../src/lojas/tons-e-ancoras.ts";
+import { repositorioResultados } from "../src/resultados/repositorio.ts";
 import { dadosRuntime } from "../src/runtime/dados.ts";
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
 import { verificadorSupabase } from "../src/seguranca/sessao.ts";
@@ -34,6 +36,7 @@ const app = criarApp({
     sessao: verificadorSupabase({ segredo: SEGREDO_JWT }),
     acesso: repositorioAcesso(sql),
     equipe: repositorioEquipe(sql),
+    resultados: repositorioResultados(sql, repositorioDevolucoes(sql)),
     tonsEAncoras: repositorioTonsEAncoras(sql),
     limite: new LimiteDeRequisicoes(10_000, 60_000),
     limiteConvite: new LimiteDeRequisicoes(10_000, 60_000),

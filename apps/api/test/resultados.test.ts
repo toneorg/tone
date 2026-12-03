@@ -11,6 +11,7 @@ import { repositorioDevolucoes } from "../src/devolucoes/repositorio.ts";
 import { repositorioAcesso } from "../src/lojas/acesso.ts";
 import { repositorioEquipe } from "../src/lojas/equipe.ts";
 import { repositorioLojas } from "../src/lojas/repositorio.ts";
+import { repositorioTonsEAncoras } from "../src/lojas/tons-e-ancoras.ts";
 import { intervaloDoPeriodo, montarResultados } from "../src/resultados/calculo.ts";
 import { type ContagensResultados, repositorioResultados } from "../src/resultados/repositorio.ts";
 import { dadosRuntime } from "../src/runtime/dados.ts";
@@ -36,6 +37,7 @@ const app = criarApp({
     acesso: repositorioAcesso(sql),
     equipe: repositorioEquipe(sql),
     resultados: repositorioResultados(sql, repositorioDevolucoes(sql)),
+    tonsEAncoras: repositorioTonsEAncoras(sql),
     limite: new LimiteDeRequisicoes(10_000, 60_000),
     limiteConvite: new LimiteDeRequisicoes(10_000, 60_000),
     log,
