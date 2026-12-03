@@ -16,6 +16,7 @@
     "db:stop": "supabase stop",
     "db:test": "node scripts/db/testar.mjs",
     "db:ancoras": "node scripts/db/ancoras.mjs",
+    "loja-dev": "pnpm --filter @tone/api loja-dev",
     "ancoras:coletar": "tsx packages/catalog/src/ancoras/coletar.ts",
     "ancoras:validar": "tsx packages/catalog/src/ancoras/validar.ts",
     "ancoras:indice": "tsx packages/catalog/src/ancoras/validar.ts --indice",
