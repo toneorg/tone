@@ -146,6 +146,8 @@ jobs:
 
       - name: Navegadores do Playwright
         if: steps.mudou.outputs.navegador == 'true'
+        # Já travou e consumiu os 15 min do job: falha rápido em vez de gastar minutos.
+        timeout-minutes: 6
         run: |
           if [ "${{ steps.cache-pw.outputs.cache-hit }}" = "true" ]; then
             pnpm --filter @tone/e2e exec playwright install-deps chromium webkit
