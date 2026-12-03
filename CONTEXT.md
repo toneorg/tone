@@ -124,6 +124,10 @@ _Avoid_: Pesquisa pós-compra, NPS, feedback (sozinho)
 Uma troca ou devolução que a Loja informa com motivo de tom: mais claro, mais escuro ou subtom.
 _Avoid_: Return, troca (sem motivo)
 
+**Solicitação de dados**:
+O que a tone guarda de uma Cliente numa Loja, montado quando a Loja pede (na Shopify, `customers/data_request`), para o Admin tone ou o Lojista entregar a ela. Vence em 30 dias.
+_Avoid_: Pedido de dados (Pedido é compra), exportação, relatório da cliente
+
 **Acerto de tom**:
 A fração de Pedidos atribuídos em que o Tom ficou certo, somando Perguntas de acerto e Devoluções por tom sem contar o mesmo pedido duas vezes.
 _Avoid_: Precisão, acurácia, satisfação

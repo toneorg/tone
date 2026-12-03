@@ -107,6 +107,15 @@ select testes.afirma((select count(*) from public.perfis) = 0, 'Lojista não lê
 select testes.afirma((select count(*) from public.evidencias) = 0, 'Lojista não lê evidências');
 select testes.afirma((select count(*) from public.admins_tone) = 0, 'Lojista não lê a lista de admins');
 
+-- Solicitação de dados (issue #23): o Lojista lê a da própria Loja para entregar, mas só a API grava.
+select testes.espera_erro($$
+  delete from public.solicitacoes_de_dados
+$$, '42501', 'Lojista não apaga Solicitação de dados');
+select testes.espera_erro($$
+  insert into public.solicitacoes_de_dados (loja_id, externo_id, cliente_externo_id, dados)
+  values ('00000000-0000-0000-0000-00000000000a', 'x', 'y', '{}')
+$$, '42501', 'Lojista não cria Solicitação de dados');
+
 -- Token da Shopify: nem cifrado.
 select testes.espera_erro(
   'select token_cifrado from public.lojas_shopify', '42501', 'Lojista não lê o token cifrado'
@@ -206,6 +215,9 @@ select testes.entrar_como('00000000-0000-0000-0000-0000000000ad');
 select testes.afirma((select count(*) from public.lojas) = 2, 'Admin tone vê todas as Lojas');
 select testes.afirma((select count(*) from public.recomendacoes) = 2, 'Admin tone vê Recomendações de todas');
 select testes.afirma((select count(*) from public.perfis) = 2, 'Admin tone vê Perfis');
+select testes.afirma(
+  (select count(*) from public.solicitacoes_de_dados) = 2, 'Admin tone vê as Solicitações de dados de todas as Lojas'
+);
 select testes.afirma(
   testes.linhas_afetadas($$update public.lojas set controle_pct = 20 where slug = 'loja-b'$$) = 1,
   'Admin tone muda o Grupo de controle de qualquer Loja'
