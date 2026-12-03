@@ -7,7 +7,9 @@
 //                           Lojista ao editor de tema com o app embed já ligado (falta só salvar).
 //   POST /shopify/webhooks  `app/uninstalled` desliga a Loja. Os de GDPR (`customers/data_request`,
 //                           `customers/redact`, `shop/redact`) só confirmam o recebimento por
-//                           enquanto: o apagamento é a issue #23.
+//                           enquanto: o apagamento é a issue #23. `orders/create` e
+//                           `fulfillments/create|update` gravam Pedido e entrega (issue #22,
+//                           shopify/pedidos.ts).
 import { randomBytes } from "node:crypto";
 import { type Context, Hono } from "hono";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
@@ -24,6 +26,7 @@ import {
   trocarCodigo,
 } from "../shopify/admin.ts";
 import type { RepositorioInstalacoes } from "../shopify/instalacoes.ts";
+import { ehTopicoDePedido, type RepositorioPedidosShopify, tratarWebhookDePedido } from "../shopify/pedidos.ts";
 import type { AmbienteApi } from "../tipos.ts";
 
 /** Escopos pedidos na instalação (RF-102): catálogo, pedidos e entregas, só leitura. */
@@ -42,7 +45,11 @@ export type ConfigShopify = {
 
 export type DepsShopify = {
   log: Log;
-  shopify: ConfigShopify & { instalacoes: RepositorioInstalacoes; buscar?: Buscar };
+  shopify: ConfigShopify & {
+    instalacoes: RepositorioInstalacoes;
+    pedidos: RepositorioPedidosShopify;
+    buscar?: Buscar;
+  };
 };
 
 const COOKIE_ESTADO = "tone_shopify_estado";
@@ -143,6 +150,8 @@ export function rotasShopify(deps: DepsShopify) {
       const disparado = new Date(c.req.header("x-shopify-triggered-at") ?? "");
       const loja = await cfg.instalacoes.desinstalar(shop, Number.isNaN(disparado.getTime()) ? new Date() : disparado);
       deps.log.info("shopify_desinstalado", { loja: loja?.slug ?? null });
+    } else if (ehTopicoDePedido(topico) && SHOP_VALIDO.test(shop)) {
+      await tratarWebhookDePedido(cfg.pedidos, deps.log, topico, shop, corpo);
     } else {
       // GDPR (#23) e tópicos ainda sem tratamento: 200 para a Shopify não reenviar.
       deps.log.info("shopify_webhook_ignorado", { topico });

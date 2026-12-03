@@ -51,7 +51,13 @@ export async function admin<T>(
   });
   if (!r.ok) throw new Error(`Admin API da Shopify respondeu ${r.status}`);
   const corpo = (await r.json()) as { data?: T; errors?: unknown };
-  if (corpo.errors || !corpo.data) throw new Error("Admin API da Shopify respondeu com errors");
+  if (corpo.errors || !corpo.data) {
+    // A mensagem da Shopify diz o motivo (ex.: acesso a dados protegidos de cliente não aprovado).
+    const primeira = Array.isArray(corpo.errors)
+      ? (corpo.errors[0] as { message?: unknown } | undefined)?.message
+      : undefined;
+    throw new Error(`Admin API da Shopify respondeu com errors${typeof primeira === "string" ? `: ${primeira}` : ""}`);
+  }
   return corpo.data;
 }
 

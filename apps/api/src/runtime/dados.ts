@@ -12,16 +12,11 @@ import type {
 import { type Ancora, type Grupo, type Linha, sortearGrupo } from "@tone/engine";
 import type { Sql, Transacao } from "../banco.ts";
 import type { LojaPublica } from "../lojas/repositorio.ts";
+import { contarAtribuidos, gravarItensAtribuidos } from "./atribuicao.ts";
 import { linhaDoBanco, type RecomendacaoNoBanco, type TomDoBanco, tomDoBanco, tomPublico } from "./mapeadores.ts";
 
 /** Retenção do Perfil desde o último uso (RF-402, G26). */
 export const RETENCAO_DO_PERFIL = "180 days";
-
-/**
- * Janela em que um Pedido conta como atribuído à Recomendação do mesmo Visitante (script, RF-502).
- * Valor inicial, a confirmar com a 1ª Loja.
- */
-export const JANELA_DE_ATRIBUICAO = "30 days";
 
 /** Dia e mês da Recomendação cobrada no fuso das Lojas (mesmo do índice `recomendacoes_cobrada_por_dia_key`). */
 const FUSO = "America/Sao_Paulo";
@@ -379,36 +374,25 @@ export function dadosRuntime(sql: Sql) {
           on conflict (loja_id, externo_id) do nothing
           returning id`;
         if (!novo) {
-          const [existente] = await tx<{ id: string; atribuidos: number }[]>`
-            select p.id, (select count(*)::int from public.pedido_itens i
-              where i.loja_id = p.loja_id and i.pedido_id = p.id and i.recomendacao_id is not null) as atribuidos
-            from public.pedidos p where p.loja_id = ${loja.id} and p.externo_id = ${p.pedido}`;
+          const [existente] = await tx<{ id: string }[]>`
+            select id from public.pedidos where loja_id = ${loja.id} and externo_id = ${p.pedido}`;
           if (!existente) throw new Error("pedido_sumiu");
-          return { ...existente, novo: false };
+          return { id: existente.id, novo: false, atribuidos: await contarAtribuidos(tx, loja.id, existente.id) };
         }
-        const itens = p.itens.map((i) => ({
-          variante: i.variante ?? null,
-          sku: i.sku ?? null,
-          qtd: i.qtd,
-          preco: i.preco,
-        }));
-        const gravados = await tx<{ recomendacao_id: string | null }[]>`
-          insert into public.pedido_itens (loja_id, pedido_id, variante_externo_id, variante_id, qtd, preco, recomendacao_id)
-          select ${loja.id}, ${novo.id}, coalesce(v.externo_id, i.variante, i.sku), v.id, i.qtd, i.preco,
-            (select r.id from public.recomendacoes r
-              where r.loja_id = ${loja.id} and r.visitante_id = ${p.visitante} and not r.sem_tom
-                and r.criado_em > now() - ${JANELA_DE_ATRIBUICAO}::interval
-                and (r.tom_id = v.tom_id or v.tom_id = any (r.alternativas))
-              order by r.criado_em desc limit 1)
-          from jsonb_to_recordset(${tx.json(itens)}::jsonb) as i(variante text, sku text, qtd int, preco numeric)
-          left join lateral (
-            select x.id, x.externo_id, x.tom_id from public.variantes_loja x
-            where x.loja_id = ${loja.id}
-              and (x.externo_id = i.variante or (i.variante is null and x.sku = i.sku))
-            order by x.externo_id limit 1
-          ) v on true
-          returning recomendacao_id`;
-        return { id: novo.id, novo: true, atribuidos: gravados.filter((g) => g.recomendacao_id).length };
+        const atribuidos = await gravarItensAtribuidos(tx, {
+          lojaId: loja.id,
+          pedidoId: novo.id,
+          visitante: p.visitante,
+          pedidoEm: null,
+          itens: p.itens.map((i) => ({
+            variante: i.variante ?? null,
+            sku: i.sku ?? null,
+            qtd: i.qtd,
+            preco: i.preco,
+            recomendacao: null,
+          })),
+        });
+        return { id: novo.id, novo: true, atribuidos };
       });
     },
 

@@ -12,6 +12,8 @@ import { agendarRetencao } from "./runtime/retencao.ts";
 import { LimiteDeRequisicoes } from "./seguranca/limite.ts";
 import { iniciarSentry } from "./sentry.ts";
 import { repositorioInstalacoes } from "./shopify/instalacoes.ts";
+import { repositorioPedidosShopify } from "./shopify/pedidos.ts";
+import { agendarReconciliacao } from "./shopify/reconciliacao.ts";
 import { lerWidget, pastasDoWidget } from "./widget.ts";
 
 const config = lerConfig();
@@ -43,9 +45,18 @@ if (arquivosDoWidget === null) {
 function appShopify() {
   if (!config.shopify) return undefined;
   if (!config.urlApi) throw new Error("URL_API é obrigatória com o app Shopify");
-  return { ...config.shopify, urlApi: config.urlApi, instalacoes: repositorioInstalacoes(sql) };
+  return {
+    ...config.shopify,
+    urlApi: config.urlApi,
+    instalacoes: repositorioInstalacoes(sql),
+    pedidos: repositorioPedidosShopify(sql),
+  };
 }
 const shopify = appShopify();
+// Pedidos das últimas 48 h pela Admin API, uma vez por dia (issue #22): cobre webhook perdido.
+const reconciliacao = shopify
+  ? agendarReconciliacao({ pedidos: shopify.pedidos, chaveToken: shopify.chaveToken, log })
+  : undefined;
 
 const app = criarApp({
   log,
@@ -95,6 +106,7 @@ async function pararServidor() {
 async function encerrar(sinal: string) {
   log.info("encerrando", { sinal });
   retencao.parar();
+  reconciliacao?.parar();
   await pararServidor();
   await sql.end({ timeout: 5 });
   await sentry?.fechar();
