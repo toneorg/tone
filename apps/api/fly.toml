@@ -32,8 +32,8 @@ kill_timeout = "15s"
   SHOPIFY_CLIENT_ID = "ea1374ab612eb2979b8c035547055adf"
   # Sessão do painel (issue #27): o projeto assina com ES256, então basta a URL (JWKS e emissor).
   SUPABASE_URL = "https://hultzvpwvcaylganuwds.supabase.co"
-  # URL_PAINEL: o domínio do painel na Vercel, para o link do e-mail de convite voltar a /entrar.
-  # Vazio, o convite volta para a Site URL do projeto Supabase.
+  # O domínio do painel na Vercel, para o link do e-mail de convite voltar a /entrar.
+  URL_PAINEL = "https://tone-painel.vercel.app"
 
 [http_service]
   internal_port = 8080
