@@ -1,7 +1,6 @@
 // Erros do loader para o Sentry (issue #19): só com `erros` na config, sem id de Visitante.
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ligarErros } from "../src/erros.ts";
-import { protegido } from "../src/iniciar.ts";
+import { ligarErros, protegido } from "../src/erros.ts";
 import { config } from "./ambiente.ts";
 
 const ERROS = {

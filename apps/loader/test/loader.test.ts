@@ -1,6 +1,7 @@
 import { sortearGrupo } from "@tone/engine/sorteio";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { iniciar, PRAZO_MS } from "../src/iniciar.ts";
+import { iniciar } from "../src/iniciar.ts";
+import { PRAZO_MS } from "../src/rede.ts";
 import { ESPERA_PRONTO_MS } from "../src/widget.ts";
 import {
   botaoNaPagina,
@@ -255,7 +256,9 @@ describe("Botão na PDP", () => {
     expect(botao?.textContent).toContain("Descubra seu tom");
     expect(espaco.contains(document.querySelector("[data-tone-host]"))).toBe(true);
     expect(espaco.getAttribute("style")).toBe(antes);
-    expect(chamadas[0]?.url).toBe("https://api.tone.test/v1/lojas/marca/produto?id=9001");
+    expect(chamadas.find((c) => c.url.includes("/produto?"))?.url).toBe(
+      "https://api.tone.test/v1/lojas/marca/produto?id=9001",
+    );
   });
 
   it("botao_visto quando o Botão entra na tela, para a API e para a página", async () => {
@@ -328,10 +331,13 @@ describe("Botão na PDP", () => {
     expect(botaoNaPagina()).toBeFalsy();
   });
 
-  it("fora da PDP não chama a API, mas publica window.tone", async () => {
-    const chamadas = montarPagina({ visitante: visitanteNoGrupo("tone", 0), meta: { page: { pageType: "home" } } });
+  it("fora da PDP só pergunta pela Pergunta de acerto, e publica window.tone", async () => {
+    const visitante = visitanteNoGrupo("tone", 0);
+    const chamadas = montarPagina({ visitante, meta: { page: { pageType: "home" } } });
     await iniciar(config({ controle_pct: 0 }));
-    expect(chamadas).toEqual([]);
+    expect(chamadas.map((c) => c.url)).toEqual([
+      `https://api.tone.test/v1/lojas/marca/acerto/pendente?visitante=${visitante}`,
+    ]);
     expect(typeof (window as unknown as { tone: { ordered: unknown } }).tone.ordered).toBe("function");
   });
 
@@ -568,7 +574,7 @@ describe("window.tone.ordered", () => {
     const tone = (window as unknown as { tone: { ordered(p: unknown): Promise<boolean> } }).tone;
     expect(await tone.ordered({ orderId: 1, items: [{ qty: 1, price: 1 }] })).toBe(false);
     expect(await tone.ordered(null)).toBe(false);
-    expect(chamadas).toEqual([]);
+    expect(chamadas.filter((c) => c.url.endsWith("/pedidos"))).toEqual([]);
   });
 
   it("tone.q.push depois do script carregar também funciona (snippet atrasado não quebra a página)", async () => {

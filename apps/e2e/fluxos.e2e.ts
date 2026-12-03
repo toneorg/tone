@@ -1,6 +1,6 @@
 // Os fluxos do M2 na pilha de verdade (issue #20): Botão → consentimento → Âncora → resultado →
-// carrinho; Selo inline em outra Linha; Grupo de controle; falha segura com a API fora do ar, lenta
-// ou com erro.
+// carrinho; Selo inline em outra Linha; Pergunta de acerto (#25); Grupo de controle; falha segura com
+// a API fora do ar, lenta ou com erro.
 import type { FrameLocator, Page, Route } from "@playwright/test";
 import type { Sql } from "postgres";
 import { API_URL, LOJA_DE_MENTIRA } from "./suite/ambiente.ts";
@@ -116,6 +116,111 @@ test("Selo inline em outra Linha depois da Recomendação abre o Widget no resul
     )
     .toEqual([{ tom_id: tomDoSelo, ancora_tom_id: ANCORA.tom.id }]);
   await expect.poll(() => eventos(banco, visitante)).toContain("selo_visto:tone");
+});
+
+/**
+ * Um Pedido atribuído do Visitante com o Tom da Recomendação dele, com as datas deslocadas para trás
+ * (o relógio simulado da suíte: a API usa a hora de agora, o banco diz quando foi o pedido).
+ */
+async function pedidoAtribuido(banco: Sql, visitante: string, dias: { pedido: number; entregue: number }) {
+  const [rec] = await banco<{ id: string }[]>`
+    select id from public.recomendacoes where loja_id = ${LOJA.id} and visitante_id = ${visitante}`;
+  const [pedido] = await banco<{ id: string }[]>`
+    insert into public.pedidos (loja_id, externo_id, origem, visitante_id, grupo, total, criado_em, entregue_em)
+    values (${LOJA.id}, ${`e2e-${visitante}`}, 'shopify', ${visitante}, 'tone', 89.9,
+      now() - make_interval(days => ${dias.pedido}), now() - make_interval(days => ${dias.entregue}))
+    returning id`;
+  await banco`
+    insert into public.pedido_itens (loja_id, pedido_id, variante_externo_id, variante_id, qtd, preco, recomendacao_id)
+    select ${LOJA.id}, ${pedido?.id ?? null}, v.externo_id, v.id, 1, 89.9, ${rec?.id ?? null}
+    from public.variantes_loja v where v.loja_id = ${LOJA.id} and v.externo_id = ${TOM_ESPERADO.variante}`;
+  return pedido?.id as string;
+}
+
+/**
+ * O Selo da Base Glow para a Âncora N20 (L* 70, quente): 130 (L* 72, quente) antes; com "mais clara"
+ * (o alvo desce 3 em L*), 140 (L* 67, neutro). Na Base Matte o Subtom segura o 130 nos dois casos.
+ */
+const SELO_GLOW = { antes: GLOW.tons[2]?.codigo as string, depois: GLOW.tons[3]?.codigo as string };
+
+const cartaoDeAcerto = (page: Page) => page.getByRole("region", { name: /^Como ficou a / });
+
+/** Abre a PDP e devolve o status de `GET acerto/pendente` desta página. */
+async function abrirPdpComAcerto(page: Page, p: typeof MATTE): Promise<number> {
+  const pendente = page.waitForResponse((r) => r.url().includes("/acerto/pendente"));
+  await abrirPdp(page, p);
+  return (await pendente).status();
+}
+
+test("Pergunta de acerto: o cartão aparece em D+5 depois de entregue e a resposta muda o Selo inline", async ({
+  page,
+  banco,
+}, info) => {
+  const visitante = visitanteNoGrupo("tone", info);
+  await usarVisitante(page, visitante);
+  await abrirPdp(page, MATTE);
+  await recomendarPelaAncora(page);
+
+  // Entregue há 4 dias: ainda não pergunta.
+  const pedido = await pedidoAtribuido(banco, visitante, { pedido: 8, entregue: 4 });
+  expect(await abrirPdpComAcerto(page, GLOW)).toBe(404);
+  await expect(selo(page)).toContainText(SELO_GLOW.antes);
+  await expect(cartaoDeAcerto(page)).toHaveCount(0);
+
+  // Cinco dias e uma hora depois de entregue: o cartão aparece, discreto no canto, sem esconder a página.
+  await banco`update public.pedidos set entregue_em = now() - interval '5 days 1 hour' where id = ${pedido}`;
+  await abrirPdp(page, GLOW);
+  const cartao = cartaoDeAcerto(page);
+  await expect(cartao).toBeVisible();
+  await expect(cartao).toHaveAccessibleName(`Como ficou a ${MATTE.titulo} no tom ${TOM_ESPERADO.codigo}?`);
+  await expect(selo(page)).toContainText(SELO_GLOW.antes);
+  await expect(botao(page)).toBeVisible();
+  const caixa = await cartao.boundingBox();
+  expect(caixa && caixa.x + caixa.width).toBeLessThanOrEqual(360);
+  const itens = async () =>
+    await banco`
+      select a.exibicoes, a.resposta, a.fechado from public.acertos a
+      join public.pedido_itens i on i.id = a.pedido_item_id where i.pedido_id = ${pedido}`;
+  await expect.poll(itens).toEqual([{ exibicoes: 1, resposta: null, fechado: false }]);
+
+  // Pelo teclado: foco na resposta e Enter. "Mais clara que minha pele" leva o Perfil para mais escuro,
+  // e o Selo da Base Glow passa do Tom quente mais perto da Âncora para o vizinho mais escuro.
+  await cartao.getByRole("button", { name: "Mais clara que minha pele" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(cartao.getByRole("status")).toHaveText("Obrigado por contar!");
+  await expect.poll(itens).toEqual([{ exibicoes: 1, resposta: "mais_claro", fechado: false }]);
+  await expect(selo(page)).toContainText(SELO_GLOW.depois);
+  await expect(cartao).toHaveCount(0);
+
+  // Respondida, não volta.
+  expect(await abrirPdpComAcerto(page, GLOW)).toBe(404);
+  await expect(selo(page)).toContainText(SELO_GLOW.depois);
+  await expect(cartaoDeAcerto(page)).toHaveCount(0);
+});
+
+test("Pergunta de acerto: Esc fecha o cartão e o Pedido não pergunta mais", async ({ page, banco }, info) => {
+  const visitante = visitanteNoGrupo("tone", info);
+  await usarVisitante(page, visitante);
+  await abrirPdp(page, MATTE);
+  await recomendarPelaAncora(page);
+  const pedido = await pedidoAtribuido(banco, visitante, { pedido: 9, entregue: 6 });
+
+  await abrirPdp(page, MATTE);
+  const cartao = cartaoDeAcerto(page);
+  await cartao.getByRole("button", { name: "Ficou certo" }).focus();
+  await page.keyboard.press("Escape");
+  await expect(cartao).toHaveCount(0);
+  await expect
+    .poll(
+      async () =>
+        await banco`
+          select a.fechado from public.acertos a
+          join public.pedido_itens i on i.id = a.pedido_item_id where i.pedido_id = ${pedido}`,
+    )
+    .toEqual([{ fechado: true }]);
+
+  expect(await abrirPdpComAcerto(page, MATTE)).toBe(404);
+  await expect(cartaoDeAcerto(page)).toHaveCount(0);
 });
 
 test("Grupo de controle: sem Botão nem Selo (mesmo com Perfil), com botao_elegivel registrado", async ({

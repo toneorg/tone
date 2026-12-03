@@ -8,16 +8,20 @@ import { sortearGrupo } from "@tone/engine/sorteio";
 
 const CHAVE = "tone_grupo";
 
-/** Grupo que a API devolveu antes para este Visitante nesta Loja, senão o sorteio local. */
-export function grupoProvisorio(lojaId: string, visitante: string, controlePct: number): Grupo {
+/** Grupo que a API devolveu antes para este Visitante nesta Loja, ou `null` quando não há. */
+export function grupoGuardado(lojaId: string, visitante: string): Grupo | null {
   try {
     const [loja, vid, grupo] = (localStorage.getItem(CHAVE) ?? "").split(" ");
     if (loja === lojaId && vid === visitante && (grupo === "tone" || grupo === "controle")) return grupo;
   } catch {
-    // armazenamento bloqueado: sorteio local
+    // armazenamento bloqueado
   }
-  return sortearGrupo(visitante, lojaId, controlePct);
+  return null;
 }
+
+/** Grupo que a API devolveu antes para este Visitante nesta Loja, senão o sorteio local. */
+export const grupoProvisorio = (lojaId: string, visitante: string, controlePct: number): Grupo =>
+  grupoGuardado(lojaId, visitante) ?? sortearGrupo(visitante, lojaId, controlePct);
 
 export function guardarGrupo(lojaId: string, visitante: string, grupo: Grupo): void {
   try {

@@ -9,6 +9,7 @@
 //     o Botão e, com Perfil, o Selo inline (`botao_visto`, `selo_visto` quando entram na tela);
 //  5. clique → Widget no iframe (o Selo abre no resultado); carrinho pelo adapter com `_tone_vid` /
 //     `_tone_rec`. Ao fechar depois de uma Recomendação, o Selo é pedido de novo à API.
+// Em qualquer página, em paralelo: o cartão da Pergunta de acerto (`acerto.ts`, #25).
 // Nada aqui pode quebrar a Loja: toda entrada é protegida, toda chamada tem prazo, e com a tone fora
 // do ar a página fica como se o script não existisse (o espaço reservado fica vazio).
 import type { RespostaProduto, RespostaVisitante, SeloInline } from "@tone/contracts";
@@ -20,20 +21,21 @@ import {
   PROTOCOLO_TONE,
 } from "@tone/contracts/mensagens";
 import type { Grupo } from "@tone/engine";
+import { perguntarAcerto } from "./acerto.ts";
 import { generico } from "./adapters/generico.ts";
 import { shopify } from "./adapters/shopify.ts";
 import type { Adapter } from "./adapters/tipos.ts";
 import { hostDoBotao, mostrarBotao, observarVisto } from "./botao.ts";
-import { relatarErro } from "./erros.ts";
+import { protegido, relatarErro } from "./erros.ts";
 import { criarEventos, type Eventos, postarTexto } from "./eventos.ts";
-import { esquecerGrupo, grupoProvisorio, guardarGrupo } from "./grupo.ts";
+import { esquecerGrupo, grupoGuardado, grupoProvisorio, guardarGrupo } from "./grupo.ts";
 import { corpoDoPedido, type PedidoDaPagina } from "./pedido.ts";
+import { buscar, comPrazo } from "./rede.ts";
 import { esconderSelo, mostrarSelo } from "./selo.ts";
+import { UUID } from "./validar.ts";
 import { idDoVisitante } from "./visitante.ts";
 import { abrirWidget } from "./widget.ts";
 
-/** Prazo da API para o Botão e o Selo aparecerem; passou, a tone some desta página (RNF-03). */
-export const PRAZO_MS = 2000;
 /** Marca de sessão: `_tone_vid` já foi gravado neste carrinho. */
 const CHAVE_CARRINHO = "tone_carrinho";
 
@@ -54,19 +56,7 @@ export type Tone = {
 
 type JanelaComTone = { tone?: { versao?: number; q?: unknown } };
 
-export const protegido =
-  <A extends unknown[], R>(fn: (...args: A) => R, senao?: R) =>
-  (...args: A): R | undefined => {
-    try {
-      return fn(...args);
-    } catch (e) {
-      relatarErro(e, "protegido");
-      return senao; // nunca deixa um erro da tone chegar à página da Loja
-    }
-  };
-
 /** Campos que vão para `/cart/add.js` e para o lote de eventos (um uuid errado derruba o lote). */
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const carrinhoValido = (m: MensagemCarrinho): boolean =>
   typeof m.variante === "string" &&
   /^[\w:/.-]{1,128}$/.test(m.variante) &&
@@ -74,27 +64,6 @@ const carrinhoValido = (m: MensagemCarrinho): boolean =>
   m.quantidade >= 1 &&
   m.quantidade <= 10 &&
   UUID.test(String(m.recomendacao));
-
-/** GET JSON; qualquer erro, status ou prazo vencido vira `null`. */
-async function buscar<T>(url: string, sinal: AbortSignal): Promise<T | null> {
-  try {
-    const r = await fetch(url, { signal: sinal, credentials: "omit" });
-    return r.ok ? ((await r.json()) as T) : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Roda as buscas com um prazo só, `PRAZO_MS`, para todas. */
-async function comPrazo<T>(fn: (sinal: AbortSignal) => Promise<T>): Promise<T> {
-  const controle = new AbortController();
-  const timer = setTimeout(() => controle.abort(), PRAZO_MS);
-  try {
-    return await fn(controle.signal);
-  } finally {
-    clearTimeout(timer);
-  }
-}
 
 const produtoValido = (r: RespostaProduto | null): r is RespostaProduto => typeof r?.linha?.id === "string";
 
@@ -184,10 +153,12 @@ function controlarSelo(o: {
       );
   });
   const atualizar = (): void => {
-    void comPrazo((sinal) => buscar<RespostaVisitante>(o.urlVisitante, sinal)).then((r) => {
-      const v = visitanteValido(r);
-      desenhar(v?.grupo === "tone" ? v.selo : null);
-    });
+    comPrazo((sinal) => buscar<RespostaVisitante>(o.urlVisitante, sinal))
+      .then((r) => {
+        const v = visitanteValido(r);
+        desenhar(v?.grupo === "tone" ? v.selo : null);
+      })
+      .catch((e) => relatarErro(e, "selo"));
   };
   return { desenhar, atualizar };
 }
@@ -208,6 +179,16 @@ export async function iniciar(config: ConfigDoLoader): Promise<void> {
   };
   const eventos = criarEventos(estado);
   publicarTone({ base, visitante, estado, cliente, eventos });
+
+  // Pergunta de acerto, em qualquer página e em paralelo com a PDP (#25). Quem a API já disse ser do
+  // Grupo de controle nem pergunta (a API também não mostraria). A resposta corrige o Perfil: na PDP
+  // do grupo tone, o Selo é pedido de novo (`aposAcerto` passa a valer quando o Selo existe).
+  let aposAcerto = (): void => {};
+  if (grupoGuardado(config.loja_id, visitante) !== "controle") {
+    perguntarAcerto({ base, visitante, cliente, tema: config.tema, aoResponder: () => aposAcerto() }).catch((e) =>
+      relatarErro(e, "acerto"),
+    );
+  }
 
   const produto = protegido(adapter.produto, null)();
   if (!produto) return;
@@ -302,4 +283,5 @@ export async function iniciar(config: ConfigDoLoader): Promise<void> {
 
   const selo = controlarSelo({ urlVisitante, tema: config.tema, linha, eventos, abrir: abrir("resultado") });
   selo.desenhar(doVisitante.selo);
+  aposAcerto = selo.atualizar;
 }

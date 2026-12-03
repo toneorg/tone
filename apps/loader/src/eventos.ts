@@ -29,7 +29,7 @@ export const postarTexto = (url: string, corpo: unknown): Promise<Response> =>
   });
 
 /** `sendBeacon` sobrevive à saída da página; sem ele, `fetch` com `keepalive`. */
-function enviar(url: string, corpo: unknown): void {
+export function enviar(url: string, corpo: unknown): void {
   try {
     if (navigator.sendBeacon?.(url, new Blob([JSON.stringify(corpo)], { type: "text/plain" }))) return;
   } catch {
