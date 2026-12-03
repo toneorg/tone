@@ -71,7 +71,7 @@ describe("sqlDaLojaDev", () => {
     ],
   };
   const sql = sqlDaLojaDev({
-    loja: { slug: "tone-dev", nome: "Dev", shop: "dev.myshopify.com", controlePct: 15 },
+    loja: { slug: "tone-dev", nome: "Dev", dominios: ["dev.myshopify.com"], controlePct: 15 },
     produtos: [
       {
         linha,

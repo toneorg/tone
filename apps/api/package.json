@@ -12,6 +12,7 @@
     "carga": "tsx --env-file-if-exists=.env scripts/carga.ts",
     "token-api": "tsx --env-file-if-exists=.env scripts/token-api.ts",
     "loja-dev": "tsx scripts/loja-dev/loja-dev.ts",
+    "loja-demo": "tsx scripts/loja-demo/loja-demo.ts",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {

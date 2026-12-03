@@ -40,10 +40,11 @@ const RAIZ = join(import.meta.dirname, "..", "..", "..", "..");
 // O tema carrega o loader do mesmo app Fly em cujo banco a Loja é registrada.
 const URL_API = `https://${APP}.fly.dev`;
 
+const SHOP = "tone-dev-5msnom2y.myshopify.com";
 const LOJA: LojaDev = {
   slug: "tone-dev",
   nome: "tone-dev (loja Shopify de desenvolvimento)",
-  shop: "tone-dev-5msnom2y.myshopify.com",
+  dominios: [SHOP],
   controlePct: 15,
 };
 const TEMA = "gid://shopify/OnlineStoreTheme/170079125701"; // Horizon, papel MAIN
@@ -268,7 +269,7 @@ async function registrarNoBanco(produtos: ProdutoNaShopify[]) {
   console.table(r.resultado);
 }
 
-const shopify = criarShopify(LOJA.shop);
+const shopify = criarShopify(SHOP);
 const produtos = garantirProdutos(shopify);
 garantirTema(shopify);
 await garantirBiblioteca();
