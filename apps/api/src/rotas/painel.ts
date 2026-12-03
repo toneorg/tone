@@ -8,6 +8,8 @@
 //                                                  | 503 convite_indisponivel (sem a chave ou Auth fora)
 //   DELETE /v1/painel/equipe/{id}?loja=          → 204 | 404 | 409 nao_pode_remover_a_si
 //   GET    /v1/painel/resultados?loja=&de=&ate=  → 200 `RespostaResultados` (#28) | 400 período inválido
+//   GET    /v1/painel/tons?loja=                 → 200 `RespostaTonsDoPainel` (#29)
+//   GET    /v1/painel/ancoras?loja=              → 200 `RespostaAncorasDoPainel` (#29)
 //
 // A Loja vem de `?loja={slug}`, que pode faltar quando o Lojista só tem uma (`exigirLojaDaSessao`,
 // a mesma regra do RLS). Sem sessão válida: 401; sessão sem acesso à Loja: 403.
@@ -29,6 +31,7 @@ import type { Log } from "../log.ts";
 import type { RepositorioAcesso } from "../lojas/acesso.ts";
 import { type AuthAdmin, ErroAuthAdmin } from "../lojas/auth-admin.ts";
 import type { Membro, RepositorioEquipe } from "../lojas/equipe.ts";
+import type { RepositorioTonsEAncoras } from "../lojas/tons-e-ancoras.ts";
 import { intervaloDoPeriodo, montarResultados } from "../resultados/calculo.ts";
 import type { RepositorioResultados } from "../resultados/repositorio.ts";
 import { credencialBearer, passarNoLimite } from "../seguranca/credencial.ts";
@@ -43,6 +46,7 @@ export type DepsPainel = {
     acesso: RepositorioAcesso;
     equipe: RepositorioEquipe;
     resultados: RepositorioResultados;
+    tonsEAncoras: RepositorioTonsEAncoras;
     /** Contas e e-mails do Supabase Auth; sem ele, convidar quem não tem conta responde 503. */
     auth?: AuthAdmin;
     /**
@@ -58,7 +62,7 @@ export type DepsPainel = {
 
 /** Caminhos que agem sobre uma Loja (`?loja=`). */
 // `/x/*` cobre também `/x`.
-const ROTAS_DA_LOJA = ["/loja", "/equipe/*", "/resultados"];
+const ROTAS_DA_LOJA = ["/loja", "/equipe/*", "/resultados", "/tons", "/ancoras"];
 
 const IdConta = z.uuid();
 
@@ -118,6 +122,18 @@ export function rotasPainel({ painel: deps }: DepsPainel) {
 
   app.get("/loja", async (c) => {
     const corpo: RespostaLojaDoPainel = await deps.acesso.lojaDoPainel(usuarioDa(c), lojaDa(c).id);
+    semCache(c);
+    return c.json(corpo);
+  });
+
+  app.get("/tons", async (c) => {
+    const corpo = await deps.tonsEAncoras.tons(lojaDa(c).id);
+    semCache(c);
+    return c.json(corpo);
+  });
+
+  app.get("/ancoras", async (c) => {
+    const corpo = await deps.tonsEAncoras.ancoras(lojaDa(c).id);
     semCache(c);
     return c.json(corpo);
   });

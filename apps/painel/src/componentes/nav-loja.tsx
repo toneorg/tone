@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
  */
 const SECOES = [
   { caminho: "resultados", nome: "Resultados" },
+  { caminho: "tons-e-ancoras", nome: "Tons e âncoras" },
   { caminho: "equipe", nome: "Equipe" },
 ] as const;
 
