@@ -35,7 +35,8 @@ defaults:
 jobs:
   ci:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    # Fixo: no ubuntu-latest (26.04) o apt das dependências do WebKit passava de 6 min.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     # Testes da API, testes do banco e e2e usam este Postgres; cada um cria o próprio banco descartável.
     services:
@@ -136,30 +137,20 @@ jobs:
           pnpm --filter @tone/widget tamanho
 
       # Daqui para baixo, só quando o PR mexe no que os navegadores exercitam.
-      - name: Cache dos navegadores do Playwright
+      # Os navegadores rodam na imagem oficial do Playwright, que já traz Chromium, WebKit e as
+      # bibliotecas do sistema: instalar pelo apt baixava 138 MB e passou de 6 min mais de uma vez.
+      # A versão da imagem tem de ser a mesma do @playwright/test no pnpm-lock.yaml.
+      - name: Navegadores (Widget e ponta a ponta, na imagem do Playwright)
         if: steps.mudou.outputs.navegador == 'true'
-        id: cache-pw
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-
-      - name: Navegadores do Playwright
-        if: steps.mudou.outputs.navegador == 'true'
+        timeout-minutes: 10
+        env:
+          IMAGEM: mcr.microsoft.com/playwright:v1.65.2-noble
         run: |
-          if [ "${{ steps.cache-pw.outputs.cache-hit }}" = "true" ]; then
-            pnpm --filter @tone/e2e exec playwright install-deps chromium webkit
-          else
-            pnpm --filter @tone/e2e exec playwright install --with-deps chromium webkit
-          fi
-
-      - name: Widget no navegador
-        if: steps.mudou.outputs.navegador == 'true'
-        run: pnpm --filter @tone/widget e2e
-
-      - name: Fluxos ponta a ponta
-        if: steps.mudou.outputs.navegador == 'true'
-        run: pnpm --filter @tone/e2e e2e
+          pnpm --filter @tone/api build
+          docker pull -q "$IMAGEM"
+          docker run --rm --network host --ipc host -v "$PWD:$PWD" -w "$PWD" \
+            -e CI=true -e URL_BANCO_TESTES "$IMAGEM" \
+            bash -c 'cd apps/widget && npx playwright test && cd ../e2e && npx playwright test'
 
       - name: Traces do Playwright e log da API
         if: failure() && steps.mudou.outputs.navegador == 'true'
