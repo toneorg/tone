@@ -35,7 +35,8 @@ defaults:
 jobs:
   ci:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    # Fixo: no ubuntu-latest (26.04) o apt das dependências do WebKit passava de 6 min.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     # Testes da API, testes do banco e e2e usam este Postgres; cada um cria o próprio banco descartável.
     services:
