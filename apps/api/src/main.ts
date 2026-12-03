@@ -2,6 +2,7 @@
 // para de aceitar conexões, termina as que estão abertas e fecha o banco.
 import { serve } from "@hono/node-server";
 import { repositorioCatalogo } from "./admin/catalogo.ts";
+import { repositorioImportacao } from "./admin/gravar-importacao.ts";
 import { repositorioLojasDoAdmin } from "./admin/lojas.ts";
 import { criarApp } from "./app.ts";
 import { bancoResponde, conectar } from "./banco.ts";
@@ -136,6 +137,7 @@ const app = criarApp({
         admin: {
           lojas: repositorioLojasDoAdmin(sql),
           catalogo: repositorioCatalogo(sql),
+          importacao: repositorioImportacao(sql),
           tokenShopify: shopify
             ? (shop: string) => tokenValido({ sql, chaveToken: shopify.chaveToken, app: shopify, log }, shop)
             : undefined,

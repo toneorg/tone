@@ -16,6 +16,7 @@ import {
 import { Jwt } from "hono/utils/jwt";
 import { afterAll, describe, expect, inject, it } from "vitest";
 import { repositorioCatalogo } from "../src/admin/catalogo.ts";
+import { repositorioImportacao } from "../src/admin/gravar-importacao.ts";
 import { lerCatalogo, type PedidoDeLeitura } from "../src/admin/importacao.ts";
 import { repositorioLojasDoAdmin } from "../src/admin/lojas.ts";
 import { criarApp } from "../src/app.ts";
@@ -88,6 +89,7 @@ const app = criarApp({
     admin: {
       lojas: repositorioLojasDoAdmin(sql),
       catalogo: repositorioCatalogo(sql),
+      importacao: repositorioImportacao(sql),
       lerCatalogo: (pedido) => {
         pedidosDeLeitura.push(pedido);
         return lerCatalogo(pedido, buscar);

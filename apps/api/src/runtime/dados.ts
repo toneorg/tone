@@ -11,6 +11,7 @@ import type {
 } from "@tone/contracts";
 import { type Ancora, type Grupo, type Linha, sortearGrupo } from "@tone/engine";
 import type { Sql, Transacao } from "../banco.ts";
+import { tomComCor } from "../lojas/cor.ts";
 import type { LojaPublica } from "../lojas/repositorio.ts";
 import { contarAtribuidos, gravarItensAtribuidos } from "./atribuicao.ts";
 import { linhaDoBanco, type RecomendacaoNoBanco, type TomDoBanco, tomDoBanco, tomPublico } from "./mapeadores.ts";
@@ -211,14 +212,14 @@ export function dadosRuntime(sql: Sql) {
             select json_agg(json_build_object(
               'id', t.id, 'codigo', t.codigo, 'nome', t.nome, 'hex', t.hex, 'swatch_url', t.swatch_url)
               order by t.posicao, t.codigo)
-            from public.tons t where t.linha_id = l.id and t.lab_l is not null), '[]') as tons
+            from public.tons t where t.linha_id = l.id and ${tomComCor(sql)}), '[]') as tons
         from public.linhas l join public.marcas m on m.id = l.marca_id
         where l.ativa and (l.loja_id is null or l.loja_id = ${lojaId})
           and (
             select bool_and(translate(lower(m.nome || ' ' || l.nome), ${COM_ACENTO}, ${SEM_ACENTO}) like p)
             from unnest(${palavras}::text[]) as p
           )
-          and exists (select 1 from public.tons t where t.linha_id = l.id and t.lab_l is not null)
+          and exists (select 1 from public.tons t where t.linha_id = l.id and ${tomComCor(sql)})
         order by (l.loja_id is null), m.nome, l.nome
         limit ${MAX_LINHAS_NA_BUSCA}`;
       return { linhas: [...linhas] };

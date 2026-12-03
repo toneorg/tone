@@ -11,7 +11,9 @@ import {
   SLUG_DEMO,
   StatusLoja,
 } from "@tone/contracts";
-import type { Sql, Transacao } from "../banco.ts";
+import { exigirLinha, type Sql } from "../banco.ts";
+import { seletoresDaLoja } from "../lojas/aparencia.ts";
+import { produtosNoAr, resumoDoCatalogo } from "./resumo.ts";
 
 export type ConfigComContexto = {
   config: ConfigDaLoja;
@@ -21,8 +23,9 @@ export type ConfigComContexto = {
 
 export type RepositorioLojasDoAdmin = {
   listar(): Promise<RespostaLojasDoAdmin>;
-  /** `null`: o slug já existe. */
-  criar(corpo: CorpoNovaLoja): Promise<string | null>;
+  criar(corpo: CorpoNovaLoja): Promise<"ok" | "slug_em_uso">;
+  /** Nome da Loja (a marca padrão da importação, quando o catálogo não diz). */
+  nome(loja: string): Promise<string>;
   config(loja: string): Promise<ConfigComContexto>;
   /** `sem_produto_no_ar`: publicar (status ativa) sem produto mapeado para Linha ativa. */
   salvarConfig(loja: string, config: ConfigDaLoja): Promise<"ok" | "sem_produto_no_ar">;
@@ -30,21 +33,8 @@ export type RepositorioLojasDoAdmin = {
   shopInstalado(loja: string): Promise<string | null>;
 };
 
-/** Produtos da Loja `l` mapeados para uma Linha ativa (os que mostram o Botão). */
-const produtosNoAr = (q: Sql | Transacao) => q`
-  (select count(*) from public.produtos_loja p join public.linhas li on li.id = p.linha_id and li.ativa
-    where p.loja_id = l.id)::int`;
-
 /** Violação de `unique` no Postgres. */
 const UNICO = "23505";
-
-const seletoresDoBanco = (s: Record<string, unknown>): ConfigDaLoja["seletores"] => {
-  const texto = (v: unknown) => (typeof v === "string" && v.trim() ? v : undefined);
-  const posicao = s.posicao === "antes" || s.posicao === "depois" ? s.posicao : undefined;
-  return Object.fromEntries(
-    Object.entries({ botao: texto(s.botao), posicao, produto: texto(s.produto) }).filter(([, v]) => v !== undefined),
-  );
-};
 
 /** Sem as chaves vazias: o loader usa o padrão dele para o que falta. */
 const seletoresParaGravar = (s: ConfigDaLoja["seletores"]) =>
@@ -69,55 +59,45 @@ export function repositorioLojasDoAdmin(sql: Sql): RepositorioLojasDoAdmin {
           insert into public.lojas (slug, nome, dominios, plataforma, controle_pct, faixa, faixa_teto, seletores)
           values (${c.slug}, ${c.nome}, ${[...new Set(c.dominios)]}, ${c.plataforma}, ${c.controle_pct}, ${c.faixa},
             ${c.faixa_teto}, ${sql.json(seletoresParaGravar(c.seletores))})`;
-        return c.slug;
+        return "ok";
       } catch (e) {
-        if ((e as { code?: string }).code === UNICO) return null;
+        if ((e as { code?: string }).code === UNICO) return "slug_em_uso";
         throw e;
       }
     },
 
+    async nome(loja) {
+      return exigirLinha(await sql<{ nome: string }[]>`select nome from public.lojas where id = ${loja}`).nome;
+    },
+
     async config(loja) {
-      const [l] = await sql<
-        (Omit<ConfigDaLoja, "seletores"> & {
-          seletores: Record<string, unknown>;
-          shop: string | null;
-          instalado: boolean;
-          reautorizar: boolean;
-          catalogo: ResumoDoCatalogo;
-        })[]
-      >`
-        select l.nome, l.dominios, l.plataforma, l.controle_pct, l.faixa, l.faixa_teto, l.seletores, l.status,
-          s.shop, coalesce(s.desinstalado_em is null and s.token_cifrado <> '', false) as instalado,
-          coalesce(s.reautorizar_desde is not null, false) as reautorizar,
-          json_build_object(
-            'linhas', (select count(*) from public.linhas where loja_id = l.id),
-            'linhas_ativas', (select count(*) from public.linhas where loja_id = l.id and ativa),
-            'tons', (select count(*) from public.tons t join public.linhas li on li.id = t.linha_id
-              where li.loja_id = l.id),
-            'tons_com_cor', (select count(*) from public.tons t join public.linhas li on li.id = t.linha_id
-              where li.loja_id = l.id and t.lab_l is not null),
-            'produtos', (select count(*) from public.produtos_loja where loja_id = l.id),
-            'produtos_no_ar', ${produtosNoAr(sql)},
-            'variantes', (select count(*) from public.variantes_loja where loja_id = l.id),
-            'variantes_mapeadas', (select count(*) from public.variantes_loja where loja_id = l.id and tom_id is not null)
-          ) as catalogo
-        from public.lojas l left join public.lojas_shopify s on s.loja_id = l.id
-        where l.id = ${loja}`;
-      if (!l) throw new Error("loja_autorizada_sumiu");
-      const { shop, instalado, reautorizar, catalogo, seletores, ...config } = l;
+      const l = exigirLinha(
+        await sql<
+          (Omit<ConfigDaLoja, "seletores"> & {
+            seletores: unknown;
+            shop: string | null;
+            instalado: boolean;
+            reautorizar: boolean;
+          })[]
+        >`
+          select l.nome, l.dominios, l.plataforma, l.controle_pct, l.faixa, l.faixa_teto, l.seletores, l.status,
+            s.shop, coalesce(s.desinstalado_em is null and s.token_cifrado <> '', false) as instalado,
+            coalesce(s.reautorizar_desde is not null, false) as reautorizar
+          from public.lojas l left join public.lojas_shopify s on s.loja_id = l.id
+          where l.id = ${loja}`,
+      );
+      const { shop, instalado, reautorizar, seletores, ...config } = l;
       return {
-        config: { ...config, seletores: seletoresDoBanco(seletores) },
+        config: { ...config, seletores: seletoresDaLoja(seletores) },
         shopify: shop ? { shop, instalado, reautorizar } : null,
-        catalogo,
+        catalogo: await resumoDoCatalogo(sql, loja),
       };
     },
 
     async salvarConfig(loja, c) {
       return sql.begin(async (tx) => {
-        if (c.status === "ativa") {
-          const [{ no_ar } = { no_ar: 0 }] = await tx<{ no_ar: number }[]>`
-            select ${produtosNoAr(tx)} as no_ar from public.lojas l where l.id = ${loja}`;
-          if (no_ar === 0) return "sem_produto_no_ar";
+        if (c.status === "ativa" && (await resumoDoCatalogo(tx, loja)).produtos_no_ar === 0) {
+          return "sem_produto_no_ar";
         }
         await tx`
           update public.lojas set nome = ${c.nome}, dominios = ${[...new Set(c.dominios)]}, plataforma = ${c.plataforma},

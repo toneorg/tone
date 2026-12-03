@@ -6,6 +6,7 @@
 // leva o sharp.
 import {
   type Buscar,
+  type CodigoNormalizado,
   corDoCatalogo,
   ErroDeCatalogo,
   escolherFonte,
@@ -17,6 +18,7 @@ import {
   type OpcoesLinhas,
   type Plataforma,
   type ProdutoBruto,
+  type Tom,
 } from "@tone/catalog/servidor";
 
 /** De onde ler: uma URL pública (loja, produto ou feed) ou a Admin API da Shopify com o token do app. */
@@ -126,6 +128,43 @@ const cortar = (s: string) => s.trim().slice(0, MAX_TEXTO);
 const EAN = /^[0-9]{8,14}$/;
 const chaveDaLinha = (marca: string, nome: string) => `${marca.toLowerCase()}\u0000${nome}`;
 
+type TomNormalizado = Tom & CodigoNormalizado;
+
+/** O Tom como a importação grava: Cor de referência só do hex publicado; o swatch fica para a Curadoria. */
+function tomDoPlano(tom: TomNormalizado, codigo: string, posicao: number): TomDoPlano {
+  const cor = corDoCatalogo(tom.hexPublicado);
+  const swatch = tom.imagens.find((i) => /^https:\/\//.test(i.url))?.url ?? null;
+  return {
+    codigo,
+    nome: tom.nome && tom.nome !== tom.codigo ? cortar(tom.nome) : null,
+    ean: tom.ean && EAN.test(tom.ean) ? tom.ean : null,
+    posicao,
+    profundidade: tom.profundidade,
+    subtom: tom.subtom,
+    hex: cor?.hex ?? null,
+    lab_l: cor?.lab.l ?? null,
+    lab_a: cor?.lab.a ?? null,
+    lab_b: cor?.lab.b ?? null,
+    cor_confianca: cor?.confianca ?? null,
+    swatch_url: swatch && swatch.length <= 2000 ? swatch : null,
+  };
+}
+
+function produtoDoPlano(
+  bruto: ProdutoBruto | undefined,
+  externoId: string,
+  marca: string,
+  linha: string,
+): ProdutoDoPlano {
+  return {
+    externo_id: externoId,
+    handle: bruto?.handle ? cortar(bruto.handle) : null,
+    titulo: bruto?.titulo ? cortar(bruto.titulo) : null,
+    marca,
+    linha,
+  };
+}
+
 /**
  * O que gravar. `marcaPadrao` (o nome da Loja) entra quando o catálogo não diz a marca. Duas Linhas
  * com a mesma marca e nome viram uma; dois rótulos com o mesmo código na Linha viram um Tom (o banco
@@ -152,22 +191,7 @@ export function planoDeImportacao(lido: CatalogoLido, marcaPadrao: string): Plan
       const jaVisto = linha.rotulos.get(codigo);
       if (jaVisto === undefined) {
         linha.rotulos.set(codigo, tom.rotulo);
-        const cor = corDoCatalogo(tom.hexPublicado);
-        const swatch = tom.imagens.find((i) => /^https:\/\//.test(i.url))?.url ?? null;
-        linha.tons.push({
-          codigo,
-          nome: tom.nome && tom.nome !== tom.codigo ? cortar(tom.nome) : null,
-          ean: tom.ean && EAN.test(tom.ean) ? tom.ean : null,
-          posicao: linha.tons.length,
-          profundidade: tom.profundidade,
-          subtom: tom.subtom,
-          hex: cor?.hex ?? null,
-          lab_l: cor?.lab.l ?? null,
-          lab_a: cor?.lab.a ?? null,
-          lab_b: cor?.lab.b ?? null,
-          cor_confianca: cor?.confianca ?? null,
-          swatch_url: swatch && swatch.length <= 2000 ? swatch : null,
-        });
+        linha.tons.push(tomDoPlano(tom, codigo, linha.tons.length));
       } else if (jaVisto !== tom.rotulo) {
         avisos.push(`${nome}: "${jaVisto}" e "${tom.rotulo}" viraram o mesmo Tom ${codigo}`);
       }
@@ -183,14 +207,10 @@ export function planoDeImportacao(lido: CatalogoLido, marcaPadrao: string): Plan
           codigo,
         });
         if (!produtos.has(v.produtoExternoId)) {
-          const bruto = lido.produtos.get(v.produtoExternoId);
-          produtos.set(v.produtoExternoId, {
-            externo_id: v.produtoExternoId,
-            handle: bruto?.handle ? cortar(bruto.handle) : null,
-            titulo: bruto?.titulo ? cortar(bruto.titulo) : null,
-            marca,
-            linha: nome,
-          });
+          produtos.set(
+            v.produtoExternoId,
+            produtoDoPlano(lido.produtos.get(v.produtoExternoId), v.produtoExternoId, marca, nome),
+          );
         }
       }
     }

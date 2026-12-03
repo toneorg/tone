@@ -24,6 +24,7 @@ import { type Context, Hono, type MiddlewareHandler } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { z } from "zod";
 import type { RepositorioCatalogo } from "../admin/catalogo.ts";
+import type { RepositorioImportacao } from "../admin/gravar-importacao.ts";
 import {
   type CatalogoLido,
   ErroDeCatalogo,
@@ -43,6 +44,7 @@ import { exigirLojaDaSessao, lojaDa, usuarioDa } from "./sessao-loja.ts";
 export type DepsAdmin = {
   lojas: RepositorioLojasDoAdmin;
   catalogo: RepositorioCatalogo;
+  importacao: RepositorioImportacao;
   /** Lê o catálogo da loja (padrão: `lerCatalogo`, com o fetch educado de `@tone/catalog`). */
   lerCatalogo?: (pedido: PedidoDeLeitura) => Promise<CatalogoLido>;
   /** Token válido da Admin API da Shopify (`shopify/tokens.ts`); sem ele, `shopify_admin` responde 409. */
@@ -77,10 +79,13 @@ function exigirAdmin(acesso: RepositorioAcesso): MiddlewareHandler<AmbienteApi> 
   };
 }
 
-/** Falha da loja ao responder (recusa, catálogo ilegível, rede ou prazo), não da tone. */
+/**
+ * Falha da loja ao responder (recusa, catálogo ilegível, rede ou prazo), não da tone. Do `TypeError`,
+ * só o do `fetch` sem resposta: um bug da tone no meio da leitura também é `TypeError` e tem de subir.
+ */
 const ehFalhaDaLoja = (e: unknown) =>
   e instanceof ErroDeCatalogo ||
-  e instanceof TypeError ||
+  (e instanceof TypeError && e.message === "fetch failed") ||
   (e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError"));
 
 export function rotasAdmin(deps: DepsAdmin, acesso: RepositorioAcesso, log: Log) {
@@ -113,6 +118,31 @@ export function rotasAdmin(deps: DepsAdmin, acesso: RepositorioAcesso, log: Log)
     return { shop, token };
   }
 
+  /** Lê o catálogo da loja, ou o 502 pronto quando a falha é dela. */
+  async function lerDaLoja(
+    c: Context<AmbienteApi>,
+    fonte: FonteDaImportacao,
+    pedido: CorpoImportacaoDeCatalogo,
+  ): Promise<CatalogoLido | Response> {
+    try {
+      return await ler({
+        fonte,
+        titulo: pedido.titulo,
+        tonsPorProduto: pedido.tons_por_produto,
+        codigo: pedido.codigo,
+        nome: pedido.nome,
+      });
+    } catch (e) {
+      if (!ehFalhaDaLoja(e)) throw e;
+      log.erro("admin_importacao_falhou", {
+        loja: lojaDa(c).slug,
+        tipo: e instanceof Error ? e.name : typeof e,
+        status: e instanceof ErroDeCatalogo ? (e.status ?? undefined) : undefined,
+      });
+      return responderErro(c, "catalogo_indisponivel", 502);
+    }
+  }
+
   app.use("*", exigirAdmin(acesso));
   for (const caminho of ROTAS_DA_LOJA) app.use(caminho, exigirLojaDaSessao(acesso));
   app.use("*", async (c, next) => {
@@ -125,10 +155,9 @@ export function rotasAdmin(deps: DepsAdmin, acesso: RepositorioAcesso, log: Log)
   app.post("/lojas", async (c) => {
     const nova = await corpo(c, CorpoNovaLoja);
     if (!nova) return responderErro(c, "requisicao_invalida", 400);
-    const slug = await deps.lojas.criar(nova);
-    if (!slug) return responderErro(c, "slug_em_uso", 409);
-    log.info("admin_loja_criada", { loja: slug, por: usuarioDa(c) });
-    const resposta: RespostaNovaLoja = { slug };
+    if ((await deps.lojas.criar(nova)) === "slug_em_uso") return responderErro(c, "slug_em_uso", 409);
+    log.info("admin_loja_criada", { loja: nova.slug, por: usuarioDa(c) });
+    const resposta: RespostaNovaLoja = { slug: nova.slug };
     return c.json(resposta, 201);
   });
 
@@ -150,27 +179,10 @@ export function rotasAdmin(deps: DepsAdmin, acesso: RepositorioAcesso, log: Log)
     if (!pedido) return responderErro(c, "requisicao_invalida", 400);
     const fonte = await fonteDa(c, pedido);
     if (fonte instanceof Response) return fonte;
-    let lido: CatalogoLido;
-    try {
-      lido = await ler({
-        fonte,
-        titulo: pedido.titulo,
-        tonsPorProduto: pedido.tons_por_produto,
-        codigo: pedido.codigo,
-        nome: pedido.nome,
-      });
-    } catch (e) {
-      if (!ehFalhaDaLoja(e)) throw e;
-      log.erro("admin_importacao_falhou", {
-        loja: lojaDa(c).slug,
-        tipo: e instanceof Error ? e.name : typeof e,
-        status: e instanceof ErroDeCatalogo ? (e.status ?? undefined) : undefined,
-      });
-      return responderErro(c, "catalogo_indisponivel", 502);
-    }
-    const { nome } = (await deps.lojas.config(lojaDa(c).id)).config;
-    const plano = planoDeImportacao(lido, nome);
-    const gravado = await deps.catalogo.gravarImportacao(lojaDa(c).id, plano);
+    const lido = await lerDaLoja(c, fonte, pedido);
+    if (lido instanceof Response) return lido;
+    const plano = planoDeImportacao(lido, await deps.lojas.nome(lojaDa(c).id));
+    const gravado = await deps.importacao.gravar(lojaDa(c).id, plano);
     log.info("admin_importacao", {
       loja: lojaDa(c).slug,
       por: usuarioDa(c),
@@ -207,7 +219,7 @@ export function rotasAdmin(deps: DepsAdmin, acesso: RepositorioAcesso, log: Log)
     const pedido = await corpo(c, CorpoLinha);
     if (!pedido) return responderErro(c, "requisicao_invalida", 400);
     const desfecho = await deps.catalogo.ativarLinha(lojaDa(c).id, id.data, pedido.ativa);
-    if (desfecho === null) return responderErro(c, "nao_encontrado", 404);
+    if (desfecho === "linha_nao_encontrada") return responderErro(c, "nao_encontrado", 404);
     if (desfecho === "sem_cor") return responderErro(c, "linha_sem_cor", 409);
     log.info("admin_linha", { loja: lojaDa(c).slug, por: usuarioDa(c), linha: id.data, ativa: pedido.ativa });
     return c.body(null, 204);

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { SlugLoja } from "./api.ts";
 import type { PlataformaDaLoja } from "./loader.ts";
 import { StatusLoja } from "./painel.ts";
+import { POSICOES_DO_BOTAO } from "./tema.ts";
 
 /** Slug da Loja de demonstração (heytone.app/demo): fica fora de toda soma entre Lojas. */
 export const SLUG_DEMO = "demo";
@@ -32,7 +33,7 @@ const Seletor = z.string().trim().max(200);
 export const SeletoresDoAdmin = z
   .object({
     botao: Seletor.optional(),
-    posicao: z.enum(["antes", "depois"]).optional(),
+    posicao: z.enum(POSICOES_DO_BOTAO).optional(),
     produto: Seletor.optional(),
   })
   .strict();
