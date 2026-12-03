@@ -14,6 +14,7 @@ import { assinarCorpo } from "../src/seguranca/hmac.ts";
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
 import { repositorioInstalacoes } from "../src/shopify/instalacoes.ts";
 import { pedidoDoWebhook, repositorioPedidosShopify, TOPICOS_DE_PEDIDO } from "../src/shopify/pedidos.ts";
+import { repositorioPrivacidade } from "../src/shopify/privacidade.ts";
 import { CONSULTA_PEDIDOS, passarReconciliacao, reconciliarLoja } from "../src/shopify/reconciliacao.ts";
 
 const sql = conectar(inject("urlBanco"), { max: 3 });
@@ -51,6 +52,7 @@ const app = criarApp({
     urlApi: "https://api.tone.test",
     instalacoes: repositorioInstalacoes(sql),
     pedidos,
+    privacidade: repositorioPrivacidade(sql),
   },
 });
 

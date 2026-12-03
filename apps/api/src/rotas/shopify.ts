@@ -5,11 +5,10 @@
 //   GET  /shopify/callback  volta do OAuth: confere HMAC e `state`, troca o código pelo token, cifra,
 //                           grava, liga a Loja, grava a URL do loader no metafield do app e manda o
 //                           Lojista ao editor de tema com o app embed já ligado (falta só salvar).
-//   POST /shopify/webhooks  `app/uninstalled` desliga a Loja. Os de GDPR (`customers/data_request`,
-//                           `customers/redact`, `shop/redact`) só confirmam o recebimento por
-//                           enquanto: o apagamento é a issue #23. `orders/create` e
-//                           `fulfillments/create|update` gravam Pedido e entrega (issue #22,
-//                           shopify/pedidos.ts).
+//   POST /shopify/webhooks  `app/uninstalled` desliga a Loja. Os de privacidade (`customers/data_request`,
+//                           `customers/redact`, `shop/redact`, issue #23) ficam em shopify/privacidade.ts.
+//                           `orders/create` e `fulfillments/create|update` gravam Pedido e entrega
+//                           (issue #22, shopify/pedidos.ts).
 import { randomBytes } from "node:crypto";
 import { type Context, Hono } from "hono";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
@@ -27,6 +26,11 @@ import {
 } from "../shopify/admin.ts";
 import type { RepositorioInstalacoes } from "../shopify/instalacoes.ts";
 import { ehTopicoDePedido, type RepositorioPedidosShopify, tratarWebhookDePedido } from "../shopify/pedidos.ts";
+import {
+  ehTopicoDePrivacidade,
+  type RepositorioPrivacidade,
+  tratarWebhookDePrivacidade,
+} from "../shopify/privacidade.ts";
 import type { AmbienteApi } from "../tipos.ts";
 
 /** Escopos pedidos na instalação (RF-102): catálogo, pedidos e entregas, só leitura. */
@@ -48,6 +52,7 @@ export type DepsShopify = {
   shopify: ConfigShopify & {
     instalacoes: RepositorioInstalacoes;
     pedidos: RepositorioPedidosShopify;
+    privacidade: RepositorioPrivacidade;
     buscar?: Buscar;
   };
 };
@@ -152,8 +157,12 @@ export function rotasShopify(deps: DepsShopify) {
       deps.log.info("shopify_desinstalado", { loja: loja?.slug ?? null });
     } else if (ehTopicoDePedido(topico) && SHOP_VALIDO.test(shop)) {
       await tratarWebhookDePedido(cfg.pedidos, deps.log, topico, shop, corpo);
+    } else if (ehTopicoDePrivacidade(topico) && SHOP_VALIDO.test(shop)) {
+      const r = await tratarWebhookDePrivacidade(cfg.privacidade, topico, shop, corpo);
+      if (!r) return responderErro(c, "requisicao_invalida", 400);
+      deps.log.info("shopify_privacidade", { topico, ...r });
     } else {
-      // GDPR (#23) e tópicos ainda sem tratamento: 200 para a Shopify não reenviar.
+      // Tópicos ainda sem tratamento: 200 para a Shopify não reenviar.
       deps.log.info("shopify_webhook_ignorado", { topico });
     }
     return c.body(null, 200);

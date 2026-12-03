@@ -13,6 +13,7 @@ import { LimiteDeRequisicoes } from "./seguranca/limite.ts";
 import { iniciarSentry } from "./sentry.ts";
 import { repositorioInstalacoes } from "./shopify/instalacoes.ts";
 import { repositorioPedidosShopify } from "./shopify/pedidos.ts";
+import { repositorioPrivacidade } from "./shopify/privacidade.ts";
 import { agendarReconciliacao } from "./shopify/reconciliacao.ts";
 import { lerWidget, pastasDoWidget } from "./widget.ts";
 
@@ -50,6 +51,7 @@ function appShopify() {
     urlApi: config.urlApi,
     instalacoes: repositorioInstalacoes(sql),
     pedidos: repositorioPedidosShopify(sql),
+    privacidade: repositorioPrivacidade(sql),
   };
 }
 const shopify = appShopify();

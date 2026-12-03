@@ -98,3 +98,7 @@ insert into public.evidencias (ancora_tom_id, tom_id, sinal, origem, pedido_item
 insert into public.uso_mensal (loja_id, mes, recomendacoes_cobradas) values
   ('00000000-0000-0000-0000-00000000000a', date_trunc('month', now())::date, 1),
   ('00000000-0000-0000-0000-00000000000b', date_trunc('month', now())::date, 1);
+
+insert into public.solicitacoes_de_dados (loja_id, externo_id, cliente_externo_id, dados) values
+  ('00000000-0000-0000-0000-00000000000a', 'sol-a', 'cliente-a', '{"cliente": "cliente-a"}'),
+  ('00000000-0000-0000-0000-00000000000b', 'sol-b', 'cliente-b', '{"cliente": "cliente-b"}');

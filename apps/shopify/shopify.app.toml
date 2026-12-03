@@ -32,7 +32,8 @@ api_version = "2026-10"
   topics = [ "orders/create", "fulfillments/create", "fulfillments/update" ]
   uri = "https://tone-api.fly.dev/shopify/webhooks"
 
-  # Obrigatórios de GDPR. Por enquanto a API só confirma o recebimento; o apagamento é a issue #23.
+  # Obrigatórios de privacidade (issue #23): apagam ou montam os dados da Cliente e da Loja
+  # (apps/api/src/shopify/privacidade.ts).
   [[webhooks.subscriptions]]
   compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
   uri = "https://tone-api.fly.dev/shopify/webhooks"

@@ -14,6 +14,7 @@ import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
 import { VERSAO_ADMIN } from "../src/shopify/admin.ts";
 import { repositorioInstalacoes, slugDoShop } from "../src/shopify/instalacoes.ts";
 import { repositorioPedidosShopify } from "../src/shopify/pedidos.ts";
+import { repositorioPrivacidade } from "../src/shopify/privacidade.ts";
 
 const CHAVE = lerChave(Buffer.alloc(32, 7).toString("base64"));
 const SEGREDO = "segredo-do-app";
@@ -137,6 +138,7 @@ const app = criarApp({
     urlApi: "https://api.tone.test/",
     instalacoes: repositorioInstalacoes(sql),
     pedidos: repositorioPedidosShopify(sql),
+    privacidade: repositorioPrivacidade(sql),
     buscar: shopifyFalsa,
   },
 });
@@ -308,10 +310,9 @@ describe("POST /shopify/webhooks", () => {
     expect(loja?.status).toBe("encerrada");
   });
 
-  it("GDPR e loja desconhecida: 200, sem mudar nada", async () => {
-    for (const topico of ["customers/data_request", "customers/redact", "shop/redact"]) {
-      expect((await webhook(topico, "sh-nova.myshopify.com", '{"shop_id":1}')).status).toBe(200);
-    }
+  // Os de privacidade (customers/*, shop/redact) estão em privacidade.test.ts.
+  it("loja desconhecida e tópico sem tratamento: 200, sem mudar nada", async () => {
+    expect((await webhook("products/update", "sh-nova.myshopify.com")).status).toBe(200);
     expect((await webhook("app/uninstalled", "nunca-instalou.myshopify.com")).status).toBe(200);
     const [loja] = await sql`select status from public.lojas where slug = 'sh-nova'`;
     expect(loja?.status).toBe("onboarding");

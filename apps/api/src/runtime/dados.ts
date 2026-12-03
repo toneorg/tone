@@ -409,6 +409,12 @@ export function dadosRuntime(sql: Sql) {
         return r.count;
       });
     },
+
+    /** Solicitações de dados vencidas (30 dias, issue #23): guardam dado pessoal, não ficam além do prazo. */
+    async apagarSolicitacoesVencidas(): Promise<number> {
+      const r = await sql`delete from public.solicitacoes_de_dados where expira_em <= now()`;
+      return r.count;
+    },
   };
 }
 
