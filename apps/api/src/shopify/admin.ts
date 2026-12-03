@@ -9,6 +9,14 @@ export const SHOP_VALIDO = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/;
 
 export type Buscar = typeof fetch;
 
+/**
+ * Recusa ou resposta inesperada da Shopify. A mensagem só leva status e o texto da Shopify, sem dado de
+ * Cliente, então o log de erro não tratado a registra (ver `app.ts`).
+ */
+export class ErroShopify extends Error {
+  override name = "ErroShopify";
+}
+
 const PRAZO_MS = 10_000;
 
 export type Token = { token: string; escopos: string[] };
@@ -26,10 +34,10 @@ export async function trocarCodigo(
     body: JSON.stringify({ client_id: app.clienteId, client_secret: app.segredo, code: codigo }),
     signal: AbortSignal.timeout(PRAZO_MS),
   });
-  if (!r.ok) throw new Error(`Shopify recusou o código do OAuth (${r.status})`);
+  if (!r.ok) throw new ErroShopify(`Shopify recusou o código do OAuth (${r.status})`);
   const corpo = (await r.json()) as { access_token?: unknown; scope?: unknown };
   if (typeof corpo.access_token !== "string" || corpo.access_token === "") {
-    throw new Error("Shopify respondeu sem access_token");
+    throw new ErroShopify("Shopify respondeu sem access_token");
   }
   const escopos = typeof corpo.scope === "string" ? corpo.scope.split(",").filter(Boolean) : [];
   return { token: corpo.access_token, escopos };
@@ -49,14 +57,16 @@ export async function admin<T>(
     body: JSON.stringify({ query, variables: variaveis }),
     signal: AbortSignal.timeout(PRAZO_MS),
   });
-  if (!r.ok) throw new Error(`Admin API da Shopify respondeu ${r.status}`);
+  if (!r.ok) throw new ErroShopify(`Admin API da Shopify respondeu ${r.status}: ${(await r.text()).slice(0, 300)}`);
   const corpo = (await r.json()) as { data?: T; errors?: unknown };
   if (corpo.errors || !corpo.data) {
     // A mensagem da Shopify diz o motivo (ex.: acesso a dados protegidos de cliente não aprovado).
     const primeira = Array.isArray(corpo.errors)
       ? (corpo.errors[0] as { message?: unknown } | undefined)?.message
       : undefined;
-    throw new Error(`Admin API da Shopify respondeu com errors${typeof primeira === "string" ? `: ${primeira}` : ""}`);
+    throw new ErroShopify(
+      `Admin API da Shopify respondeu com errors${typeof primeira === "string" ? `: ${primeira}` : ""}`,
+    );
   }
   return corpo.data;
 }
@@ -93,5 +103,8 @@ export async function gravarUrlDoLoader(
     `mutation($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { message } } }`,
     { m: [{ ownerId: instalacao, namespace: "tone", key: "loader", type: "url", value: url }] },
   );
-  if (d.metafieldsSet.userErrors.length > 0) throw new Error("metafieldsSet recusado pela Shopify");
+  if (d.metafieldsSet.userErrors.length > 0)
+    throw new ErroShopify(
+      `metafieldsSet recusado pela Shopify: ${d.metafieldsSet.userErrors.map((e) => e.message).join("; ")}`,
+    );
 }
