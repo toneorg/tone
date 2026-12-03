@@ -1,7 +1,7 @@
 // O catálogo da Loja `demo` (issue #34): a loja de beleza fictícia de heytone.app/demo. As Linhas são de
 // uma marca inventada, "Olmé", com os Tons (código, posição, Profundidade, Subtom e Cor de referência)
-// copiados de Linhas de `data/ancoras`. Nada da marca real vai junto: sem EAN e sem foto de swatch, só
-// a cor. Os ids de produto e de Variante imitam os numéricos da Shopify e são os mesmos que a página
+// copiados de Linhas de `data/ancoras`. Nada da marca real vai junto: sem EAN, sem foto de swatch e sem
+// nome do Tom (o Widget mostra só o código, e não "215N 215N"), só a cor. Os ids de produto e de Variante imitam os numéricos da Shopify e são os mesmos que a página
 // do site usa (`toneorg/web`, `src/demo/catalogo.ts`): mudar aqui é mudar lá.
 import type { LinhaDaAncora, LojaDev, ProdutoNaShopify } from "../loja-dev/sql.ts";
 
@@ -41,7 +41,7 @@ export function linhaFicticia(origem: LinhaDaAncora, nome: string): LinhaDaAncor
     nome,
     tons: origem.tons.map((t) => ({
       codigo: t.codigo,
-      nome: t.codigo,
+      nome: null,
       ean: null,
       posicao: t.posicao,
       profundidade: t.profundidade,
