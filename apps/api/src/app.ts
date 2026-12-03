@@ -16,6 +16,7 @@ import { type DepsShopify, rotasShopify } from "./rotas/shopify.ts";
 import { type DepsWidget, rotasWidget } from "./rotas/widget.ts";
 import type { DadosAcerto } from "./runtime/acerto.ts";
 import type { DadosRuntime } from "./runtime/dados.ts";
+import { ErroShopify } from "./shopify/admin.ts";
 import type { AmbienteApi, ContextoDaRequisicao } from "./tipos.ts";
 
 export type Deps = DepsGuarda & {
@@ -80,6 +81,7 @@ export function criarApp(deps: Deps) {
       ...camposDoLog(contexto),
       tipo: erro instanceof Error ? erro.name : typeof erro,
       codigo: (erro as { code?: unknown }).code?.toString(),
+      ...(erro instanceof ErroShopify ? { mensagem: erro.message } : {}),
     });
     deps.relatarErro?.(erro, contexto);
     return responderErro(c, "erro_interno", 500);

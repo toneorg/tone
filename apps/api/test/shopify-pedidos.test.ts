@@ -430,7 +430,7 @@ describe("reconciliação diária", () => {
       buscar: recusa,
       log: { info: () => {}, erro: (_m, c) => erros.push(c ?? {}) },
     });
-    expect(erros).toContainEqual(expect.objectContaining({ shop: SHOP, tipo: "Error" }));
+    expect(erros).toContainEqual(expect.objectContaining({ shop: SHOP, tipo: "ErroShopify" }));
   });
 
   it("a consulta pede os campos que pedidoDoGraphql lê", () => {
