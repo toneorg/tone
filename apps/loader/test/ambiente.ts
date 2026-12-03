@@ -49,6 +49,10 @@ export function montarPagina(opcoes: {
   /** `GET visitante`: padrão, grupo tone sem Selo. Função: decide a cada chamada. */
   respostaVisitante?: { status: number; corpo?: unknown } | (() => { status: number; corpo?: unknown });
   carrinho?: { add: number; update: number };
+  /** `GET acerto/pendente`: padrão, 404 (nada pendente). `"pendurar"`: nunca responde. */
+  respostaAcerto?: { status: number; corpo?: unknown } | "pendurar";
+  /** `POST acerto`: padrão 204. */
+  statusAcao?: number;
 }) {
   document.body.innerHTML = opcoes.html ?? PDP;
   document.documentElement.style.overflow = "";
@@ -73,12 +77,18 @@ export function montarPagina(opcoes: {
     vi.fn(async (url: string, init: RequestInit = {}) => {
       const corpo = typeof init.body === "string" ? JSON.parse(init.body) : undefined;
       chamadas.push({ url: String(url), metodo: init.method ?? "GET", corpo });
+      const pendurar = () =>
+        new Promise<Response>((_, rejeitar) =>
+          init.signal?.addEventListener("abort", () => rejeitar(new DOMException("abort", "AbortError"))),
+        );
+      if (String(url).includes("/acerto/pendente?")) {
+        const a = opcoes.respostaAcerto ?? { status: 404 };
+        if (a === "pendurar") return pendurar();
+        return new Response(JSON.stringify(a.corpo ?? { erro: "acerto_nao_encontrado" }), { status: a.status });
+      }
+      if (String(url).endsWith("/acerto")) return new Response(null, { status: opcoes.statusAcao ?? 204 });
       if (String(url).includes("/produto?")) {
-        if (resposta === "pendurar") {
-          return new Promise((_, rejeitar) =>
-            init.signal?.addEventListener("abort", () => rejeitar(new DOMException("abort", "AbortError"))),
-          );
-        }
+        if (resposta === "pendurar") return pendurar();
         return new Response(JSON.stringify(resposta.corpo ?? { erro: "produto_nao_encontrado" }), {
           status: resposta.status,
         });
@@ -130,6 +140,28 @@ export const eventosEnviados = (chamadas: Chamada[]) =>
   chamadas
     .filter((c) => c.url.endsWith("/eventos"))
     .flatMap((c) => (c.corpo as { eventos: { tipo: string }[] }).eventos.map((e) => e.tipo));
+
+/** O cartão da Pergunta de acerto (shadow root do host fixo), ou `null`. */
+export const cartaoDeAcerto = () =>
+  document.querySelector("[data-tone-acerto-host]")?.shadowRoot?.querySelector("section") ?? null;
+
+/** Uma Pergunta de acerto pendente como `GET acerto/pendente` devolve. */
+export const ITEM_ACERTO = "33333333-4444-4555-8666-777777777777";
+export const acertoPendente = (tom: { hex?: string | null; swatch_url?: string | null } = {}) => ({
+  status: 200,
+  corpo: {
+    item: ITEM_ACERTO,
+    linha: { id: LINHA, nome: "Base Matte", marca: "Marca" },
+    tom: {
+      id: "22222222-3333-4444-8555-666666666666",
+      codigo: "230",
+      nome: "Bege",
+      hex: "#c8a080",
+      swatch_url: "https://cdn.loja.test/swatch-230.png",
+      ...tom,
+    },
+  },
+});
 
 export const seloNaPagina = () =>
   document.querySelector("[data-tone-selo-host]")?.shadowRoot?.querySelector("button") ?? null;

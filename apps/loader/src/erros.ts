@@ -20,3 +20,15 @@ export function ligarErros(config: ConfigDoLoader, script: string | undefined): 
 export function relatarErro(erro: unknown, onde: string): void {
   relator(erro, onde);
 }
+
+/** Envolve uma entrada do loader: um erro da tone é relatado e nunca chega à página da Loja. */
+export const protegido =
+  <A extends unknown[], R>(fn: (...args: A) => R, senao?: R) =>
+  (...args: A): R | undefined => {
+    try {
+      return fn(...args);
+    } catch (e) {
+      relatarErro(e, "protegido");
+      return senao;
+    }
+  };

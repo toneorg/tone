@@ -38,7 +38,9 @@ describe("bundle do loader", () => {
     rodar(montarScript(bundle, config({ controle_pct: 0 })));
     await esperar();
     await esperar();
-    expect(chamadas[0]?.url).toBe("https://api.tone.test/v1/lojas/marca/produto?id=9001");
+    expect(chamadas.find((c) => c.url.includes("/produto?"))?.url).toBe(
+      "https://api.tone.test/v1/lojas/marca/produto?id=9001",
+    );
     expect(botaoNaPagina()?.textContent).toContain("Descubra seu tom");
     expect(document.querySelector("[data-tone-botao] [data-tone-host]")).toBeTruthy();
     const novas = Object.keys(window).filter((k) => !antes.has(k));
