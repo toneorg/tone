@@ -11,6 +11,7 @@ import { lerChave } from "../src/seguranca/cifra.ts";
 import { assinarCorpo } from "../src/seguranca/hmac.ts";
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
 import { repositorioInstalacoes } from "../src/shopify/instalacoes.ts";
+import { repositorioPedidosShopify } from "../src/shopify/pedidos.ts";
 import { repositorioPrivacidade } from "../src/shopify/privacidade.ts";
 
 const SEGREDO = "segredo-privacidade";
@@ -38,6 +39,7 @@ const app = criarApp({
     chaveToken: lerChave(Buffer.alloc(32, 3).toString("base64")),
     urlApi: "https://api.tone.test",
     instalacoes: repositorioInstalacoes(sql),
+    pedidos: repositorioPedidosShopify(sql),
     privacidade: repositorioPrivacidade(sql),
   },
 });

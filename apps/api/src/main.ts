@@ -13,8 +13,8 @@ import { LimiteDeRequisicoes } from "./seguranca/limite.ts";
 import { iniciarSentry } from "./sentry.ts";
 import { repositorioInstalacoes } from "./shopify/instalacoes.ts";
 import { repositorioPedidosShopify } from "./shopify/pedidos.ts";
-import { agendarReconciliacao } from "./shopify/reconciliacao.ts";
 import { repositorioPrivacidade } from "./shopify/privacidade.ts";
+import { agendarReconciliacao } from "./shopify/reconciliacao.ts";
 import { lerWidget, pastasDoWidget } from "./widget.ts";
 
 const config = lerConfig();
