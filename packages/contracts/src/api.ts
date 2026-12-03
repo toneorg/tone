@@ -43,6 +43,16 @@ export const CodigoErro = z.enum([
   "nao_pode_remover_a_si",
   /** A API não tem a chave do Supabase Auth para criar a conta de quem é convidado. */
   "convite_indisponivel",
+  /** Admin tone: já existe uma Loja com esse slug. */
+  "slug_em_uso",
+  /** Admin tone: publicar (status ativa) uma Loja sem nenhum produto mapeado para Linha ativa. */
+  "loja_sem_produto_no_ar",
+  /** Admin tone: ligar uma Linha sem nenhum Tom com Cor de referência. */
+  "linha_sem_cor",
+  /** Admin tone: importar pela Admin API de uma Loja sem o app Shopify instalado (ou que precisa reautorizar). */
+  "shopify_nao_instalado",
+  /** Admin tone: a loja recusou, não respondeu ou não devolveu um catálogo que a tone lê. */
+  "catalogo_indisponivel",
   "corpo_grande_demais",
   "limite_de_requisicoes",
   "erro_interno",

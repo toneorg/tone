@@ -14,6 +14,7 @@
 //   PUT    /v1/painel/aparencia?loja=  {…}       → 200 `RespostaAparencia` | 400 fora do contrato
 //   GET    /v1/painel/instalacao?loja=           → 200 `RespostaInstalacao` (#30)
 //   GET    /v1/painel/uso?loja=                  → 200 `RespostaUso` (#30)
+//   *      /v1/painel/admin/*                    → ferramenta do Admin tone (#31, `rotas/admin.ts`)
 //
 // A Loja vem de `?loja={slug}`, que pode faltar quando o Lojista só tem uma (`exigirLojaDaSessao`,
 // a mesma regra do RLS). Sem sessão válida: 401; sessão sem acesso à Loja: 403.
@@ -49,6 +50,7 @@ import { credencialBearer, passarNoLimite } from "../seguranca/credencial.ts";
 import type { LimiteDeRequisicoes } from "../seguranca/limite.ts";
 import type { VerificadorDeSessao } from "../seguranca/sessao.ts";
 import type { AmbienteApi } from "../tipos.ts";
+import { type DepsAdmin, rotasAdmin } from "./admin.ts";
 import { exigirLojaDaSessao, lojaDa, usuarioDa } from "./sessao-loja.ts";
 
 export type DepsPainel = {
@@ -78,6 +80,8 @@ export type DepsPainel = {
     limite: LimiteDeRequisicoes;
     /** Convites, por usuário: cada um pode criar conta e mandar e-mail, então bem mais apertado. */
     limiteConvite: LimiteDeRequisicoes;
+    /** Ferramenta do Admin tone (#31, `rotas/admin.ts`); sem ela, `/v1/painel/admin/*` responde 404. */
+    admin?: DepsAdmin;
     log: Log;
   };
 };
@@ -135,6 +139,7 @@ export function rotasPainel({ painel: deps }: DepsPainel) {
 
   app.use("*", sessao(deps));
   for (const caminho of ROTAS_DA_LOJA) app.use(caminho, exigirLojaDaSessao(deps.acesso));
+  if (deps.admin) app.route("/admin", rotasAdmin(deps.admin, deps.acesso, deps.log));
 
   app.get("/lojas", async (c) => {
     const corpo: RespostaLojasDoPainel = await deps.acesso.lojasDoPainel(usuarioDa(c));

@@ -35,6 +35,9 @@ importers:
       '@sentry/node':
         specifier: ^11.23.0
         version: 11.23.0
+      '@tone/catalog':
+        specifier: workspace:*
+        version: link:../../packages/catalog
       '@tone/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts

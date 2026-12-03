@@ -5,9 +5,10 @@
 //             (Época "_Imagem-2", "textura", "swatch"); sem ela, a foto do produto (frasco, bisnaga).
 // As origens são as da coluna `tons.cor_origem` (docs/arquitetura.md).
 // Origem: toneorg/widget@542cd9e:server/catalog/reference-color.ts (ordem das fontes, URL pequena).
-import { type CorDeReferencia as CorDoMotor, hexParaLab, type OrigemDaCor as OrigemDoMotor } from "@tone/engine";
+import type { CorDeReferencia as CorDoMotor, OrigemDaCor as OrigemDoMotor } from "@tone/engine";
 import type { Buscar } from "../http/educado.ts";
 import type { Imagem, Tom } from "../tipos.ts";
+import { corDoCatalogo } from "./do-catalogo.ts";
 import {
   type AmostraDoSwatch,
   type Caixa,
@@ -35,8 +36,6 @@ export interface CorDeReferencia extends CorDoMotor {
   caixa: Caixa | null;
 }
 
-/** Confiança dada a uma cor que a própria loja publica: é tirada de imagem também, mas por ela. */
-const CONFIANCA_CATALOGO = 0.8;
 /** Uma imagem de swatch com pelo menos esta confiança encerra a busca do Tom. */
 const BASTA = 0.6;
 
@@ -105,17 +104,8 @@ const daAmostra = (amostra: AmostraDoSwatch, imagem: Imagem): CorDeReferencia =>
 
 /** A Cor de referência do Tom, ou nula quando nada da loja dá uma. Baixa o mínimo de imagens. */
 export async function corDoTom(tom: Tom, opcoes: OpcoesDeCor): Promise<CorDeReferencia | null> {
-  if (tom.hexPublicado) {
-    return {
-      lab: hexParaLab(tom.hexPublicado),
-      hex: tom.hexPublicado,
-      origem: "catalogo",
-      confianca: CONFIANCA_CATALOGO,
-      swatchUrl: null,
-      soSwatch: null,
-      caixa: null,
-    };
-  }
+  const doCatalogo = corDoCatalogo(tom.hexPublicado);
+  if (doCatalogo) return { ...doCatalogo, origem: "catalogo", swatchUrl: null, soSwatch: null, caixa: null };
   let melhor: CorDeReferencia | null = null;
   for (const imagem of imagensCandidatas(tom.imagens, opcoes.maxImagens ?? 4)) {
     const pixels = await baixarPixels(imagem, opcoes.buscar);

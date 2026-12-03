@@ -15,6 +15,7 @@ export const Grupo = z.enum(GRUPOS);
 export type Grupo = z.infer<typeof Grupo>;
 
 export * from "./acerto.ts";
+export * from "./admin.ts";
 export * from "./aparencia.ts";
 export * from "./api.ts";
 export * from "./devolucoes.ts";

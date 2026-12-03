@@ -24,6 +24,9 @@ export function conectar(url: string, opcoes: { max?: number } = {}): Sql {
   });
 }
 
+/** Valor como parâmetro jsonb (o driver serializa; `JSON.stringify` + `::jsonb` gravaria uma string JSON). */
+export const json = (q: Sql | Transacao, valor: unknown) => q.json(valor as Parameters<Sql["json"]>[0]);
+
 /** A linha de uma Loja que a rota já autorizou; faltar é erro de programa (a Loja sumiu no meio). */
 export function exigirLinha<T>(linhas: readonly T[]): T {
   const [linha] = linhas;
