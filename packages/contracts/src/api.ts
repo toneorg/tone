@@ -31,6 +31,12 @@ export const CodigoErro = z.enum([
   "perfil_nao_encontrado",
   /** Nenhuma Pergunta de acerto pendente para o Visitante (ou o item não está pendente). */
   "acerto_nao_encontrado",
+  /** Devolução por tom de um pedido que a tone não tem nesta Loja. */
+  "pedido_nao_encontrado",
+  /** Devolução por tom de uma variante ou SKU que não está no pedido. */
+  "item_nao_encontrado",
+  /** CSV de Devoluções sem cabeçalho reconhecido, vazio ou com linhas demais. */
+  "csv_invalido",
   "corpo_grande_demais",
   "limite_de_requisicoes",
   "erro_interno",
