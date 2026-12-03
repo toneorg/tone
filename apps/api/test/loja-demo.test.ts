@@ -17,7 +17,7 @@ describe("catálogo da Loja demo", () => {
       const origem = lerAncora(PRODUTOS_DA_DEMO.find((d) => d.handle === p.handle)?.ancora ?? "");
       expect(p.titulo).not.toContain(origem.marca);
       expect(p.linha.marca).toBe("Olmé");
-      expect(p.linha.tons.every((t) => t.ean === null && t.cor.swatchUrl === null)).toBe(true);
+      expect(p.linha.tons.every((t) => t.ean === null && t.nome === null && t.cor.swatchUrl === null)).toBe(true);
       expect(p.linha.tons.every((t) => t.cor.lab)).toBe(true);
     }
   });
