@@ -23,9 +23,6 @@ export type TopicoDePrivacidade = (typeof TOPICOS_DE_PRIVACIDADE)[number];
 export const ehTopicoDePrivacidade = (topico: string): topico is TopicoDePrivacidade =>
   (TOPICOS_DE_PRIVACIDADE as readonly string[]).includes(topico);
 
-/** Prazo da Solicitação de dados: o que a Loja tem para responder à Cliente. */
-export const VALIDADE_DA_SOLICITACAO = "30 days";
-
 const Id = z.union([z.string().min(1).max(64), z.number().int().nonnegative()]).transform(String);
 
 const CorpoRedact = z.object({
@@ -145,7 +142,9 @@ export function repositorioPrivacidade(sql: Sql): RepositorioPrivacidade {
         await tx`delete from public.pedido_itens where loja_id = ${loja.id} and pedido_id = any (${seus}::uuid[])`;
         const semGrupo = await tx`
           delete from public.pedidos where id = any (${seus}::uuid[]) and grupo is null`;
-        // O id do pedido na Shopify leva de volta a ela: vira o id interno, que não diz nada.
+        // O id do pedido na Shopify leva de volta a ela: vira o id interno, que não diz nada. Um
+        // `orders/create` do mesmo pedido depois disso gravaria de novo; aceito: o redact chega 10
+        // dias ou mais depois do pedido da Cliente, e a Shopify reenvia webhooks por no máximo 48 h.
         await tx`
           update public.pedidos set visitante_id = null, cliente_externo_id = null, externo_id = 'apagado-' || id
           where id = any (${seus}::uuid[])`;
@@ -163,11 +162,15 @@ export function repositorioPrivacidade(sql: Sql): RepositorioPrivacidade {
       sql.begin(async (tx) => {
         const loja = await lojaDoShop(tx, shop);
         if (!loja) return null;
+        // Reenvio da mesma solicitação: não monta tudo de novo.
+        const [existe] = await tx`
+          select 1 from public.solicitacoes_de_dados where loja_id = ${loja.id} and externo_id = ${solicitacao}`;
+        if (existe) return { loja: loja.slug, nova: 0 };
         const dados = await dadosDaCliente(tx, { lojaId: loja.id, cliente, pedidos });
+        // O prazo de 30 dias é o default de `expira_em` na migration.
         const nova = await tx`
-          insert into public.solicitacoes_de_dados (loja_id, externo_id, cliente_externo_id, dados, expira_em)
-          values (${loja.id}, ${solicitacao}, ${cliente}, ${tx.json(dados as never)},
-            now() + ${VALIDADE_DA_SOLICITACAO}::interval)
+          insert into public.solicitacoes_de_dados (loja_id, externo_id, cliente_externo_id, dados)
+          values (${loja.id}, ${solicitacao}, ${cliente}, ${tx.json(dados as never)})
           on conflict (loja_id, externo_id) do nothing`;
         return { loja: loja.slug, nova: nova.count };
       }),

@@ -308,7 +308,7 @@ describe("customers/data_request", () => {
     await sql`update public.solicitacoes_de_dados set expira_em = now() - interval '1 second' where loja_id = ${s.loja}`;
     await passarRetencao(dadosRuntime(sql), log);
     expect(await contar("solicitacoes_de_dados", s.loja)).toBe(0);
-    expect(logs).toContainEqual(expect.objectContaining({ msg: "retencao_perfis", solicitacoes: 1 }));
+    expect(logs).toContainEqual(expect.objectContaining({ msg: "retencao_solicitacoes", apagados: 1 }));
   });
 });
 
