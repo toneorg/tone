@@ -18,6 +18,7 @@ export * from "./acerto.ts";
 export * from "./admin.ts";
 export * from "./aparencia.ts";
 export * from "./api.ts";
+export * from "./curadoria.ts";
 export * from "./devolucoes.ts";
 export type * from "./loader.ts";
 export * from "./mensagens.ts";

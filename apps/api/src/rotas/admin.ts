@@ -10,6 +10,7 @@
 //   GET  /catalogo?loja=                   → 200 `RespostaCatalogo`
 //   PUT  /produtos/{id}?loja= CorpoMapeamento → 204 | 404 | 400 Linha de outra Loja ou Tom fora da Linha
 //   PUT  /linhas/{id}?loja=   CorpoLinha   → 204 | 404 | 409 linha_sem_cor
+//   *    /curadoria/*                      → Curadoria de cor e Biblioteca de âncoras (#32, `rotas/curadoria.ts`)
 import {
   ConfigDaLoja,
   CorpoImportacaoDeCatalogo,
@@ -24,6 +25,7 @@ import { type Context, Hono, type MiddlewareHandler } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { z } from "zod";
 import type { RepositorioCatalogo } from "../admin/catalogo.ts";
+import type { RepositorioCuradoria } from "../admin/curadoria.ts";
 import type { RepositorioImportacao } from "../admin/gravar-importacao.ts";
 import {
   type CatalogoLido,
@@ -39,6 +41,7 @@ import { responderErro } from "../erros.ts";
 import type { Log } from "../log.ts";
 import type { RepositorioAcesso } from "../lojas/acesso.ts";
 import type { AmbienteApi } from "../tipos.ts";
+import { rotasCuradoria } from "./curadoria.ts";
 import { exigirLojaDaSessao, lojaDa, usuarioDa } from "./sessao-loja.ts";
 
 export type DepsAdmin = {
@@ -56,6 +59,8 @@ export type DepsAdmin = {
    * domínios, Grupo de controle, seletores e status valerem já na próxima requisição.
    */
   aoSalvarConfig?: (slug: string) => void;
+  /** Curadoria de cor e Biblioteca de âncoras (#32); sem ela, `/curadoria/*` responde 404. */
+  curadoria?: RepositorioCuradoria;
 };
 
 /** Caminhos que agem sobre uma Loja (`?loja=`). `/x/*` cobre também `/x`. */
@@ -149,6 +154,8 @@ export function rotasAdmin(deps: DepsAdmin, acesso: RepositorioAcesso, log: Log)
     await next();
     if (!c.res.headers.has("Cache-Control")) c.header("Cache-Control", "private, no-store");
   });
+
+  if (deps.curadoria) app.route("/curadoria", rotasCuradoria(deps.curadoria, acesso, log));
 
   app.get("/lojas", async (c) => c.json(await deps.lojas.listar()));
 

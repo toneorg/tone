@@ -66,6 +66,12 @@ function Admin({ lojas, resumo }: { lojas: LojaDoAdmin[]; resumo: Record<StatusL
           (sem contar a demonstração)
         </p>
       </div>
+      <Link
+        href="/admin/curadoria"
+        className="min-h-11 content-center self-start text-small text-accent-text underline underline-offset-4"
+      >
+        Curadoria de cor e Biblioteca de âncoras
+      </Link>
       <ul className="grid gap-3 sm:grid-cols-2">
         {lojas.map((l) => (
           <li key={l.slug}>

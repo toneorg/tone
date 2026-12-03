@@ -12,6 +12,7 @@ import {
   type CorpoImportacaoDeCatalogo,
   type CorpoMapeamento,
   type CorpoNovaLoja,
+  type CorpoTomDaCuradoria,
   RespostaAncorasDoPainel,
   RespostaAparencia,
   RespostaCatalogo,
@@ -20,6 +21,8 @@ import {
   RespostaEquipe,
   RespostaImportacaoDeCatalogo,
   RespostaInstalacao,
+  RespostaLinhaDaCuradoria,
+  RespostaLinhasDaCuradoria,
   RespostaLojaDoPainel,
   RespostaLojasDoAdmin,
   RespostaLojasDoPainel,
@@ -145,6 +148,19 @@ export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigCliente
       ativarLinha: async (loja: SlugLoja, linha: string, ativa: boolean): Promise<void> => {
         await chamar(`/admin/linhas/${encodeURIComponent(linha)}?${daLoja(loja)}`, { method: "PUT", corpo: { ativa } });
       },
+    },
+    /** Curadoria de cor e Biblioteca de âncoras (#32), só Admin tone (Lojista: 403). */
+    curadoria: {
+      biblioteca: () => pedir("/admin/curadoria/biblioteca", RespostaLinhasDaCuradoria),
+      linhas: (loja: SlugLoja) => pedir(`/admin/curadoria/linhas?${daLoja(loja)}`, RespostaLinhasDaCuradoria),
+      linha: (linha: string) => pedir(`/admin/curadoria/linhas/${encodeURIComponent(linha)}`, RespostaLinhaDaCuradoria),
+      salvarTom: (tom: string, corpo: CorpoTomDaCuradoria) =>
+        pedir(`/admin/curadoria/tons/${encodeURIComponent(tom)}`, RespostaLinhaDaCuradoria, { method: "PUT", corpo }),
+      ativarLinha: (linha: string, ativa: boolean) =>
+        pedir(`/admin/curadoria/linhas/${encodeURIComponent(linha)}`, RespostaLinhaDaCuradoria, {
+          method: "PUT",
+          corpo: { ativa },
+        }),
     },
   };
 }
