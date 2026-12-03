@@ -7,11 +7,13 @@
 // aqui como métodos, com o contrato de `@tone/contracts`.
 import {
   CodigoErro,
+  RespostaAncorasDoPainel,
   RespostaConvite,
   RespostaEquipe,
   RespostaLojaDoPainel,
   RespostaLojasDoPainel,
   RespostaResultados,
+  RespostaTonsDoPainel,
   type SlugLoja,
 } from "@tone/contracts";
 import type { z } from "zod";
@@ -83,6 +85,8 @@ export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigCliente
     lojas: () => pedir("/lojas", RespostaLojasDoPainel),
     /** A Loja aberta, para o cabeçalho; 403 se a sessão não abre esta Loja. */
     loja: (loja: SlugLoja) => pedir(`/loja?${daLoja(loja)}`, RespostaLojaDoPainel),
+    tons: (loja: SlugLoja) => pedir(`/tons?${daLoja(loja)}`, RespostaTonsDoPainel),
+    ancoras: (loja: SlugLoja) => pedir(`/ancoras?${daLoja(loja)}`, RespostaAncorasDoPainel),
     equipe: (loja: SlugLoja) => pedir(`/equipe?${daLoja(loja)}`, RespostaEquipe),
     convidar: (loja: SlugLoja, email: string) =>
       pedir(`/equipe?${daLoja(loja)}`, RespostaConvite, { method: "POST", corpo: { email } }),
