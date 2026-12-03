@@ -7,7 +7,7 @@ import { afterAll, describe, expect, inject, it } from "vitest";
 import { criarApp } from "../src/app.ts";
 import { conectar } from "../src/banco.ts";
 import { repositorioAcesso } from "../src/lojas/acesso.ts";
-import { cabecalhosDaChave, convidarPeloSupabase } from "../src/lojas/auth-admin.ts";
+import { authAdminDoSupabase, cabecalhosDaChave, ErroAuthAdmin } from "../src/lojas/auth-admin.ts";
 import { repositorioEquipe } from "../src/lojas/equipe.ts";
 import { repositorioLojas } from "../src/lojas/repositorio.ts";
 import { dadosRuntime } from "../src/runtime/dados.ts";
@@ -26,6 +26,14 @@ async function convidarDeMentira(email: string) {
   await sql`insert into auth.users (id, email) values (${id}, ${email})`;
   return id;
 }
+/** Avisos (link de entrada) para quem já tinha conta. */
+const avisados: string[] = [];
+const auth = {
+  convidar: convidarDeMentira,
+  avisar: async (email: string) => {
+    avisados.push(email);
+  },
+};
 
 const base = {
   log: { info: () => {}, erro: () => {} },
@@ -41,8 +49,10 @@ const painel = {
   sessao: verificadorSupabase({ segredo: SEGREDO_JWT }),
   acesso: repositorioAcesso(sql),
   equipe: repositorioEquipe(sql),
-  convidar: convidarDeMentira,
+  auth,
   limite: new LimiteDeRequisicoes(10_000, 60_000),
+  limiteConvite: new LimiteDeRequisicoes(10_000, 60_000),
+  log: base.log,
 };
 const app = criarApp({ ...base, painel });
 
@@ -133,6 +143,26 @@ describe("GET /v1/painel/lojas", () => {
   });
 });
 
+describe("GET /v1/painel/loja", () => {
+  it("devolve a Loja aberta e se dá para trocar; Loja de outro, 403", async () => {
+    const a = await loja("painel-loja-uma", "Uma");
+    const b = await loja("painel-loja-duas");
+    const ana = await usuario([a]);
+    const bia = await usuario([a, b]);
+    const admin = await usuario([], { admin: true });
+
+    const res = await pedir(ana.token, "/loja?loja=painel-loja-uma");
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      loja: { slug: "painel-loja-uma", nome: "Uma", status: "onboarding" },
+      pode_trocar: false,
+    });
+    expect(await (await pedir(bia.token, "/loja?loja=painel-loja-uma")).json()).toMatchObject({ pode_trocar: true });
+    expect(await (await pedir(admin.token, "/loja?loja=painel-loja-uma")).json()).toMatchObject({ pode_trocar: true });
+    expect((await pedir(ana.token, "/loja?loja=painel-loja-duas")).status).toBe(403);
+  });
+});
+
 describe("equipe", () => {
   it("lista os Lojistas da Loja e marca quem pede; Lojista de outra Loja não vê", async () => {
     const a = await loja("painel-equipe-a");
@@ -165,9 +195,14 @@ describe("equipe", () => {
     const res = await convidar(ana.token, "painel-convite-novo", "  Nova.Pessoa@Marca.test ");
     expect(res.status).toBe(201);
     const corpo = (await res.json()) as RespostaConvite;
-    expect(corpo).toMatchObject({
-      convite_enviado: true,
-      membro: { email: "nova.pessoa@marca.test", ja_entrou: false, voce: false },
+    expect(corpo).toEqual({
+      membro: {
+        id: expect.any(String),
+        email: "nova.pessoa@marca.test",
+        desde: expect.any(String),
+        ja_entrou: false,
+        voce: false,
+      },
     });
     expect(convidados).toContain("nova.pessoa@marca.test");
 
@@ -176,7 +211,7 @@ describe("equipe", () => {
     expect(lojas.lojas.map((l) => l.slug)).toEqual(["painel-convite-novo"]);
   });
 
-  it("convidar quem já tem conta (de outra Loja) só põe na equipe, sem e-mail; repetir dá 409", async () => {
+  it("convidar quem já tem conta (de outra Loja) põe na equipe e avisa, com a mesma resposta; repetir dá 409", async () => {
     const a = await loja("painel-convite-a");
     const b = await loja("painel-convite-b");
     const ana = await usuario([a]);
@@ -185,8 +220,11 @@ describe("equipe", () => {
 
     const res = await convidar(ana.token, "painel-convite-a", "BIA.convite@marca.test");
     expect(res.status).toBe(201);
-    expect(await res.json()).toMatchObject({ convite_enviado: false, membro: { id: bia.id } });
+    const corpo = (await res.json()) as RespostaConvite;
+    expect(Object.keys(corpo)).toEqual(["membro"]);
+    expect(corpo.membro.id).toBe(bia.id);
     expect(convidados.length).toBe(antes);
+    expect(avisados).toContain("bia.convite@marca.test");
 
     const repetido = await convidar(ana.token, "painel-convite-a", "bia.convite@marca.test");
     expect(repetido.status).toBe(409);
@@ -212,7 +250,7 @@ describe("equipe", () => {
   });
 
   it("sem a chave do Auth, convidar quem não tem conta responde 503; quem tem conta entra", async () => {
-    const semConvite = criarApp({ ...base, painel: { ...painel, convidar: undefined } });
+    const semConvite = criarApp({ ...base, painel: { ...painel, auth: undefined } });
     const a = await loja("painel-sem-chave");
     const ana = await usuario([a]);
     const bia = await usuario([]);
@@ -226,6 +264,52 @@ describe("equipe", () => {
     expect(res.status).toBe(503);
     expect(await res.json()).toMatchObject({ erro: "convite_indisponivel" });
     expect((await enviar(bia.email)).status).toBe(201);
+  });
+
+  it("Supabase Auth fora do ar responde 503 sem pôr ninguém na equipe; aviso que falha não desfaz", async () => {
+    const a = await loja("painel-auth-fora");
+    const ana = await usuario([a]);
+    const bia = await usuario([]);
+    const quebrado = {
+      convidar: async () => {
+        throw new ErroAuthAdmin("fora");
+      },
+      avisar: async () => {
+        throw new ErroAuthAdmin("fora");
+      },
+    };
+    const fora = criarApp({ ...base, painel: { ...painel, auth: quebrado } });
+    const enviar = (email: string) =>
+      fora.request("/v1/painel/equipe?loja=painel-auth-fora", {
+        method: "POST",
+        headers: { authorization: `Bearer ${ana.token}`, "content-type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+    const res = await enviar("ninguem.fora@marca.test");
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({ erro: "convite_indisponivel" });
+    expect((await enviar(bia.email)).status).toBe(201);
+  });
+
+  it("limita convites por usuário à parte das leituras", async () => {
+    const a = await loja("painel-limite-convite");
+    const ana = await usuario([a]);
+    const apertado = criarApp({ ...base, painel: { ...painel, limiteConvite: new LimiteDeRequisicoes(1, 60_000) } });
+    const enviar = (email: string) =>
+      apertado.request("/v1/painel/equipe?loja=painel-limite-convite", {
+        method: "POST",
+        headers: { authorization: `Bearer ${ana.token}`, "content-type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+    expect((await enviar("um.limite@marca.test")).status).toBe(201);
+    expect((await enviar("dois.limite@marca.test")).status).toBe(429);
+    expect(
+      (
+        await apertado.request("/v1/painel/equipe?loja=painel-limite-convite", {
+          headers: { authorization: `Bearer ${ana.token}` },
+        })
+      ).status,
+    ).toBe(200);
   });
 
   it("remove outro membro, não a si mesmo; Admin tone remove em qualquer Loja", async () => {
@@ -259,7 +343,7 @@ describe("equipe", () => {
   });
 });
 
-describe("convidarPeloSupabase", () => {
+describe("authAdminDoSupabase", () => {
   const URL_SUPABASE = "https://projeto.supabase.co";
 
   it("chama /auth/v1/invite com a chave e o link do painel e devolve o id da conta", async () => {
@@ -268,7 +352,7 @@ describe("convidarPeloSupabase", () => {
       pedido = { url: url.toString(), init };
       return new Response(JSON.stringify({ id: "conta-1", email: "a@b.test" }));
     }) as unknown as typeof fetch;
-    const convidarNoAuth = convidarPeloSupabase({
+    const { convidar: convidarNoAuth } = authAdminDoSupabase({
       url: `${URL_SUPABASE}/`,
       chave: "sb_secret_abcdefghijklmnopqrstuvwxyz",
       urlPainel: "https://painel.heytone.app",
@@ -286,13 +370,41 @@ describe("convidarPeloSupabase", () => {
 
   it("422 (conta já existe) devolve null; outro erro lança", async () => {
     const com = (status: number) =>
-      convidarPeloSupabase({
+      authAdminDoSupabase({
         url: URL_SUPABASE,
         chave: "chave-legada-service-role-jwt",
         buscar: (async () => new Response("{}", { status })) as unknown as typeof fetch,
       });
-    expect(await com(422)("a@b.test")).toBeNull();
-    await expect(com(500)("a@b.test")).rejects.toThrow("500");
+    expect(await com(422).convidar("a@b.test")).toBeNull();
+    await expect(com(500).convidar("a@b.test")).rejects.toThrow(ErroAuthAdmin);
+    await expect(com(500).avisar("a@b.test")).rejects.toThrow("500");
+  });
+
+  it("avisar manda o link de entrada sem criar conta, de volta a /auth/confirmar; rede fora vira ErroAuthAdmin", async () => {
+    let pedido: { url: string; init: RequestInit } | undefined;
+    const { avisar } = authAdminDoSupabase({
+      url: URL_SUPABASE,
+      chave: "sb_secret_abcdefghijklmnopqrstuvwxyz",
+      urlPainel: "https://painel.heytone.app",
+      buscar: (async (url: URL, init: RequestInit) => {
+        pedido = { url: url.toString(), init };
+        return new Response("{}");
+      }) as unknown as typeof fetch,
+    });
+    await avisar("a@b.test");
+    expect(pedido?.url).toBe(
+      `${URL_SUPABASE}/auth/v1/otp?redirect_to=${encodeURIComponent("https://painel.heytone.app/auth/confirmar")}`,
+    );
+    expect(JSON.parse(String(pedido?.init.body))).toEqual({ email: "a@b.test", create_user: false });
+
+    const semRede = authAdminDoSupabase({
+      url: URL_SUPABASE,
+      chave: "sb_secret_abcdefghijklmnopqrstuvwxyz",
+      buscar: (async () => {
+        throw new TypeError("rede");
+      }) as unknown as typeof fetch,
+    });
+    await expect(semRede.convidar("a@b.test")).rejects.toThrow(ErroAuthAdmin);
   });
 
   it("a chave legada (JWT) vai também no Bearer", () => {

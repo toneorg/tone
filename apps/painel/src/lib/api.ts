@@ -3,13 +3,14 @@
 // dizer se a Loja de outro existe).
 import "server-only";
 import { notFound, redirect } from "next/navigation";
-import { cache } from "react";
 import { urlApi } from "./ambiente.ts";
 import { type ClienteApi, criarClienteApi, ErroApi } from "./cliente-api.ts";
 import { supabaseDoServidor } from "./supabase/servidor.ts";
 
 export async function apiDaSessao(): Promise<ClienteApi> {
   const supabase = await supabaseDoServidor();
+  // `getSession` lê o cookie sem conferir a assinatura: serve aqui porque o token só vai para a API,
+  // que confere. Para decidir algo no próprio painel, use `getClaims()`.
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) redirect("/entrar");
@@ -26,6 +27,3 @@ export async function lerOuSair<T>(leitura: Promise<T>): Promise<T> {
     throw e;
   }
 }
-
-/** Lojas da sessão, uma chamada por requisição (layout e página dividem). */
-export const lojasDaSessao = cache(async () => lerOuSair((await apiDaSessao()).lojas()));

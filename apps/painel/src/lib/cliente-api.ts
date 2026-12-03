@@ -5,7 +5,14 @@
 //
 // As seções novas do painel (#28 Resultados, #29 Tons e âncoras, #30 Aparência e instalação) entram
 // aqui como métodos, com o contrato de `@tone/contracts`.
-import { CodigoErro, RespostaConvite, RespostaEquipe, RespostaLojasDoPainel, type SlugLoja } from "@tone/contracts";
+import {
+  CodigoErro,
+  RespostaConvite,
+  RespostaEquipe,
+  RespostaLojaDoPainel,
+  RespostaLojasDoPainel,
+  type SlugLoja,
+} from "@tone/contracts";
 import type { z } from "zod";
 
 /** Resposta de erro da API (ou falha de rede/forma), com o código de `RespostaErro`. */
@@ -27,17 +34,16 @@ export type ConfigClienteApi = {
   buscar?: typeof fetch;
 };
 
+type Init = { method?: string; corpo?: unknown };
+
 /** Prazo de cada chamada: o painel mostra erro em vez de ficar esperando. */
 const PRAZO_MS = 8000;
 
 export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigClienteApi) {
   const base = urlApi.replace(/\/+$/, "");
 
-  async function pedir<T>(
-    caminho: string,
-    esquema: z.ZodType<T> | null,
-    init: { method?: string; corpo?: unknown } = {},
-  ): Promise<T> {
+  /** Faz a chamada; resposta de erro (ou rede fora) vira ErroApi. */
+  async function chamar(caminho: string, init: Init = {}): Promise<Response> {
     let r: Response;
     try {
       r = await buscar(`${base}/v1/painel${caminho}`, {
@@ -58,7 +64,12 @@ export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigCliente
       const codigo = CodigoErro.safeParse(corpo?.erro);
       throw new ErroApi(r.status, codigo.success ? codigo.data : "erro_interno");
     }
-    if (esquema === null) return undefined as T;
+    return r;
+  }
+
+  /** Chamada com corpo de resposta, conferido pelo contrato. */
+  async function pedir<T>(caminho: string, esquema: z.ZodType<T>, init?: Init): Promise<T> {
+    const r = await chamar(caminho, init);
     const dados = esquema.safeParse(await r.json().catch(() => null));
     if (!dados.success) throw new ErroApi(r.status, "erro_interno");
     return dados.data;
@@ -69,11 +80,14 @@ export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigCliente
   return {
     /** Lojas que a sessão abre (Admin tone: todas) e se ela é Admin tone. */
     lojas: () => pedir("/lojas", RespostaLojasDoPainel),
+    /** A Loja aberta, para o cabeçalho; 403 se a sessão não abre esta Loja. */
+    loja: (loja: SlugLoja) => pedir(`/loja?${daLoja(loja)}`, RespostaLojaDoPainel),
     equipe: (loja: SlugLoja) => pedir(`/equipe?${daLoja(loja)}`, RespostaEquipe),
     convidar: (loja: SlugLoja, email: string) =>
       pedir(`/equipe?${daLoja(loja)}`, RespostaConvite, { method: "POST", corpo: { email } }),
-    remover: (loja: SlugLoja, conta: string) =>
-      pedir(`/equipe/${encodeURIComponent(conta)}?${daLoja(loja)}`, null, { method: "DELETE" }),
+    remover: async (loja: SlugLoja, conta: string): Promise<void> => {
+      await chamar(`/equipe/${encodeURIComponent(conta)}?${daLoja(loja)}`, { method: "DELETE" });
+    },
   };
 }
 

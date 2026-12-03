@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { FormEntrar } from "./form-entrar.tsx";
-import { SessaoDoLink } from "./sessao-do-link.tsx";
 
 export const metadata: Metadata = { title: "Entrar" };
 
@@ -18,7 +17,6 @@ export default async function Entrar({ searchParams }: PageProps<"/entrar">) {
           Esse link venceu ou já foi usado. Peça outro abaixo.
         </p>
       )}
-      <SessaoDoLink />
       <FormEntrar />
     </main>
   );

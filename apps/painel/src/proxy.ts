@@ -4,13 +4,15 @@ import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 import { ambienteSupabase } from "./lib/ambiente.ts";
 
-/** Páginas abertas sem sessão. */
-const PUBLICAS = ["/entrar", "/auth/"];
+/** Páginas abertas sem sessão (o caminho exato ou o que vem abaixo dele). */
+const PUBLICAS = ["/entrar", "/auth"];
+const ehPublica = (caminho: string) => PUBLICAS.some((p) => caminho === p || caminho.startsWith(`${p}/`));
 
 export async function proxy(request: NextRequest) {
-  // Link de entrada (PKCE) que voltou para a Site URL em vez de /auth/confirmar (URL de
-  // redirecionamento fora da lista do projeto): o código segue para lá.
-  if (request.nextUrl.searchParams.has("code") && request.nextUrl.pathname !== "/auth/confirmar") {
+  // Link de e-mail que voltou para a Site URL em vez de /auth/confirmar (URL de redirecionamento fora
+  // da lista do projeto): o código (PKCE) ou o token_hash seguem para lá.
+  const params = request.nextUrl.searchParams;
+  if ((params.has("code") || params.has("token_hash")) && request.nextUrl.pathname !== "/auth/confirmar") {
     const confirmar = request.nextUrl.clone();
     confirmar.pathname = "/auth/confirmar";
     return NextResponse.redirect(confirmar);
@@ -31,7 +33,7 @@ export async function proxy(request: NextRequest) {
   // Confere o token (pela chave pública do projeto) e o renova se venceu.
   const { data } = await supabase.auth.getClaims();
   const caminho = request.nextUrl.pathname;
-  if (!data?.claims && !PUBLICAS.some((p) => caminho.startsWith(p))) {
+  if (!data?.claims && !ehPublica(caminho)) {
     const entrar = request.nextUrl.clone();
     entrar.pathname = "/entrar";
     entrar.search = "";

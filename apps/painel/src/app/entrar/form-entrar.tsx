@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { BOTAO_PRINCIPAL, CAMPO } from "@/componentes/estilos.ts";
 import { type EstadoEntrar, enviarLink } from "./acoes.ts";
 
 export function FormEntrar() {
@@ -26,7 +27,7 @@ export function FormEntrar() {
         type="email"
         autoComplete="email"
         required
-        className="min-h-11 rounded-input border border-edge bg-surface px-4 text-base"
+        className={CAMPO}
         aria-describedby={estado.estado === "erro" ? "erro-entrar" : undefined}
       />
       {estado.estado === "erro" && (
@@ -34,11 +35,7 @@ export function FormEntrar() {
           {estado.mensagem}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={enviando}
-        className="min-h-11 rounded-input bg-accent px-5 text-ui text-on-accent hover:bg-accent-pressed disabled:opacity-60"
-      >
+      <button type="submit" disabled={enviando} className={BOTAO_PRINCIPAL}>
         {enviando ? "Enviando…" : "Receber link para entrar"}
       </button>
     </form>

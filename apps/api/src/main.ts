@@ -8,7 +8,7 @@ import { repositorioDevolucoes } from "./devolucoes/repositorio.ts";
 import { caminhosDoLoader, lerLoader } from "./loader.ts";
 import { criarLog } from "./log.ts";
 import { repositorioAcesso } from "./lojas/acesso.ts";
-import { convidarPeloSupabase } from "./lojas/auth-admin.ts";
+import { authAdminDoSupabase } from "./lojas/auth-admin.ts";
 import { repositorioEquipe } from "./lojas/equipe.ts";
 import { comCache, repositorioLojas } from "./lojas/repositorio.ts";
 import { dadosAcerto } from "./runtime/acerto.ts";
@@ -112,8 +112,11 @@ const app = criarApp({
         sessao,
         acesso,
         equipe: repositorioEquipe(sql),
-        convidar: config.authAdmin ? convidarPeloSupabase(config.authAdmin) : undefined,
+        auth: config.authAdmin ? authAdminDoSupabase(config.authAdmin) : undefined,
         limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
+        // Cada convite pode criar conta e mandar e-mail: 20 por hora por usuário.
+        limiteConvite: new LimiteDeRequisicoes(20, 60 * 60_000),
+        log,
       }
     : undefined,
   relatarErro: sentry?.relatarErro,

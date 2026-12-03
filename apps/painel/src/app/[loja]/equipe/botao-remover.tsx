@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { BOTAO_DISCRETO } from "@/componentes/estilos.ts";
 import { type EstadoAcao, remover } from "./acoes.ts";
 
 export function BotaoRemover({ loja, conta, email }: { loja: string; conta: string; email: string }) {
@@ -17,7 +18,7 @@ export function BotaoRemover({ loja, conta, email }: { loja: string; conta: stri
         type="submit"
         disabled={enviando}
         aria-label={`Remover ${email} da equipe`}
-        className="min-h-11 px-3 text-small text-graphite hover:text-alert disabled:opacity-60"
+        className={`${BOTAO_DISCRETO} hover:text-alert`}
       >
         {enviando ? "Removendo…" : "Remover"}
       </button>

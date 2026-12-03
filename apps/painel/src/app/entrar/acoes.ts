@@ -2,6 +2,7 @@
 
 import { EmailDaEquipe } from "@tone/contracts";
 import { headers } from "next/headers";
+import { CONFIRA_O_EMAIL, MUITOS_PEDIDOS } from "@/lib/mensagens.ts";
 import { supabaseDoServidor } from "@/lib/supabase/servidor.ts";
 
 export type EstadoEntrar =
@@ -16,7 +17,7 @@ export type EstadoEntrar =
  */
 export async function enviarLink(_: EstadoEntrar, dados: FormData): Promise<EstadoEntrar> {
   const email = EmailDaEquipe.safeParse(dados.get("email"));
-  if (!email.success) return { estado: "erro", mensagem: "Confira o e-mail." };
+  if (!email.success) return { estado: "erro", mensagem: CONFIRA_O_EMAIL };
 
   const origem = (await headers()).get("origin");
   const supabase = await supabaseDoServidor();
@@ -25,8 +26,10 @@ export async function enviarLink(_: EstadoEntrar, dados: FormData): Promise<Esta
     options: { shouldCreateUser: false, ...(origem ? { emailRedirectTo: `${origem}/auth/confirmar` } : {}) },
   });
   // E-mail sem conta (ou convite ainda não aberto) também cai aqui: mesma resposta de sucesso.
-  if (error && error.status === 429) {
-    return { estado: "erro", mensagem: "Muitos pedidos seguidos. Espere um minuto e tente de novo." };
+  if (error?.status === 429) {
+    return { estado: "erro", mensagem: MUITOS_PEDIDOS };
   }
+  // Sem o e-mail no log; o código distingue "sem conta" de configuração errada do Auth.
+  if (error) console.warn("entrar: link não enviado", { codigo: error.code, status: error.status });
   return { estado: "enviado", email: email.data };
 }

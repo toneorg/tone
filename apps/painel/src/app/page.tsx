@@ -1,20 +1,20 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Cabecalho } from "@/componentes/cabecalho.tsx";
-import { lojasDaSessao } from "@/lib/api.ts";
-
-const STATUS = { onboarding: "Em Onboarding", ativa: "Ativa", pausada: "Pausada", encerrada: "Encerrada" } as const;
+import { CONTEUDO } from "@/componentes/estilos.ts";
+import { apiDaSessao, lerOuSair } from "@/lib/api.ts";
+import { ROTULO_STATUS } from "@/lib/rotulos.ts";
 
 /** Entrada do painel: com uma Loja, abre ela; com várias (ou Admin tone), escolhe. */
 export default async function Inicio() {
-  const { admin, lojas } = await lojasDaSessao();
+  const { admin, lojas } = await lerOuSair((await apiDaSessao()).lojas());
   const [unica] = lojas;
   if (!admin && lojas.length === 1 && unica) redirect(`/${unica.slug}`);
 
   return (
     <>
       <Cabecalho />
-      <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6">
+      <main className={CONTEUDO}>
         <h1 className="font-display text-4xl">{admin ? "Todas as Lojas" : "Suas Lojas"}</h1>
         {lojas.length === 0 ? (
           <p className="max-w-prose text-small text-graphite">
@@ -31,7 +31,7 @@ export default async function Inicio() {
                 >
                   <span className="text-ui">{l.nome}</span>
                   <span className="text-caption text-graphite">
-                    {l.slug} · {STATUS[l.status]}
+                    {l.slug} · {ROTULO_STATUS[l.status]}
                   </span>
                 </Link>
               </li>

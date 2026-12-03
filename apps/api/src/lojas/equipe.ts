@@ -1,14 +1,17 @@
-// Lojas do painel e equipe da Loja (RF-801, issue #27). A API conecta como dona das tabelas: quem
-// pode ver o quê já foi decidido na rota (`repositorioAcesso`, a mesma regra do RLS). Os e-mails vêm
-// de `auth.users`, que só a API lê.
-import type { LojaDoPainel, MembroDaEquipe } from "@tone/contracts";
+// Equipe da Loja (RF-801, issue #27). A API conecta como dona das tabelas: quem pode mexer em qual
+// Loja já foi decidido na rota (`exigirLojaDaSessao`, a mesma regra do RLS). Os e-mails vêm de
+// `auth.users`, que o papel `authenticated` não lê.
+import type { MembroDaEquipe } from "@tone/contracts";
 import type { Sql } from "../banco.ts";
 
+/** Membro como o banco guarda; `voce` é da rota, que sabe quem pede. */
+export type Membro = Omit<MembroDaEquipe, "voce">;
+
 export type RepositorioEquipe = {
-  /** Lojas que o usuário abre no painel: Admin tone, todas; Lojista, as dele. Por nome. */
-  lojasDoPainel(usuario: string): Promise<{ admin: boolean; lojas: LojaDoPainel[] }>;
-  /** Lojistas da Loja, do mais antigo ao mais novo; `voce` marca `usuario`. */
-  membros(loja: string, usuario: string): Promise<MembroDaEquipe[]>;
+  /** Lojistas da Loja, do mais antigo ao mais novo. */
+  membros(loja: string): Promise<Membro[]>;
+  /** Um Lojista da Loja, se está na equipe. */
+  membro(loja: string, conta: string): Promise<Membro | null>;
   /** Id da conta com esse e-mail (já normalizado), se existe. */
   contaPorEmail(email: string): Promise<string | null>;
   /** Põe a conta na equipe da Loja. `false` se ela já estava. */
@@ -19,31 +22,29 @@ export type RepositorioEquipe = {
 
 type LinhaMembro = { id: string; email: string | null; desde: Date; ja_entrou: boolean };
 
+const paraMembro = (m: LinhaMembro): Membro => ({
+  id: m.id,
+  email: m.email ?? "",
+  desde: m.desde.toISOString(),
+  ja_entrou: m.ja_entrou,
+});
+
 export function repositorioEquipe(sql: Sql): RepositorioEquipe {
+  // Função: cada consulta leva o próprio fragmento.
+  const selecionarMembros = () => sql`
+    select u.id, u.email, ul.criado_em as desde, u.last_sign_in_at is not null as ja_entrou
+    from public.usuarios_loja ul join auth.users u on u.id = ul.user_id`;
+
   return {
-    async lojasDoPainel(usuario) {
-      const [{ admin } = { admin: false }] = await sql<{ admin: boolean }[]>`
-        select exists (select 1 from public.admins_tone where user_id = ${usuario}) as admin`;
-      const lojas = await sql<LojaDoPainel[]>`
-        select l.slug, l.nome, l.status from public.lojas l
-        where ${admin} or l.id in (select loja_id from public.usuarios_loja where user_id = ${usuario})
-        order by lower(l.nome), l.slug`;
-      return { admin, lojas: [...lojas] };
+    async membros(loja) {
+      return (
+        await sql<LinhaMembro[]>`${selecionarMembros()} where ul.loja_id = ${loja} order by ul.criado_em, u.email`
+      ).map(paraMembro);
     },
 
-    async membros(loja, usuario) {
-      const linhas = await sql<LinhaMembro[]>`
-        select u.id, u.email, ul.criado_em as desde, u.last_sign_in_at is not null as ja_entrou
-        from public.usuarios_loja ul join auth.users u on u.id = ul.user_id
-        where ul.loja_id = ${loja}
-        order by ul.criado_em, u.email`;
-      return linhas.map((m) => ({
-        id: m.id,
-        email: m.email ?? "",
-        desde: m.desde.toISOString(),
-        ja_entrou: m.ja_entrou,
-        voce: m.id === usuario,
-      }));
+    async membro(loja, conta) {
+      const [m] = await sql<LinhaMembro[]>`${selecionarMembros()} where ul.loja_id = ${loja} and ul.user_id = ${conta}`;
+      return m ? paraMembro(m) : null;
     },
 
     async contaPorEmail(email) {

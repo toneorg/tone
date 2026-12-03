@@ -1,28 +1,26 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Cabecalho } from "@/componentes/cabecalho.tsx";
+import { CONTEUDO } from "@/componentes/estilos.ts";
 import { NavLoja } from "@/componentes/nav-loja.tsx";
-import { lojasDaSessao } from "@/lib/api.ts";
+import { apiDaSessao, lerOuSair } from "@/lib/api.ts";
 
-/** Uma Loja no painel. Só abre Loja que a API lista para a sessão; as rotas da API conferem de novo. */
+/** Uma Loja no painel. A API diz se a sessão abre esta Loja (senão, 404); cada rota confere de novo. */
 export default async function LayoutLoja({ children, params }: LayoutProps<"/[loja]">) {
   const { loja: slug } = await params;
-  const { admin, lojas } = await lojasDaSessao();
-  const loja = lojas.find((l) => l.slug === slug);
-  if (!loja) notFound();
+  const { loja, pode_trocar } = await lerOuSair((await apiDaSessao()).loja(slug));
 
   return (
     <>
       <Cabecalho>
         <span className="truncate text-ui">{loja.nome}</span>
-        {(admin || lojas.length > 1) && (
+        {pode_trocar && (
           <Link href="/" className="min-h-11 content-center text-small text-accent-text underline underline-offset-4">
             Trocar de Loja
           </Link>
         )}
       </Cabecalho>
       <NavLoja loja={loja.slug} />
-      <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6">{children}</main>
+      <main className={CONTEUDO}>{children}</main>
     </>
   );
 }

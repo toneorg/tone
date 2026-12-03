@@ -19,12 +19,18 @@ function cliente(respostas: Response[]) {
 const json = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { "content-type": "application/json" } });
 
-const membro = { id: "c1", email: "a@b.test", desde: "2026-12-03T00:00:00.000Z", ja_entrou: true, voce: true };
+const membro = {
+  id: "6f1c1d1e-3c3a-4f43-9a5b-2a3f1b9d8e70",
+  email: "a@b.test",
+  desde: "2026-12-03T00:00:00.000Z",
+  ja_entrou: true,
+  voce: true,
+};
 
 describe("criarClienteApi", () => {
   it("lista as Lojas com o token da sessão, sem cache", async () => {
-    const { api, pedidos } = cliente([json({ admin: false, lojas: [{ slug: "a", nome: "A", status: "ativa" }] })]);
-    expect(await api.lojas()).toEqual({ admin: false, lojas: [{ slug: "a", nome: "A", status: "ativa" }] });
+    const { api, pedidos } = cliente([json({ admin: false, lojas: [{ slug: "loja-a", nome: "A", status: "ativa" }] })]);
+    expect(await api.lojas()).toEqual({ admin: false, lojas: [{ slug: "loja-a", nome: "A", status: "ativa" }] });
     const [p] = pedidos;
     expect(p?.url).toBe("https://api.tone.test/v1/painel/lojas");
     expect(new Headers(p?.init.headers).get("authorization")).toBe("Bearer tok");
@@ -32,17 +38,14 @@ describe("criarClienteApi", () => {
   });
 
   it("convida com a Loja na query e o e-mail no corpo; remove com DELETE", async () => {
-    const { api, pedidos } = cliente([
-      json({ membro, convite_enviado: true }, 201),
-      new Response(null, { status: 204 }),
-    ]);
-    expect(await api.convidar("minha-loja", "a@b.test")).toEqual({ membro, convite_enviado: true });
+    const { api, pedidos } = cliente([json({ membro }, 201), new Response(null, { status: 204 })]);
+    expect(await api.convidar("minha-loja", "a@b.test")).toEqual({ membro });
     expect(pedidos[0]?.url).toBe("https://api.tone.test/v1/painel/equipe?loja=minha-loja");
     expect(pedidos[0]?.init.method).toBe("POST");
     expect(JSON.parse(String(pedidos[0]?.init.body))).toEqual({ email: "a@b.test" });
 
-    await api.remover("minha-loja", "c1");
-    expect(pedidos[1]?.url).toBe("https://api.tone.test/v1/painel/equipe/c1?loja=minha-loja");
+    await api.remover("minha-loja", membro.id);
+    expect(pedidos[1]?.url).toBe(`https://api.tone.test/v1/painel/equipe/${membro.id}?loja=minha-loja`);
     expect(pedidos[1]?.init.method).toBe("DELETE");
   });
 

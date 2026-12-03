@@ -16,6 +16,7 @@ import { importarCsv } from "../devolucoes/importacao.ts";
 import type { RepositorioDevolucoes } from "../devolucoes/repositorio.ts";
 import { responderErro } from "../erros.ts";
 import type { RepositorioAcesso } from "../lojas/acesso.ts";
+import { credencialBearer, passarNoLimite } from "../seguranca/credencial.ts";
 import type { LimiteDeRequisicoes } from "../seguranca/limite.ts";
 import type { VerificadorDeSessao } from "../seguranca/sessao.ts";
 import { ehTokenDeApi, hashDoToken } from "../seguranca/token-api.ts";
@@ -35,12 +36,9 @@ export type DepsDevolucoes = {
 
 function autenticar(deps: DepsDevolucoes["devolucoes"]): MiddlewareHandler<AmbienteApi> {
   return async (c, next) => {
-    const ip = c.req.header("fly-client-ip") ?? "sem-ip";
-    if (!deps.limite.contar(ip)) {
-      c.header("Retry-After", String(deps.limite.segundosAteLiberar(ip)));
-      return responderErro(c, "limite_de_requisicoes", 429);
-    }
-    const credencial = /^Bearer (\S+)$/.exec(c.req.header("authorization") ?? "")?.[1];
+    const estourou = passarNoLimite(c, deps.limite, c.req.header("fly-client-ip") ?? "sem-ip");
+    if (estourou) return estourou;
+    const credencial = credencialBearer(c);
     if (!credencial) return responderErro(c, "nao_autorizado", 401);
 
     if (ehTokenDeApi(credencial)) {

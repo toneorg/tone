@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { BOTAO_PRINCIPAL, CAMPO } from "@/componentes/estilos.ts";
 import { convidar, type EstadoAcao } from "./acoes.ts";
 
 export function FormConvite({ loja }: { loja: string }) {
@@ -20,14 +21,10 @@ export function FormConvite({ loja }: { loja: string }) {
           autoComplete="off"
           required
           placeholder="nome@suamarca.com.br"
-          className="min-h-11 flex-1 rounded-input border border-edge bg-surface px-4 text-base"
+          className={`${CAMPO} flex-1`}
           aria-describedby="retorno-convite"
         />
-        <button
-          type="submit"
-          disabled={enviando}
-          className="min-h-11 rounded-input bg-accent px-5 text-ui text-on-accent hover:bg-accent-pressed disabled:opacity-60"
-        >
+        <button type="submit" disabled={enviando} className={BOTAO_PRINCIPAL}>
           {enviando ? "Convidando…" : "Convidar"}
         </button>
       </div>
