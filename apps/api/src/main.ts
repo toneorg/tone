@@ -1,6 +1,8 @@
 // Partida da API: lê a configuração, conecta no banco e sobe o servidor HTTP. No SIGTERM do Fly,
 // para de aceitar conexões, termina as que estão abertas e fecha o banco.
 import { serve } from "@hono/node-server";
+import { repositorioCatalogo } from "./admin/catalogo.ts";
+import { repositorioLojasDoAdmin } from "./admin/lojas.ts";
 import { criarApp } from "./app.ts";
 import { bancoResponde, conectar } from "./banco.ts";
 import { lerConfig } from "./config.ts";
@@ -26,6 +28,7 @@ import { repositorioInstalacoes } from "./shopify/instalacoes.ts";
 import { repositorioPedidosShopify } from "./shopify/pedidos.ts";
 import { repositorioPrivacidade } from "./shopify/privacidade.ts";
 import { agendarReconciliacao } from "./shopify/reconciliacao.ts";
+import { tokenValido } from "./shopify/tokens.ts";
 import { lerWidget, pastasDoWidget } from "./widget.ts";
 
 const config = lerConfig();
@@ -129,6 +132,15 @@ const app = criarApp({
         limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
         // Cada convite pode criar conta e mandar e-mail: 20 por hora por usuário.
         limiteConvite: new LimiteDeRequisicoes(20, 60 * 60_000),
+        // Ferramenta do Admin tone (issue #31): Lojas, config do script, importação e mapeamento.
+        admin: {
+          lojas: repositorioLojasDoAdmin(sql),
+          catalogo: repositorioCatalogo(sql),
+          tokenShopify: shopify
+            ? (shop: string) => tokenValido({ sql, chaveToken: shopify.chaveToken, app: shopify, log }, shop)
+            : undefined,
+          urlApi: config.urlApi,
+        },
         log,
       }
     : undefined,

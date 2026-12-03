@@ -4,17 +4,26 @@
 // sem servidor; quem liga a sessão é `lib/api.ts`.
 //
 // As seções novas do painel (#28 Resultados, #29 Tons e âncoras, #30 Aparência e instalação) entram
-// aqui como métodos, com o contrato de `@tone/contracts`.
+// aqui como métodos, com o contrato de `@tone/contracts`; as do Admin tone (#31), em `admin`.
 import {
   CodigoErro,
+  type ConfigDaLoja,
   type CorpoAparencia,
+  type CorpoImportacaoDeCatalogo,
+  type CorpoMapeamento,
+  type CorpoNovaLoja,
   RespostaAncorasDoPainel,
   RespostaAparencia,
+  RespostaCatalogo,
+  RespostaConfigDaLoja,
   RespostaConvite,
   RespostaEquipe,
+  RespostaImportacaoDeCatalogo,
   RespostaInstalacao,
   RespostaLojaDoPainel,
+  RespostaLojasDoAdmin,
   RespostaLojasDoPainel,
+  RespostaNovaLoja,
   RespostaResultados,
   RespostaTonsDoPainel,
   RespostaUso,
@@ -41,10 +50,15 @@ export type ConfigClienteApi = {
   buscar?: typeof fetch;
 };
 
-type Init = { method?: string; corpo?: unknown };
+type Init = { method?: string; corpo?: unknown; prazoMs?: number };
 
 /** Prazo de cada chamada: o painel mostra erro em vez de ficar esperando. */
 const PRAZO_MS = 8000;
+/**
+ * Importação de catálogo: a API lê a loja devagar (um pedido por segundo, `@tone/catalog`), então o
+ * prazo é bem maior. Precisa caber no tempo de função da Vercel.
+ */
+export const PRAZO_IMPORTACAO_MS = 55_000;
 
 export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigClienteApi) {
   const base = urlApi.replace(/\/+$/, "");
@@ -61,7 +75,7 @@ export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigCliente
         },
         body: init.corpo === undefined ? undefined : JSON.stringify(init.corpo),
         cache: "no-store",
-        signal: AbortSignal.timeout(PRAZO_MS),
+        signal: AbortSignal.timeout(init.prazoMs ?? PRAZO_MS),
       });
     } catch {
       throw new ErroApi(0, "erro_interno");
@@ -109,6 +123,28 @@ export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigCliente
     uso: (loja: SlugLoja) => pedir(`/uso?${daLoja(loja)}`, RespostaUso),
     remover: async (loja: SlugLoja, conta: string): Promise<void> => {
       await chamar(`/equipe/${encodeURIComponent(conta)}?${daLoja(loja)}`, { method: "DELETE" });
+    },
+
+    // Ferramenta do Admin tone (#31): só responde a quem está em `admins_tone` (Lojista: 403).
+    admin: {
+      lojas: () => pedir("/admin/lojas", RespostaLojasDoAdmin),
+      criarLoja: (corpo: CorpoNovaLoja) => pedir("/admin/lojas", RespostaNovaLoja, { method: "POST", corpo }),
+      config: (loja: SlugLoja) => pedir(`/admin/config?${daLoja(loja)}`, RespostaConfigDaLoja),
+      salvarConfig: (loja: SlugLoja, config: ConfigDaLoja) =>
+        pedir(`/admin/config?${daLoja(loja)}`, RespostaConfigDaLoja, { method: "PUT", corpo: config }),
+      catalogo: (loja: SlugLoja) => pedir(`/admin/catalogo?${daLoja(loja)}`, RespostaCatalogo),
+      importar: (loja: SlugLoja, corpo: CorpoImportacaoDeCatalogo) =>
+        pedir(`/admin/catalogo/importacao?${daLoja(loja)}`, RespostaImportacaoDeCatalogo, {
+          method: "POST",
+          corpo,
+          prazoMs: PRAZO_IMPORTACAO_MS,
+        }),
+      mapearProduto: async (loja: SlugLoja, produto: string, mapa: CorpoMapeamento): Promise<void> => {
+        await chamar(`/admin/produtos/${encodeURIComponent(produto)}?${daLoja(loja)}`, { method: "PUT", corpo: mapa });
+      },
+      ativarLinha: async (loja: SlugLoja, linha: string, ativa: boolean): Promise<void> => {
+        await chamar(`/admin/linhas/${encodeURIComponent(linha)}?${daLoja(loja)}`, { method: "PUT", corpo: { ativa } });
+      },
     },
   };
 }

@@ -167,9 +167,16 @@ describe("GET /v1/painel/loja", () => {
     expect(await res.json()).toEqual({
       loja: { slug: "painel-loja-uma", nome: "Uma", status: "onboarding" },
       pode_trocar: false,
+      admin: false,
     });
-    expect(await (await pedir(bia.token, "/loja?loja=painel-loja-uma")).json()).toMatchObject({ pode_trocar: true });
-    expect(await (await pedir(admin.token, "/loja?loja=painel-loja-uma")).json()).toMatchObject({ pode_trocar: true });
+    expect(await (await pedir(bia.token, "/loja?loja=painel-loja-uma")).json()).toMatchObject({
+      pode_trocar: true,
+      admin: false,
+    });
+    expect(await (await pedir(admin.token, "/loja?loja=painel-loja-uma")).json()).toMatchObject({
+      pode_trocar: true,
+      admin: true,
+    });
     expect((await pedir(ana.token, "/loja?loja=painel-loja-duas")).status).toBe(403);
   });
 });

@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Importadores de catálogo (Shopify, VTEX, feed Google) para Linhas, Tons e Variantes",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./servidor": "./src/servidor.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p .",

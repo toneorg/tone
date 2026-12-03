@@ -6,21 +6,23 @@ import { usePathname } from "next/navigation";
 
 /**
  * Seções da Loja no painel. #28 (Resultados), #29 (Tons e âncoras) e #30 (Aparência e instalação)
- * entram nesta lista, cada uma com a sua pasta em `app/[loja]/`.
+ * entram nesta lista, cada uma com a sua pasta em `app/[loja]/`. `admin`: só para o Admin tone (#31).
  */
-const SECOES = [
+const SECOES: readonly { caminho: string; nome: string; admin?: true }[] = [
   { caminho: "resultados", nome: "Resultados" },
   { caminho: "tons-e-ancoras", nome: "Tons e âncoras" },
   { caminho: "aparencia", nome: "Aparência e instalação" },
   { caminho: "equipe", nome: "Equipe" },
-] as const;
+  { caminho: "configuracao", nome: "Configuração", admin: true },
+  { caminho: "catalogo", nome: "Catálogo", admin: true },
+];
 
-export function NavLoja({ loja }: { loja: string }) {
+export function NavLoja({ loja, admin }: { loja: string; admin: boolean }) {
   const atual = usePathname();
   return (
     <nav aria-label="Seções da Loja" className="border-b border-rule bg-surface">
       <ul className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-2 sm:px-4">
-        {SECOES.map((s) => {
+        {SECOES.filter((s) => admin || !s.admin).map((s) => {
           const href = `/${loja}/${s.caminho}` as Route;
           const ativa = atual === href || atual.startsWith(`${href}/`);
           return (

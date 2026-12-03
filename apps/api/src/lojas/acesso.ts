@@ -21,6 +21,8 @@ export type RepositorioAcesso = {
   lojasDoPainel(usuario: string): Promise<RespostaLojasDoPainel>;
   /** Uma Loja já autorizada, para o cabeçalho do painel; `pode_trocar` se o usuário abre outras. */
   lojaDoPainel(usuario: string, loja: string): Promise<RespostaLojaDoPainel>;
+  /** Se o usuário é Admin tone (`admins_tone`). */
+  ehAdmin(usuario: string): Promise<boolean>;
   /** Cria um token para a Loja e devolve o token em claro (só desta vez). `null`: Loja não existe. */
   criarToken(slug: string, nome: string): Promise<string | null>;
 };
@@ -33,6 +35,8 @@ export function repositorioAcesso(sql: Sql): RepositorioAcesso {
   };
 
   return {
+    ehAdmin,
+
     async lojaDoToken(hash) {
       const [loja] = await sql<LojaAutorizada[]>`
         select l.id, l.slug from private.tokens_api t join public.lojas l on l.id = t.loja_id
@@ -63,14 +67,14 @@ export function repositorioAcesso(sql: Sql): RepositorioAcesso {
     },
 
     async lojaDoPainel(usuario, loja) {
-      const [linha] = await sql<(LojaDoPainel & { outras: boolean })[]>`
+      const [linha] = await sql<(LojaDoPainel & { admin: boolean; outras: boolean })[]>`
         select l.slug, l.nome, l.status,
-          exists (select 1 from public.admins_tone where user_id = ${usuario})
-            or exists (select 1 from public.usuarios_loja where user_id = ${usuario} and loja_id <> l.id) as outras
+          exists (select 1 from public.admins_tone where user_id = ${usuario}) as admin,
+          exists (select 1 from public.usuarios_loja where user_id = ${usuario} and loja_id <> l.id) as outras
         from public.lojas l where l.id = ${loja}`;
       if (!linha) throw new Error("loja_autorizada_sumiu");
-      const { outras, ...dados } = linha;
-      return { loja: dados, pode_trocar: outras };
+      const { admin, outras, ...dados } = linha;
+      return { loja: dados, pode_trocar: admin || outras, admin };
     },
 
     async criarToken(slug, nome) {

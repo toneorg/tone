@@ -22,7 +22,12 @@ export type RespostaLojasDoPainel = z.infer<typeof RespostaLojasDoPainel>;
  * `GET /v1/painel/loja?loja=`: a Loja aberta, para o cabeçalho do painel. `pode_trocar`: o usuário
  * abre outras Lojas (Admin tone, ou Lojista de mais de uma).
  */
-export const RespostaLojaDoPainel = z.object({ loja: LojaDoPainel, pode_trocar: z.boolean() });
+export const RespostaLojaDoPainel = z.object({
+  loja: LojaDoPainel,
+  pode_trocar: z.boolean(),
+  /** Admin tone (vê as seções de Configuração e Catálogo, #31). */
+  admin: z.boolean(),
+});
 export type RespostaLojaDoPainel = z.infer<typeof RespostaLojaDoPainel>;
 
 /** E-mail como o Supabase Auth guarda: sem espaços nas pontas e em minúsculas. */

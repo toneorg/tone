@@ -7,7 +7,7 @@ import { apiDaSessao, lerOuSair } from "@/lib/api.ts";
 /** Uma Loja no painel. A API diz se a sessão abre esta Loja (senão, 404); cada rota confere de novo. */
 export default async function LayoutLoja({ children, params }: LayoutProps<"/[loja]">) {
   const { loja: slug } = await params;
-  const { loja, pode_trocar } = await lerOuSair((await apiDaSessao()).loja(slug));
+  const { loja, pode_trocar, admin } = await lerOuSair((await apiDaSessao()).loja(slug));
 
   return (
     <>
@@ -19,7 +19,7 @@ export default async function LayoutLoja({ children, params }: LayoutProps<"/[lo
           </Link>
         )}
       </Cabecalho>
-      <NavLoja loja={loja.slug} />
+      <NavLoja loja={loja.slug} admin={admin} />
       <main className={CONTEUDO}>{children}</main>
     </>
   );
