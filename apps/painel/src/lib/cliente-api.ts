@@ -11,6 +11,7 @@ import {
   RespostaEquipe,
   RespostaLojaDoPainel,
   RespostaLojasDoPainel,
+  RespostaResultados,
   type SlugLoja,
 } from "@tone/contracts";
 import type { z } from "zod";
@@ -85,6 +86,13 @@ export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigCliente
     equipe: (loja: SlugLoja) => pedir(`/equipe?${daLoja(loja)}`, RespostaEquipe),
     convidar: (loja: SlugLoja, email: string) =>
       pedir(`/equipe?${daLoja(loja)}`, RespostaConvite, { method: "POST", corpo: { email } }),
+    /** Resultados do período (`de`/`ate` `AAAA-MM-DD`; faltando, os últimos 30 dias). */
+    resultados: (loja: SlugLoja, periodo: { de?: string; ate?: string } = {}) => {
+      const q = new URLSearchParams({ loja });
+      if (periodo.de) q.set("de", periodo.de);
+      if (periodo.ate) q.set("ate", periodo.ate);
+      return pedir(`/resultados?${q}`, RespostaResultados);
+    },
     remover: async (loja: SlugLoja, conta: string): Promise<void> => {
       await chamar(`/equipe/${encodeURIComponent(conta)}?${daLoja(loja)}`, { method: "DELETE" });
     },

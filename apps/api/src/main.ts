@@ -11,6 +11,7 @@ import { repositorioAcesso } from "./lojas/acesso.ts";
 import { authAdminDoSupabase } from "./lojas/auth-admin.ts";
 import { repositorioEquipe } from "./lojas/equipe.ts";
 import { comCache, repositorioLojas } from "./lojas/repositorio.ts";
+import { repositorioResultados } from "./resultados/repositorio.ts";
 import { dadosAcerto } from "./runtime/acerto.ts";
 import { dadosRuntime } from "./runtime/dados.ts";
 import { agendarRetencao } from "./runtime/retencao.ts";
@@ -112,6 +113,7 @@ const app = criarApp({
         sessao,
         acesso,
         equipe: repositorioEquipe(sql),
+        resultados: repositorioResultados(sql, repositorioDevolucoes(sql)),
         auth: config.authAdmin ? authAdminDoSupabase(config.authAdmin) : undefined,
         limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
         // Cada convite pode criar conta e mandar e-mail: 20 por hora por usuário.

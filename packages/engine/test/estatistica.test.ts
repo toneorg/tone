@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { intervaloDaDiferenca, upliftDeConversao, upliftDeMedia, wilson } from "../src/index.ts";
+import {
+  intervaloDaDiferenca,
+  upliftDeConversao,
+  upliftDeMedia,
+  visitantesNecessariosPorGrupo,
+  wilson,
+} from "../src/index.ts";
 
 describe("Wilson", () => {
   it("calcula o intervalo de 95%", () => {
@@ -57,5 +63,21 @@ describe("Uplift", () => {
     expect(u.baixo).toBeCloseTo(1 - 1.96 * Math.sqrt(0.08), 9);
     expect(u.alto).toBeCloseTo(1 + 1.96 * Math.sqrt(0.08), 9);
     expect(upliftDeMedia({ n: 1, media: 1, variancia: 0 }, { n: 100, media: 9, variancia: 4 })).toBeNull();
+  });
+});
+
+describe("Visitantes necessários por grupo", () => {
+  it("bate com a fórmula de duas proporções (5% → 6%, 95% e 80%)", () => {
+    // (1,96 + 0,8416)² × (0,05·0,95 + 0,06·0,94) / 0,01² ≈ 8.155,6
+    expect(visitantesNecessariosPorGrupo(0.05)).toBe(8156);
+  });
+
+  it("efeito maior pede menos gente", () => {
+    expect(visitantesNecessariosPorGrupo(0.05, 0.5)!).toBeLessThan(visitantesNecessariosPorGrupo(0.05)!);
+  });
+
+  it("é null sem conversão no controle ou com taxa que não cabe", () => {
+    expect(visitantesNecessariosPorGrupo(0)).toBeNull();
+    expect(visitantesNecessariosPorGrupo(0.9)).toBeNull();
   });
 });

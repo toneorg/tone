@@ -7,16 +7,20 @@
 //   POST   /v1/painel/equipe?loja=   {email}     → 201 `RespostaConvite` | 409 ja_na_equipe
 //                                                  | 503 convite_indisponivel (sem a chave ou Auth fora)
 //   DELETE /v1/painel/equipe/{id}?loja=          → 204 | 404 | 409 nao_pode_remover_a_si
+//   GET    /v1/painel/resultados?loja=&de=&ate=  → 200 `RespostaResultados` (#28) | 400 período inválido
 //
 // A Loja vem de `?loja={slug}`, que pode faltar quando o Lojista só tem uma (`exigirLojaDaSessao`,
 // a mesma regra do RLS). Sem sessão válida: 401; sessão sem acesso à Loja: 403.
 // Rotas novas de uma Loja (#28, #29, #30): o caminho entra em `ROTAS_DA_LOJA` e a rota lê `lojaDa(c)`.
 import {
   CorpoConvite,
+  PeriodoResultados,
   type RespostaConvite,
   type RespostaEquipe,
   type RespostaLojaDoPainel,
   type RespostaLojasDoPainel,
+  type RespostaResultados,
+  resolverPeriodo,
 } from "@tone/contracts";
 import { type Context, Hono, type MiddlewareHandler } from "hono";
 import { z } from "zod";
@@ -25,6 +29,8 @@ import type { Log } from "../log.ts";
 import type { RepositorioAcesso } from "../lojas/acesso.ts";
 import { type AuthAdmin, ErroAuthAdmin } from "../lojas/auth-admin.ts";
 import type { Membro, RepositorioEquipe } from "../lojas/equipe.ts";
+import { intervaloDoPeriodo, montarResultados } from "../resultados/calculo.ts";
+import type { RepositorioResultados } from "../resultados/repositorio.ts";
 import { credencialBearer, passarNoLimite } from "../seguranca/credencial.ts";
 import type { LimiteDeRequisicoes } from "../seguranca/limite.ts";
 import type { VerificadorDeSessao } from "../seguranca/sessao.ts";
@@ -36,6 +42,7 @@ export type DepsPainel = {
     sessao: VerificadorDeSessao;
     acesso: RepositorioAcesso;
     equipe: RepositorioEquipe;
+    resultados: RepositorioResultados;
     /** Contas e e-mails do Supabase Auth; sem ele, convidar quem não tem conta responde 503. */
     auth?: AuthAdmin;
     /**
@@ -51,7 +58,7 @@ export type DepsPainel = {
 
 /** Caminhos que agem sobre uma Loja (`?loja=`). */
 // `/x/*` cobre também `/x`.
-const ROTAS_DA_LOJA = ["/loja", "/equipe/*"];
+const ROTAS_DA_LOJA = ["/loja", "/equipe/*", "/resultados"];
 
 const IdConta = z.uuid();
 
@@ -154,6 +161,16 @@ export function rotasPainel({ painel: deps }: DepsPainel) {
     if (!(await deps.equipe.remover(lojaDa(c).id, conta.data))) return responderErro(c, "nao_encontrado", 404);
     deps.log.info("painel_remocao", { loja: lojaDa(c).id, por: usuarioDa(c), conta: conta.data });
     return c.body(null, 204);
+  });
+
+  app.get("/resultados", async (c) => {
+    const pedido = PeriodoResultados.safeParse({ de: c.req.query("de"), ate: c.req.query("ate") });
+    const periodo = pedido.success ? resolverPeriodo(pedido.data) : null;
+    if (!periodo) return responderErro(c, "requisicao_invalida", 400);
+    const contagens = await deps.resultados.contar(lojaDa(c).id, intervaloDoPeriodo(periodo));
+    const corpo: RespostaResultados = montarResultados(periodo, contagens);
+    semCache(c);
+    return c.json(corpo);
   });
 
   return app;

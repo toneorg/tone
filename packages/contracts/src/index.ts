@@ -20,4 +20,5 @@ export * from "./devolucoes.ts";
 export type * from "./loader.ts";
 export * from "./mensagens.ts";
 export * from "./painel.ts";
+export * from "./resultados.ts";
 export * from "./runtime.ts";

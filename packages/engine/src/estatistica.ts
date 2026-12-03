@@ -46,3 +46,20 @@ export function upliftDeMedia(tone: Amostra, controle: Amostra, z = Z_95): Inter
   const erro = Math.sqrt(tone.variancia / tone.n + controle.variancia / controle.n);
   return { diferenca, baixo: diferenca - z * erro, alto: diferenca + z * erro };
 }
+
+/** z de um poder de 80%. */
+const Z_PODER_80 = 0.8416;
+
+/**
+ * Visitantes por grupo para detectar, com 95% de confiança e 80% de poder, um Uplift relativo de
+ * `efeitoRelativo` sobre a conversão `taxaBase` do Grupo de controle (aproximação normal para duas
+ * proporções). É o "tamanho necessário" do aviso de amostra insuficiente no painel. Null sem taxa
+ * base utilizável (0, ou alta demais para somar o efeito): sem conversão no controle não há como estimar.
+ */
+export function visitantesNecessariosPorGrupo(taxaBase: number, efeitoRelativo = 0.2): number | null {
+  const p1 = taxaBase;
+  const p2 = taxaBase * (1 + efeitoRelativo);
+  if (!(p1 > 0) || p2 >= 1 || !(efeitoRelativo > 0)) return null;
+  const variancia = p1 * (1 - p1) + p2 * (1 - p2);
+  return Math.ceil(((Z_95 + Z_PODER_80) ** 2 * variancia) / (p2 - p1) ** 2);
+}
