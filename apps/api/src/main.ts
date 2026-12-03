@@ -140,6 +140,7 @@ const app = criarApp({
             ? (shop: string) => tokenValido({ sql, chaveToken: shopify.chaveToken, app: shopify, log }, shop)
             : undefined,
           urlApi: config.urlApi,
+          aoSalvarConfig: (slug) => lojas.esquecer(slug),
         },
         log,
       }

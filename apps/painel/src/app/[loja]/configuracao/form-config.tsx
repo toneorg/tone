@@ -17,7 +17,7 @@ export function FormConfig({ loja, config }: { loja: string; config: ConfigDaLoj
       <Campo
         id="config-status"
         rotulo="Status"
-        ajuda="Ativa = publicada. Pausada ou encerrada: o script e o Widget param de responder em até 1 minuto."
+        ajuda="Ativa = publicada. Pausada ou encerrada: o script e o Widget param de responder (nas páginas já abertas, em até 5 minutos)."
       >
         <select
           id="config-status"

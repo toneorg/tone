@@ -49,6 +49,11 @@ export type DepsAdmin = {
   tokenShopify?: (shop: string) => Promise<string | null>;
   /** Origem pública da API, para o `<script>` da Loja; sem ela, `script` vem `null`. */
   urlApi?: string;
+  /**
+   * Chamado depois de salvar a configuração, com o slug: esquece a Loja no cache da API, para
+   * domínios, Grupo de controle, seletores e status valerem já na próxima requisição.
+   */
+  aoSalvarConfig?: (slug: string) => void;
 };
 
 /** Caminhos que agem sobre uma Loja (`?loja=`). `/x/*` cobre também `/x`. */
@@ -135,6 +140,7 @@ export function rotasAdmin(deps: DepsAdmin, acesso: RepositorioAcesso, log: Log)
     if ((await deps.lojas.salvarConfig(lojaDa(c).id, config)) === "sem_produto_no_ar") {
       return responderErro(c, "loja_sem_produto_no_ar", 409);
     }
+    deps.aoSalvarConfig?.(lojaDa(c).slug);
     log.info("admin_config_salva", { loja: lojaDa(c).slug, por: usuarioDa(c), status: config.status });
     return respostaConfig(c);
   });

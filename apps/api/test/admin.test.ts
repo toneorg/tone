@@ -22,9 +22,12 @@ import { criarApp } from "../src/app.ts";
 import { conectar } from "../src/banco.ts";
 import { repositorioDevolucoes } from "../src/devolucoes/repositorio.ts";
 import { repositorioAcesso } from "../src/lojas/acesso.ts";
+import { repositorioAparencia } from "../src/lojas/aparencia.ts";
 import { repositorioEquipe } from "../src/lojas/equipe.ts";
+import { repositorioInstalacao } from "../src/lojas/instalacao.ts";
 import { repositorioLojas } from "../src/lojas/repositorio.ts";
 import { repositorioTonsEAncoras } from "../src/lojas/tons-e-ancoras.ts";
+import { repositorioUso } from "../src/lojas/uso.ts";
 import { repositorioResultados } from "../src/resultados/repositorio.ts";
 import { dadosRuntime } from "../src/runtime/dados.ts";
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
@@ -60,6 +63,8 @@ const buscar = async (url: string) => {
 };
 
 const log = { info: () => {}, erro: () => {} };
+/** Lojas que a configuração salva mandou esquecer no cache da API. */
+const esquecidas: string[] = [];
 const app = criarApp({
   log,
   versao: "teste",
@@ -75,6 +80,9 @@ const app = criarApp({
     equipe: repositorioEquipe(sql),
     resultados: repositorioResultados(sql, repositorioDevolucoes(sql)),
     tonsEAncoras: repositorioTonsEAncoras(sql),
+    aparencia: repositorioAparencia(sql),
+    instalacao: repositorioInstalacao(sql),
+    uso: repositorioUso(sql),
     limite: new LimiteDeRequisicoes(10_000, 60_000),
     limiteConvite: new LimiteDeRequisicoes(10_000, 60_000),
     admin: {
@@ -86,6 +94,7 @@ const app = criarApp({
       },
       tokenShopify: async () => "shpat_teste",
       urlApi: "https://api.tone.test/",
+      aoSalvarConfig: (slug) => esquecidas.push(slug),
     },
     log,
   },
@@ -240,6 +249,7 @@ describe("de criada a publicada só pelo painel", () => {
       corpo: { ...publicar, seletores: { botao: ".product-form", posicao: "antes", produto: "" } },
     });
     expect(publicada.status).toBe(200);
+    expect(esquecidas).toEqual([slug]);
     expect(EsquemaConfig.parse(await publicada.json())).toMatchObject({
       config: { status: "ativa", seletores: { botao: ".product-form", posicao: "antes" } },
       catalogo: { linhas_ativas: 1, produtos_no_ar: 1, tons_com_cor: 1, variantes_mapeadas: 17 },
