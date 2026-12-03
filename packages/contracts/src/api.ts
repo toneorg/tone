@@ -37,6 +37,12 @@ export const CodigoErro = z.enum([
   "item_nao_encontrado",
   /** CSV de Devoluções sem cabeçalho reconhecido, vazio ou com linhas demais. */
   "csv_invalido",
+  /** Convite para quem já está na equipe da Loja. */
+  "ja_na_equipe",
+  /** O Lojista tentou tirar a si mesmo da equipe (pediria outro para fazer, e não fica sem acesso por engano). */
+  "nao_pode_remover_a_si",
+  /** A API não tem a chave do Supabase Auth para criar a conta de quem é convidado. */
+  "convite_indisponivel",
   "corpo_grande_demais",
   "limite_de_requisicoes",
   "erro_interno",

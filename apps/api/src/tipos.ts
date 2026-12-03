@@ -12,5 +12,7 @@ export type AmbienteApi = {
     loja?: LojaPublica;
     /** Loja das rotas autenticadas (token de API ou sessão do painel), posta por rotas/devolucoes.ts. */
     lojaAutorizada?: LojaAutorizada;
+    /** Usuário da sessão do painel (`auth.users.id`), posto por rotas/painel.ts. */
+    usuario?: string;
   };
 };

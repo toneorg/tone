@@ -35,3 +35,6 @@ as $$
     (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
   )::uuid;
 $$;
+
+-- Último login (o painel mostra quem ainda não aceitou o convite).
+alter table auth.users add column if not exists last_sign_in_at timestamptz;

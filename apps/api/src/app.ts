@@ -10,6 +10,7 @@ import type { Campos, Log } from "./log.ts";
 import { type DepsDevolucoes, rotasDevolucoes } from "./rotas/devolucoes.ts";
 import { type DepsGuarda, guardaDaLoja } from "./rotas/guarda-loja.ts";
 import { type DepsLoader, rotasLoader } from "./rotas/loader.ts";
+import { type DepsPainel, rotasPainel } from "./rotas/painel.ts";
 import { rotasRuntime } from "./rotas/runtime.ts";
 import { rotasSaude } from "./rotas/saude.ts";
 import { type DepsShopify, rotasShopify } from "./rotas/shopify.ts";
@@ -35,6 +36,8 @@ export type Deps = DepsGuarda & {
   shopify?: DepsShopify["shopify"];
   /** Devoluções por tom (token de API da Loja ou sessão do painel); sem ele, `/v1/devolucoes` responde 404. */
   devolucoes?: DepsDevolucoes["devolucoes"];
+  /** Rotas do painel (sessão do Supabase Auth); sem ele, `/v1/painel/*` responde 404. */
+  painel?: DepsPainel["painel"];
   /** Manda o erro para o Sentry, quando configurado. */
   relatarErro?: (erro: unknown, contexto: ContextoDaRequisicao) => void;
 };
@@ -93,6 +96,7 @@ export function criarApp(deps: Deps) {
   app.route("/", rotasWidget({ lojas: deps.lojas, widget: deps.widget ?? { arquivos: null } }));
   if (deps.shopify) app.route("/", rotasShopify({ log: deps.log, shopify: deps.shopify }));
   if (deps.devolucoes) app.route("/v1/devolucoes", rotasDevolucoes({ devolucoes: deps.devolucoes }));
+  if (deps.painel) app.route("/v1/painel", rotasPainel({ painel: deps.painel }));
 
   // Runtime público (docs/arquitetura.md): toda rota nova com a Loja na URL passa pela guarda.
   app.use("/v1/lojas/:loja/*", guardaDaLoja(deps));

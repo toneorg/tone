@@ -1,0 +1,38 @@
+"use client";
+
+import type { Route } from "next";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+/**
+ * Seções da Loja no painel. #28 (Resultados), #29 (Tons e âncoras) e #30 (Aparência e instalação)
+ * entram nesta lista, cada uma com a sua pasta em `app/[loja]/`.
+ */
+const SECOES = [{ caminho: "equipe", nome: "Equipe" }] as const;
+
+export function NavLoja({ loja }: { loja: string }) {
+  const atual = usePathname();
+  return (
+    <nav aria-label="Seções da Loja" className="border-b border-rule bg-surface">
+      <ul className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-2 sm:px-4">
+        {SECOES.map((s) => {
+          const href = `/${loja}/${s.caminho}` as Route;
+          const ativa = atual === href || atual.startsWith(`${href}/`);
+          return (
+            <li key={s.caminho}>
+              <Link
+                href={href}
+                aria-current={ativa ? "page" : undefined}
+                className={`flex min-h-11 items-center border-b-2 px-3 text-ui ${
+                  ativa ? "border-accent text-ink" : "border-transparent text-graphite hover:text-ink"
+                }`}
+              >
+                {s.nome}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

@@ -10,7 +10,7 @@
 //   - outro: access token do Supabase Auth (painel). A Loja vem de `?loja={slug}`, que pode faltar
 //     quando o Lojista só tem uma. Lojista só na própria Loja; Admin tone em qualquer uma.
 // Sem credencial válida: 401. Credencial válida sem acesso à Loja pedida: 403.
-import { CorpoDevolucao, SlugLoja } from "@tone/contracts";
+import { CorpoDevolucao } from "@tone/contracts";
 import { type Context, Hono, type MiddlewareHandler } from "hono";
 import { importarCsv } from "../devolucoes/importacao.ts";
 import type { RepositorioDevolucoes } from "../devolucoes/repositorio.ts";
@@ -20,6 +20,7 @@ import type { LimiteDeRequisicoes } from "../seguranca/limite.ts";
 import type { VerificadorDeSessao } from "../seguranca/sessao.ts";
 import { ehTokenDeApi, hashDoToken } from "../seguranca/token-api.ts";
 import type { AmbienteApi } from "../tipos.ts";
+import { lojaDaSessao } from "./sessao-loja.ts";
 
 export type DepsDevolucoes = {
   devolucoes: {
@@ -51,12 +52,9 @@ function autenticar(deps: DepsDevolucoes["devolucoes"]): MiddlewareHandler<Ambie
 
     const usuario = deps.sessao ? await deps.sessao(credencial) : null;
     if (!usuario) return responderErro(c, "nao_autorizado", 401);
-    const slug = c.req.query("loja");
-    if (slug !== undefined && !SlugLoja.safeParse(slug).success) return responderErro(c, "requisicao_invalida", 400);
-    const acesso = await deps.acesso.lojaDoUsuario(usuario, slug);
-    if (acesso === "ambigua") return responderErro(c, "requisicao_invalida", 400);
-    if (acesso === "sem_acesso") return responderErro(c, "proibido", 403);
-    c.set("lojaAutorizada", acesso);
+    const loja = await lojaDaSessao(c, deps.acesso, usuario);
+    if (loja instanceof Response) return loja;
+    c.set("lojaAutorizada", loja);
     return next();
   };
 }
