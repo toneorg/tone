@@ -8,10 +8,13 @@ import { repositorioDevolucoes } from "./devolucoes/repositorio.ts";
 import { caminhosDoLoader, lerLoader } from "./loader.ts";
 import { criarLog } from "./log.ts";
 import { repositorioAcesso } from "./lojas/acesso.ts";
+import { repositorioAparencia } from "./lojas/aparencia.ts";
 import { authAdminDoSupabase } from "./lojas/auth-admin.ts";
 import { repositorioEquipe } from "./lojas/equipe.ts";
+import { repositorioInstalacao } from "./lojas/instalacao.ts";
 import { comCache, repositorioLojas } from "./lojas/repositorio.ts";
 import { repositorioTonsEAncoras } from "./lojas/tons-e-ancoras.ts";
+import { repositorioUso } from "./lojas/uso.ts";
 import { repositorioResultados } from "./resultados/repositorio.ts";
 import { dadosAcerto } from "./runtime/acerto.ts";
 import { dadosRuntime } from "./runtime/dados.ts";
@@ -73,6 +76,7 @@ const reconciliacao = shopify
   : undefined;
 
 const acesso = repositorioAcesso(sql);
+const lojas = comCache(repositorioLojas(sql), 60_000);
 const sessao = config.supabaseAuth ? verificadorSupabase(config.supabaseAuth) : undefined;
 
 const app = criarApp({
@@ -94,7 +98,7 @@ const app = criarApp({
     erros: config.errosNavegador,
     limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
   },
-  lojas: comCache(repositorioLojas(sql), 60_000),
+  lojas,
   limite: {
     porIp: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
     porLoja: new LimiteDeRequisicoes(config.limitePorMinuto, 60_000),
@@ -116,6 +120,11 @@ const app = criarApp({
         equipe: repositorioEquipe(sql),
         resultados: repositorioResultados(sql, repositorioDevolucoes(sql)),
         tonsEAncoras: repositorioTonsEAncoras(sql),
+        aparencia: repositorioAparencia(sql),
+        instalacao: repositorioInstalacao(sql),
+        uso: repositorioUso(sql),
+        urlApi: config.urlApi,
+        aoSalvarAparencia: (slug) => lojas.esquecer(slug),
         auth: config.authAdmin ? authAdminDoSupabase(config.authAdmin) : undefined,
         limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
         // Cada convite pode criar conta e mandar e-mail: 20 por hora por usuário.

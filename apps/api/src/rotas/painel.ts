@@ -10,18 +10,26 @@
 //   GET    /v1/painel/resultados?loja=&de=&ate=  → 200 `RespostaResultados` (#28) | 400 período inválido
 //   GET    /v1/painel/tons?loja=                 → 200 `RespostaTonsDoPainel` (#29)
 //   GET    /v1/painel/ancoras?loja=              → 200 `RespostaAncorasDoPainel` (#29)
+//   GET    /v1/painel/aparencia?loja=            → 200 `RespostaAparencia` (#30)
+//   PUT    /v1/painel/aparencia?loja=  {…}       → 200 `RespostaAparencia` | 400 fora do contrato
+//   GET    /v1/painel/instalacao?loja=           → 200 `RespostaInstalacao` (#30)
+//   GET    /v1/painel/uso?loja=                  → 200 `RespostaUso` (#30)
 //
 // A Loja vem de `?loja={slug}`, que pode faltar quando o Lojista só tem uma (`exigirLojaDaSessao`,
 // a mesma regra do RLS). Sem sessão válida: 401; sessão sem acesso à Loja: 403.
 // Rotas novas de uma Loja (#28, #29, #30): o caminho entra em `ROTAS_DA_LOJA` e a rota lê `lojaDa(c)`.
 import {
+  CorpoAparencia,
   CorpoConvite,
   PeriodoResultados,
+  type RespostaAparencia,
   type RespostaConvite,
   type RespostaEquipe,
+  type RespostaInstalacao,
   type RespostaLojaDoPainel,
   type RespostaLojasDoPainel,
   type RespostaResultados,
+  type RespostaUso,
   resolverPeriodo,
 } from "@tone/contracts";
 import { type Context, Hono, type MiddlewareHandler } from "hono";
@@ -29,9 +37,12 @@ import { z } from "zod";
 import { responderErro } from "../erros.ts";
 import type { Log } from "../log.ts";
 import type { RepositorioAcesso } from "../lojas/acesso.ts";
+import type { RepositorioAparencia } from "../lojas/aparencia.ts";
 import { type AuthAdmin, ErroAuthAdmin } from "../lojas/auth-admin.ts";
 import type { Membro, RepositorioEquipe } from "../lojas/equipe.ts";
+import type { RepositorioInstalacao } from "../lojas/instalacao.ts";
 import type { RepositorioTonsEAncoras } from "../lojas/tons-e-ancoras.ts";
+import type { RepositorioUso } from "../lojas/uso.ts";
 import { intervaloDoPeriodo, montarResultados } from "../resultados/calculo.ts";
 import type { RepositorioResultados } from "../resultados/repositorio.ts";
 import { credencialBearer, passarNoLimite } from "../seguranca/credencial.ts";
@@ -47,6 +58,17 @@ export type DepsPainel = {
     equipe: RepositorioEquipe;
     resultados: RepositorioResultados;
     tonsEAncoras: RepositorioTonsEAncoras;
+    /** Aparência e instalação (#30). */
+    aparencia: RepositorioAparencia;
+    instalacao: RepositorioInstalacao;
+    uso: RepositorioUso;
+    /** Origem pública da API, para a URL do loader; sem ela, a da requisição. */
+    urlApi?: string;
+    /**
+     * Chamado depois de salvar a Aparência, com o slug: esquece a Loja no cache da API, para o
+     * `/l/{loja}.js` novo sair já na próxima requisição (só o `max-age` de 5 min fica no caminho).
+     */
+    aoSalvarAparencia?: (slug: string) => void;
     /** Contas e e-mails do Supabase Auth; sem ele, convidar quem não tem conta responde 503. */
     auth?: AuthAdmin;
     /**
@@ -62,7 +84,7 @@ export type DepsPainel = {
 
 /** Caminhos que agem sobre uma Loja (`?loja=`). */
 // `/x/*` cobre também `/x`.
-const ROTAS_DA_LOJA = ["/loja", "/equipe/*", "/resultados", "/tons", "/ancoras"];
+const ROTAS_DA_LOJA = ["/loja", "/equipe/*", "/resultados", "/tons", "/ancoras", "/aparencia", "/instalacao", "/uso"];
 
 const IdConta = z.uuid();
 
@@ -185,6 +207,40 @@ export function rotasPainel({ painel: deps }: DepsPainel) {
     if (!periodo) return responderErro(c, "requisicao_invalida", 400);
     const contagens = await deps.resultados.contar(lojaDa(c).id, intervaloDoPeriodo(periodo));
     const corpo: RespostaResultados = montarResultados(periodo, contagens);
+    semCache(c);
+    return c.json(corpo);
+  });
+
+  app.get("/aparencia", async (c) => {
+    const corpo: RespostaAparencia = { aparencia: await deps.aparencia.ler(lojaDa(c).id) };
+    semCache(c);
+    return c.json(corpo);
+  });
+
+  app.put("/aparencia", async (c) => {
+    const loja = lojaDa(c);
+    const pedido = CorpoAparencia.safeParse(await c.req.json().catch(() => null));
+    if (!pedido.success) return responderErro(c, "requisicao_invalida", 400);
+    const corpo: RespostaAparencia = { aparencia: await deps.aparencia.salvar(loja.id, pedido.data) };
+    deps.aoSalvarAparencia?.(loja.slug);
+    deps.log.info("painel_aparencia", { loja: loja.id, por: usuarioDa(c) });
+    semCache(c);
+    return c.json(corpo);
+  });
+
+  app.get("/instalacao", async (c) => {
+    const loja = lojaDa(c);
+    const base = (deps.urlApi ?? new URL(c.req.url).origin).replace(/\/+$/, "");
+    const corpo: RespostaInstalacao = {
+      ...(await deps.instalacao.instalacao(loja.id)),
+      url_loader: `${base}/l/${loja.slug}.js`,
+    };
+    semCache(c);
+    return c.json(corpo);
+  });
+
+  app.get("/uso", async (c) => {
+    const corpo: RespostaUso = await deps.uso.uso(lojaDa(c).id);
     semCache(c);
     return c.json(corpo);
   });

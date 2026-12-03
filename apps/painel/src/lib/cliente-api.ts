@@ -7,13 +7,17 @@
 // aqui como métodos, com o contrato de `@tone/contracts`.
 import {
   CodigoErro,
+  type CorpoAparencia,
   RespostaAncorasDoPainel,
+  RespostaAparencia,
   RespostaConvite,
   RespostaEquipe,
+  RespostaInstalacao,
   RespostaLojaDoPainel,
   RespostaLojasDoPainel,
   RespostaResultados,
   RespostaTonsDoPainel,
+  RespostaUso,
   type SlugLoja,
 } from "@tone/contracts";
 import type { z } from "zod";
@@ -97,6 +101,12 @@ export function criarClienteApi({ urlApi, token, buscar = fetch }: ConfigCliente
       if (periodo.ate) q.set("ate", periodo.ate);
       return pedir(`/resultados?${q}`, RespostaResultados);
     },
+    aparencia: (loja: SlugLoja) => pedir(`/aparencia?${daLoja(loja)}`, RespostaAparencia),
+    salvarAparencia: (loja: SlugLoja, aparencia: CorpoAparencia) =>
+      pedir(`/aparencia?${daLoja(loja)}`, RespostaAparencia, { method: "PUT", corpo: aparencia }),
+    instalacao: (loja: SlugLoja) => pedir(`/instalacao?${daLoja(loja)}`, RespostaInstalacao),
+    /** Recomendações cobradas nos últimos meses e a Faixa. */
+    uso: (loja: SlugLoja) => pedir(`/uso?${daLoja(loja)}`, RespostaUso),
     remover: async (loja: SlugLoja, conta: string): Promise<void> => {
       await chamar(`/equipe/${encodeURIComponent(conta)}?${daLoja(loja)}`, { method: "DELETE" });
     },

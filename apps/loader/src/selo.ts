@@ -6,12 +6,12 @@
 // abaixo, como o Botão sem espaço). Sem Selo, erro ou Grupo de controle: o espaço fica vazio.
 import type { SeloInline } from "@tone/contracts";
 import type { TemaDoWidget } from "@tone/contracts/mensagens";
+import { TEXTOS_PADRAO } from "@tone/contracts/tema";
 
 export const ATRIBUTO_ESPACO_SELO = "data-tone-selo";
 const ATRIBUTO_HOST = "data-tone-selo-host";
 /** Altura do alvo de toque, a mesma que o tema reserva. */
 export const ALTURA_SELO_PX = 44;
-const TEXTO_PADRAO = "Seu tom nesta base:";
 const HEX = /^#[0-9a-f]{3,8}$/i;
 
 // `color` e `font-family` vêm da página: o Selo é uma frase do PDP, não um botão da tone.
@@ -63,7 +63,7 @@ export function mostrarSelo(
   }
   const tons = document.createElement("b");
   tons.textContent = rotuloDosTons(selo);
-  botao.append(`${tema.textos.selo || TEXTO_PADRAO} `, tons);
+  botao.append(`${tema.textos.selo || TEXTOS_PADRAO.selo} `, tons);
   botao.addEventListener("click", aoClicar);
   raiz.append(estilo, botao);
 

@@ -32,18 +32,25 @@ export function repositorioLojas(sql: Sql): RepositorioLojas {
   };
 }
 
+/** Repositório com cache, que esquece uma Loja quando a API mesma a muda (Aparência salva no painel). */
+export type RepositorioLojasComCache = RepositorioLojas & { esquecer(slug: string): void };
+
 /**
  * Guarda as respostas do repositório por `validadeMs` (Loja encontrada ou não), para o CORS não ir
- * ao banco a cada requisição. Mudança de domínio ou de status vale em até `validadeMs`.
+ * ao banco a cada requisição. Mudança de domínio ou de status vale em até `validadeMs`, menos o que
+ * passa por `esquecer`.
  */
 export function comCache(
   repo: RepositorioLojas,
   validadeMs: number,
   agora: () => number = Date.now,
   maxEntradas = 1_000,
-): RepositorioLojas {
+): RepositorioLojasComCache {
   const cache = new Map<string, { loja: LojaPublica | null; expira: number }>();
   return {
+    esquecer(slug) {
+      cache.delete(slug);
+    },
     async publicaPorSlug(slug) {
       const t = agora();
       const guardada = cache.get(slug);

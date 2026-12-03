@@ -24,6 +24,13 @@ export function conectar(url: string, opcoes: { max?: number } = {}): Sql {
   });
 }
 
+/** A linha de uma Loja que a rota já autorizou; faltar é erro de programa (a Loja sumiu no meio). */
+export function exigirLinha<T>(linhas: readonly T[]): T {
+  const [linha] = linhas;
+  if (linha === undefined) throw new Error("loja_autorizada_sumiu");
+  return linha;
+}
+
 /** `true` se o banco responde em até `limiteMs`. Não lança. */
 export async function bancoResponde(sql: Sql, limiteMs = 2000): Promise<boolean> {
   let timer: NodeJS.Timeout | undefined;

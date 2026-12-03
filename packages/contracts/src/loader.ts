@@ -3,6 +3,7 @@
 // controle_pct) e das URLs públicas dela e do Widget.
 import type { ConfigDeErros } from "./erros.ts";
 import type { TemaDoWidget } from "./mensagens.ts";
+import type { POSICOES_DO_BOTAO } from "./tema.ts";
 
 /** Plataformas da coluna `lojas.plataforma`. Só a Shopify tem adapter próprio no MVP. */
 export type PlataformaDaLoja = "shopify" | "vtex" | "woocommerce" | "outra";
@@ -12,7 +13,7 @@ export interface SeletoresDaLoja {
   /** Elemento ao lado do qual o Botão entra, quando o tema não reservou `[data-tone-botao]`. */
   botao?: string;
   /** Antes ou depois do elemento de `botao` (padrão: depois). */
-  posicao?: "antes" | "depois";
+  posicao?: (typeof POSICOES_DO_BOTAO)[number];
   /** Adapter genérico: elemento com o id do produto (`data-tone-produto`, `content`, `value` ou texto). */
   produto?: string;
 }
