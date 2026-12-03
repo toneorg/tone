@@ -5,7 +5,6 @@
 // entregue de quem a perdeu. Com uma máquina no Fly, um timer no processo basta (como a retenção).
 import type { Log } from "../log.ts";
 import { agendarDiario } from "../runtime/agenda.ts";
-import { decifrar } from "../seguranca/cifra.ts";
 import { admin, type Buscar } from "./admin.ts";
 import {
   type InstalacaoAtiva,
@@ -13,6 +12,7 @@ import {
   pedidoDoGraphql,
   type RepositorioPedidosShopify,
 } from "./pedidos.ts";
+import { type DepsTokens, tokenValido } from "./tokens.ts";
 
 /** A primeira passada espera a API subir e o deploy assentar. */
 const PRIMEIRA_PASSADA_MS = 5 * 60 * 1000;
@@ -48,7 +48,8 @@ type PaginaDePedidos = {
 
 export type DepsReconciliacao = {
   pedidos: RepositorioPedidosShopify;
-  chaveToken: Buffer;
+  /** Token da Admin API por `tokenValido` (renova o que está para vencer). Mesmo `buscar`, `log` e `agora`. */
+  tokens: Pick<DepsTokens, "sql" | "chaveToken" | "app">;
   buscar?: Buscar;
   log: Log;
   agora?: () => Date;
@@ -68,14 +69,17 @@ async function* pedidosDesde(buscar: Buscar, shop: string, token: string, desde:
   }
 }
 
-export type ResumoDaLoja = { lidos: number; novos: number };
+/** `reautorizar`: a Loja perdeu o token (refresh vencido ou recusado) e ficou sem reconciliar. */
+export type ResumoDaLoja = { lidos: number; novos: number; reautorizar?: true };
 
 /** Reconcilia uma Loja. Lança se a Admin API falhar (quem chama segue para a próxima). */
 export async function reconciliarLoja(deps: DepsReconciliacao, inst: InstalacaoAtiva): Promise<ResumoDaLoja> {
   const buscar = deps.buscar ?? fetch;
-  const token = decifrar(inst.tokenCifrado, deps.chaveToken);
-  const desde = new Date((deps.agora?.() ?? new Date()).getTime() - JANELA_DA_RECONCILIACAO_MS);
-  const resumo = { lidos: 0, novos: 0 };
+  const agora = deps.agora?.() ?? new Date();
+  const resumo: ResumoDaLoja = { lidos: 0, novos: 0 };
+  const token = await tokenValido({ ...deps.tokens, buscar, log: deps.log, agora: () => agora }, inst.shop);
+  if (!token) return { ...resumo, reautorizar: true };
+  const desde = new Date(agora.getTime() - JANELA_DA_RECONCILIACAO_MS);
   for await (const o of pedidosDesde(buscar, inst.shop, token, desde)) {
     resumo.lidos++;
     const r = await deps.pedidos.registrar(inst.shop, pedidoDoGraphql(o));

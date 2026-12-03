@@ -171,7 +171,7 @@ export function entregaDoWebhook(corpo: unknown): { externoId: string; entregueE
   return { externoId: r.data.order_id, entregueEm: r.data.updated_at ?? new Date().toISOString() };
 }
 
-export type InstalacaoAtiva = { shop: string; tokenCifrado: string };
+export type InstalacaoAtiva = { shop: string };
 
 export type ResultadoDoPedido = { id: string; novo: boolean; atribuidos: number };
 
@@ -180,7 +180,7 @@ export type RepositorioPedidosShopify = {
   registrar(shop: string, p: PedidoShopify): Promise<ResultadoDoPedido | null>;
   /** Data de entregue (a primeira que chegar). `false` se o Pedido ainda não está no banco. */
   marcarEntregue(shop: string, externoId: string, entregueEm: string): Promise<boolean>;
-  /** Instalações com token e `read_orders`, para a reconciliação. */
+  /** Instalações com token, `read_orders` e sem reautorização pendente, para a reconciliação. */
   instalacoesAtivas(): Promise<InstalacaoAtiva[]>;
 };
 
@@ -278,9 +278,10 @@ export function repositorioPedidosShopify(sql: Sql): RepositorioPedidosShopify {
     },
 
     instalacoesAtivas: () => sql<InstalacaoAtiva[]>`
-      select shop, token_cifrado as "tokenCifrado"
+      select shop
       from public.lojas_shopify
-      where desinstalado_em is null and token_cifrado <> '' and 'read_orders' = any (escopos)
+      where desinstalado_em is null and token_cifrado <> '' and reautorizar_desde is null
+        and 'read_orders' = any (escopos)
       order by shop`,
   };
 }

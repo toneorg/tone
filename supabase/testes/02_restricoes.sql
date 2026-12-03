@@ -53,6 +53,9 @@ $$, '23505', 'Uma instalação Shopify por Loja');
 select testes.espera_erro($$
   update public.lojas_shopify set token_cifrado = 'shp' || 'at_' || repeat('0', 16) where shop = 'loja-a.myshopify.com'
 $$, '23514', 'Token da Shopify em claro é recusado');
+select testes.espera_erro($$
+  update public.lojas_shopify set refresh_cifrado = 'shp' || 'rt_' || repeat('0', 16) where shop = 'loja-a.myshopify.com'
+$$, '23514', 'Refresh token da Shopify em claro é recusado');
 
 -- ── Integridade entre Lojas ──────────────────────────────────────────────────
 select testes.espera_erro($$

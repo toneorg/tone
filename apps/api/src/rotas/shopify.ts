@@ -2,8 +2,8 @@
 //
 //   GET  /shopify/auth      URL do app (application_url): a Shopify abre aqui depois da instalação e
 //                           quando o Lojista abre o app no admin. Manda para a tela de autorização.
-//   GET  /shopify/callback  volta do OAuth: confere HMAC e `state`, troca o código pelo token, cifra,
-//                           grava, liga a Loja, grava a URL do loader no metafield do app e manda o
+//   GET  /shopify/callback  volta do OAuth: confere HMAC e `state`, troca o código pelo par de tokens
+//                           expiráveis (access + refresh), cifra, grava, liga a Loja, grava a URL do loader no metafield do app e manda o
 //                           Lojista ao editor de tema com o app embed já ligado (falta só salvar).
 //   POST /shopify/webhooks  `app/uninstalled` desliga a Loja. Os de privacidade (`customers/data_request`,
 //                           `customers/redact`, `shop/redact`, issue #23) ficam em shopify/privacidade.ts.
@@ -14,7 +14,6 @@ import { type Context, Hono } from "hono";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { responderErro } from "../erros.ts";
 import type { Log } from "../log.ts";
-import { cifrar } from "../seguranca/cifra.ts";
 import { consultaAssinada, corpoAssinado } from "../seguranca/hmac.ts";
 import {
   type Buscar,
@@ -31,6 +30,7 @@ import {
   type RepositorioPrivacidade,
   tratarWebhookDePrivacidade,
 } from "../shopify/privacidade.ts";
+import { colunasDoPar } from "../shopify/tokens.ts";
 import type { AmbienteApi } from "../tipos.ts";
 
 /** Escopos pedidos na instalação (RF-102): catálogo, pedidos e entregas, só leitura. */
@@ -75,12 +75,14 @@ async function instalarApp(
   buscar: Buscar,
   base: string,
   shop: string,
-  { token, escopos }: Token,
+  par: Token,
 ): Promise<{ slug: string; nova: boolean }> {
+  // O token acabou de sair do OAuth e vale 1 h: as duas chamadas daqui não precisam de `tokenValido`.
+  const { token, escopos } = par;
   const loja = await lerLojaShopify(buscar, shop, token);
   const instalada = await cfg.instalacoes.instalar({
     shop,
-    tokenCifrado: cifrar(token, cfg.chaveToken),
+    tokens: colunasDoPar(par, cfg.chaveToken),
     escopos,
     nome: loja.nome,
     dominioPrincipal: loja.dominioPrincipal,
@@ -129,7 +131,10 @@ export function rotasShopify(deps: DepsShopify) {
     if (!cookie || cookie !== `${params.get("state")}.${shop}`) return responderErro(c, "nao_autorizado", 401);
 
     // Código vencido ou já usado (ex.: o Lojista recarregou o callback): recusado, sem tocar no banco.
-    const token = await trocarCodigo(buscar, shop, cfg, codigo).catch(() => null);
+    const token = await trocarCodigo(buscar, shop, cfg, codigo).catch((e: unknown) => {
+      deps.log.erro("shopify_oauth_recusado", { mensagem: e instanceof Error ? e.message.slice(0, 200) : undefined });
+      return null;
+    });
     if (!token) return responderErro(c, "nao_autorizado", 401);
     const { slug, nova } = await instalarApp(cfg, buscar, base, shop, token);
     deps.log.info("shopify_instalado", { loja: slug, nova, escopos: token.escopos.join(",") });

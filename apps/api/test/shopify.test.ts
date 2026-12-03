@@ -1,10 +1,12 @@
 // App Shopify (issue #21): cifra do token, HMAC do OAuth e dos webhooks, instalação (OAuth com a
-// Shopify de mentira) e desinstalação contra o banco de testes, e a config do app em apps/shopify.
+// Shopify de mentira), token expirável (renovação, recusa, concorrência) e desinstalação contra o
+// banco de testes, e a config do app em apps/shopify.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, inject, it } from "vitest";
 import { criarApp } from "../src/app.ts";
 import { conectar } from "../src/banco.ts";
+import type { Campos } from "../src/log.ts";
 import { repositorioLojas } from "../src/lojas/repositorio.ts";
 import { BLOCO_EMBED, ESCOPOS } from "../src/rotas/shopify.ts";
 import { dadosRuntime } from "../src/runtime/dados.ts";
@@ -15,6 +17,7 @@ import { VERSAO_ADMIN } from "../src/shopify/admin.ts";
 import { repositorioInstalacoes, slugDoShop } from "../src/shopify/instalacoes.ts";
 import { repositorioPedidosShopify } from "../src/shopify/pedidos.ts";
 import { repositorioPrivacidade } from "../src/shopify/privacidade.ts";
+import { tokenValido } from "../src/shopify/tokens.ts";
 
 const CHAVE = lerChave(Buffer.alloc(32, 7).toString("base64"));
 const SEGREDO = "segredo-do-app";
@@ -99,14 +102,25 @@ const chamadas: Chamada[] = [];
 /** A Shopify de mentira: token, dados da loja e metafieldsSet. */
 const shopifyFalsa: typeof fetch = async (entrada, init) => {
   const url = String(entrada);
-  const corpo = JSON.parse(String(init?.body ?? "{}"));
+  const ehOauth = url.endsWith("/admin/oauth/access_token");
+  // O OAuth vai form-encoded; a Admin GraphQL, em JSON.
+  const corpo = ehOauth
+    ? Object.fromEntries(new URLSearchParams(String(init?.body)))
+    : JSON.parse(String(init?.body ?? "{}"));
   const token = new Headers(init?.headers).get("x-shopify-access-token");
   chamadas.push({ url, corpo, token });
   const json = (dados: unknown, status = 200) =>
     new Response(JSON.stringify(dados), { status, headers: { "Content-Type": "application/json" } });
-  if (url.endsWith("/admin/oauth/access_token")) {
-    return corpo.code === "codigo-bom"
-      ? json({ access_token: "shpat_token_de_teste", scope: "read_products,read_orders" })
+  if (ehOauth) {
+    if (corpo.code === "codigo-sem-validade") return json({ access_token: "shpat_eterno", scope: "read_orders" });
+    return corpo.code === "codigo-bom" && corpo.expiring === "1"
+      ? json({
+          access_token: "shpat_token_de_teste",
+          scope: "read_products,read_orders",
+          expires_in: 3600,
+          refresh_token: "shprt_refresh_de_teste",
+          refresh_token_expires_in: 7_776_000,
+        })
       : json({ error: "invalid" }, 400);
   }
   if (corpo.query?.includes("currentAppInstallation")) {
@@ -199,8 +213,9 @@ describe("GET /shopify/auth", () => {
 });
 
 describe("GET /shopify/callback", () => {
-  it("Loja nova: cria em Onboarding, guarda o token cifrado, grava a URL do loader e abre o editor", async () => {
+  it("Loja nova: pede token expirável, guarda o par cifrado com as validades, grava a URL do loader e abre o editor", async () => {
     chamadas.length = 0;
+    const antes = Date.now();
     const r = await instalar("sh-nova.myshopify.com");
     expect(r.status).toBe(302);
     const editor = new URL(r.headers.get("location") ?? "");
@@ -222,6 +237,23 @@ describe("GET /shopify/callback", () => {
     });
     expect([...loja!.dominios].sort()).toEqual(["sh-nova.myshopify.com", "www.marca.com.br"]);
     expect(decifrar(loja?.token_cifrado, CHAVE)).toBe("shpat_token_de_teste");
+
+    expect(chamadas[0]?.corpo).toEqual({
+      client_id: CLIENTE,
+      client_secret: SEGREDO,
+      code: "codigo-bom",
+      expiring: "1",
+    });
+    const [tokens] = await sql`
+      select refresh_cifrado, token_expira_em, refresh_expira_em, reautorizar_desde
+      from public.lojas_shopify where shop = 'sh-nova.myshopify.com'`;
+    expect(decifrar(tokens?.refresh_cifrado, CHAVE)).toBe("shprt_refresh_de_teste");
+    expect(tokens?.reautorizar_desde).toBeNull();
+    const depois = Date.now();
+    const venceEm = (d: Date, segundos: number) =>
+      d.getTime() >= antes + segundos * 1000 - 1000 && d.getTime() <= depois + segundos * 1000 + 1000;
+    expect(venceEm(tokens?.token_expira_em, 3600)).toBe(true);
+    expect(venceEm(tokens?.refresh_expira_em, 7_776_000)).toBe(true);
 
     const metafield = chamadas.find((c) => JSON.stringify(c.corpo).includes("metafieldsSet"));
     expect(metafield?.token).toBe("shpat_token_de_teste");
@@ -256,6 +288,12 @@ describe("GET /shopify/callback", () => {
     expect(n?.n).toBe(0);
   });
 
+  it("Shopify devolvendo token que não vence: 401, sem gravar nada", async () => {
+    expect((await instalar("sh-eterno.myshopify.com", (p) => p.set("code", "codigo-sem-validade"))).status).toBe(401);
+    const [n] = await sql`select count(*)::int as n from public.lojas_shopify where shop = 'sh-eterno.myshopify.com'`;
+    expect(n?.n).toBe(0);
+  });
+
   it("recusa state trocado, hmac errado e sem cookie, sem gravar nada", async () => {
     expect((await instalar("sh-recusa.myshopify.com", (p) => p.set("state", "outro"))).status).toBe(401);
     const semHmac = new URLSearchParams({ shop: "sh-recusa.myshopify.com", code: "codigo-bom", hmac: "00" });
@@ -279,10 +317,19 @@ describe("POST /shopify/webhooks", () => {
 
     expect((await webhook("app/uninstalled", "sh-volta.myshopify.com")).status).toBe(200);
     const [depois] = await sql`
-      select l.status, s.token_cifrado, s.escopos, s.desinstalado_em is not null as desinstalada
+      select l.status, s.token_cifrado, s.token_expira_em, s.refresh_cifrado, s.refresh_expira_em, s.escopos,
+        s.desinstalado_em is not null as desinstalada
       from public.lojas l join public.lojas_shopify s on s.loja_id = l.id
       where s.shop = 'sh-volta.myshopify.com'`;
-    expect(depois).toEqual({ status: "pausada", token_cifrado: "", escopos: [], desinstalada: true });
+    expect(depois).toEqual({
+      status: "pausada",
+      token_cifrado: "",
+      token_expira_em: null,
+      refresh_cifrado: "",
+      refresh_expira_em: null,
+      escopos: [],
+      desinstalada: true,
+    });
     expect(await lojas.publicaPorSlug("sh-volta")).toBeNull();
 
     await instalar("sh-volta.myshopify.com");
@@ -316,5 +363,146 @@ describe("POST /shopify/webhooks", () => {
     expect((await webhook("app/uninstalled", "nunca-instalou.myshopify.com")).status).toBe(200);
     const [loja] = await sql`select status from public.lojas where slug = 'sh-nova'`;
     expect(loja?.status).toBe("onboarding");
+  });
+});
+
+// ── Token expirável: renovação, recusa e concorrência ───────────────────────────
+
+describe("tokenValido", () => {
+  const AGORA = new Date("2026-12-03T12:00:00Z");
+  const APP = { clienteId: CLIENTE, segredo: SEGREDO };
+  const minutos = (n: number) => new Date(AGORA.getTime() + n * 60_000);
+
+  /** Instalação com o par dado (validades relativas a AGORA, em minutos). */
+  async function instalacao(shop: string, tokenMin: number, refreshMin: number) {
+    const [loja] = await sql<{ id: string }[]>`
+      insert into public.lojas (slug, nome, dominios, plataforma)
+      values (${slugDoShop(shop)}, 'Loja Token', ${[shop]}, 'shopify') returning id`;
+    await sql`
+      insert into public.lojas_shopify (loja_id, shop, token_cifrado, token_expira_em, refresh_cifrado, refresh_expira_em, escopos)
+      values (${loja!.id}, ${shop}, ${cifrar("shpat_velho", CHAVE)}, ${minutos(tokenMin)},
+        ${cifrar("shprt_velho", CHAVE)}, ${minutos(refreshMin)}, '{read_orders}')`;
+  }
+
+  const linha = async (shop: string) => {
+    const [l] = await sql`
+      select token_cifrado, token_expira_em, refresh_cifrado, refresh_expira_em, reautorizar_desde
+      from public.lojas_shopify where shop = ${shop}`;
+    return l!;
+  };
+
+  /** Endpoint de token de mentira: guarda os corpos das renovações e responde com `resposta`. */
+  function oauthFalso(resposta: () => Response, esperaMs = 0) {
+    const corpos: Record<string, string>[] = [];
+    const buscar: typeof fetch = async (_url, init) => {
+      corpos.push(Object.fromEntries(new URLSearchParams(String(init?.body))));
+      if (esperaMs) await new Promise((r) => setTimeout(r, esperaMs));
+      return resposta();
+    };
+    return { corpos, buscar };
+  }
+  const parNovo = () =>
+    Response.json({
+      access_token: "shpat_novo",
+      expires_in: 3600,
+      refresh_token: "shprt_novo",
+      refresh_token_expires_in: 7_776_000,
+    });
+
+  const logs: { msg: string; campos?: Campos }[] = [];
+  const deps = (buscar: typeof fetch) => ({
+    sql,
+    chaveToken: CHAVE,
+    app: APP,
+    buscar,
+    agora: () => AGORA,
+    log: {
+      info: (msg: string, campos?: Campos) => logs.push({ msg, campos }),
+      erro: (msg: string, campos?: Campos) => logs.push({ msg, campos }),
+    },
+  });
+
+  it("token com folga: devolve o atual, sem falar com a Shopify", async () => {
+    await instalacao("tk-folga.myshopify.com", 50, 60 * 24);
+    const { corpos, buscar } = oauthFalso(parNovo);
+    expect(await tokenValido(deps(buscar), "tk-folga.myshopify.com")).toBe("shpat_velho");
+    expect(corpos).toHaveLength(0);
+  });
+
+  it("perto de vencer: renova pelo refresh e grava o par novo cifrado", async () => {
+    await instalacao("tk-renova.myshopify.com", 2, 60 * 24);
+    const { corpos, buscar } = oauthFalso(parNovo);
+    expect(await tokenValido(deps(buscar), "tk-renova.myshopify.com")).toBe("shpat_novo");
+    expect(corpos).toEqual([
+      { grant_type: "refresh_token", client_id: CLIENTE, client_secret: SEGREDO, refresh_token: "shprt_velho" },
+    ]);
+    const l = await linha("tk-renova.myshopify.com");
+    expect(decifrar(l.token_cifrado, CHAVE)).toBe("shpat_novo");
+    expect(decifrar(l.refresh_cifrado, CHAVE)).toBe("shprt_novo");
+    expect(l.token_expira_em).toEqual(minutos(60));
+    expect(l.refresh_expira_em).toEqual(minutos(60 * 24 * 90));
+    // A próxima chamada usa o par novo sem renovar de novo.
+    expect(await tokenValido(deps(buscar), "tk-renova.myshopify.com")).toBe("shpat_novo");
+    expect(corpos).toHaveLength(1);
+  });
+
+  it("duas chamadas ao mesmo tempo: uma renovação só (o refresh é de uso único)", async () => {
+    await instalacao("tk-corrida.myshopify.com", -5, 60 * 24);
+    const { corpos, buscar } = oauthFalso(parNovo, 200);
+    const tokens = await Promise.all([
+      tokenValido(deps(buscar), "tk-corrida.myshopify.com"),
+      tokenValido(deps(buscar), "tk-corrida.myshopify.com"),
+    ]);
+    expect(tokens).toEqual(["shpat_novo", "shpat_novo"]);
+    expect(corpos).toHaveLength(1);
+  });
+
+  it("refresh recusado (401 invalid_request): marca reautorizar, sem pausar a Loja", async () => {
+    await instalacao("tk-recusa.myshopify.com", 1, 60 * 24);
+    const { buscar } = oauthFalso(() =>
+      Response.json(
+        { error: "invalid_request", error_description: "This request requires an active refresh_token" },
+        { status: 401 },
+      ),
+    );
+    logs.length = 0;
+    expect(await tokenValido(deps(buscar), "tk-recusa.myshopify.com")).toBeNull();
+    expect((await linha("tk-recusa.myshopify.com")).reautorizar_desde).not.toBeNull();
+    expect(logs).toContainEqual({
+      msg: "shopify_reautorizar",
+      campos: { shop: "tk-recusa.myshopify.com", motivo: "refresh_recusado" },
+    });
+    const [loja] = await sql`select status from public.lojas where slug = 'tk-recusa'`;
+    expect(loja?.status).toBe("onboarding");
+    // Fora da reconciliação até reautorizar, e sem nova tentativa de renovar.
+    const ativas = await repositorioPedidosShopify(sql).instalacoesAtivas();
+    expect(ativas.map((i) => i.shop)).not.toContain("tk-recusa.myshopify.com");
+    const outra = oauthFalso(parNovo);
+    expect(await tokenValido(deps(outra.buscar), "tk-recusa.myshopify.com")).toBeNull();
+    expect(outra.corpos).toHaveLength(0);
+  });
+
+  it("refresh vencido: marca reautorizar sem chamar a Shopify", async () => {
+    await instalacao("tk-vencido.myshopify.com", -10, -1);
+    const { corpos, buscar } = oauthFalso(parNovo);
+    expect(await tokenValido(deps(buscar), "tk-vencido.myshopify.com")).toBeNull();
+    expect(corpos).toHaveLength(0);
+    expect((await linha("tk-vencido.myshopify.com")).reautorizar_desde).not.toBeNull();
+  });
+
+  it("falha passageira (5xx): lança e mantém o par atual para tentar de novo", async () => {
+    await instalacao("tk-5xx.myshopify.com", 1, 60 * 24);
+    const { buscar } = oauthFalso(() => new Response("erro", { status: 503 }));
+    await expect(tokenValido(deps(buscar), "tk-5xx.myshopify.com")).rejects.toThrow(/503/);
+    const l = await linha("tk-5xx.myshopify.com");
+    expect(l.reautorizar_desde).toBeNull();
+    expect(decifrar(l.refresh_cifrado, CHAVE)).toBe("shprt_velho");
+  });
+
+  it("reautorizar pelo OAuth grava o par novo e limpa a marca", async () => {
+    await instalar("sh-nova.myshopify.com");
+    await sql`update public.lojas_shopify set reautorizar_desde = now() where shop = 'sh-nova.myshopify.com'`;
+    await instalar("sh-nova.myshopify.com");
+    expect((await linha("sh-nova.myshopify.com")).reautorizar_desde).toBeNull();
   });
 });

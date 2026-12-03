@@ -61,7 +61,11 @@ function appShopify() {
 const shopify = appShopify();
 // Pedidos das últimas 48 h pela Admin API, uma vez por dia (issue #22): cobre webhook perdido.
 const reconciliacao = shopify
-  ? agendarReconciliacao({ pedidos: shopify.pedidos, chaveToken: shopify.chaveToken, log })
+  ? agendarReconciliacao({
+      pedidos: shopify.pedidos,
+      tokens: { sql, chaveToken: shopify.chaveToken, app: shopify },
+      log,
+    })
   : undefined;
 
 const app = criarApp({

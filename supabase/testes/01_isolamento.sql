@@ -120,6 +120,13 @@ $$, '42501', 'Lojista não cria Solicitação de dados');
 select testes.espera_erro(
   'select token_cifrado from public.lojas_shopify', '42501', 'Lojista não lê o token cifrado'
 );
+select testes.espera_erro(
+  'select refresh_cifrado from public.lojas_shopify', '42501', 'Lojista não lê o refresh token cifrado'
+);
+select testes.afirma(
+  (select count(*) from public.lojas_shopify where reautorizar_desde is null) = 1,
+  'Lojista vê se a instalação da própria Loja precisa reautorizar'
+);
 
 -- Escritas: nada na Loja B (nem na própria, fora Devoluções).
 select testes.espera_erro($$
@@ -225,6 +232,9 @@ select testes.afirma(
 insert into public.linhas (marca_id, nome) values ('00000000-0000-0000-0000-0000000001c0', 'Outra Âncora');
 select testes.espera_erro(
   'select token_cifrado from public.lojas_shopify', '42501', 'Admin tone também não lê o token cifrado pelo painel'
+);
+select testes.espera_erro(
+  'select refresh_cifrado from public.lojas_shopify', '42501', 'Admin tone também não lê o refresh token pelo painel'
 );
 select testes.espera_erro($$
   insert into public.admins_tone (user_id) values ('00000000-0000-0000-0000-000000000099')
