@@ -1,5 +1,5 @@
-// Chamadas da API à Shopify na instalação do app (issue #21): troca do código do OAuth pelo token e
-// Admin GraphQL. O `fetch` é injetável para os testes não saírem para a rede.
+// Chamadas da API à Shopify (issue #21): troca do código do OAuth pelo par de tokens expiráveis,
+// renovação pelo refresh token e Admin GraphQL. O `fetch` é injetável para os testes não saírem para a rede.
 
 /** Versão estável da Admin API usada pela tone (a Shopify mantém cada uma por 12 meses). */
 export const VERSAO_ADMIN = "2026-10";
@@ -19,28 +19,119 @@ export class ErroShopify extends Error {
 
 const PRAZO_MS = 10_000;
 
-export type Token = { token: string; escopos: string[] };
+/** Par de tokens expiráveis da Shopify: o access token vale 1 h e o refresh token, 90 dias. */
+export type ParDeTokens = { token: string; expiraEm: Date; refresh: string; refreshExpiraEm: Date };
+export type Token = ParDeTokens & { escopos: string[] };
 
-/** Troca o `code` do callback pelo token offline da Loja. */
+export type AppShopify = { clienteId: string; segredo: string };
+
+/**
+ * A Shopify não aceita mais o refresh token (vencido, já trocado, app desinstalado): só um OAuth novo
+ * resolve. Falha de rede, 429 e 5xx não viram isto: dá para tentar de novo com o mesmo refresh.
+ */
+export class RefreshRecusado extends ErroShopify {
+  override name = "RefreshRecusado";
+}
+
+/** Prazo da renovação: abaixo do `statement_timeout` (5 s) de quem espera a trava da linha (ver tokens.ts). */
+export const PRAZO_RENOVACAO_MS = 4_000;
+
+type RespostaDeToken = { ok: true; tokens: Token } | { ok: false; status: number; texto: string };
+
+/** POST form-encoded em `/admin/oauth/access_token`, que serve à troca do código e à renovação. */
+async function pedirTokens(
+  buscar: Buscar,
+  shop: string,
+  campos: Record<string, string>,
+  agora: Date,
+  prazoMs = PRAZO_MS,
+): Promise<RespostaDeToken> {
+  const r = await buscar(`https://${shop}/admin/oauth/access_token`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+    body: new URLSearchParams(campos).toString(),
+    signal: AbortSignal.timeout(prazoMs),
+  });
+  if (!r.ok) return { ok: false, status: r.status, texto: (await r.text()).slice(0, 200) };
+  const corpo = (await r.json()) as Record<string, unknown>;
+  const { access_token, refresh_token, expires_in, refresh_token_expires_in, scope } = corpo;
+  if (typeof access_token !== "string" || access_token === "") {
+    throw new ErroShopify("Shopify respondeu sem access_token");
+  }
+  if (
+    typeof refresh_token !== "string" ||
+    refresh_token === "" ||
+    typeof expires_in !== "number" ||
+    typeof refresh_token_expires_in !== "number"
+  ) {
+    throw new ErroShopify("Shopify respondeu com token que não vence (faltou expiring=1?)");
+  }
+  const daqui = (segundos: number) => new Date(agora.getTime() + segundos * 1000);
+  return {
+    ok: true,
+    tokens: {
+      token: access_token,
+      expiraEm: daqui(expires_in),
+      refresh: refresh_token,
+      refreshExpiraEm: daqui(refresh_token_expires_in),
+      escopos: typeof scope === "string" ? scope.split(",").filter(Boolean) : [],
+    },
+  };
+}
+
+/** Troca o `code` do callback pelo par de tokens offline expiráveis da Loja (`expiring=1`). */
 export async function trocarCodigo(
   buscar: Buscar,
   shop: string,
-  app: { clienteId: string; segredo: string },
+  app: AppShopify,
   codigo: string,
+  agora = new Date(),
 ): Promise<Token> {
-  const r = await buscar(`https://${shop}/admin/oauth/access_token`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ client_id: app.clienteId, client_secret: app.segredo, code: codigo }),
-    signal: AbortSignal.timeout(PRAZO_MS),
-  });
+  const r = await pedirTokens(
+    buscar,
+    shop,
+    { client_id: app.clienteId, client_secret: app.segredo, code: codigo, expiring: "1" },
+    agora,
+  );
   if (!r.ok) throw new ErroShopify(`Shopify recusou o código do OAuth (${r.status})`);
-  const corpo = (await r.json()) as { access_token?: unknown; scope?: unknown };
-  if (typeof corpo.access_token !== "string" || corpo.access_token === "") {
-    throw new ErroShopify("Shopify respondeu sem access_token");
+  return r.tokens;
+}
+
+/**
+ * O refresh token não serve mais. A Shopify responde 401 `invalid_request` ("requires an active
+ * refresh_token") para refresh desconhecido, já trocado, vencido ou de app desinstalado. Credencial do
+ * app errada (`invalid_client`, segredo trocado no Fly) não entra aqui: marcaria todas as Lojas.
+ */
+const refreshMorto = (status: number, texto: string) =>
+  (status === 400 || status === 401) &&
+  /invalid_request|invalid_grant|refresh_token/.test(texto) &&
+  !/invalid_client/.test(texto);
+
+/**
+ * Renova o par pelo refresh token. A Shopify devolve um refresh novo; o antigo vale até o app usar o
+ * novo, pedir outro token pelo OAuth, 30 dias depois do primeiro uso ou o fim dos 90 dias (doc
+ * "Access tokens", shopify.dev/docs/apps/build/authentication-authorization/access-tokens).
+ */
+export async function renovarTokens(
+  buscar: Buscar,
+  shop: string,
+  app: AppShopify,
+  refresh: string,
+  agora = new Date(),
+): Promise<ParDeTokens> {
+  const r = await pedirTokens(
+    buscar,
+    shop,
+    { grant_type: "refresh_token", client_id: app.clienteId, client_secret: app.segredo, refresh_token: refresh },
+    agora,
+    PRAZO_RENOVACAO_MS,
+  );
+  if (r.ok) return r.tokens;
+  if (refreshMorto(r.status, r.texto)) {
+    throw new RefreshRecusado(`Shopify recusou o refresh token (${r.status}): ${r.texto}`);
   }
-  const escopos = typeof corpo.scope === "string" ? corpo.scope.split(",").filter(Boolean) : [];
-  return { token: corpo.access_token, escopos };
+  // Rede, 429, 5xx e credencial do app: passageiro para a Loja (o log de erro avisa o time).
+  throw new ErroShopify(`Shopify falhou ao renovar o token (${r.status}): ${r.texto}`);
 }
 
 /** Uma consulta à Admin GraphQL; falha em erro HTTP, `errors` ou `userErrors` do campo pedido. */

@@ -16,6 +16,7 @@
 // cliente, e-mail, telefone ou ids de pedido: só a Loja e contagens.
 import { z } from "zod";
 import type { Sql, Transacao } from "../banco.ts";
+import { SEM_TOKENS } from "./tokens.ts";
 
 export const TOPICOS_DE_PRIVACIDADE = ["customers/data_request", "customers/redact", "shop/redact"] as const;
 export type TopicoDePrivacidade = (typeof TOPICOS_DE_PRIVACIDADE)[number];
@@ -178,7 +179,7 @@ export function repositorioPrivacidade(sql: Sql): RepositorioPrivacidade {
     apagarLoja: (shop) =>
       sql.begin(async (tx) => {
         const [inst] = await tx<{ lojaId: string; slug: string }[]>`
-          update public.lojas_shopify s set token_cifrado = '', escopos = '{}'
+          update public.lojas_shopify s set ${tx(SEM_TOKENS)}
           from public.lojas l
           where s.shop = ${shop} and s.desinstalado_em is not null and l.id = s.loja_id
           returning s.loja_id as "lojaId", l.slug`;

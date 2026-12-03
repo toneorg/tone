@@ -9,7 +9,7 @@ import { criarApp } from "../src/app.ts";
 import { conectar } from "../src/banco.ts";
 import { type LojaPublica, repositorioLojas } from "../src/lojas/repositorio.ts";
 import { dadosRuntime } from "../src/runtime/dados.ts";
-import { cifrar, lerChave } from "../src/seguranca/cifra.ts";
+import { cifrar, decifrar, lerChave } from "../src/seguranca/cifra.ts";
 import { assinarCorpo } from "../src/seguranca/hmac.ts";
 import { LimiteDeRequisicoes } from "../src/seguranca/limite.ts";
 import { repositorioInstalacoes } from "../src/shopify/instalacoes.ts";
@@ -24,6 +24,8 @@ const CHAVE = lerChave(Buffer.alloc(32, 9).toString("base64"));
 const SEGREDO = "segredo-do-app-pedidos";
 const SHOP = "sp-loja.myshopify.com";
 const silencio = { info: () => {}, erro: () => {} };
+/** Deps de `tokenValido` para a reconciliação. */
+const TOKENS = { sql, chaveToken: CHAVE, app: { clienteId: "cliente-id", segredo: SEGREDO } };
 const pedidos = repositorioPedidosShopify(sql);
 const dados = dadosRuntime(sql);
 
@@ -128,8 +130,9 @@ beforeAll(async () => {
     insert into public.lojas (id, slug, nome, dominios, plataforma, status, controle_pct)
     values (${LOJA}, 'sp-loja', 'Loja SP', ${[SHOP]}, 'shopify', 'ativa', 0)`;
   await sql`
-    insert into public.lojas_shopify (loja_id, shop, token_cifrado, escopos)
-    values (${LOJA}, ${SHOP}, ${cifrar("shpat_pedidos", CHAVE)}, '{read_products,read_orders,read_fulfillments}')`;
+    insert into public.lojas_shopify (loja_id, shop, token_cifrado, token_expira_em, refresh_cifrado, refresh_expira_em, escopos)
+    values (${LOJA}, ${SHOP}, ${cifrar("shpat_pedidos", CHAVE)}, '2100-01-01', ${cifrar("shprt_pedidos", CHAVE)},
+      '2100-01-01', '{read_products,read_orders,read_fulfillments}')`;
   const [marca] = await sql`insert into public.marcas (nome) values ('Marca SP') returning id`;
   await sql`insert into public.linhas (id, marca_id, nome, loja_id, ativa) values (${LINHA}, ${marca?.id}, 'Base SP', ${LOJA}, true)`;
   await sql`insert into public.tons ${sql(
@@ -393,7 +396,7 @@ describe("reconciliação diária", () => {
     );
     const agora = new Date("2026-12-04T03:00:00Z");
     const [inst] = (await pedidos.instalacoesAtivas()).filter((i) => i.shop === SHOP);
-    const r = await reconciliarLoja({ pedidos, chaveToken: CHAVE, buscar, log: silencio, agora: () => agora }, inst!);
+    const r = await reconciliarLoja({ pedidos, tokens: TOKENS, buscar, log: silencio, agora: () => agora }, inst!);
 
     expect(r).toEqual({ lidos: 2, novos: 1 });
     expect(chamadas).toHaveLength(2);
@@ -414,10 +417,60 @@ describe("reconciliação diária", () => {
     const node = graphql({ id: 881, vid: VID });
     node.fulfillments = [{ deliveredAt: "2026-12-03T12:00:00Z" }, { deliveredAt: null as never }];
     await reconciliarLoja(
-      { pedidos, chaveToken: CHAVE, buscar: shopifyComPedidos([node], []), log: silencio },
-      { shop: SHOP, tokenCifrado: cifrar("shpat_pedidos", CHAVE) },
+      { pedidos, tokens: TOKENS, buscar: shopifyComPedidos([node], []), log: silencio },
+      { shop: SHOP },
     );
     expect((await pedidoNoBanco(881))?.entregue_em).toBeNull();
+  });
+
+  it("token perto de vencer: renova, grava o par novo e lê os pedidos com o token novo", async () => {
+    const agora = new Date("2026-12-04T03:00:00Z");
+    await sql`update public.lojas_shopify set token_expira_em = ${new Date(agora.getTime() + 60_000)} where shop = ${SHOP}`;
+    const chamadas: Chamada[] = [];
+    const graphqlFalso = shopifyComPedidos([graphql({ id: 882, vid: VID })], chamadas);
+    const renovacoes: string[] = [];
+    const buscar: typeof fetch = async (url, init) => {
+      if (String(url).endsWith("/admin/oauth/access_token")) {
+        renovacoes.push(String(init?.body));
+        return Response.json({
+          access_token: "shpat_renovado",
+          expires_in: 3600,
+          refresh_token: "shprt_renovado",
+          refresh_token_expires_in: 7_776_000,
+          scope: "read_products,read_orders,read_fulfillments",
+        });
+      }
+      return graphqlFalso(url, init);
+    };
+    try {
+      const r = await reconciliarLoja(
+        { pedidos, tokens: TOKENS, buscar, log: silencio, agora: () => agora },
+        {
+          shop: SHOP,
+        },
+      );
+      expect(r).toEqual({ lidos: 1, novos: 1 });
+      expect(renovacoes).toHaveLength(1);
+      expect(Object.fromEntries(new URLSearchParams(renovacoes[0]))).toEqual({
+        grant_type: "refresh_token",
+        client_id: "cliente-id",
+        client_secret: SEGREDO,
+        refresh_token: "shprt_pedidos",
+      });
+      expect(chamadas.map((c) => c.token)).toEqual(["shpat_renovado"]);
+      const [linha] = await sql`
+        select token_cifrado, token_expira_em, refresh_cifrado, refresh_expira_em
+        from public.lojas_shopify where shop = ${SHOP}`;
+      expect(decifrar(linha?.token_cifrado, CHAVE)).toBe("shpat_renovado");
+      expect(decifrar(linha?.refresh_cifrado, CHAVE)).toBe("shprt_renovado");
+      expect(linha?.token_expira_em.toISOString()).toBe("2026-12-04T04:00:00.000Z");
+      expect(linha?.refresh_expira_em.toISOString()).toBe("2027-03-04T03:00:00.000Z");
+    } finally {
+      await sql`
+        update public.lojas_shopify set token_cifrado = ${cifrar("shpat_pedidos", CHAVE)}, token_expira_em = '2100-01-01',
+          refresh_cifrado = ${cifrar("shprt_pedidos", CHAVE)}, refresh_expira_em = '2100-01-01'
+        where shop = ${SHOP}`;
+    }
   });
 
   it("Admin API recusando (ex.: dados protegidos sem aprovação): registra no log e segue", async () => {
@@ -426,7 +479,7 @@ describe("reconciliação diária", () => {
       new Response(JSON.stringify({ errors: [{ message: "This app is not approved to access the Order object." }] }));
     await passarReconciliacao({
       pedidos,
-      chaveToken: CHAVE,
+      tokens: TOKENS,
       buscar: recusa,
       log: { info: () => {}, erro: (_m, c) => erros.push(c ?? {}) },
     });

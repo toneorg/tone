@@ -5,10 +5,12 @@
 // Onboarding ou ativas. `app/uninstalled` pausa; reinstalar reativa só a Loja que o desinstalar
 // pausou (uma pausa do Admin tone segue valendo).
 import type { Sql, Transacao } from "../banco.ts";
+import { type ColunasDoPar, SEM_TOKENS } from "./tokens.ts";
 
 export type Instalacao = {
   shop: string;
-  tokenCifrado: string;
+  /** Par de tokens expiráveis já cifrado (`colunasDoPar`). */
+  tokens: ColunasDoPar;
   escopos: string[];
   /** Da Admin API: nome da loja e host do domínio principal (vira domínio aceito no CORS). */
   nome: string;
@@ -74,21 +76,23 @@ export function repositorioInstalacoes(sql: Sql): RepositorioInstalacoes {
             status = case when status = 'pausada' and ${existente?.reinstalacao ?? false} then 'ativa' else status end
           where id = ${lojaId}
           returning slug`;
+        // Reinstalar ou reautorizar grava o par novo e limpa `reautorizar_desde` (o OAuth novo aposenta
+        // os refresh tokens anteriores na Shopify).
         await tx`
-          insert into public.lojas_shopify (loja_id, shop, token_cifrado, escopos)
-          values (${lojaId}, ${i.shop}, ${i.tokenCifrado}, ${i.escopos})
+          insert into public.lojas_shopify ${tx({ loja_id: lojaId, shop: i.shop, escopos: i.escopos, ...i.tokens })}
           on conflict (loja_id) do update set
-            shop = excluded.shop, token_cifrado = excluded.token_cifrado, escopos = excluded.escopos,
-            instalado_em = now(), desinstalado_em = null`;
+            shop = excluded.shop, token_cifrado = excluded.token_cifrado, token_expira_em = excluded.token_expira_em,
+            refresh_cifrado = excluded.refresh_cifrado, refresh_expira_em = excluded.refresh_expira_em,
+            reautorizar_desde = null, escopos = excluded.escopos, instalado_em = now(), desinstalado_em = null`;
         if (!loja) throw new Error("Loja sumiu durante a instalação");
         return { slug: loja.slug, nova: !existente };
       }),
 
     desinstalar: (shop, disparadoEm) =>
       sql.begin(async (tx) => {
-        // O token morre na desinstalação: não fica nem cifrado.
+        // Os tokens morrem na desinstalação: não ficam nem cifrados.
         const [inst] = await tx<{ lojaId: string }[]>`
-          update public.lojas_shopify set token_cifrado = '', escopos = '{}', desinstalado_em = now()
+          update public.lojas_shopify set ${tx(SEM_TOKENS)}, desinstalado_em = now()
           -- 5 s de folga para relógios diferentes entre a Shopify e o banco.
           where shop = ${shop} and instalado_em <= ${disparadoEm}::timestamptz + interval '5 seconds'
           returning loja_id as "lojaId"`;
