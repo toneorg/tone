@@ -10,6 +10,9 @@ export const BLOCO_COMPRA = "blocks/buy-buttons.liquid";
 /** Tag dos produtos da tone na Shopify: só eles ganham o espaço do Botão. */
 export const TAG_TONE = "tone";
 
+/** Nome da opção de produto que guarda o código do Tom em cada Variante. */
+export const OPCAO_TOM = "Tom";
+
 export function snippetDoLoader(urlApi: string, slug: string): string {
   return `{%- comment -%} tone: loader da Recomendação de tom (scripts/loja-dev do repo toneorg/tone). {%- endcomment -%}
 <script src="${urlApi}/l/${slug}.js" async></script>
@@ -39,15 +42,13 @@ export function inserirUmaVez(
   if (conteudo.includes(trecho)) return conteudo;
   const i = conteudo.indexOf(ancora);
   if (i < 0) return null;
+  const inicioDaLinha = conteudo.lastIndexOf("\n", i) + 1;
+  const recuo = /^[ \t]*/.exec(conteudo.slice(inicioDaLinha, i))?.[0] ?? "";
   if (posicao === "antes") {
-    const inicioDaLinha = conteudo.lastIndexOf("\n", i) + 1;
-    const recuo = /^[ \t]*/.exec(conteudo.slice(inicioDaLinha, i))?.[0] ?? "";
     return `${conteudo.slice(0, inicioDaLinha)}${recuo}  ${trecho}\n${conteudo.slice(inicioDaLinha)}`;
   }
   const fimDaLinha = conteudo.indexOf("\n", i + ancora.length);
   const corte = fimDaLinha < 0 ? conteudo.length : fimDaLinha + 1;
-  const inicioDaLinha = conteudo.lastIndexOf("\n", i) + 1;
-  const recuo = /^[ \t]*/.exec(conteudo.slice(inicioDaLinha, i))?.[0] ?? "";
   const quebra = fimDaLinha < 0 ? "\n" : "";
   return `${conteudo.slice(0, corte)}${quebra}${recuo}${trecho}\n${conteudo.slice(corte)}`;
 }

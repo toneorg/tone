@@ -76,7 +76,7 @@ where l.loja_id = ${lojaPorSlug(loja)} and l.nome = ${literal(linha.nome)}`;
 function sqlDaLoja(loja: LojaDev): string {
   const colunas = ["nome", "dominios", "plataforma", "controle_pct"];
   return `insert into public.lojas (slug, nome, dominios, plataforma, controle_pct)
-values (${literal(loja.slug)}, ${literal(loja.nome)}, array[${literal(loja.shop)}], 'shopify', ${loja.controlePct})
+values (${literal(loja.slug)}, ${literal(loja.nome)}, array[${literal(loja.shop)}], 'shopify', ${literal(loja.controlePct)})
 on conflict (slug) ${atualizarSeDiferente("lojas", colunas)};`;
 }
 

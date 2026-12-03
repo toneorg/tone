@@ -13,7 +13,7 @@ export type ResultadoSql = {
   resultado: Record<string, unknown>[];
 };
 
-const APP = process.env.FLY_APP ?? "tone-api";
+export const APP = process.env.FLY_APP ?? "tone-api";
 const FLYCTL = process.env.FLYCTL ?? join(homedir(), ".fly", "bin", "flyctl");
 const PREFIXO = "TONE_SQL ";
 

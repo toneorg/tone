@@ -15,13 +15,14 @@
 // `flyctl` logado com acesso ao app `tone-api`. Variáveis: FLYCTL, FLY_APP, SHOPIFY_CLI.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { executarNoFly } from "./fly.ts";
-import { criarShopify, type Shopify, semErros } from "./shopify.ts";
+import { APP, executarNoFly } from "./fly.ts";
+import { criarShopify, type Shopify } from "./shopify.ts";
 import { type LinhaDaAncora, type LojaDev, type ProdutoNaShopify, sqlDaLojaDev } from "./sql.ts";
 import {
   BLOCO_COMPRA,
   inserirUmaVez,
   LAYOUT,
+  OPCAO_TOM,
   RENDER_BOTAO,
   RENDER_LOADER,
   SNIPPET_BOTAO,
@@ -32,7 +33,8 @@ import {
 } from "./tema.ts";
 
 const RAIZ = join(import.meta.dirname, "..", "..", "..", "..");
-const URL_API = "https://tone-api.fly.dev";
+// O tema carrega o loader do mesmo app Fly em cujo banco a Loja é registrada.
+const URL_API = `https://${APP}.fly.dev`;
 
 const LOJA: LojaDev = {
   slug: "tone-dev",
@@ -43,11 +45,13 @@ const LOJA: LojaDev = {
 const TEMA = "gid://shopify/OnlineStoreTheme/170079125701"; // Horizon, papel MAIN
 const ESTOQUE = 25;
 
+type ProdutoDaLoja = { ancora: string; preco: string; semEstoque: string[] };
+
 /** Linhas de `data/ancoras` que a loja vende. Os Tons de `semEstoque` ficam com estoque 0. */
-const PRODUTOS = [
+const PRODUTOS: ProdutoDaLoja[] = [
   { ancora: "maybelline-fit-me-matte", preco: "69.90", semEstoque: ["330"] },
   { ancora: "eudora-niina-secrets-hidra-glow", preco: "89.90", semEstoque: ["45"] },
-  { ancora: "catharine-hill-angel-wings", preco: "54.90", semEstoque: [] as string[] },
+  { ancora: "catharine-hill-angel-wings", preco: "54.90", semEstoque: [] },
 ];
 
 /**
@@ -89,16 +93,10 @@ const CAMPOS_DO_PRODUTO = `id legacyResourceId handle title
 
 function buscarProduto(shopify: Shopify, handle: string, pub: string): ProdutoShopify | null {
   const q = `query($h: String!, $pub: ID!) { productByIdentifier(identifier: { handle: $h }) { ${CAMPOS_DO_PRODUTO} } }`;
-  return shopify<{ productByIdentifier: ProdutoShopify | null }>(q, { h: handle, pub }).productByIdentifier;
+  return shopify.consultar<{ productByIdentifier: ProdutoShopify | null }>(q, { h: handle, pub }).productByIdentifier;
 }
 
-function criarProduto(
-  shopify: Shopify,
-  linha: LinhaDaAncora,
-  config: (typeof PRODUTOS)[number],
-  handle: string,
-  local: string,
-) {
+function criarProduto(shopify: Shopify, linha: LinhaDaAncora, config: ProdutoDaLoja, handle: string, local: string) {
   const input = {
     handle,
     title: `Base ${linha.marca} ${linha.nome}`,
@@ -107,9 +105,9 @@ function criarProduto(
     status: "ACTIVE",
     tags: [TAG_TONE],
     descriptionHtml: `<p>Produto de demonstração da tone na loja de desenvolvimento. Tons e cores de <code>data/ancoras/${linha.slug}.json</code>.</p>`,
-    productOptions: [{ name: "Tom", position: 1, values: linha.tons.map((t) => ({ name: t.codigo })) }],
+    productOptions: [{ name: OPCAO_TOM, position: 1, values: linha.tons.map((t) => ({ name: t.codigo })) }],
     variants: linha.tons.map((t) => ({
-      optionValues: [{ optionName: "Tom", name: t.codigo }],
+      optionValues: [{ optionName: OPCAO_TOM, name: t.codigo }],
       sku: t.codigo,
       price: config.preco,
       inventoryPolicy: "DENY",
@@ -121,60 +119,68 @@ function criarProduto(
   };
   const m = `mutation($input: ProductSetInput!) {
     productSet(input: $input, synchronous: true) { product { id } userErrors { field message } } }`;
-  const r = shopify<{ productSet: { userErrors: { field: string[]; message: string }[] } }>(m, { input }, true);
-  semErros(`productSet ${handle}`, r.productSet.userErrors);
+  shopify.mutar(m, { input }, "productSet");
 }
 
 function publicar(shopify: Shopify, id: string, pub: string) {
   const m = `mutation($id: ID!, $pub: ID!) {
     publishablePublish(id: $id, input: [{ publicationId: $pub }]) { userErrors { field message } } }`;
-  const r = shopify<{ publishablePublish: { userErrors: { field: string[]; message: string }[] } }>(
-    m,
-    { id, pub },
-    true,
-  );
-  semErros(`publishablePublish ${id}`, r.publishablePublish.userErrors);
+  shopify.mutar(m, { id, pub }, "publishablePublish");
 }
 
-function garantirProdutos(shopify: Shopify): ProdutoNaShopify[] {
-  const base = shopify<{
+function localEPublicacao(shopify: Shopify): { local: string; pub: string } {
+  const base = shopify.consultar<{
     locations: { nodes: { id: string }[] };
     publications: { nodes: { id: string; name: string }[] };
   }>("{ locations(first: 1) { nodes { id } } publications(first: 20) { nodes { id name } } }");
   const local = base.locations.nodes[0]?.id;
   const pub = base.publications.nodes.find((p) => ["Online Store", "Loja virtual"].includes(p.name))?.id;
   if (!local || !pub) throw new Error("loja sem local de estoque ou sem a publicação da loja virtual");
+  return { local, pub };
+}
 
-  return PRODUTOS.map((config) => {
-    const linha = lerAncora(config.ancora);
-    const handle = `base-${linha.slug}`;
-    let produto = buscarProduto(shopify, handle, pub);
-    if (produto) {
-      console.log(`= produto ${handle} já existe`);
-    } else {
-      criarProduto(shopify, linha, config, handle, local);
-      console.log(`+ produto ${handle} criado (${linha.tons.length} Variantes)`);
-      produto = buscarProduto(shopify, handle, pub);
-      if (!produto) throw new Error(`produto ${handle} não apareceu depois do productSet`);
-    }
-    if (!produto.publicado) {
-      publicar(shopify, produto.id, pub);
-      console.log(`+ produto ${handle} publicado na loja virtual`);
-    }
-    const variantes = produto.variants.nodes.map((v) => ({
-      externoId: v.legacyResourceId,
-      sku: v.sku,
-      codigo: v.selectedOptions.find((o) => o.name === "Tom")?.value ?? "",
-      emEstoque: (v.inventoryQuantity ?? 0) > 0,
-    }));
-    const codigos = new Set(linha.tons.map((t) => t.codigo));
-    const fora = variantes.filter((v) => !codigos.has(v.codigo)).map((v) => v.codigo || v.externoId);
-    if (fora.length > 0 || variantes.length !== codigos.size) {
-      // Não corrige sozinho: apagar o produto na Shopify e rodar de novo recria do zero.
-      console.warn(`! ${handle}: Variantes diferentes dos Tons de ${linha.slug} (fora: ${fora.join(", ") || "—"})`);
-    }
-    return { linha, externoId: produto.legacyResourceId, handle, titulo: produto.title, variantes };
-  });
+function variantesDoProduto(produto: ProdutoShopify): ProdutoNaShopify["variantes"] {
+  return produto.variants.nodes.map((v) => ({
+    externoId: v.legacyResourceId,
+    sku: v.sku,
+    codigo: v.selectedOptions.find((o) => o.name === OPCAO_TOM)?.value ?? "",
+    emEstoque: (v.inventoryQuantity ?? 0) > 0,
+  }));
+}
+
+/** Não corrige sozinho: apagar o produto na Shopify e rodar de novo recria do zero. */
+function avisarDivergencia(handle: string, linha: LinhaDaAncora, variantes: ProdutoNaShopify["variantes"]) {
+  const codigos = new Set(linha.tons.map((t) => t.codigo));
+  const fora = variantes.filter((v) => !codigos.has(v.codigo)).map((v) => v.codigo || v.externoId);
+  if (fora.length > 0 || variantes.length !== codigos.size) {
+    console.warn(`! ${handle}: Variantes diferentes dos Tons de ${linha.slug} (fora: ${fora.join(", ") || "—"})`);
+  }
+}
+
+function garantirProduto(shopify: Shopify, config: ProdutoDaLoja, local: string, pub: string): ProdutoNaShopify {
+  const linha = lerAncora(config.ancora);
+  const handle = `base-${linha.slug}`;
+  let produto = buscarProduto(shopify, handle, pub);
+  if (produto) {
+    console.log(`= produto ${handle} já existe`);
+  } else {
+    criarProduto(shopify, linha, config, handle, local);
+    console.log(`+ produto ${handle} criado (${linha.tons.length} Variantes)`);
+    produto = buscarProduto(shopify, handle, pub);
+    if (!produto) throw new Error(`produto ${handle} não apareceu depois do productSet`);
+  }
+  if (!produto.publicado) {
+    publicar(shopify, produto.id, pub);
+    console.log(`+ produto ${handle} publicado na loja virtual`);
+  }
+  const variantes = variantesDoProduto(produto);
+  avisarDivergencia(handle, linha, variantes);
+  return { linha, externoId: produto.legacyResourceId, handle, titulo: produto.title, variantes };
+}
+
+function garantirProdutos(shopify: Shopify): ProdutoNaShopify[] {
+  const { local, pub } = localEPublicacao(shopify);
+  return PRODUTOS.map((config) => garantirProduto(shopify, config, local, pub));
 }
 
 // ── Shopify: tema ─────────────────────────────────────────────────────────────
@@ -184,7 +190,7 @@ type ArquivoDoTema = { filename: string; body: { content?: string } };
 function lerTema(shopify: Shopify, arquivos: string[]): Map<string, string> {
   const q = `query($tema: ID!, $arquivos: [String!]!) { theme(id: $tema) { files(filenames: $arquivos, first: 50) {
     nodes { filename body { ... on OnlineStoreThemeFileBodyText { content } } } } } }`;
-  const r = shopify<{ theme: { files: { nodes: ArquivoDoTema[] } } | null }>(q, { tema: TEMA, arquivos });
+  const r = shopify.consultar<{ theme: { files: { nodes: ArquivoDoTema[] } } | null }>(q, { tema: TEMA, arquivos });
   if (!r.theme) throw new Error(`tema ${TEMA} não encontrado`);
   return new Map(r.theme.files.nodes.map((n) => [n.filename, n.body.content ?? ""]));
 }
@@ -216,12 +222,7 @@ function garantirTema(shopify: Shopify) {
   const m = `mutation($tema: ID!, $files: [OnlineStoreThemeFilesUpsertFileInput!]!) {
     themeFilesUpsert(themeId: $tema, files: $files) { upsertedThemeFiles { filename } userErrors { field message } } }`;
   const files = mudados.map(([filename, value]) => ({ filename, body: { type: "TEXT", value } }));
-  const r = shopify<{ themeFilesUpsert: { userErrors: { field: string[]; message: string }[] } }>(
-    m,
-    { tema: TEMA, files },
-    true,
-  );
-  semErros("themeFilesUpsert", r.themeFilesUpsert.userErrors);
+  shopify.mutar(m, { tema: TEMA, files }, "themeFilesUpsert");
   const relidos = lerTema(shopify, [...desejados.keys()]);
   const divergentes = [...desejados].filter(([a, c]) => relidos.get(a) !== c).map(([a]) => a);
   if (divergentes.length > 0) throw new Error(`tema não ficou como esperado: ${divergentes.join(", ")}`);

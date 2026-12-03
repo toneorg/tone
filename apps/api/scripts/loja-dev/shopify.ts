@@ -14,8 +14,10 @@ export function lerSaidaDoCli(saida: string): unknown {
   return JSON.parse(json);
 }
 
+type UserErrors = { field?: string[] | null; message: string }[];
+
 export function criarShopify(shop: string) {
-  return function executar<T>(query: string, variaveis?: Record<string, unknown>, mutacao = false): T {
+  function executar<T>(query: string, variaveis: Record<string, unknown> | undefined, mutacao: boolean): T {
     const args = ["-y", CLI, "store", "execute", "-s", shop, "--json", "--query", query];
     if (variaveis) args.push("--variables", JSON.stringify(variaveis));
     if (mutacao) args.push("--allow-mutations");
@@ -25,14 +27,19 @@ export function criarShopify(shop: string) {
     const { data } = lerSaidaDoCli(r.stdout) as { data: T | null };
     if (!data) throw new Error(`Shopify CLI sem dados:\n${r.stdout}`);
     return data;
+  }
+
+  return {
+    consultar: <T>(query: string, variaveis?: Record<string, unknown>): T => executar<T>(query, variaveis, false),
+    /** Roda a mutation e falha com as `userErrors` de `data[campo]`, se houver. */
+    mutar(mutation: string, variaveis: Record<string, unknown>, campo: string): void {
+      const data = executar<Record<string, { userErrors?: UserErrors }>>(mutation, variaveis, true);
+      const erros = data[campo]?.userErrors ?? [];
+      if (erros.length > 0) {
+        throw new Error(`${campo}: ${erros.map((e) => `${e.field?.join(".") ?? ""} ${e.message}`.trim()).join("; ")}`);
+      }
+    },
   };
 }
 
 export type Shopify = ReturnType<typeof criarShopify>;
-
-/** Falha com as `userErrors` da mutation, se houver. */
-export function semErros(onde: string, erros: { field?: string[] | null; message: string }[] | undefined) {
-  if (erros && erros.length > 0) {
-    throw new Error(`${onde}: ${erros.map((e) => `${e.field?.join(".") ?? ""} ${e.message}`.trim()).join("; ")}`);
-  }
-}
