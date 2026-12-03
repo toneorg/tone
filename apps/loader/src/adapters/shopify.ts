@@ -10,7 +10,12 @@ type Meta = {
   product?: { id?: number | string };
 };
 
-type JanelaShopify = { ShopifyAnalytics?: { meta?: Meta }; Shopify?: { routes?: { root?: string } } };
+type JanelaShopify = {
+  ShopifyAnalytics?: { meta?: Meta };
+  Shopify?: { routes?: { root?: string } };
+  /** Posto pelo app embed da tone (`apps/shopify`), com o `customer.id` do Liquid. */
+  toneShopify?: { cliente?: number | string | null };
+};
 const janela = () => window as unknown as JanelaShopify;
 const meta = (): Meta | undefined => janela().ShopifyAnalytics?.meta;
 
@@ -38,7 +43,7 @@ export function shopify(): Adapter {
     },
 
     cliente() {
-      const id = meta()?.page?.customerId;
+      const id = janela().toneShopify?.cliente ?? meta()?.page?.customerId;
       return id == null ? undefined : String(id);
     },
 

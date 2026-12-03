@@ -3,8 +3,9 @@
 //
 //   1. Shopify: um produto por Linha de `data/ancoras` (uma Variante por Tom, opção "Tom", SKU = código
 //      do Tom, estoque > 0 menos nos Tons de `semEstoque`), publicado na loja virtual, com a tag `tone`.
-//   2. Tema: snippet que carrega `/l/tone-dev.js` em todas as páginas e espaço reservado do Botão junto
-//      do formulário de compra (só nos produtos com a tag).
+//   2. Tema: espaço reservado do Botão junto do formulário de compra (só nos produtos com a tag). O
+//      loader vem do app embed do app Shopify (apps/shopify, issue #21): com o embed ligado, o snippet
+//      antigo que carregava `/l/tone-dev.js` sai do layout; sem ele, o snippet fica como reserva.
 //   3. Banco de produção (por dentro da máquina do Fly, o segredo não sai de lá): Biblioteca de âncoras
 //      se ainda não estiver carregada, Loja `tone-dev`, Linhas da Loja, produto → Linha, Variante → Tom
 //      e as Linhas da Biblioteca que a demonstração usa como Âncora.
@@ -20,11 +21,14 @@ import { criarShopify, type Shopify } from "./shopify.ts";
 import { type LinhaDaAncora, type LojaDev, type ProdutoNaShopify, sqlDaLojaDev } from "./sql.ts";
 import {
   BLOCO_COMPRA,
+  CONFIG_DO_TEMA,
+  embedLigado,
   inserirUmaVez,
   LAYOUT,
   OPCAO_TOM,
   RENDER_BOTAO,
   RENDER_LOADER,
+  removerLinha,
   SNIPPET_BOTAO,
   SNIPPET_DO_BOTAO,
   SNIPPET_LOADER,
@@ -195,14 +199,25 @@ function lerTema(shopify: Shopify, arquivos: string[]): Map<string, string> {
   return new Map(r.theme.files.nodes.map((n) => [n.filename, n.body.content ?? ""]));
 }
 
-function garantirTema(shopify: Shopify) {
-  const atuais = lerTema(shopify, [LAYOUT, BLOCO_COMPRA, SNIPPET_LOADER, SNIPPET_BOTAO]);
-  const layout = inserirUmaVez(atuais.get(LAYOUT) ?? "", RENDER_LOADER, "</head>", "antes");
+/** Com o app embed ligado, o loader colado sai do layout; sem ele, o snippet segue como reserva. */
+function loaderDoTema(atuais: Map<string, string>): Map<string, string> {
+  const layoutAtual = atuais.get(LAYOUT) ?? "";
+  if (embedLigado(atuais.get(CONFIG_DO_TEMA) ?? "")) {
+    console.log("= app embed da tone ligado no tema: o loader vem dele");
+    return new Map([[LAYOUT, removerLinha(layoutAtual, RENDER_LOADER)]]);
+  }
+  console.warn("! app embed da tone desligado: loader pelo snippet (instale o app, apps/shopify)");
+  const layout = inserirUmaVez(layoutAtual, RENDER_LOADER, "</head>", "antes");
   if (layout === null) throw new Error(`${LAYOUT} sem </head>: o tema mudou`);
-  const desejados = new Map<string, string>([
+  return new Map([
     [SNIPPET_LOADER, snippetDoLoader(URL_API, LOJA.slug)],
     [LAYOUT, layout],
   ]);
+}
+
+function garantirTema(shopify: Shopify) {
+  const atuais = lerTema(shopify, [LAYOUT, BLOCO_COMPRA, SNIPPET_LOADER, SNIPPET_BOTAO, CONFIG_DO_TEMA]);
+  const desejados = loaderDoTema(atuais);
   const compra = inserirUmaVez(atuais.get(BLOCO_COMPRA) ?? "", RENDER_BOTAO, "</product-form-component>", "depois");
   if (compra === null) {
     // Sem o espaço reservado o loader ainda põe o Botão junto do formulário de compra.

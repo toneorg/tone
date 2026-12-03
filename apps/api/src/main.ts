@@ -11,6 +11,7 @@ import { dadosRuntime } from "./runtime/dados.ts";
 import { agendarRetencao } from "./runtime/retencao.ts";
 import { LimiteDeRequisicoes } from "./seguranca/limite.ts";
 import { iniciarSentry } from "./sentry.ts";
+import { repositorioInstalacoes } from "./shopify/instalacoes.ts";
 import { lerWidget, pastasDoWidget } from "./widget.ts";
 
 const config = lerConfig();
@@ -38,6 +39,14 @@ if (arquivosDoWidget === null) {
   log.erro("widget_ausente", { dica: "pnpm --filter @tone/widget build" });
 }
 
+// O app Shopify (issue #21) precisa da URL pública: o redirect do OAuth e a URL do loader são absolutos.
+function appShopify() {
+  if (!config.shopify) return undefined;
+  if (!config.urlApi) throw new Error("URL_API é obrigatória com o app Shopify");
+  return { ...config.shopify, urlApi: config.urlApi, instalacoes: repositorioInstalacoes(sql) };
+}
+const shopify = appShopify();
+
 const app = criarApp({
   log,
   versao: config.versao,
@@ -62,6 +71,7 @@ const app = criarApp({
     porLoja: new LimiteDeRequisicoes(config.limitePorMinuto, 60_000),
   },
   origensTone: config.origensTone,
+  shopify,
   relatarErro: sentry?.relatarErro,
 });
 
@@ -71,6 +81,7 @@ const servidor = serve({ fetch: app.fetch, port: config.porta, hostname: "0.0.0.
     versao: config.versao,
     sentry: Boolean(sentry),
     sentry_navegador: Boolean(config.errosNavegador),
+    shopify: Boolean(shopify),
   }),
 );
 

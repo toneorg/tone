@@ -11,6 +11,7 @@ import { type DepsGuarda, guardaDaLoja } from "./rotas/guarda-loja.ts";
 import { type DepsLoader, rotasLoader } from "./rotas/loader.ts";
 import { rotasRuntime } from "./rotas/runtime.ts";
 import { rotasSaude } from "./rotas/saude.ts";
+import { type DepsShopify, rotasShopify } from "./rotas/shopify.ts";
 import { type DepsWidget, rotasWidget } from "./rotas/widget.ts";
 import type { DadosRuntime } from "./runtime/dados.ts";
 import type { AmbienteApi, ContextoDaRequisicao } from "./tipos.ts";
@@ -25,6 +26,8 @@ export type Deps = DepsGuarda & {
   loader: DepsLoader["loader"];
   /** Build do Widget e config da página para `/w/`; sem ele, `/w/` responde 404. */
   widget?: DepsWidget["widget"];
+  /** App Shopify (OAuth e webhooks); sem ele, `/shopify/*` responde 404. */
+  shopify?: DepsShopify["shopify"];
   /** Manda o erro para o Sentry, quando configurado. */
   relatarErro?: (erro: unknown, contexto: ContextoDaRequisicao) => void;
 };
@@ -80,6 +83,7 @@ export function criarApp(deps: Deps) {
   app.route("/", rotasSaude(deps));
   app.route("/", rotasLoader(deps));
   app.route("/", rotasWidget({ lojas: deps.lojas, widget: deps.widget ?? { arquivos: null } }));
+  if (deps.shopify) app.route("/", rotasShopify({ log: deps.log, shopify: deps.shopify }));
 
   // Runtime público (docs/arquitetura.md): toda rota nova com a Loja na URL passa pela guarda.
   app.use("/v1/lojas/:loja/*", guardaDaLoja(deps));

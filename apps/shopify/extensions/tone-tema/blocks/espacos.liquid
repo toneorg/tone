@@ -1,0 +1,37 @@
+{%- comment -%}
+  App block da página de produto (RF-104): reserva o espaço do Botão (48 px, ALTURA_PX de
+  apps/loader/src/botao.ts) e do Selo inline (44 px, apps/loader/src/selo.ts), para a tone entrar sem
+  deslocar o layout (CLS zero). Opcional: sem ele, o loader põe o Botão junto do formulário de compra.
+  Com "Só em produtos com a tag", os espaços só aparecem nos produtos de base mapeados pela tone.
+{%- endcomment -%}
+{%- liquid
+  assign tag = block.settings.tag | strip
+  assign mostrar = true
+  if tag != blank
+    unless product.tags contains tag
+      assign mostrar = false
+    endunless
+  endif
+-%}
+{%- if mostrar -%}
+  <div {{ block.shopify_attributes }}>
+    <div data-tone-botao style="min-height:48px"></div>
+    <div data-tone-selo style="min-height:44px"></div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Botão da tone",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Só em produtos com a tag",
+      "info": "Vazio: em todos os produtos."
+    }
+  ]
+}
+{% endschema %}

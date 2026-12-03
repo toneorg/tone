@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { lerSaidaRemota } from "../scripts/loja-dev/fly.ts";
 import { lerSaidaDoCli } from "../scripts/loja-dev/shopify.ts";
 import { type LinhaDaAncora, literal, sqlDaLojaDev } from "../scripts/loja-dev/sql.ts";
-import { inserirUmaVez, RENDER_BOTAO, RENDER_LOADER } from "../scripts/loja-dev/tema.ts";
+import { embedLigado, inserirUmaVez, RENDER_BOTAO, RENDER_LOADER, removerLinha } from "../scripts/loja-dev/tema.ts";
 
 describe("inserirUmaVez", () => {
   const layout = "<html>\n  <head>\n    {{ content_for_header }}\n  </head>\n</html>\n";
@@ -29,6 +29,27 @@ describe("inserirUmaVez", () => {
 
   it("devolve null sem a âncora", () => {
     expect(inserirUmaVez("<div></div>", RENDER_LOADER, "</head>", "antes")).toBeNull();
+  });
+});
+
+describe("app embed no tema", () => {
+  const settings = (blocos: Record<string, unknown>) =>
+    `/*\n * comentário da Shopify\n */\n${JSON.stringify({ current: { blocks: blocos } })}`;
+  const TIPO = "shopify://apps/heytone/blocks/loader/0199-uuid";
+
+  it("liga só com o bloco da tone sem disabled", () => {
+    expect(embedLigado(settings({ a: { type: TIPO, disabled: false } }))).toBe(true);
+    expect(embedLigado(settings({ a: { type: TIPO } }))).toBe(true);
+    expect(embedLigado(settings({ a: { type: TIPO, disabled: true } }))).toBe(false);
+    expect(embedLigado(settings({ a: { type: "shopify://apps/outro/blocks/loader/1" } }))).toBe(false);
+    expect(embedLigado("lixo")).toBe(false);
+    expect(embedLigado('{"current":"Default"}')).toBe(false);
+  });
+
+  it("tira o render do loader colado, com o recuo", () => {
+    const layout = `<head>\n    ${RENDER_LOADER}\n  </head>`;
+    expect(removerLinha(layout, RENDER_LOADER)).toBe("<head>\n  </head>");
+    expect(removerLinha("<head></head>", RENDER_LOADER)).toBe("<head></head>");
   });
 });
 
