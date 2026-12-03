@@ -1,21 +1,32 @@
 name: ci
 
-# Jobs em Linux (`ci`, `widget`, `banco` e `e2e`), execução antiga cancelada quando chega commit novo, rascunho não roda,
-# gitleaks pelo binário. Cada app/pacote acrescenta seus passos aqui quando precisar (e2e, tamanho do loader).
+# Um job só, para economizar minutos (repo privado no plano gratuito: o GitHub arredonda cada job para
+# cima, e cada job repetia checkout, instalação e Postgres). Roda só em PR (não em push no main: o
+# squash de um PR verde e atualizado com o main é o mesmo código; o deploy.yml sobe direto).
+# Mudança só de docs não roda. Os navegadores (Playwright do Widget e e2e) só rodam quando o PR mexe
+# no que eles exercitam. Execução antiga cancelada quando chega commit novo; rascunho não roda.
 
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  push:
-    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "CONTEXT.md"
+      - ".claude/**"
   workflow_dispatch:
+    inputs:
+      navegador:
+        description: "Rodar também Widget e e2e no Playwright"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 defaults:
   run:
@@ -26,7 +37,7 @@ jobs:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Os testes da API rodam contra um Postgres (apps/api/test/banco-global.ts).
+    # Testes da API, testes do banco e e2e usam este Postgres; cada um cria o próprio banco descartável.
     services:
       postgres:
         image: postgres:17-alpine
@@ -39,13 +50,30 @@ jobs:
           --health-interval 2s
           --health-timeout 5s
           --health-retries 15
+    env:
+      URL_BANCO_TESTES: postgresql://postgres:postgres@localhost:5432/postgres
+      BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Segredos (gitleaks)
+      - name: O que mudou
+        id: mudou
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "navegador=${{ inputs.navegador }}" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          arquivos=$(git diff --name-only "$BASE"...HEAD)
+          # O que o Widget e o e2e exercitam: front, contratos, motor, banco, lockfile e o runtime da API.
+          if grep -qE '^(apps/(widget|loader|e2e)/|packages/|supabase/migrations/|pnpm-lock\.yaml|\.nvmrc|apps/api/src/(runtime|rotas|seguranca)/|apps/api/src/(app|config|main)\.ts|\.github/workflows/ci\.yml)' <<<"$arquivos"; then
+            echo "navegador=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "navegador=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Segredos (gitleaks, só os commits do PR)
         env:
           GITLEAKS_VERSION: 8.30.1
           GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
@@ -54,7 +82,7 @@ jobs:
           curl -sSfL -o "$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           echo "${GITLEAKS_SHA256}  ${archive}" | sha256sum --check --quiet
           tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
-          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --log-opts="$BASE..HEAD" .
 
       - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
 
@@ -74,20 +102,23 @@ jobs:
 
       - name: Diferenças dos casos do motor
         env:
-          BASE_CASOS: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+          BASE_CASOS: ${{ env.BASE }}
         run: pnpm exec tsx scripts/engine/relatar-casos.ts
 
       - name: Tamanho do loader (≤ 15 KB gzip)
         run: pnpm --filter @tone/loader build
 
-      - name: Testes
+      - name: Migrations e testes do banco
         env:
-          URL_BANCO_TESTES: postgresql://postgres:postgres@localhost:5432/postgres
+          DATABASE_URL: ${{ env.URL_BANCO_TESTES }}
+        run: node scripts/db/testar.mjs
+
+      - name: Testes
         run: pnpm test
 
       - name: Build e fumaça da API
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+          DATABASE_URL: ${{ env.URL_BANCO_TESTES }}
           PORT: "8080"
         run: |
           pnpm --filter @tone/api build
@@ -99,126 +130,44 @@ jobs:
           echo "o bundle da API não respondeu /health" >&2
           exit 1
 
-  widget:
-    # Widget (apps/widget): build com orçamento de tamanho e o fluxo no Playwright a 360 px
-    # (Chromium e WebKit) e no desktop, com axe.
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Instalar
-        run: pnpm install --frozen-lockfile
-
-      - name: Build e tamanho (gzip)
+      - name: Build e tamanho do Widget (gzip)
         run: |
           pnpm --filter @tone/widget build
           pnpm --filter @tone/widget tamanho
 
-      - name: Navegadores do Playwright
-        run: pnpm --filter @tone/widget exec playwright install --with-deps chromium webkit
+      # Daqui para baixo, só quando o PR mexe no que os navegadores exercitam.
+      - name: Cache dos navegadores do Playwright
+        if: steps.mudou.outputs.navegador == 'true'
+        id: cache-pw
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
-      - name: Fluxo no navegador
+      - name: Navegadores do Playwright
+        if: steps.mudou.outputs.navegador == 'true'
+        run: |
+          if [ "${{ steps.cache-pw.outputs.cache-hit }}" = "true" ]; then
+            pnpm --filter @tone/e2e exec playwright install-deps chromium webkit
+          else
+            pnpm --filter @tone/e2e exec playwright install --with-deps chromium webkit
+          fi
+
+      - name: Widget no navegador
+        if: steps.mudou.outputs.navegador == 'true'
         run: pnpm --filter @tone/widget e2e
 
-      - name: Traces do Playwright
-        if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: widget-test-results
-          path: apps/widget/test-results/
-          retention-days: 7
-
-  banco:
-    # Migrations num Postgres 17 puro (com compat-supabase.sql) e asserções de isolamento por Loja.
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 2s
-          --health-timeout 5s
-          --health-retries 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-
-      - name: Migrations e testes do banco
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
-        run: node scripts/db/testar.mjs
-
-  e2e:
-    # Ponta a ponta com a pilha de verdade (apps/e2e, issue #20): API buildada contra um banco
-    # descartável neste Postgres, loader de `/l/{loja}.js`, Widget de `/w/` e uma Loja Shopify de
-    # mentira em outra origem. 360 px em Chromium e WebKit.
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 2s
-          --health-timeout 5s
-          --health-retries 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Instalar
-        run: pnpm install --frozen-lockfile
-
-      - name: Navegadores do Playwright
-        run: pnpm --filter @tone/e2e exec playwright install --with-deps chromium webkit
-
       - name: Fluxos ponta a ponta
-        env:
-          URL_BANCO_TESTES: postgresql://postgres:postgres@localhost:5432/postgres
+        if: steps.mudou.outputs.navegador == 'true'
         run: pnpm --filter @tone/e2e e2e
 
-      # Também quando passa: um teste que falhou e passou na repetição deixa o trace aqui.
       - name: Traces do Playwright e log da API
-        if: ${{ !cancelled() }}
+        if: failure() && steps.mudou.outputs.navegador == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: e2e-test-results
+          name: playwright-resultados
           path: |
+            apps/widget/test-results/
             apps/e2e/test-results/
             apps/e2e/logs/
-          retention-days: 7
+          retention-days: 3
