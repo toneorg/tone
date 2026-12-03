@@ -33,20 +33,26 @@ export class RefreshRecusado extends ErroShopify {
   override name = "RefreshRecusado";
 }
 
+/** Prazo da renovação: abaixo do `statement_timeout` (5 s) de quem espera a trava da linha (ver tokens.ts). */
+export const PRAZO_RENOVACAO_MS = 4_000;
+
+type RespostaDeToken = { ok: true; tokens: Token } | { ok: false; status: number; texto: string };
+
 /** POST form-encoded em `/admin/oauth/access_token`, que serve à troca do código e à renovação. */
 async function pedirTokens(
   buscar: Buscar,
   shop: string,
   campos: Record<string, string>,
   agora: Date,
-): Promise<{ resposta: Response; tokens?: Token }> {
+  prazoMs = PRAZO_MS,
+): Promise<RespostaDeToken> {
   const r = await buscar(`https://${shop}/admin/oauth/access_token`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
     body: new URLSearchParams(campos).toString(),
-    signal: AbortSignal.timeout(PRAZO_MS),
+    signal: AbortSignal.timeout(prazoMs),
   });
-  if (!r.ok) return { resposta: r };
+  if (!r.ok) return { ok: false, status: r.status, texto: (await r.text()).slice(0, 200) };
   const corpo = (await r.json()) as Record<string, unknown>;
   const { access_token, refresh_token, expires_in, refresh_token_expires_in, scope } = corpo;
   if (typeof access_token !== "string" || access_token === "") {
@@ -62,7 +68,7 @@ async function pedirTokens(
   }
   const daqui = (segundos: number) => new Date(agora.getTime() + segundos * 1000);
   return {
-    resposta: r,
+    ok: true,
     tokens: {
       token: access_token,
       expiraEm: daqui(expires_in),
@@ -81,19 +87,30 @@ export async function trocarCodigo(
   codigo: string,
   agora = new Date(),
 ): Promise<Token> {
-  const { resposta, tokens } = await pedirTokens(
+  const r = await pedirTokens(
     buscar,
     shop,
     { client_id: app.clienteId, client_secret: app.segredo, code: codigo, expiring: "1" },
     agora,
   );
-  if (!tokens) throw new ErroShopify(`Shopify recusou o código do OAuth (${resposta.status})`);
-  return tokens;
+  if (!r.ok) throw new ErroShopify(`Shopify recusou o código do OAuth (${r.status})`);
+  return r.tokens;
 }
 
 /**
- * Renova o par pelo refresh token. A Shopify devolve um refresh novo e aposenta o antigo assim que o
- * novo é usado, então quem chama grava o par novo antes de usar.
+ * O refresh token não serve mais. A Shopify responde 401 `invalid_request` ("requires an active
+ * refresh_token") para refresh desconhecido, já trocado, vencido ou de app desinstalado. Credencial do
+ * app errada (`invalid_client`, segredo trocado no Fly) não entra aqui: marcaria todas as Lojas.
+ */
+const refreshMorto = (status: number, texto: string) =>
+  (status === 400 || status === 401) &&
+  /invalid_request|invalid_grant|refresh_token/.test(texto) &&
+  !/invalid_client/.test(texto);
+
+/**
+ * Renova o par pelo refresh token. A Shopify devolve um refresh novo; o antigo vale até o app usar o
+ * novo, pedir outro token pelo OAuth, 30 dias depois do primeiro uso ou o fim dos 90 dias (doc
+ * "Access tokens", shopify.dev/docs/apps/build/authentication-authorization/access-tokens).
  */
 export async function renovarTokens(
   buscar: Buscar,
@@ -102,20 +119,19 @@ export async function renovarTokens(
   refresh: string,
   agora = new Date(),
 ): Promise<ParDeTokens> {
-  const { resposta, tokens } = await pedirTokens(
+  const r = await pedirTokens(
     buscar,
     shop,
     { grant_type: "refresh_token", client_id: app.clienteId, client_secret: app.segredo, refresh_token: refresh },
     agora,
+    PRAZO_RENOVACAO_MS,
   );
-  if (tokens) return tokens;
-  const status = resposta.status;
-  const texto = (await resposta.text()).slice(0, 200);
-  // 401 `invalid_request` ("requires an active refresh_token") e os outros 4xx (menos 429) são finais.
-  if (status >= 400 && status < 500 && status !== 429) {
-    throw new RefreshRecusado(`Shopify recusou o refresh token (${status}): ${texto}`);
+  if (r.ok) return r.tokens;
+  if (refreshMorto(r.status, r.texto)) {
+    throw new RefreshRecusado(`Shopify recusou o refresh token (${r.status}): ${r.texto}`);
   }
-  throw new ErroShopify(`Shopify falhou ao renovar o token (${status}): ${texto}`);
+  // Rede, 429, 5xx e credencial do app: passageiro para a Loja (o log de erro avisa o time).
+  throw new ErroShopify(`Shopify falhou ao renovar o token (${r.status}): ${r.texto}`);
 }
 
 /** Uma consulta à Admin GraphQL; falha em erro HTTP, `errors` ou `userErrors` do campo pedido. */

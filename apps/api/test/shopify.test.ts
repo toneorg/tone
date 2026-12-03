@@ -499,6 +499,35 @@ describe("tokenValido", () => {
     expect(decifrar(l.refresh_cifrado, CHAVE)).toBe("shprt_velho");
   });
 
+  it("credencial do app recusada (invalid_client): falha passageira, sem marcar reautorizar", async () => {
+    await instalacao("tk-cliente.myshopify.com", 1, 60 * 24);
+    const { buscar } = oauthFalso(() =>
+      Response.json({ error: "invalid_client", error_description: "Client authentication failed" }, { status: 401 }),
+    );
+    await expect(tokenValido(deps(buscar), "tk-cliente.myshopify.com")).rejects.toThrow(/invalid_client/);
+    expect((await linha("tk-cliente.myshopify.com")).reautorizar_desde).toBeNull();
+  });
+
+  it("trava presa por outra renovação: desiste no lock_timeout e lança, sem chamar a Shopify", async () => {
+    await instalacao("tk-trava.myshopify.com", 1, 60 * 24);
+    const { corpos, buscar } = oauthFalso(parNovo);
+    let soltar = () => {};
+    const segurando = sql.begin(async (tx) => {
+      await tx`select 1 from public.lojas_shopify where shop = 'tk-trava.myshopify.com' for update`;
+      await new Promise<void>((r) => {
+        soltar = r;
+      });
+    });
+    await new Promise((r) => setTimeout(r, 100));
+    try {
+      await expect(tokenValido(deps(buscar), "tk-trava.myshopify.com")).rejects.toMatchObject({ code: "55P03" });
+      expect(corpos).toHaveLength(0);
+    } finally {
+      soltar();
+      await segurando;
+    }
+  });
+
   it("reautorizar pelo OAuth grava o par novo e limpa a marca", async () => {
     await instalar("sh-nova.myshopify.com");
     await sql`update public.lojas_shopify set reautorizar_desde = now() where shop = 'sh-nova.myshopify.com'`;

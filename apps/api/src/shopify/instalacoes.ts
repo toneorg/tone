@@ -5,7 +5,7 @@
 // Onboarding ou ativas. `app/uninstalled` pausa; reinstalar reativa só a Loja que o desinstalar
 // pausou (uma pausa do Admin tone segue valendo).
 import type { Sql, Transacao } from "../banco.ts";
-import type { ColunasDoPar } from "./tokens.ts";
+import { type ColunasDoPar, SEM_TOKENS } from "./tokens.ts";
 
 export type Instalacao = {
   shop: string;
@@ -15,16 +15,6 @@ export type Instalacao = {
   /** Da Admin API: nome da loja e host do domínio principal (vira domínio aceito no CORS). */
   nome: string;
   dominioPrincipal: string | null;
-};
-
-/** Colunas de `lojas_shopify` sem token nenhum: desinstalação e `shop/redact`. */
-export const SEM_TOKENS = {
-  token_cifrado: "",
-  token_expira_em: null,
-  refresh_cifrado: "",
-  refresh_expira_em: null,
-  reautorizar_desde: null,
-  escopos: [] as string[],
 };
 
 export type RepositorioInstalacoes = {

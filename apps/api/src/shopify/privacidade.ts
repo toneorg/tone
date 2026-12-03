@@ -16,7 +16,7 @@
 // cliente, e-mail, telefone ou ids de pedido: só a Loja e contagens.
 import { z } from "zod";
 import type { Sql, Transacao } from "../banco.ts";
-import { SEM_TOKENS } from "./instalacoes.ts";
+import { SEM_TOKENS } from "./tokens.ts";
 
 export const TOPICOS_DE_PRIVACIDADE = ["customers/data_request", "customers/redact", "shop/redact"] as const;
 export type TopicoDePrivacidade = (typeof TOPICOS_DE_PRIVACIDADE)[number];
