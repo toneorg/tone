@@ -316,6 +316,7 @@ describe("Botão na PDP", () => {
 
   it("fonte do Google: a folha vem da API, uma vez, e vai na frente da fonte da página", async () => {
     montarPagina({ visitante: visitanteNoGrupo("tone", 0) });
+    document.body.style.fontFamily = "Georgia, serif";
     await iniciar(
       config({
         controle_pct: 0,
@@ -333,7 +334,8 @@ describe("Botão na PDP", () => {
     expect(links).toHaveLength(1);
     expect(links[0]?.href).toBe("https://api.tone.test/fontes/css?familia=Playfair%20Display");
     const host = document.querySelector<HTMLElement>("[data-tone-host]")!;
-    expect(host.style.getPropertyValue("--f")).toBe('"Playfair Display", Inter, sans-serif, inherit');
+    // Sem "inherit" na lista (invalidaria a font-family inteira): a reserva é a fonte do corpo da página.
+    expect(host.style.getPropertyValue("--f")).toBe('"Playfair Display", Inter, sans-serif, Georgia, serif');
   });
 
   it("sem fonte do Google, nenhuma folha entra na página", async () => {
