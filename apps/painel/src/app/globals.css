@@ -1,38 +1,98 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 /*
-  Tokens do painel. Cores, raios, tipos e sombras copiados de toneorg/design (dist/theme.css v0.4.0),
-  o mesmo sistema da landing; desde 29/11 cada projeto guarda a própria cópia (não é pacote).
-  Painel claro, neutro, com o coral só para ação principal e destaque.
+  Tokens do painel. Cores e tipos de toneorg/design (dist/theme.css v0.4.0), o mesmo sistema da
+  landing; desde 29/11 cada projeto guarda a própria cópia (não é pacote). Ferramenta clara e densa:
+  neutros quentes, o coral só para a ação principal, foco e destaque. Os nomes de baixo
+  (`--background`, `--primary`…) são os do shadcn/ui, ligados aos da tone.
 */
-@theme {
-  --color-paper: #f3f3f2;
-  --color-surface: #ffffff;
-  --color-sunken: #e9e8e6;
-  --color-ink: #292420;
-  --color-ink-pressed: #3d3631;
-  --color-on-ink: #f3f3f2;
-  --color-accent: #c54c3a;
-  --color-accent-pressed: #ae3e2e;
-  --color-on-accent: #ffffff;
-  --color-accent-text: #ae3e2e;
-  --color-accent-soft: #ffeae6;
-  --color-graphite: #5e5a57;
-  --color-rule: #dad9d7;
-  --color-edge: #b9b7b4;
-  --color-alert: #a8241c;
-  --shadow-raised: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06), 0 2px 4px 0 rgba(0, 0, 0, 0.04);
-  --radius-panel: 1.25rem;
-  --radius-input: 1rem;
-  --radius-tag: 0.5rem;
-  --text-ui: 0.9375rem;
-  --text-ui--line-height: 1.25rem;
-  --text-ui--font-weight: 500;
-  --text-small: 0.875rem;
-  --text-small--line-height: 1.25rem;
-  --text-caption: 0.8125rem;
-  --text-caption--line-height: 1.125rem;
+:root {
+  --tone-papel: #f3f3f2;
+  --tone-superficie: #ffffff;
+  --tone-afundado: #e9e8e6;
+  --tone-tinta: #292420;
+  --tone-grafite: #56524f;
+  --tone-regua: #e3e2df;
+  --tone-borda: #d4d2cf;
+  --tone-coral: #c54c3a;
+  --tone-coral-pressionado: #ae3e2e;
+  --tone-coral-suave: #fbeeeb;
+  --tone-alerta: #a8241c;
+  --tone-ok: #2f6b45;
+
+  --radius: 0.5rem;
+  --background: var(--tone-superficie);
+  --foreground: var(--tone-tinta);
+  --card: var(--tone-superficie);
+  --card-foreground: var(--tone-tinta);
+  --popover: var(--tone-superficie);
+  --popover-foreground: var(--tone-tinta);
+  --primary: var(--tone-coral);
+  --primary-foreground: #ffffff;
+  --secondary: var(--tone-papel);
+  --secondary-foreground: var(--tone-tinta);
+  --muted: var(--tone-papel);
+  --muted-foreground: var(--tone-grafite);
+  --accent: var(--tone-papel);
+  --accent-foreground: var(--tone-tinta);
+  --destructive: var(--tone-alerta);
+  --border: var(--tone-regua);
+  --input: var(--tone-borda);
+  --ring: var(--tone-coral);
+
+  --sidebar: var(--tone-papel);
+  --sidebar-foreground: var(--tone-tinta);
+  --sidebar-primary: var(--tone-coral);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--tone-afundado);
+  --sidebar-accent-foreground: var(--tone-tinta);
+  --sidebar-border: var(--tone-regua);
+  --sidebar-ring: var(--tone-coral);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Cores da tone que o shadcn não tem: coral para texto e fundo suave, verde de "feito". */
+  --color-marca: var(--tone-coral-pressionado);
+  --color-marca-suave: var(--tone-coral-suave);
+  --color-ok: var(--tone-ok);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
   --font-sans: var(--font-host-grotesk, "Host Grotesk"), ui-sans-serif, system-ui, sans-serif;
+  /* Crimson Pro só no h1 de cada página (`.titulo-da-pagina`). */
   --font-display: var(--font-crimson-pro, "Crimson Pro"), ui-serif, Georgia, serif;
 }
 
@@ -41,15 +101,57 @@
     color-scheme: light;
   }
 
-  body {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
+  * {
+    @apply border-border outline-ring/50;
   }
 
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
   }
+
+  /* Ícones ao lado de texto regular: traço de 1,5px (o lucide vem com 2). Utilitário `stroke-*` vence. */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+
+  ::selection {
+    background: var(--tone-coral-suave);
+    color: var(--tone-tinta);
+  }
+}
+
+/* Fora das camadas de propósito: vence os `outline-none`/`outline-hidden` dos componentes, então todo
+   controle focado pelo teclado ganha o mesmo anel coral de 2px. */
+:focus-visible {
+  outline: 2px solid var(--tone-coral);
+  outline-offset: 2px;
+}
+
+/* Só a tela de entrar (/entrar): o container com margens iguais e a entrada única no carregamento. */
+.wrap {
+  width: min(100% - 2 * clamp(1rem, 5vw, 6rem), 80rem);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.m-enter:not(.m-enter-done) .hero[data-enter] .wrap > * {
+    animation: entrada 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  html.m-enter:not(.m-enter-done) .hero[data-enter] .wrap > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* A luz do momento `cursor-spotlight` usa estas duas cores do kit. */
+.frame-entrar {
+  --surface: var(--tone-superficie);
+  --ink: var(--tone-tinta);
 }

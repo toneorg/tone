@@ -5,6 +5,8 @@ const config: NextConfig = {
   // (#32), com o sharp, que o Next deixa fora do bundle do servidor.
   transpilePackages: ["@tone/catalog", "@tone/contracts", "@tone/engine"],
   poweredByHeader: false,
+  // Sem o selo do Next no canto em desenvolvimento: ele cobre a conta no rodapé da barra lateral.
+  devIndicators: false,
   typedRoutes: true,
 };
 
