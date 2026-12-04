@@ -4,7 +4,7 @@ import type { Subtom } from "@tone/engine";
 import { type LeitorDeCodigo, leitorDaMarca, normalizarCodigos } from "./codigo.ts";
 import { foraDaOrdem, TOLERANCIA_L } from "./cor/coerencia.ts";
 import { type CorDeReferencia, corDoTom, type OpcoesDeCor } from "./cor/referencia.ts";
-import type { Importacao, Linha, Tom } from "./tipos.ts";
+import type { Importacao, LinhaPublicada, TomPublicado } from "./tipos.ts";
 
 /**
  * Por que o Admin tone deve olhar um Tom antes de aprovar. `codigo_repetido`: dois rótulos da Linha
@@ -12,7 +12,7 @@ import type { Importacao, Linha, Tom } from "./tipos.ts";
  */
 export type Suspeita = "sem_profundidade" | "sem_cor" | "l_fora_da_ordem" | "codigo_repetido";
 
-export interface TomParaCuradoria extends Tom {
+export interface TomParaCuradoria extends TomPublicado {
   profundidade: number | null;
   subtom: Subtom | null;
   cor: CorDeReferencia | null;
@@ -20,7 +20,7 @@ export interface TomParaCuradoria extends Tom {
   suspeitas: Suspeita[];
 }
 
-export interface LinhaParaCuradoria extends Omit<Linha, "tons"> {
+export interface LinhaParaCuradoria extends Omit<LinhaPublicada, "tons"> {
   tons: TomParaCuradoria[];
 }
 
@@ -40,7 +40,10 @@ export interface OpcoesDeCuradoria {
   leitor?: LeitorDeCodigo;
 }
 
-export async function prepararLinha(linha: Linha, opcoes: OpcoesDeCuradoria = {}): Promise<LinhaParaCuradoria> {
+export async function prepararLinha(
+  linha: LinhaPublicada,
+  opcoes: OpcoesDeCuradoria = {},
+): Promise<LinhaParaCuradoria> {
   const normalizados = normalizarCodigos(linha.tons, opcoes.leitor ?? leitorDaMarca(linha.marca, linha.nome));
   const tons: TomParaCuradoria[] = [];
   // Um Tom de cada vez: o fetch educado já espaça os pedidos, e assim a ordem do log é a da Linha.

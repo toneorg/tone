@@ -1,6 +1,7 @@
 // Perfil: correção pela Pergunta de acerto (RF-606) e Recomendação a partir do Perfil.
-import { type OpcoesDoMatch, recomendarPorAncora } from "./match.ts";
+
 import { recomendarPorQuiz } from "./quiz.ts";
+import { type OpcoesDaRecomendacao, recomendarPorAncora } from "./recomendacao.ts";
 import type { AjusteDoPerfil, Linha, Perfil, RecomendacaoDoPerfil, RespostaDeAcerto, Subtom, Tom } from "./tipos.ts";
 
 export const AJUSTE_NULO: AjusteDoPerfil = { deltaL: 0, subtom: null };
@@ -85,7 +86,7 @@ export function respostaDeAcertoParaBanco(resposta: RespostaDeAcerto): RespostaD
 export function recomendarParaPerfil(
   perfil: Perfil,
   linha: Linha,
-  opcoes: Omit<OpcoesDoMatch, "ajuste"> = {},
+  opcoes: Omit<OpcoesDaRecomendacao, "ajuste"> = {},
 ): RecomendacaoDoPerfil {
   const comAjuste = { ...opcoes, ajuste: perfil.ajuste };
   if (perfil.ancora) return { via: "ancora", recomendacao: recomendarPorAncora(perfil.ancora, linha, comAjuste) };

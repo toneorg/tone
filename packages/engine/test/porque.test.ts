@@ -22,7 +22,7 @@ describe("porquê da Âncora", () => {
     expect(porqueDaAncora("Fit Me 220", lado(55, 10, 20), tom)).toBe("Baseado na sua Fit Me 220, que é mais escura.");
   });
 
-  it("fala de temperatura pelo Subtom curado", () => {
+  it("fala de quente ou frio pelo Subtom curado", () => {
     expect(porqueDaAncora("Fit Me 220", lado(60, 10, 20, "quente"), tom)).toBe(
       "Baseado na sua Fit Me 220, que é um pouco mais quente.",
     );
@@ -31,13 +31,13 @@ describe("porquê da Âncora", () => {
     );
   });
 
-  it("no mesmo Subtom, fala de temperatura pelo matiz", () => {
+  it("no mesmo Subtom, fala de quente ou frio pelo matiz", () => {
     expect(porqueDaAncora("Fit Me 220", lado(60, 8, 24), tom)).toBe(
       "Baseado na sua Fit Me 220, que é um pouco mais quente.",
     );
   });
 
-  it("junta clareza e temperatura numa frase só", () => {
+  it("junta clareza e quente ou frio numa frase só", () => {
     expect(porqueDaAncora("Fit Me 220", lado(62, 10, 20, "quente"), tom)).toBe(
       "Baseado na sua Fit Me 220, que é um pouco mais clara e um pouco mais quente.",
     );
@@ -56,7 +56,7 @@ describe("porquê da Âncora", () => {
 describe("motivo da alternativa", () => {
   const recomendado = lado(60, 10, 20);
 
-  it("diz se é mais claro, mais escuro, outro Subtom ou outra temperatura", () => {
+  it("diz se é mais claro, mais escuro, outro Subtom ou mais quente ou mais frio", () => {
     expect(motivoDaAlternativa(lado(63, 10, 20), recomendado)).toBe("Se você prefere mais claro.");
     expect(motivoDaAlternativa(lado(57, 10, 20), recomendado)).toBe("Se você prefere mais escuro.");
     expect(motivoDaAlternativa(lado(60, 10, 20, "oliva"), recomendado)).toBe("Se você prefere um subtom oliva.");

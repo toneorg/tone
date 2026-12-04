@@ -8,7 +8,7 @@ import { parseArgs } from "node:util";
 import { type ImportacaoParaCuradoria, type LinhaParaCuradoria, prepararImportacao } from "./curadoria.ts";
 import { fetchEducado } from "./http/educado.ts";
 import { ehDominioAdmin, importar, type PedidoDeImportacao } from "./importar.ts";
-import type { Importacao, Linha, Plataforma } from "./tipos.ts";
+import type { Importacao, LinhaPublicada, Plataforma } from "./tipos.ts";
 
 export const USO = `Uso: pnpm --filter @tone/catalog run import <url> [opções]
 
@@ -86,7 +86,7 @@ export function lerArgumentos(argv: string[], env: NodeJS.ProcessEnv = {}): Pedi
 
 const conta = <T>(itens: T[], f: (t: T) => boolean): number => itens.filter(f).length;
 
-const partesDaImportacao = (l: Linha): string[] => [
+const partesDaImportacao = (l: LinhaPublicada): string[] => [
   `${conta(l.tons, (t) => t.imagens.length > 0)} com imagem`,
   `${conta(l.tons, (t) => t.ean !== null)} com EAN`,
   `${conta(l.tons, (t) => t.variantes.some((v) => v.disponivel))} disponíveis`,

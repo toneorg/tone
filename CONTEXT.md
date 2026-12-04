@@ -40,6 +40,10 @@ _Avoid_: Cor, shade, variante, nuance
 O item vendável da Loja que corresponde a um Tom (o SKU com estoque e preço).
 _Avoid_: SKU (na conversa de produto), opção
 
+**Plataforma**:
+O sistema de e-commerce em que roda uma Loja ou um varejista de onde a tone importa Linhas: `shopify` ou `vtex`. Decide como o catálogo é lido.
+_Avoid_: Stack, provedor, canal
+
 **Subtom**:
 A família de pigmento por baixo da profundidade: frio, neutro, quente ou oliva.
 _Avoid_: Undertone, temperatura

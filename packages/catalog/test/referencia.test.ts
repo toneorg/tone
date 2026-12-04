@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { corDoTom, imagensCandidatas, urlPequena } from "../src/cor/referencia.ts";
-import type { Imagem, Tom } from "../src/tipos.ts";
+import type { Imagem, TomPublicado } from "../src/tipos.ts";
 import { fetchFalso } from "./ajuda.ts";
 import { respostaDeImagem, swatchDoDisco, swatchPng } from "./ajuda-cor.ts";
 
 const VTEX = "https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254272/7899852025902_Imagem-2_1000x1000.jpg?v=1";
 
-const tom = (imagens: Imagem[], hexPublicado: string | null = null): Tom => ({
+const tom = (imagens: Imagem[], hexPublicado: string | null = null): TomPublicado => ({
   codigo: "110F",
   nome: "110F",
   rotulo: "110F",

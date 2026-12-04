@@ -3,7 +3,7 @@
 //  - "produto": um produto por Tom, com o código no título (Dailus, alguns SKUs da Época).
 // Origem: toneorg/widget@542cd9e:server/catalog/normalize.ts (selectShades, os dois modelos).
 import { comecoComum, semAcento } from "./texto.ts";
-import type { Linha, Plataforma, ProdutoBruto, Tom, Variante, VarianteBruta } from "./tipos.ts";
+import type { LinhaPublicada, Plataforma, ProdutoBruto, TomPublicado, Variante, VarianteBruta } from "./tipos.ts";
 
 export interface OpcoesLinhas {
   /**
@@ -20,7 +20,7 @@ export interface OpcoesLinhas {
 }
 
 export interface LinhasMontadas {
-  linhas: Linha[];
+  linhas: LinhaPublicada[];
   ignorados: string[];
 }
 
@@ -62,8 +62,8 @@ const paraVariante = ({ produto, variante }: EntradaDeTom): Variante => ({
 });
 
 /** Variantes do mesmo Tom (tamanhos, kits) viram um Tom só, com todas elas. */
-function tonsDasVariantes(entradas: EntradaDeTom[]): Tom[] {
-  const porRotulo = new Map<string, Tom>();
+function tonsDasVariantes(entradas: EntradaDeTom[]): TomPublicado[] {
+  const porRotulo = new Map<string, TomPublicado>();
   for (const entrada of entradas) {
     const { rotulo, variante } = entrada;
     const chave = semAcento(rotulo).replace(/\s+/g, " ");
@@ -108,7 +108,7 @@ function linhaPorProduto(produtos: ProdutoBruto[], plataforma: Plataforma, opcoe
   };
 }
 
-const linhaDaVariante = (produto: ProdutoBruto, plataforma: Plataforma): Linha => ({
+const linhaDaVariante = (produto: ProdutoBruto, plataforma: Plataforma): LinhaPublicada => ({
   nome: produto.titulo,
   marca: produto.marca,
   plataforma,

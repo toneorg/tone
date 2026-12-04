@@ -7,7 +7,7 @@
 // Origem: toneorg/widget@542cd9e:server/catalog/reference-color.ts (ordem das fontes, URL pequena).
 import type { CorDeReferencia as CorDoMotor, OrigemDaCor as OrigemDoMotor } from "@tone/engine";
 import type { Buscar } from "../http/educado.ts";
-import type { Imagem, Tom } from "../tipos.ts";
+import type { Imagem, TomPublicado } from "../tipos.ts";
 import { corDoCatalogo } from "./do-catalogo.ts";
 import {
   type AmostraDoSwatch,
@@ -103,7 +103,7 @@ const daAmostra = (amostra: AmostraDoSwatch, imagem: Imagem): CorDeReferencia =>
 });
 
 /** A Cor de referência do Tom, ou nula quando nada da loja dá uma. Baixa o mínimo de imagens. */
-export async function corDoTom(tom: Tom, opcoes: OpcoesDeCor): Promise<CorDeReferencia | null> {
+export async function corDoTom(tom: TomPublicado, opcoes: OpcoesDeCor): Promise<CorDeReferencia | null> {
   const doCatalogo = corDoCatalogo(tom.hexPublicado);
   if (doCatalogo) return { ...doCatalogo, origem: "catalogo", swatchUrl: null, soSwatch: null, caixa: null };
   let melhor: CorDeReferencia | null = null;

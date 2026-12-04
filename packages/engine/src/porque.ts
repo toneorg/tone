@@ -8,7 +8,7 @@ const MESMA_CLAREZA_L = 1.5;
 /** A partir desta diferença de L*, sai o "um pouco". */
 const BEM_MAIS_CLARA_L = 4;
 /** Diferença de matiz, em graus, para dizer que uma cor é mais quente ou mais fria no mesmo Subtom. */
-const MESMA_TEMPERATURA_GRAUS = 3;
+const MESMO_LADO_GRAUS = 3;
 
 /** Posição de cada Subtom no eixo frio → quente. Oliva fica fora do eixo. */
 const CALOR: Record<Exclude<Subtom, "oliva">, number> = { frio: 0, neutro: 1, quente: 2 };
@@ -17,7 +17,7 @@ const CALOR: Record<Exclude<Subtom, "oliva">, number> = { frio: 0, neutro: 1, qu
 export type LadoDaComparacao = { lab: Lab; subtom: Subtom };
 
 type Clareza = { tipo: "igual" } | { tipo: "diferente"; sentido: "clara" | "escura"; forte: boolean };
-type Temperatura =
+type QuenteOuFrio =
   | { tipo: "igual" }
   | { tipo: "eixo"; sentido: "quente" | "fria"; forte: boolean }
   | { tipo: "oliva"; subtom: Subtom };
@@ -28,14 +28,14 @@ function clareza(de: LadoDaComparacao, para: LadoDaComparacao): Clareza {
   return { tipo: "diferente", sentido: dL > 0 ? "clara" : "escura", forte: Math.abs(dL) >= BEM_MAIS_CLARA_L };
 }
 
-function temperatura(de: LadoDaComparacao, para: LadoDaComparacao): Temperatura {
+function quenteOuFrio(de: LadoDaComparacao, para: LadoDaComparacao): QuenteOuFrio {
   if (de.subtom !== para.subtom) {
     if (de.subtom === "oliva" || para.subtom === "oliva") return { tipo: "oliva", subtom: de.subtom };
     const passo = CALOR[de.subtom] - CALOR[para.subtom];
     return { tipo: "eixo", sentido: passo > 0 ? "quente" : "fria", forte: Math.abs(passo) > 1 };
   }
   const dh = matiz(de.lab) - matiz(para.lab);
-  if (Math.abs(dh) < MESMA_TEMPERATURA_GRAUS) return { tipo: "igual" };
+  if (Math.abs(dh) < MESMO_LADO_GRAUS) return { tipo: "igual" };
   return { tipo: "eixo", sentido: dh > 0 ? "quente" : "fria", forte: false };
 }
 
@@ -47,7 +47,7 @@ const intensidade = (forte: boolean, qualidade: string) => `${forte ? "" : "um p
  */
 export function porqueDaAncora(nomeDaAncora: string, ancora: LadoDaComparacao, tom: LadoDaComparacao): string {
   const c = clareza(ancora, tom);
-  const t = temperatura(ancora, tom);
+  const t = quenteOuFrio(ancora, tom);
   const qualidades: string[] = [];
   if (c.tipo === "diferente") qualidades.push(intensidade(c.forte, c.sentido));
   if (t.tipo === "eixo") qualidades.push(intensidade(t.forte, t.sentido));
@@ -66,7 +66,7 @@ export function motivoDaAlternativa(alternativa: LadoDaComparacao, recomendado: 
   const c = clareza(alternativa, recomendado);
   if (c.tipo === "diferente") return `Se você prefere mais ${c.sentido === "clara" ? "claro" : "escuro"}.`;
   if (alternativa.subtom !== recomendado.subtom) return `Se você prefere um subtom ${alternativa.subtom}.`;
-  const t = temperatura(alternativa, recomendado);
+  const t = quenteOuFrio(alternativa, recomendado);
   if (t.tipo === "eixo") return `Se você prefere um pouco mais ${t.sentido === "quente" ? "quente" : "frio"}.`;
   return "Também pode servir.";
 }

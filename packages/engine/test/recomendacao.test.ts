@@ -29,7 +29,7 @@ function comTom(r: Recomendacao) {
   return r;
 }
 
-describe("match com casos do The Pudding", () => {
+describe("Recomendação com casos do The Pudding", () => {
   const fitMe = linhaPudding("fitMe");
   const infallible = linhaPudding("infallible");
   const colorStayLight = linhaPudding("colorStayLight");
@@ -73,7 +73,7 @@ describe("match com casos do The Pudding", () => {
   });
 });
 
-describe("match: regras", () => {
+describe("Recomendação: regras", () => {
   it("prefere o Tom de Subtom compatível quando a cor está quase empatada", () => {
     const quente = tom("quente", 60, 10, 22, "quente");
     const frio = tom("frio", 60, 10, 20.5, "frio");
@@ -130,7 +130,7 @@ describe("match: regras", () => {
   });
 });
 
-describe("match: Confiança", () => {
+describe("Recomendação: Confiança", () => {
   const a = tom("a", 60, 10, 20, "neutro");
 
   it("alta com cor quase igual, Cores de referência confiáveis e mesmo Subtom", () => {
@@ -157,7 +157,7 @@ describe("match: Confiança", () => {
   });
 });
 
-describe("match: determinístico", () => {
+describe("Recomendação: determinístico", () => {
   const infallible = linhaPudding("infallible");
   const fitMe = linhaPudding("fitMe");
 
