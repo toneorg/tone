@@ -139,3 +139,13 @@ describe("cliente da API", () => {
     expect(falhaDa(new ErroApi("ancora_nao_encontrada", 404)).acao).toBe("escolher_outra");
   });
 });
+
+describe("nomeDoTom", () => {
+  it("nome igual ao código sai uma vez; nome diferente vem depois do código", async () => {
+    const { nomeDoTom } = await import("../src/ui.tsx");
+    expect(nomeDoTom({ codigo: "225N", nome: "225N" })).toBe("225N");
+    expect(nomeDoTom({ codigo: "110", nome: " 110 " })).toBe("110");
+    expect(nomeDoTom({ codigo: "230", nome: "Bege médio" })).toBe("230 Bege médio");
+    expect(nomeDoTom({ codigo: "01", nome: null })).toBe("01");
+  });
+});
