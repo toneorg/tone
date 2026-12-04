@@ -2,6 +2,10 @@
 
 Esta é uma **coleta parcial de catálogo**, não uma tabela de equivalência entre marcas nem uma medição da base na pele. A issue #12 continua aberta até conferir a gama completa de pelo menos 28 Linhas. A quantidade de Linhas no índice, sozinha, não atende a esse critério.
 
+## Situação de 04/12/2026
+
+O índice tem 29 Linhas e 664 Tons. 13 delas foram conferidas com a gama oficial da loja da marca (`conferencia/gama-oficial.md`); com isso, a Catharine Hill Angel Wings passou de 10 para 21 Tons. As outras 16 ainda não foram conferidas, porque o site da marca recusa robôs ou não publica a lista. O critério "≥ 28 Linhas com todos os Tons" segue **aberto**.
+
 ## Situação de 02/12/2026
 
 O índice contém 29 Linhas e 653 Tons. A Velvet Skin ficou de fora: a loja da Mari Maria respondeu HTTP 429. As tentativas pela loja da marca para Cover Up e Hype Up também receberam 429; seus arquivos vêm das fontes alternativas registradas, sem afirmar que substituem toda a gama oficial. A coleta foi encerrada, sem contornar a restrição.

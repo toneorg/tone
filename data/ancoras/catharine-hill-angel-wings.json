@@ -5,38 +5,99 @@
   "notas": [],
   "fontes": [
     {
+      "loja": "Catharine Hill (loja da marca)",
+      "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p",
+      "plataforma": "vtex",
+      "coleta": "automatica",
+      "coletadoEm": "2026-12-04T17:59:58.467Z"
+    },
+    {
       "loja": "Época Cosméticos",
       "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p",
       "plataforma": "vtex",
       "coleta": "automatica",
-      "coletadoEm": "2026-12-02T17:26:23.021Z"
+      "coletadoEm": "2026-12-04T17:59:58.467Z"
     }
   ],
   "tons": [
     {
-      "codigo": "A1",
-      "nome": "A1",
-      "ean": "7898600994125",
+      "codigo": "A0",
+      "nome": "A0",
+      "ean": "7898600996181",
       "posicao": 0,
       "profundidade": 0,
       "subtom": null,
       "cor": {
-        "hex": "#c4a293",
+        "hex": "#f8ddc6",
         "lab": {
-          "l": 69.13,
-          "a": 10.47,
-          "b": 12.31
+          "l": 89.74,
+          "a": 5.76,
+          "b": 14.7
         },
         "origem": "swatch",
-        "confianca": 0.74,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/594055/7898600994132_2.jpg?v=638442264410970000",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158118/tom-base-alta-cobertura-angel-wings-catharine-hill-a0.png?v=638990986388370000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=717",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "A0.5",
+      "nome": "A0.5",
+      "ean": "7898600996198",
+      "posicao": 1,
+      "profundidade": 0.05,
+      "subtom": null,
+      "cor": {
+        "hex": "#c8b6af",
+        "lab": {
+          "l": 75.32,
+          "a": 5.44,
+          "b": 5.7
+        },
+        "origem": "swatch",
+        "confianca": 1,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158119/base-alta-cobertura-angel-wings-catharine-hill-a0.5.png?v=638990986562530000",
         "soSwatch": true
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83254",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=718",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "A1",
+      "nome": "A1",
+      "ean": "7898600994125",
+      "posicao": 2,
+      "profundidade": 0.1,
+      "subtom": null,
+      "cor": {
+        "hex": "#ceab9f",
+        "lab": {
+          "l": 72.79,
+          "a": 10.72,
+          "b": 10.98
+        },
+        "origem": "swatch",
+        "confianca": 0.77,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/157961/base-alta-cobertura-angel-wings-catharine-hill-a1.png?v=638870626947870000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=410",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
     },
@@ -44,26 +105,26 @@
       "codigo": "A2",
       "nome": "A2",
       "ean": "7898600994132",
-      "posicao": 1,
-      "profundidade": 0.111,
+      "posicao": 3,
+      "profundidade": 0.15,
       "subtom": null,
       "cor": {
-        "hex": "#c4a193",
+        "hex": "#c4a192",
         "lab": {
-          "l": 69.11,
-          "a": 10.51,
-          "b": 12.33
+          "l": 69.05,
+          "a": 10.23,
+          "b": 12.74
         },
         "origem": "swatch",
-        "confianca": 0.74,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4212234/7898600994132_2.jpg?v=639305187717100000",
+        "confianca": 0.78,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/157966/base-alta-cobertura-angel-wings-catharine-hill-a2.png?v=638870626948170000",
         "soSwatch": true
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83255",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=411",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
     },
@@ -71,53 +132,107 @@
       "codigo": "A3",
       "nome": "A3",
       "ean": "7898600994149",
-      "posicao": 2,
-      "profundidade": 0.222,
+      "posicao": 4,
+      "profundidade": 0.2,
       "subtom": null,
       "cor": {
-        "hex": "#c3a197",
+        "hex": "#c5a195",
         "lab": {
-          "l": 69.1,
-          "a": 10.92,
-          "b": 10.09
+          "l": 69.19,
+          "a": 11.16,
+          "b": 11.05
         },
         "origem": "swatch",
-        "confianca": 0.72,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4212170/7898600994149_2.jpg?v=639305187144870000",
+        "confianca": 0.76,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/157895/base-alta-cobertura-angel-wings-catharine-hill-a3.png?v=638869781401500000",
         "soSwatch": true
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83256",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=412",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
+    },
+    {
+      "codigo": "A3.5",
+      "nome": "A3.5",
+      "ean": "7898600996204",
+      "posicao": 5,
+      "profundidade": 0.25,
+      "subtom": null,
+      "cor": {
+        "hex": "#c1afab",
+        "lab": {
+          "l": 72.79,
+          "a": 5.74,
+          "b": 4.51
+        },
+        "origem": "swatch",
+        "confianca": 0.58,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158123/base-alta-cobertura-angel-wings-catharine-hill-a3.5.png?v=638990986771870000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=719",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
     },
     {
       "codigo": "A4",
       "nome": "A4",
       "ean": "7898600994156",
-      "posicao": 3,
-      "profundidade": 0.333,
+      "posicao": 6,
+      "profundidade": 0.3,
       "subtom": null,
       "cor": {
-        "hex": "#c29682",
+        "hex": "#c39681",
         "lab": {
-          "l": 65.71,
-          "a": 13.42,
-          "b": 17.06
+          "l": 65.83,
+          "a": 13.74,
+          "b": 17.77
         },
         "origem": "swatch",
-        "confianca": 0.71,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/4212338/7898600994156_2.jpg?v=639305191367800000",
+        "confianca": 0.74,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/157902/base-alta-cobertura-angel-wings-catharine-hill-a4.png?v=638869781401970000",
         "soSwatch": true
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83257",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=413",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "A4.5",
+      "nome": "A4.5",
+      "ean": "7898600996211",
+      "posicao": 7,
+      "profundidade": 0.35,
+      "subtom": null,
+      "cor": {
+        "hex": "#b89f97",
+        "lab": {
+          "l": 67.35,
+          "a": 8.24,
+          "b": 7.2
+        },
+        "origem": "swatch",
+        "confianca": 0.96,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158127/base-alta-cobertura-angel-wings-catharine-hill-a4.5.png?v=638990986946630000",
+        "soSwatch": true
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=720",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
     },
@@ -125,80 +240,161 @@
       "codigo": "A5",
       "nome": "A5",
       "ean": "7898600994163",
-      "posicao": 4,
-      "profundidade": 0.444,
+      "posicao": 8,
+      "profundidade": 0.4,
       "subtom": null,
       "cor": {
-        "hex": "#be9282",
+        "hex": "#be9283",
         "lab": {
-          "l": 64.22,
-          "a": 14.34,
-          "b": 14.91
+          "l": 64.28,
+          "a": 14.63,
+          "b": 14.51
         },
         "origem": "swatch",
-        "confianca": 0.68,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/594071/7898600994163_2.jpg?v=638442270976700000",
+        "confianca": 0.71,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/157909/base-alta-cobertura-angel-wings-catharine-hill-a5.png?v=638869781402270000",
         "soSwatch": true
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83258",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=414",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
+    },
+    {
+      "codigo": "A5.5",
+      "nome": "A5.5",
+      "ean": "7898600996228",
+      "posicao": 9,
+      "profundidade": 0.45,
+      "subtom": null,
+      "cor": {
+        "hex": "#9a674d",
+        "lab": {
+          "l": 48.4,
+          "a": 17.42,
+          "b": 22.97
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158134/tom-base-alta-cobertura-angel-wings-catharine-hill-a5.5.png?v=639075576450930000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=721",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
     },
     {
       "codigo": "A6",
       "nome": "A6",
       "ean": "7898600994170",
-      "posicao": 5,
-      "profundidade": 0.556,
+      "posicao": 10,
+      "profundidade": 0.5,
       "subtom": null,
       "cor": {
-        "hex": "#b78e87",
+        "hex": "#b68e86",
         "lab": {
-          "l": 62.71,
-          "a": 14.42,
-          "b": 9.57
+          "l": 62.5,
+          "a": 14.05,
+          "b": 9.79
         },
         "origem": "swatch",
-        "confianca": 0.63,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/594075/7898600994170_2.jpg?v=638442272453630000",
+        "confianca": 0.7,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/157916/base-alta-cobertura-angel-wings-catharine-hill-a6.png?v=638869781402730000",
         "soSwatch": true
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83259",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=415",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
+    },
+    {
+      "codigo": "A6.5",
+      "nome": "A6.5",
+      "ean": "7898600996235",
+      "posicao": 11,
+      "profundidade": 0.55,
+      "subtom": null,
+      "cor": {
+        "hex": "#9f6d43",
+        "lab": {
+          "l": 50.35,
+          "a": 15.22,
+          "b": 31.24
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158400/tom-base-alta-cobertura-angel-wings-catharine-hill-a6.5.png?v=639071208442100000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=722",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
     },
     {
       "codigo": "A7",
       "nome": "A7",
       "ean": "7898600994187",
-      "posicao": 6,
-      "profundidade": 0.667,
+      "posicao": 12,
+      "profundidade": 0.6,
       "subtom": null,
       "cor": {
-        "hex": "#ba907f",
+        "hex": "#bb8f7e",
         "lab": {
-          "l": 63.26,
-          "a": 13.74,
-          "b": 15.14
+          "l": 63.15,
+          "a": 14.25,
+          "b": 15.38
         },
         "origem": "swatch",
-        "confianca": 0.66,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/594079/7898600994187_2.jpg?v=638442273711800000",
+        "confianca": 0.71,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158430/base-alta-cobertura-angel-wings-catharine-hill-a7.png?v=639075481669130000",
         "soSwatch": true
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83260",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=416",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "A7.5",
+      "nome": "A7.5",
+      "ean": "7898600995641",
+      "posicao": 13,
+      "profundidade": 0.65,
+      "subtom": null,
+      "cor": {
+        "hex": "#a2827f",
+        "lab": {
+          "l": 57.38,
+          "a": 11.64,
+          "b": 6.31
+        },
+        "origem": "swatch",
+        "confianca": 0.48,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158439/base-alta-cobertura-angel-wings-catharine-hill-a7.5.png?v=639075573756500000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=700",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
     },
@@ -206,26 +402,53 @@
       "codigo": "A8",
       "nome": "A8",
       "ean": "7898600994194",
-      "posicao": 7,
-      "profundidade": 0.778,
+      "posicao": 14,
+      "profundidade": 0.7,
       "subtom": null,
       "cor": {
-        "hex": "#964823",
+        "hex": "#984b29",
         "lab": {
-          "l": 39.98,
-          "a": 30.08,
-          "b": 36.46
+          "l": 41.01,
+          "a": 29.58,
+          "b": 34.38
         },
         "origem": "swatch",
-        "confianca": 0.38,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/596858/7898600994125-a8.jpg?v=639305186977770000",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/157934/tom-base-alta-cobertura-angel-wings-catharine-hill-a8.png?v=638869781405670000",
         "soSwatch": false
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83261",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=417",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "A8.5",
+      "nome": "A8.5",
+      "ean": "7898600996273",
+      "posicao": 15,
+      "profundidade": 0.75,
+      "subtom": null,
+      "cor": {
+        "hex": "#7d3c28",
+        "lab": {
+          "l": 33.45,
+          "a": 26.45,
+          "b": 25.18
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158146/tom-base-alta-cobertura-angel-wings-catharine-hill-a8.5.png?v=638990987706170000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=723",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
     },
@@ -233,26 +456,53 @@
       "codigo": "A9",
       "nome": "A9",
       "ean": "7898600994200",
-      "posicao": 8,
-      "profundidade": 0.889,
+      "posicao": 16,
+      "profundidade": 0.8,
       "subtom": null,
       "cor": {
-        "hex": "#904821",
+        "hex": "#984f28",
         "lab": {
-          "l": 39.04,
-          "a": 27.5,
-          "b": 36.12
+          "l": 41.88,
+          "a": 27.34,
+          "b": 35.87
         },
         "origem": "swatch",
-        "confianca": 0.38,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/596863/7898600994125-a9.jpg?v=639305186978230000",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/157941/tom-base-alta-cobertura-angel-wings-catharine-hill-a9.png?v=638869781406130000",
         "soSwatch": false
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83262",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=418",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": ["l_fora_da_ordem"]
+    },
+    {
+      "codigo": "A9.5",
+      "nome": "A9.5",
+      "ean": "7898600996280",
+      "posicao": 17,
+      "profundidade": 0.85,
+      "subtom": null,
+      "cor": {
+        "hex": "#6b2f1d",
+        "lab": {
+          "l": 27.43,
+          "a": 25.36,
+          "b": 24.02
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158150/tom-base-alta-cobertura-angel-wings-catharine-hill-a9.5.png?v=638990987868400000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=724",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
     },
@@ -260,26 +510,80 @@
       "codigo": "A10",
       "nome": "A10",
       "ean": "7898600994217",
-      "posicao": 9,
-      "profundidade": 1,
+      "posicao": 18,
+      "profundidade": 0.9,
       "subtom": null,
       "cor": {
-        "hex": "#7b3616",
+        "hex": "#743214",
         "lab": {
-          "l": 31.59,
-          "a": 27.92,
-          "b": 33.44
+          "l": 29.53,
+          "a": 27.09,
+          "b": 31.84
         },
         "origem": "swatch",
-        "confianca": 0.38,
-        "swatchUrl": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/596867/7898600994125-a10.jpg?v=639305186978700000",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/157948/tom-base-alta-cobertura-angel-wings-catharine-hill-a10.png?v=638869781406930000",
         "soSwatch": false
       },
       "fonte": {
-        "loja": "Época Cosméticos",
-        "url": "https://www.epocacosmeticos.com.br/base-liquida-catharine-hill-angel-wings-alta-cobertura/p?skuId=83263",
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=419",
         "coleta": "automatica",
-        "coletadoEm": "2026-12-02T17:26:23.021Z"
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "A10.5",
+      "nome": "A10.5",
+      "ean": "7898600996303",
+      "posicao": 19,
+      "profundidade": 0.95,
+      "subtom": null,
+      "cor": {
+        "hex": "#602e1f",
+        "lab": {
+          "l": 25.38,
+          "a": 21.25,
+          "b": 19.9
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158154/tom-base-alta-cobertura-angel-wings-catharine-hill-a10.5.png?v=638990988083930000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=725",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
+      },
+      "suspeitas": []
+    },
+    {
+      "codigo": "A11",
+      "nome": "A11",
+      "ean": "7898600996297",
+      "posicao": 20,
+      "profundidade": 1,
+      "subtom": null,
+      "cor": {
+        "hex": "#4d271e",
+        "lab": {
+          "l": 20.53,
+          "a": 16.76,
+          "b": 13.8
+        },
+        "origem": "swatch",
+        "confianca": 0.42,
+        "swatchUrl": "https://tfdidx.vteximg.com.br/arquivos/ids/158158/tom-base-alta-cobertura-angel-wings-catharine-hill-a11.png?v=638990988272930000",
+        "soSwatch": false
+      },
+      "fonte": {
+        "loja": "Catharine Hill (loja da marca)",
+        "url": "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p?skuId=726",
+        "coleta": "automatica",
+        "coletadoEm": "2026-12-04T17:59:58.467Z"
       },
       "suspeitas": []
     }

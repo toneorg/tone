@@ -84,7 +84,11 @@ export const LINHAS_PARA_COLETAR: LinhaParaColetar[] = [
     slug: "catharine-hill-angel-wings",
     marca: "Catharine Hill",
     nome: "Angel Wings Alta Cobertura",
-    fontes: [epoca("base-liquida-catharine-hill-angel-wings-alta-cobertura")],
+    // A loja da marca tem os 21 Tons (com os meios-tons A0.5…A10.5); a Época, só A1–A10.
+    fontes: [
+      { url: "https://catharinehill.com.br/base-alta-cobertura-angel-wings/p", loja: "Catharine Hill (loja da marca)" },
+      epoca("base-liquida-catharine-hill-angel-wings-alta-cobertura"),
+    ],
   },
   {
     slug: "payot-matte-alta-cobertura",

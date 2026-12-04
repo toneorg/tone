@@ -54,12 +54,12 @@
       "marca": "Catharine Hill",
       "nome": "Angel Wings Alta Cobertura",
       "arquivo": "catharine-hill-angel-wings.json",
-      "tons": 10,
-      "comEan": 10,
-      "suspeitos": 0,
+      "tons": 21,
+      "comEan": 21,
+      "suspeitos": 4,
       "coleta": "automatica",
-      "lojas": ["Época Cosméticos"],
-      "coletadoEm": "2026-12-02T17:26:23.021Z"
+      "lojas": ["Catharine Hill (loja da marca)", "Época Cosméticos"],
+      "coletadoEm": "2026-12-04T17:59:58.467Z"
     },
     {
       "slug": "payot-matte-alta-cobertura",

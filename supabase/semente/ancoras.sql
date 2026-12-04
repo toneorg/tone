@@ -1,4 +1,4 @@
--- Biblioteca de âncoras: 29 Linhas, 653 Tons, de data/ancoras (issue #12).
+-- Biblioteca de âncoras: 29 Linhas, 664 Tons, de data/ancoras (issue #12).
 -- Gerado por `pnpm ancoras:sql`; não edite à mão. Carregue com `pnpm db:ancoras`.
 
 insert into public.marcas (nome) values
@@ -235,20 +235,31 @@ join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Guerlain')
 on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
 where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
 
--- Catharine Hill Angel Wings Alta Cobertura: 10 Tons
+-- Catharine Hill Angel Wings Alta Cobertura: 21 Tons
 insert into public.tons (linha_id, codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 select l.id, v.codigo::text, v.nome::text, v.ean::text, v.posicao::integer, v.profundidade::numeric, v.subtom::text, v.lab_l::real, v.lab_a::real, v.lab_b::real, v.hex::text, v.cor_origem::text, v.cor_confianca::numeric, v.swatch_url::text
 from (values
-  ('A1', 'A1', '7898600994125', 0, 0, null, 69.13, 10.47, 12.31, '#c4a293', 'swatch', 0.74, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/594055/7898600994132_2.jpg?v=638442264410970000'),
-  ('A2', 'A2', '7898600994132', 1, 0.111, null, 69.11, 10.51, 12.33, '#c4a193', 'swatch', 0.74, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/4212234/7898600994132_2.jpg?v=639305187717100000'),
-  ('A3', 'A3', '7898600994149', 2, 0.222, null, 69.1, 10.92, 10.09, '#c3a197', 'swatch', 0.72, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/4212170/7898600994149_2.jpg?v=639305187144870000'),
-  ('A4', 'A4', '7898600994156', 3, 0.333, null, 65.71, 13.42, 17.06, '#c29682', 'swatch', 0.71, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/4212338/7898600994156_2.jpg?v=639305191367800000'),
-  ('A5', 'A5', '7898600994163', 4, 0.444, null, 64.22, 14.34, 14.91, '#be9282', 'swatch', 0.68, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/594071/7898600994163_2.jpg?v=638442270976700000'),
-  ('A6', 'A6', '7898600994170', 5, 0.556, null, 62.71, 14.42, 9.57, '#b78e87', 'swatch', 0.63, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/594075/7898600994170_2.jpg?v=638442272453630000'),
-  ('A7', 'A7', '7898600994187', 6, 0.667, null, 63.26, 13.74, 15.14, '#ba907f', 'swatch', 0.66, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/594079/7898600994187_2.jpg?v=638442273711800000'),
-  ('A8', 'A8', '7898600994194', 7, 0.778, null, 39.98, 30.08, 36.46, '#964823', 'swatch', 0.38, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/596858/7898600994125-a8.jpg?v=639305186977770000'),
-  ('A9', 'A9', '7898600994200', 8, 0.889, null, 39.04, 27.5, 36.12, '#904821', 'swatch', 0.38, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/596863/7898600994125-a9.jpg?v=639305186978230000'),
-  ('A10', 'A10', '7898600994217', 9, 1, null, 31.59, 27.92, 33.44, '#7b3616', 'swatch', 0.38, 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/596867/7898600994125-a10.jpg?v=639305186978700000')
+  ('A0', 'A0', '7898600996181', 0, 0, null, 89.74, 5.76, 14.7, '#f8ddc6', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/158118/tom-base-alta-cobertura-angel-wings-catharine-hill-a0.png?v=638990986388370000'),
+  ('A0.5', 'A0.5', '7898600996198', 1, 0.05, null, 75.32, 5.44, 5.7, '#c8b6af', 'swatch', 1, 'https://tfdidx.vteximg.com.br/arquivos/ids/158119/base-alta-cobertura-angel-wings-catharine-hill-a0.5.png?v=638990986562530000'),
+  ('A1', 'A1', '7898600994125', 2, 0.1, null, 72.79, 10.72, 10.98, '#ceab9f', 'swatch', 0.77, 'https://tfdidx.vteximg.com.br/arquivos/ids/157961/base-alta-cobertura-angel-wings-catharine-hill-a1.png?v=638870626947870000'),
+  ('A2', 'A2', '7898600994132', 3, 0.15, null, 69.05, 10.23, 12.74, '#c4a192', 'swatch', 0.78, 'https://tfdidx.vteximg.com.br/arquivos/ids/157966/base-alta-cobertura-angel-wings-catharine-hill-a2.png?v=638870626948170000'),
+  ('A3', 'A3', '7898600994149', 4, 0.2, null, 69.19, 11.16, 11.05, '#c5a195', 'swatch', 0.76, 'https://tfdidx.vteximg.com.br/arquivos/ids/157895/base-alta-cobertura-angel-wings-catharine-hill-a3.png?v=638869781401500000'),
+  ('A3.5', 'A3.5', '7898600996204', 5, 0.25, null, 72.79, 5.74, 4.51, '#c1afab', 'swatch', 0.58, 'https://tfdidx.vteximg.com.br/arquivos/ids/158123/base-alta-cobertura-angel-wings-catharine-hill-a3.5.png?v=638990986771870000'),
+  ('A4', 'A4', '7898600994156', 6, 0.3, null, 65.83, 13.74, 17.77, '#c39681', 'swatch', 0.74, 'https://tfdidx.vteximg.com.br/arquivos/ids/157902/base-alta-cobertura-angel-wings-catharine-hill-a4.png?v=638869781401970000'),
+  ('A4.5', 'A4.5', '7898600996211', 7, 0.35, null, 67.35, 8.24, 7.2, '#b89f97', 'swatch', 0.96, 'https://tfdidx.vteximg.com.br/arquivos/ids/158127/base-alta-cobertura-angel-wings-catharine-hill-a4.5.png?v=638990986946630000'),
+  ('A5', 'A5', '7898600994163', 8, 0.4, null, 64.28, 14.63, 14.51, '#be9283', 'swatch', 0.71, 'https://tfdidx.vteximg.com.br/arquivos/ids/157909/base-alta-cobertura-angel-wings-catharine-hill-a5.png?v=638869781402270000'),
+  ('A5.5', 'A5.5', '7898600996228', 9, 0.45, null, 48.4, 17.42, 22.97, '#9a674d', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/158134/tom-base-alta-cobertura-angel-wings-catharine-hill-a5.5.png?v=639075576450930000'),
+  ('A6', 'A6', '7898600994170', 10, 0.5, null, 62.5, 14.05, 9.79, '#b68e86', 'swatch', 0.7, 'https://tfdidx.vteximg.com.br/arquivos/ids/157916/base-alta-cobertura-angel-wings-catharine-hill-a6.png?v=638869781402730000'),
+  ('A6.5', 'A6.5', '7898600996235', 11, 0.55, null, 50.35, 15.22, 31.24, '#9f6d43', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/158400/tom-base-alta-cobertura-angel-wings-catharine-hill-a6.5.png?v=639071208442100000'),
+  ('A7', 'A7', '7898600994187', 12, 0.6, null, 63.15, 14.25, 15.38, '#bb8f7e', 'swatch', 0.71, 'https://tfdidx.vteximg.com.br/arquivos/ids/158430/base-alta-cobertura-angel-wings-catharine-hill-a7.png?v=639075481669130000'),
+  ('A7.5', 'A7.5', '7898600995641', 13, 0.65, null, 57.38, 11.64, 6.31, '#a2827f', 'swatch', 0.48, 'https://tfdidx.vteximg.com.br/arquivos/ids/158439/base-alta-cobertura-angel-wings-catharine-hill-a7.5.png?v=639075573756500000'),
+  ('A8', 'A8', '7898600994194', 14, 0.7, null, 41.01, 29.58, 34.38, '#984b29', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/157934/tom-base-alta-cobertura-angel-wings-catharine-hill-a8.png?v=638869781405670000'),
+  ('A8.5', 'A8.5', '7898600996273', 15, 0.75, null, 33.45, 26.45, 25.18, '#7d3c28', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/158146/tom-base-alta-cobertura-angel-wings-catharine-hill-a8.5.png?v=638990987706170000'),
+  ('A9', 'A9', '7898600994200', 16, 0.8, null, 41.88, 27.34, 35.87, '#984f28', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/157941/tom-base-alta-cobertura-angel-wings-catharine-hill-a9.png?v=638869781406130000'),
+  ('A9.5', 'A9.5', '7898600996280', 17, 0.85, null, 27.43, 25.36, 24.02, '#6b2f1d', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/158150/tom-base-alta-cobertura-angel-wings-catharine-hill-a9.5.png?v=638990987868400000'),
+  ('A10', 'A10', '7898600994217', 18, 0.9, null, 29.53, 27.09, 31.84, '#743214', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/157948/tom-base-alta-cobertura-angel-wings-catharine-hill-a10.png?v=638869781406930000'),
+  ('A10.5', 'A10.5', '7898600996303', 19, 0.95, null, 25.38, 21.25, 19.9, '#602e1f', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/158154/tom-base-alta-cobertura-angel-wings-catharine-hill-a10.5.png?v=638990988083930000'),
+  ('A11', 'A11', '7898600996297', 20, 1, null, 20.53, 16.76, 13.8, '#4d271e', 'swatch', 0.42, 'https://tfdidx.vteximg.com.br/arquivos/ids/158158/tom-base-alta-cobertura-angel-wings-catharine-hill-a11.png?v=638990988272930000')
 ) as v (codigo, nome, ean, posicao, profundidade, subtom, lab_l, lab_a, lab_b, hex, cor_origem, cor_confianca, swatch_url)
 join public.linhas l on l.loja_id is null and l.nome = 'Angel Wings Alta Cobertura'
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Catharine Hill')
