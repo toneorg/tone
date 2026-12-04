@@ -18,6 +18,8 @@ export type TomDaAncora = {
     confianca: number;
     swatchUrl: string | null;
   };
+  /** Página pública de onde o Tom foi coletado (só a vitrine da loja-dev usa, para a foto). */
+  fonte?: { url: string };
 };
 
 export type LinhaDaAncora = { slug: string; marca: string; nome: string; tons: TomDaAncora[] };
