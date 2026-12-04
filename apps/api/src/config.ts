@@ -26,7 +26,7 @@ const Ambiente = z.object({
   /** Sem DSN, nada vai para o Sentry. */
   SENTRY_DSN: z.preprocess(vazioComoAusente, z.url().optional()),
   /**
-   * DSN público do projeto Sentry do navegador (loader e Widget, org tone-hq, região US). Vai
+   * DSN público do projeto Sentry do navegador (loader e Widget, org tone-ik, região US). Vai
    * embutido em `/l/{loja}.js` e no `index.html` do Widget. Sem ele, o navegador não relata erros.
    */
   SENTRY_DSN_NAVEGADOR: z.preprocess(

@@ -25,8 +25,9 @@ kill_timeout = "15s"
   # ORIGENS_TONE para o POST/DELETE dele passar na guarda da Loja.
   URL_WIDGET = "https://tone-api.fly.dev/w/"
   ORIGENS_TONE = "https://tone-api.fly.dev"
-  # Erros do loader e do Widget para o Sentry: SENTRY_DSN_NAVEGADOR (DSN público, pode ficar aqui)
-  # quando o projeto do navegador existir na org tone-hq. Vazio = desligado.
+  # Erros do loader e do Widget para o Sentry: projeto tone-navegador da org tone-ik (região US,
+  # "Prevent Storing of IP Addresses" ligado). DSN público, pode ficar aqui. Vazio = desligado.
+  SENTRY_DSN_NAVEGADOR = "https://fbe149054d07cae7be3433496ba0cd89@o4512521756737536.ingest.us.sentry.io/4512544252821504"
   SENTRY_AMOSTRA_NAVEGADOR = "0.1"
   # App Shopify "tone" (apps/shopify/shopify.app.toml): o client id é público.
   SHOPIFY_CLIENT_ID = "ea1374ab612eb2979b8c035547055adf"

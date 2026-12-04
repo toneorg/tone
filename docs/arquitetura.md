@@ -171,7 +171,7 @@ Migrations em `supabase/migrations`. Isolamento por Loja com RLS em todas as tab
   - Variáveis (`apps/painel/.env.example`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_CHAVE_PUBLICA` (chave publicável), `URL_API`.
   - Seções novas (#28–#30): uma pasta em `src/app/[loja]/`, uma entrada em `SECOES` (`src/componentes/nav-loja.tsx`) e os métodos em `cliente-api.ts`.
   - Admin tone (#31): a página inicial lista todas as Lojas e cria Loja; as seções Configuração e Catálogo (`SECOES` com `admin: true`, que `GET /v1/painel/loja` habilita com `admin`) chamam `cliente-api.ts` → `admin.*`. A importação espera até 55 s (`maxDuration` 60 na página do Catálogo).
-- **Observabilidade**: Sentry (org tone-hq, região US).
+- **Observabilidade**: Sentry (org tone-ik, região US).
   - API: `@sentry/node` com `SENTRY_DSN` (segredo do Fly).
   - Loader e Widget (issue #19): sem SDK, um POST de envelope (`packages/contracts/src/erros.ts`) para o DSN de `SENTRY_DSN_NAVEGADOR` (público; vazio = desligado), com amostra `SENTRY_AMOSTRA_NAVEGADOR` (padrão 0,1) e no máximo 5 por página. A API embute a config no `/l/{loja}.js` (`erros`) e no `index.html` do Widget. O loader relata só o que ele mesmo pega (`protegido`, `iniciar`), nunca `window.onerror` da Loja; o Widget relata `error` (arquivos da própria origem) e `unhandledrejection`. Vai: tipo, mensagem sem valores (aspas, cores, uuids e números trocados por `…`), quadros da pilha só de arquivos da tone, sem query, `origem`, `onde`, slug da Loja, versão. Não vai: Visitante, URL da página, Referer, IP (`infer_ip: "never"`), cor ou Perfil.
   - PostHog: ainda não (sem projeto nem decisão de eventos; os eventos de produto vão para a API).
