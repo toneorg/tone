@@ -1016,3 +1016,39 @@ join public.linhas l on l.loja_id is null and l.nome = 'ColorStay Pele Mista a O
 join public.marcas m on m.id = l.marca_id and lower(m.nome) = lower('Revlon')
 on conflict (linha_id, codigo) do update set nome = excluded.nome, ean = excluded.ean, posicao = excluded.posicao, profundidade = excluded.profundidade, subtom = excluded.subtom, lab_l = excluded.lab_l, lab_a = excluded.lab_a, lab_b = excluded.lab_b, hex = excluded.hex, cor_origem = excluded.cor_origem, cor_confianca = excluded.cor_confianca, swatch_url = excluded.swatch_url
 where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);
+
+-- Capas das embalagens (G37): o Widget só mostra quando a Loja liga "fotos das âncoras".
+update public.linhas l set imagem_url = v.url
+from (values
+  ('MAC', 'Studio Fix Fluid', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/4228140-450-450/base-matte-mac-studio-fix-fluid--1-.jpg?v=639305397936130000'),
+  ('Eudora', 'Niina Secrets Hidra Glow', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/427835-450-450/base-liquida-niina-secrets-by-eudora-hidra-glow-95.jpg?v=637538339365500000'),
+  ('Dior', 'Forever Skin Wear', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/1541062-450-450/1.3348901792585.jpg?v=639084262149330000'),
+  ('Guerlain', 'Terracotta Le Teint', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/582294-450-450/base-liquida-facial-guerlain-terracotta-le-teint--5-.jpg?v=638366940171300000'),
+  ('Catharine Hill', 'Angel Wings Alta Cobertura', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/4212170-450-450/7898600994149_2.jpg?v=639305187144870000'),
+  ('Payot', 'Matte Alta Cobertura', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/4241800-450-450/base-matte-payot--3-.jpg?v=639305466003230000'),
+  ('Lancôme', 'Teint Idole Ultra Wear', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/3019840-450-450/3614273792509_01.jpg?v=639232808455770000'),
+  ('Boca Rosa', 'Base Líquida Matte', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/3766795-450-450/base-liquida-matte-boca-rosa--1-.jpg?v=639288956207500000'),
+  ('Estée Lauder', 'Double Wear', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/3015496-450-450/887167495364_1.jpg?v=639232166490400000'),
+  ('Shiseido', 'Synchro Skin Radiant Lifting', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/821065-450-450/base-liquida-shiseido-synchro-skin-radiant-lifting-foundation-fps30-30ml--2-.jpg.jpg?v=638792265483730000'),
+  ('Océane', 'Skin Foundation', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/576734-450-450/base-liquida-oceane-skin-foundation--5-.jpg?v=638621828075000000'),
+  ('Boca Rosa', 'Stick Pele', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/729650-450-450/STICKPELE-BR47-7908847800469-jpg.jpg?v=638724520011430000'),
+  ('Fran by Franciny Ehlke', 'Base Matte', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/471827-450-450/base-matte-fran-by-franciny-ehlke-c-02.jpg?v=637776150550200000'),
+  ('Bruna Tavares', 'BT Skin', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/429846-450-450/base-liquida-bt-skin-f60--4-.jpg?v=637548928234730000'),
+  ('Too Faced', 'Born This Way', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/1375854-450-450/base-liquida-hidratante-too-faced-born-this-way-30ml--4-.jpg?v=639038513995800000'),
+  ('Vizzela', 'Fix', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/579992-450-450/base-liquida-vizzela-soft-matte-fix--1-.jpg?v=638355777709370000'),
+  ('Vizzela', 'Satin', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/485484-450-450/base-liquida-vizzela-satin-03.jpg?v=637866666826630000'),
+  ('Bruna Tavares', 'BT Air Skin', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/4439610-450-450/bt-airskin-m30-7908985915476-BBM30B_1.webp?v=639312336863930000'),
+  ('Bauny', 'Be Easy', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/852598-450-450/base-tint-liquida-bauny-be-easy-fps20-35g--2-.jpg?v=638836243501500000'),
+  ('Dailus', 'Cover Fix', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/682369-450-450/base-liquida-dailus-cover-fix-fps-30-20-1-.jpg.jpg?v=638640846983330000'),
+  ('Mari Maria', 'Cover Up', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/536504-450-450/base-liquida-matte-mari-maria-cover-up--1-.jpg?v=638119875980300000'),
+  ('Maybelline', 'SuperStay Active Wear', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/4238015-450-450/base-matte-maybelline-superstay-natural-beige--1---1-.jpg?v=639305443309600000'),
+  ('Vult', 'Iconic Matte', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/3254311-450-450/7899852025605_Imagem-2_1000x1000.jpg?v=639260484193500000'),
+  ('Mari Maria', 'Hype Up', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/1399149-450-450/base-multifuncional-matte-mari-maria-makeup-hype-up--9-.jpg?v=639050439185470000'),
+  ('Tirtir', 'Mask Fit Red Cushion', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/904889-450-450/8809928134864--2-.jpg?v=638876617987370000'),
+  ('Maybelline', 'Fit Me Matte', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/3880118-450-450/base-liquida-maybelline-fit-me-matte-fps22-133.jpg?v=639293432017400000'),
+  ('Dailus', 'Ultra Cobertura', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/460960-450-450/base-matte-dailus-ultra-cobertura-d10.jpg?v=637713629434300000'),
+  ('Ruby Kisses', 'Super Fixo', 'https://epocacosmeticos.vteximg.com.br/arquivos/ids/972171-450-450/base-liquida-ruby-kisses-super-fixo-28ml--2-.jpg?v=638908875061230000'),
+  ('Revlon', 'ColorStay Pele Mista a Oleosa', 'https://www.epocacosmeticos.com.br/default-og-image.png')
+) as v (marca, nome, url), public.marcas m
+where l.loja_id is null and l.nome = v.nome and m.id = l.marca_id and lower(m.nome) = lower(v.marca)
+  and l.imagem_url is distinct from v.url;

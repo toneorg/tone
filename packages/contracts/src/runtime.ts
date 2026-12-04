@@ -70,7 +70,11 @@ export const ConsultaAncoras = z.object({ q: z.string().trim().min(2).max(60) })
 
 /** Linhas da Biblioteca de âncoras e da própria Loja cuja marca ou nome bate com `q` (RF-202). */
 export const RespostaAncoras = z.object({
-  linhas: z.array(LinhaPublica.extend({ tons: z.array(TomPublico) })),
+  /**
+   * `imagem`: a capa da embalagem (Biblioteca: coleta; Linha da Loja: importação). O Widget só mostra
+   * a de outra marca quando a Loja liga `fotos_das_ancoras` (G37).
+   */
+  linhas: z.array(LinhaPublica.extend({ imagem: z.string().nullable().optional(), tons: z.array(TomPublico) })),
 });
 export type RespostaAncoras = z.infer<typeof RespostaAncoras>;
 
@@ -121,7 +125,11 @@ export const ResultadoDaRecomendacao = z.discriminatedUnion("tipo", [
   z.object({
     tipo: z.literal("sem_tom"),
     porque: z.string(),
-    outra_linha: LinhaPublica.extend({ handle: z.string().nullable() }).nullable(),
+    /** `imagem`: a foto principal do produto da Loja (importação de catálogo); opcional na transição. */
+    outra_linha: LinhaPublica.extend({
+      handle: z.string().nullable(),
+      imagem: z.string().nullable().optional(),
+    }).nullable(),
   }),
 ]);
 export type ResultadoDaRecomendacao = z.infer<typeof ResultadoDaRecomendacao>;

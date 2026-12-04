@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { juntarLinhas, manterManuais } from "../src/ancoras/coletar.ts";
+import { lerCapas } from "../src/ancoras/fotos.ts";
 import { lerSemente, PASTA_PADRAO } from "../src/ancoras/pasta.ts";
 import { conferir, lerCsv, PARES, tonsDoPudding } from "../src/ancoras/pudding.ts";
 import {
@@ -39,7 +40,7 @@ describe("semente da Biblioteca de âncoras", () => {
   });
 
   it("o SQL de supabase/semente está em dia com os JSON (rode `pnpm ancoras:sql`)", () => {
-    expect(readFileSync(ARQUIVO_SQL_PADRAO, "utf8")).toBe(gerarSql(semente.linhas));
+    expect(readFileSync(ARQUIVO_SQL_PADRAO, "utf8")).toBe(gerarSql(semente.linhas, lerCapas(PASTA_PADRAO)));
   });
 });
 

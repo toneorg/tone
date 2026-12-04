@@ -17,9 +17,12 @@ const ATRIBUTO_HOST = "data-tone-host";
 export const ALTURA_PX = 48;
 
 const ESTILO = `:host{all:initial;display:block}
-button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:${ALTURA_PX}px;padding:0 20px;font:600 16px/1.2 var(--f);color:var(--t);background:var(--c);border-radius:var(--r);cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:${ALTURA_PX}px;padding:0 20px;font:600 16px/1.2 var(--f);color:var(--t);background:var(--c);border-radius:var(--r);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale 150ms cubic-bezier(.2,0,0,1),opacity 150ms}
+button:hover{opacity:.92}
+button:active{scale:.96}
 button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-small{font-weight:400;opacity:.75;margin-left:8px;font-size:12px}`;
+small{font-weight:400;opacity:.75;margin-left:8px;font-size:12px}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{scale:none}}`;
 
 /** O espaço reservado pelo tema, se houver. */
 export const espacoReservado = (): HTMLElement | null => document.querySelector<HTMLElement>(`[${ATRIBUTO_ESPACO}]`);

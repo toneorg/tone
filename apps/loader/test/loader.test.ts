@@ -192,7 +192,15 @@ describe("Selo inline (#18)", () => {
     seloNaPagina()!.click();
     const iframe = espionarIframe();
     doWidget({ tone: 1, tipo: "pronto" });
-    expect(iframe.mensagens).toEqual([{ tone: 1, tipo: "iniciar", tema: config().tema, abrir_em: "resultado" }]);
+    expect(iframe.mensagens).toEqual([
+      {
+        tone: 1,
+        tipo: "iniciar",
+        tema: config().tema,
+        abrir_em: "resultado",
+        produto: { nome: expect.any(String), imagem: null },
+      },
+    ]);
     descarregar();
     expect(eventosEnviados(chamadas)).toEqual(["botao_elegivel", "botao_visto", "selo_visto", "widget_aberto"]);
   });
@@ -343,6 +351,10 @@ describe("Botão na PDP", () => {
     await iniciar(config({ controle_pct: 0 }));
     expect(botaoNaPagina()).toBeTruthy();
     expect(document.querySelector("link[data-tone-fonte]")).toBeNull();
+    // Nem "inherit": dentro do atalho `font` do Botão ele invalidaria tudo (cairia no Times).
+    const host = document.querySelector<HTMLElement>("[data-tone-host]")!;
+    expect(host.style.getPropertyValue("--f")).not.toBe("inherit");
+    expect(host.style.getPropertyValue("--f")).not.toBe("");
   });
 
   it("PDP sem Linha mapeada (404): nada aparece e nada é registrado", async () => {
@@ -431,7 +443,15 @@ describe("Widget", () => {
 
     const iframe = espionarIframe();
     doWidget({ tone: 1, tipo: "pronto" });
-    expect(iframe.mensagens).toEqual([{ tone: 1, tipo: "iniciar", tema: config().tema, abrir_em: "inicio" }]);
+    expect(iframe.mensagens).toEqual([
+      {
+        tone: 1,
+        tipo: "iniciar",
+        tema: config().tema,
+        abrir_em: "inicio",
+        produto: { nome: expect.any(String), imagem: null },
+      },
+    ]);
     expect(iframe.origens).toEqual(["https://widget.tone.test"]);
   });
 

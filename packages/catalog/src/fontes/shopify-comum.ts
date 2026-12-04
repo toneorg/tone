@@ -79,6 +79,7 @@ export function imagensPorVariante(galeria: ImagemDaGaleria[], variantes: Varian
 /** O produto bruto a partir do que as duas fontes Shopify leem. */
 export function produtoBrutoShopify(p: ProdutoShopify): ProdutoBruto {
   const imagens = imagensPorVariante(p.galeria, p.variantes);
+  const capa = [...p.galeria].sort((a, b) => a.posicao - b.posicao)[0]?.url ?? "";
   return {
     externoId: p.id,
     titulo: p.titulo,
@@ -86,6 +87,7 @@ export function produtoBrutoShopify(p: ProdutoShopify): ProdutoBruto {
     url: p.url,
     marca: p.marca,
     tipo: p.tipo,
+    imagem: /^https:\/\//.test(capa) ? capa : null,
     variantes: p.variantes.map((v) => ({
       externoId: v.id,
       rotuloTom: v.rotuloTom,

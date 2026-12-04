@@ -41,6 +41,7 @@ const Tema = z.object({
     .transform((r) => Math.min(r, RAIO_MAX_PX))
     .catch(TEMA_PADRAO.raio_px),
   textos: z.record(z.string().max(40), z.string().max(200)).catch({}),
+  fotos_das_ancoras: z.boolean().catch(false),
 });
 
 const Seletores = z.object({
@@ -88,11 +89,15 @@ export function aparenciaDoPainel(aparencia: unknown, seletores: unknown): Apare
     raio_px: tema.raio_px,
     textos,
     posicao: seletoresDaLoja(seletores).posicao ?? POSICAO_PADRAO,
+    fotos_das_ancoras: tema.fotos_das_ancoras ?? false,
   };
 }
 
-/** Sem `fonte_google`, a família salva fica como está (painel de antes do campo). */
-export type AparenciaParaSalvar = Omit<AparenciaDaLoja, "fonte_google"> & { fonte_google?: string | null };
+/** Sem `fonte_google` ou `fotos_das_ancoras`, o salvo fica como está (painel de antes do campo). */
+export type AparenciaParaSalvar = Omit<AparenciaDaLoja, "fonte_google" | "fotos_das_ancoras"> & {
+  fonte_google?: string | null;
+  fotos_das_ancoras?: boolean;
+};
 
 export type RepositorioAparencia = {
   /** A Aparência salva da Loja. */

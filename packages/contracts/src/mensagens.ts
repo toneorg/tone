@@ -20,6 +20,8 @@ export interface TemaDoWidget {
    */
   fonte_google?: string | null;
   raio_px: number;
+  /** Fotos das bases de outras marcas na busca da Âncora (G37). Ausente = não mostra. */
+  fotos_das_ancoras?: boolean;
   /** Textos que a Loja pode trocar; chave ausente usa o texto padrão do Widget. */
   textos: Partial<Record<string, string>>;
 }
@@ -32,6 +34,17 @@ export interface MensagemIniciar {
   tipo: "iniciar";
   tema: TemaDoWidget;
   abrir_em: "inicio" | "resultado";
+  /**
+   * O produto da página, para o Widget mostrar de qual base fala: o nome da Linha (da API) e a foto
+   * principal que a página publica (`og:image`, só https). Opcional: loader antigo não manda.
+   */
+  produto?: ProdutoDaPagina;
+}
+
+/** O produto da PDP como o Widget mostra. A foto é a da Loja, nunca de outra marca. */
+export interface ProdutoDaPagina {
+  nome: string;
+  imagem: string | null;
 }
 
 /** Resultado de um pedido `carrinho` do Widget, com o mesmo `pedido` para casar. */
@@ -58,7 +71,14 @@ export interface MensagemPronto {
 export interface MensagemFechar {
   tone: typeof PROTOCOLO_TONE;
   tipo: "fechar";
+  /**
+   * Para onde a Cliente quer ir ao fechar: o carrinho da Loja, ou o produto de outra Linha que o Sem
+   * tom sugeriu (pelo handle). O loader monta a URL pelo adapter; sem adapter que saiba, só fecha.
+   */
+  ir?: DestinoDoWidget;
 }
+
+export type DestinoDoWidget = { tipo: "carrinho" } | { tipo: "produto"; handle: string };
 
 /**
  * Uma Recomendação saiu (`POST recomendacoes`); o loader dispara `tone:recomendacao` e, quando o

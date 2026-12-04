@@ -1,7 +1,8 @@
-// Primeiro passo (RF-201): o convite e o consentimento em uma linha, desmarcado. Sem aceitar, ela
-// segue igual e recebe a Recomendação, só que nada do Perfil é guardado.
+// Primeiro passo (RF-201): o convite, os dois caminhos com o mesmo peso (a base que ela já usa, ou as
+// 5 perguntas) e o consentimento em uma linha, desmarcado. Sem aceitar, ela segue igual e recebe a
+// Recomendação, só que nada do Perfil é guardado.
 import type { Textos } from "../textos.ts";
-import { Moldura, Titulo } from "../ui.tsx";
+import { IconeFrasco, IconePerguntas, IconeSeguir, Moldura, Titulo } from "../ui.tsx";
 
 export function Inicio(props: {
   textos: Textos;
@@ -13,21 +14,35 @@ export function Inicio(props: {
 }) {
   const { textos } = props;
   return (
-    <Moldura
-      aoFechar={props.aoFechar}
-      acoes={
-        <>
-          <button class="botao" type="button" onClick={props.aoComecar}>
-            {textos.botao_comecar}
-          </button>
-          <button class="botao discreto" type="button" onClick={props.aoSemBase}>
-            Não uso base
-          </button>
-        </>
-      }
-    >
+    <Moldura aoFechar={props.aoFechar}>
       <Titulo>{textos.titulo_inicio}</Titulo>
       <p class="lead">{textos.lead_inicio}</p>
+      <ul class="caminhos">
+        <li>
+          <button class="caminho" type="button" onClick={props.aoComecar}>
+            <span class="caminho-icone">
+              <IconeFrasco />
+            </span>
+            <span class="caminho-texto">
+              <strong>Já uso uma base e gosto dela</strong>
+              <span>Diga qual é para comparar os tons</span>
+            </span>
+            <IconeSeguir />
+          </button>
+        </li>
+        <li>
+          <button class="caminho" type="button" onClick={props.aoSemBase}>
+            <span class="caminho-icone">
+              <IconePerguntas />
+            </span>
+            <span class="caminho-texto">
+              <strong>Responder 5 perguntas</strong>
+              <span>Para quem não usa base ou não lembra qual</span>
+            </span>
+            <IconeSeguir />
+          </button>
+        </li>
+      </ul>
       <div class="consentimento">
         <label class="marcar">
           <input
@@ -36,7 +51,7 @@ export function Inicio(props: {
             onChange={(e) => props.aoConsentir((e.target as HTMLInputElement).checked)}
           />
           <span>{textos.consentimento}</span>
-        </label>{" "}
+        </label>
         <a class="link" href={textos.politica_url} target="_blank" rel="noopener noreferrer">
           Política de privacidade<span class="so-leitor"> (abre em nova aba)</span>
         </a>

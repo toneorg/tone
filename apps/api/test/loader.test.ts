@@ -79,6 +79,7 @@ describe("GET /l/{loja}.js", () => {
         fonte_google: null,
         raio_px: 12,
         textos: { botao: "Ache seu tom" },
+        fotos_das_ancoras: false,
       },
       seletores: { botao: ".product-form", posicao: "antes" },
     } satisfies ConfigDoLoader);
@@ -152,6 +153,7 @@ describe("Aparência e seletores da Loja", () => {
       fonte_google: null,
       raio_px: 24,
       textos: {},
+      fotos_das_ancoras: false,
     });
     expect(temaDaAparencia({ fonte_google: "Playfair Display" }).fonte_google).toBe("Playfair Display");
     expect(temaDaAparencia({ fonte_google: "Inter;x" }).fonte_google).toBeNull();

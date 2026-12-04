@@ -7,18 +7,32 @@
 // fica a origem de quem mandou o `iniciar`, e tudo depois disso só vai e vem dela.
 // Pedido de carrinho com prazo adaptado de toneorg/widget@542cd9e:journey/src/bridge.ts.
 import {
+  type DestinoDoWidget,
   ehMensagemDoLoader,
   type MensagemDoWidget,
   type MensagemIniciar,
   PROTOCOLO_TONE,
+  type ProdutoDaPagina,
 } from "@tone/contracts/mensagens";
+
+export type { DestinoDoWidget };
 
 /** Sem `iniciar` neste prazo, o Widget abre com o tema padrão (o loader pode ser antigo ou lento). */
 export const PRAZO_INICIAR_MS = 3000;
 /** Sem `carrinho_resultado` neste prazo, o Widget diz que não deu e não tenta de novo sozinho. */
 export const PRAZO_CARRINHO_MS = 8000;
 
-export type Inicio = Pick<MensagemIniciar, "tema" | "abrir_em"> | null;
+export type Inicio = Pick<MensagemIniciar, "tema" | "abrir_em" | "produto"> | null;
+
+/** O produto do `iniciar` só se vier na forma: nome curto e foto em https. Fora dela, nada. */
+export function produtoValido(p: unknown): ProdutoDaPagina | undefined {
+  if (typeof p !== "object" || p === null) return undefined;
+  const { nome, imagem } = p as { nome?: unknown; imagem?: unknown };
+  if (typeof nome !== "string" || !nome.trim() || nome.length > 120) return undefined;
+  const foto =
+    typeof imagem === "string" && imagem.length <= 2000 && /^https:\/\/[^\s"'<>]+$/.test(imagem) ? imagem : null;
+  return { nome: nome.trim(), imagem: foto };
+}
 export type ResultadoCarrinho = { ok: true } | { ok: false; erro: "sem_estoque" | "falha" };
 
 type SemMarcador<T> = T extends unknown ? Omit<T, "tone"> : never;
@@ -98,7 +112,8 @@ export function criarPonte(j: JanelaDaPonte, embutido: boolean): Ponte {
         }, PRAZO_INICIAR_MS);
         aoIniciar = (m) => {
           clearTimeout(prazo);
-          resolver({ tema: m.tema, abrir_em: m.abrir_em });
+          const produto = produtoValido(m.produto);
+          resolver({ tema: m.tema, abrir_em: m.abrir_em, ...(produto ? { produto } : {}) });
         };
         enviar({ tipo: "pronto" });
       }),

@@ -21,7 +21,7 @@ export const TEXTOS_PADRAO = {
   botao: "Descubra seu tom",
   selo: "Seu tom nesta base:",
   titulo_inicio: "Descubra seu tom nesta base",
-  lead_inicio: "Diga qual base você já usa e gosta, ou responda 5 perguntas rápidas. Sem foto, leva um minuto.",
+  lead_inicio: "Sem foto e sem câmera. Leva um minuto.",
   botao_comecar: "Começar",
   botao_carrinho: "Adicionar ao carrinho",
 } as const;

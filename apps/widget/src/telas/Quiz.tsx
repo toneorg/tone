@@ -8,6 +8,8 @@ export const TOTAL_DE_PERGUNTAS = PERGUNTAS_DO_QUIZ.length;
 
 type Opcao = { valor: string; rotulo: string; dica?: string };
 
+const NAO_SEI = "nao_sei";
+
 export function Quiz(props: {
   indice: number;
   respostas: RespostasDoQuiz;
@@ -19,30 +21,47 @@ export function Quiz(props: {
   if (!pergunta) return null;
   const atual = props.respostas[pergunta.id];
   const opcoes = pergunta.opcoes as readonly Opcao[];
+  const naoSei = opcoes.find((o) => o.valor === NAO_SEI);
   return (
     <Moldura
       key={pergunta.id}
+      altura="cheia"
       aoVoltar={props.aoVoltar}
       aoFechar={props.aoFechar}
-      passo={`Pergunta ${props.indice + 1} de ${TOTAL_DE_PERGUNTAS}`}
+      progresso={{ atual: props.indice + 1, total: TOTAL_DE_PERGUNTAS }}
     >
       <Titulo>{pergunta.titulo}</Titulo>
       {pergunta.ajuda ? <p class="ajuda">{pergunta.ajuda}</p> : null}
       <ul class="opcoes" aria-label="Opções">
-        {opcoes.map((o) => (
-          <li key={o.valor}>
-            <button
-              class={o.valor === atual ? "opcao escolhida" : "opcao"}
-              type="button"
-              aria-pressed={o.valor === atual}
-              onClick={() => props.aoResponder(pergunta.id, o.valor)}
-            >
-              <span class="opcao-rotulo">{o.rotulo}</span>
-              {o.dica ? <span class="opcao-dica">{o.dica}</span> : null}
-            </button>
-          </li>
-        ))}
+        {opcoes
+          .filter((o) => o.valor !== NAO_SEI)
+          .map((o) => (
+            <li key={o.valor}>
+              <button
+                class={o.valor === atual ? "opcao escolhida" : "opcao"}
+                type="button"
+                aria-pressed={o.valor === atual}
+                onClick={() => props.aoResponder(pergunta.id, o.valor)}
+              >
+                <span class="opcao-texto">
+                  <span class="opcao-rotulo">{o.rotulo}</span>
+                  {o.dica ? <span class="opcao-dica">{o.dica}</span> : null}
+                </span>
+                <span class="marcador" aria-hidden="true" />
+              </button>
+            </li>
+          ))}
       </ul>
+      {naoSei ? (
+        <button
+          class={atual === NAO_SEI ? "botao discreto nao-sei escolhida" : "botao discreto nao-sei"}
+          type="button"
+          aria-pressed={atual === NAO_SEI}
+          onClick={() => props.aoResponder(pergunta.id, NAO_SEI)}
+        >
+          {naoSei.rotulo}
+        </button>
+      ) : null}
     </Moldura>
   );
 }

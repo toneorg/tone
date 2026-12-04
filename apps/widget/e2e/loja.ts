@@ -123,6 +123,8 @@ export async function simularApi(
 }
 
 const TEMA = { cor_primaria: "#7a1f3d", cor_texto_primaria: "#ffffff", fonte: null, raio_px: 10, textos: {} };
+/** O produto da página, como o loader manda no `iniciar` (sem foto: a página de teste não tem og:image). */
+export const PRODUTO = { nome: "Base Teste", imagem: null };
 
 /**
  * Abre a página da Loja com o Widget no iframe. `widget` é a origem do Widget (o `baseURL`); a Loja
@@ -143,7 +145,7 @@ export async function abrirLoja(page: Page, widget: string, abrirEm: "inicio" | 
     if (e.origin !== origem || !e.data || e.data.tone !== 1) return;
     window.__mensagens.push(e.data);
     const responder = (m) => e.source.postMessage({ tone: 1, ...m }, origem);
-    if (e.data.tipo === "pronto") responder({ tipo: "iniciar", tema: ${JSON.stringify(TEMA)}, abrir_em: ${JSON.stringify(abrirEm)} });
+    if (e.data.tipo === "pronto") responder({ tipo: "iniciar", tema: ${JSON.stringify(TEMA)}, abrir_em: ${JSON.stringify(abrirEm)}, produto: ${JSON.stringify(PRODUTO)} });
     if (e.data.tipo === "carrinho") responder({ tipo: "carrinho_resultado", pedido: e.data.pedido, ok: true });
     if (e.data.tipo === "fechar") document.getElementById("tone").remove();
   });

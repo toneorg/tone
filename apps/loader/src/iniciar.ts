@@ -35,7 +35,7 @@ import { buscar, comPrazo } from "./rede.ts";
 import { esconderSelo, mostrarSelo } from "./selo.ts";
 import { UUID } from "./validar.ts";
 import { idDoVisitante } from "./visitante.ts";
-import { abrirWidget } from "./widget.ts";
+import { abrirWidget, fotoDaPagina } from "./widget.ts";
 
 /** Marca de sessão: `_tone_vid` já foi gravado neste carrinho. */
 const CHAVE_CARRINHO = "tone_carrinho";
@@ -250,11 +250,14 @@ export async function iniciar(config: ConfigDoLoader): Promise<void> {
         cliente,
         tema: config.tema,
         abrirEm,
-        aoFechar: () => {
+        produto: { nome: resposta.linha.nome, imagem: protegido(fotoDaPagina, null)() ?? null },
+        aoFechar: (destino) => {
           widget = null;
           eventos.descarregar();
+          const url = destino ? protegido(() => adapter.url?.(destino) ?? null, null)() : null;
+          if (url) location.assign(url);
           // O carrinho do tema não sabe do que entrou por aqui (toneorg/widget@542cd9e:loader/src/panel.ts).
-          if (carrinhoMudou) location.reload();
+          else if (carrinhoMudou) location.reload();
           else if (recomendou) {
             recomendou = false;
             selo.atualizar();

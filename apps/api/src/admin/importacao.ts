@@ -103,6 +103,8 @@ export type ProdutoDoPlano = {
   externo_id: string;
   handle: string | null;
   titulo: string | null;
+  /** A capa da galeria (`ProdutoBruto.imagem`), só https. */
+  imagem_url: string | null;
   marca: string;
   linha: string;
 };
@@ -160,6 +162,7 @@ function produtoDoPlano(
     externo_id: externoId,
     handle: bruto?.handle ? cortar(bruto.handle) : null,
     titulo: bruto?.titulo ? cortar(bruto.titulo) : null,
+    imagem_url: bruto?.imagem && /^https:\/\//.test(bruto.imagem) && bruto.imagem.length <= 2000 ? bruto.imagem : null,
     marca,
     linha,
   };

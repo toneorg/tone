@@ -51,9 +51,12 @@ i{flex:none;width:48px;height:48px;border-radius:8px;overflow:hidden;background:
 img{width:100%;height:100%;object-fit:cover;display:block}
 h2{flex:1;margin:0;font:600 15px/1.3 var(--f)}
 div,fieldset{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}
-legend{float:left;width:100%;padding:0 0 4px;font-size:13px;color:#555}
+fieldset[hidden]{display:none}
+legend{float:left;width:100%;padding:0 0 4px;font-size:13px;color:#4d4d4d}
 button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid #ccc;border-radius:22px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:hover{border-color:var(--c)}
+button:active{scale:.96}
+button{transition:scale 150ms cubic-bezier(.2,0,0,1),border-color 150ms}
 button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 header button{width:44px;padding:0;border:0;font-size:22px;line-height:1}
 small{font-size:11px;color:#777}
@@ -151,9 +154,22 @@ export function mostrarCartaoDeAcerto(
     return b;
   };
   for (const item of ORDEM_DO_CARTAO) {
-    opcoes.append(
-      Array.isArray(item) ? el("fieldset", {}, el("legend", {}, "Subtom estranho:"), ...item.map(botao)) : botao(item),
+    if (!Array.isArray(item)) {
+      opcoes.append(botao(item));
+      continue;
+    }
+    // "Subtom estranho" abre as três respostas no lugar dele: menos alvos de uma vez no cartão.
+    const grupo = el("fieldset", { hidden: "" }, el("legend", {}, "Que subtom ficou?"), ...item.map(botao));
+    const abrir = el("button", { type: "button", "aria-expanded": "false" }, "Subtom estranho");
+    abrir.addEventListener(
+      "click",
+      protegido((): void => {
+        abrir.remove();
+        grupo.hidden = false;
+        (grupo.querySelector("button") as HTMLButtonElement | null)?.focus();
+      }),
     );
+    opcoes.append(abrir, grupo);
   }
 
   const cartao = el(
