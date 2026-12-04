@@ -2,9 +2,9 @@
 // problema em frase, o cliente chama as rotas certas e o consumo da Faixa sai em pt-BR.
 import type { RespostaAparencia, RespostaUso } from "@tone/contracts";
 import { describe, expect, it } from "vitest";
-import { FALTA_CONTRASTE, FONTE_INVALIDA } from "../src/app/[loja]/aparencia/campos.ts";
-import { consumoDoMes, formatarMes } from "../src/app/[loja]/aparencia/formatar.ts";
-import { aparenciaDoFormulario, conferirAparencia } from "../src/app/[loja]/aparencia/formulario.ts";
+import { FALTA_CONTRASTE, FONTE_INVALIDA } from "../src/app/(painel)/[loja]/aparencia/campos.ts";
+import { consumoDoMes, formatarMes } from "../src/app/(painel)/[loja]/aparencia/formatar.ts";
+import { aparenciaDoFormulario, conferirAparencia } from "../src/app/(painel)/[loja]/aparencia/formulario.ts";
 import { criarClienteApi } from "../src/lib/cliente-api.ts";
 
 function formulario(campos: Record<string, string>) {

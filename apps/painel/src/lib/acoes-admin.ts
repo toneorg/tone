@@ -2,11 +2,13 @@
 // Ações da ferramenta do Admin tone (#31). A API confere de novo que a sessão é de Admin tone.
 
 import { type RespostaImportacaoDeCatalogo, SlugLoja } from "@tone/contracts";
+import type { Route } from "next";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { apiDaSessao } from "./api.ts";
 import { ErroApi } from "./cliente-api.ts";
+import type { EstadoDeAcao } from "./estado-de-acao.ts";
 import {
   configDoFormulario,
   importacaoDoFormulario,
@@ -14,8 +16,9 @@ import {
   novaLojaDoFormulario,
 } from "./formulario-loja.ts";
 import { mensagemDoErroDoAdmin } from "./mensagens.ts";
+import { caminhoDaLoja, caminhoDaSecao } from "./navegacao.ts";
 
-export type EstadoAdmin = { tipo: "inicio" } | { tipo: "ok"; mensagem: string } | { tipo: "erro"; mensagem: string };
+export type EstadoAdmin = EstadoDeAcao;
 export type EstadoImportacao = EstadoAdmin | { tipo: "importado"; resultado: RespostaImportacaoDeCatalogo };
 
 const CONFIRA = "Confira os campos.";
@@ -36,7 +39,7 @@ export async function criarLoja(_: EstadoAdmin, dados: FormData): Promise<Estado
   } catch (e) {
     return erroEmFrase(e);
   }
-  redirect(`/${slug}/catalogo`);
+  redirect(caminhoDaSecao(slug, "catalogo") as Route);
 }
 
 export async function salvarConfig(loja: string, _: EstadoAdmin, dados: FormData): Promise<EstadoAdmin> {
@@ -48,7 +51,7 @@ export async function salvarConfig(loja: string, _: EstadoAdmin, dados: FormData
   } catch (e) {
     return erroEmFrase(e);
   }
-  revalidatePath(`/${slug}`, "layout");
+  revalidatePath(caminhoDaLoja(slug), "layout");
   return { tipo: "ok", mensagem: "Configuração salva. O script da Loja muda em até 5 minutos." };
 }
 
@@ -58,7 +61,7 @@ export async function importar(loja: string, _: EstadoImportacao, dados: FormDat
   if (!corpo.success) return { tipo: "erro", mensagem: "Confira a URL (https://…) e as opções." };
   try {
     const resultado = await (await apiDaSessao()).admin.importar(slug, corpo.data);
-    revalidatePath(`/${slug}/catalogo`);
+    revalidatePath(caminhoDaSecao(slug, "catalogo"));
     return { tipo: "importado", resultado };
   } catch (e) {
     return erroEmFrase(e);
@@ -80,7 +83,7 @@ export async function mapearProduto(
   } catch (e) {
     return erroEmFrase(e);
   }
-  revalidatePath(`/${slug}/catalogo`);
+  revalidatePath(caminhoDaSecao(slug, "catalogo"));
   return { tipo: "ok", mensagem: "Mapeamento salvo." };
 }
 
@@ -92,6 +95,6 @@ export async function ativarLinha(loja: string, linha: string, ativa: boolean, _
   } catch (e) {
     return erroEmFrase(e);
   }
-  revalidatePath(`/${slug}/catalogo`);
+  revalidatePath(caminhoDaSecao(slug, "catalogo"));
   return { tipo: "ok", mensagem: ativa ? "Linha ligada." : "Linha desligada." };
 }

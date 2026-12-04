@@ -11,13 +11,15 @@ import {
   textoClientes,
   textoFracao,
   textoPeriodo,
-} from "../src/app/[loja]/tons-e-ancoras/formato.ts";
-import { TonsEAncoras } from "../src/app/[loja]/tons-e-ancoras/secoes.tsx";
+} from "../src/app/(painel)/[loja]/tons-e-ancoras/formato.ts";
+import { TonsEAncoras } from "../src/app/(painel)/[loja]/tons-e-ancoras/secoes.tsx";
+import { TooltipProvider } from "../src/componentes/ui/tooltip.tsx";
 import { criarClienteApi } from "../src/lib/cliente-api.ts";
 import { ANCORAS_COM_DADOS, ANCORAS_VAZIO, TONS_COM_DADOS, TONS_VAZIO } from "./fixtures/tons-e-ancoras.ts";
 
+// Os "—" de amostra pequena usam Tooltip, que precisa do provedor (na página, o do layout raiz).
 const tela = (tons: RespostaTonsDoPainel, ancoras: RespostaAncorasDoPainel) =>
-  renderToStaticMarkup(createElement(TonsEAncoras, { tons, ancoras }));
+  renderToStaticMarkup(createElement(TooltipProvider, null, createElement(TonsEAncoras, { tons, ancoras })));
 
 describe("formato", () => {
   it("contagem com número ou amostra pequena; fração em porcento", () => {
@@ -50,7 +52,7 @@ describe("tela", () => {
 
   it("com dados: Tons por Linha com swatch, rupturas, Âncoras e amostra pequena sem número", () => {
     const html = tela(TONS_COM_DADOS, ANCORAS_COM_DADOS);
-    expect(html).toContain("Tons e âncoras");
+    expect(html).toContain("Tons mais recomendados");
     expect(html).toContain("1.240 Clientes");
     expect(html).toContain("6,2%");
     expect(html).toContain("230 Natural Buff");
@@ -61,6 +63,33 @@ describe("tela", () => {
     expect(html).toContain("Maybelline Fit Me Matte");
     expect(html).toContain("amostra pequena");
     expect(html).not.toContain("Ainda não há Recomendações");
+  });
+
+  it("amostra pequena: um aviso só no alto; a célula mostra “—” e o texto fica para o leitor de tela", () => {
+    const html = tela(TONS_COM_DADOS, ANCORAS_COM_DADOS);
+    expect(html.match(/Alguns números aparecem como/g)).toHaveLength(1);
+    expect(html).toContain('<span aria-hidden="true">—</span><span class="sr-only">amostra pequena</span>');
+    // Nenhuma "amostra pequena" visível (fora do sr-only).
+    expect(html.replaceAll('<span class="sr-only">amostra pequena</span>', "")).not.toContain("amostra pequena");
+  });
+
+  it("sem célula escondida, sem o aviso de amostra pequena", () => {
+    const cheio = {
+      ...TONS_COM_DADOS,
+      linhas: TONS_COM_DADOS.linhas
+        .filter((l) => l.clientes !== null)
+        .map((l) => ({
+          ...l,
+          tons: l.tons.filter((t) => t.clientes !== null),
+        })),
+      rupturas: TONS_COM_DADOS.rupturas.filter((r) => r.clientes !== null),
+    };
+    const ancoras = {
+      ...ANCORAS_COM_DADOS,
+      marcas: ANCORAS_COM_DADOS.marcas.filter((m) => m.clientes !== null),
+      linhas: ANCORAS_COM_DADOS.linhas.filter((l) => l.clientes !== null),
+    };
+    expect(tela(cheio, ancoras)).not.toContain("Alguns números aparecem como");
   });
 
   it("vazia: um aviso por seção, sem número", () => {
