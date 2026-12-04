@@ -73,6 +73,7 @@ O rascunho de 30/11 (`docs/historico/2026-11-30-tone-para-lojas-mvp.md`) está s
 | G33 | Tons e âncoras (#29): **período fixo dos últimos 30 dias**, sem seletor de datas. Ranking de Tons e Âncoras pede volume, e janelas curtas viram ruído. O seletor fica em Resultados, onde está o Uplift. (04/12/2026) | decidido por delegação |
 | G34 | Aparência (#30): contraste de **4.5:1 obrigatório** entre o texto e a cor do Botão. O texto é de 16 px/600, que não conta como "texto grande" no WCAG 2.2 AA (precisa de 18,66 px em negrito), e o critério de aceite do Widget é AA. O painel recusa salvar e diz por quê. (04/12/2026) | decidido por delegação |
 | G35 | Faixas e Piloto (#37): essencial R$ 390 (2 mil), crescimento R$ 990 (10 mil), escala R$ 2.490 (40 mil), sem comissão; passar do teto não desliga o Botão. Piloto de 30 dias grátis, controle de 15%, sucesso = Uplift com IC de 95% acima de zero e Acerto ≥ 80%. Detalhes em `docs/negocio/faixas-e-piloto.md`. (04/12/2026) | decidido por delegação; revisar após #5 |
+| G36 | Subdomínios (#4): **`api.heytone.app`** para a API, o loader (`/l/`) e o Widget (`/w/`), no Fly. O certificado já foi pedido com `fly certs add`; o DNS no Cloudflare fica **sem proxy** (nuvem cinza) para o Fly validar: `A 66.241.124.95` e `AAAA 2a09:8280:1::236:4a32:0`. **`painel.heytone.app`** fica na Vercel. Sem `cdn.` separado no MVP: o loader tem 8,7 KB gzip com cache longo e a máquina fica em `gru`, perto das Clientes. Ordem da troca: (1) DNS e `fly certs check`; (2) a origem nova em `allowed_sources` e deploy do app Shopify; (3) `URL_API`/`URL_WIDGET` e o metafield do loader; (4) `tone-api.fly.dev` continua respondendo. (04/12/2026) | decidido por delegação; DNS pendente |
 | — | Saída do planejamento: docs + backlog no GitHub Project próprio; código depois. | recomendado |
 
 ## Infra no ar
@@ -94,7 +95,7 @@ Região: `gru` em vez de `iad` porque Clientes e banco estão no Brasil; a Recom
 
 ## Ainda em aberto
 
-- Subdomínios do loader e da API (sugestão: `cdn.heytone.app`, `api.heytone.app`), pendentes do Cloudflare (DNS e CDN ainda não configurados; nenhuma decisão tomada). Por enquanto a API responde em `tone-api.fly.dev`, e o tema da loja de desenvolvimento carrega o loader de lá: na troca, mudar `URL_API` em `apps/api/scripts/loja-dev/loja-dev.ts` e rodar `pnpm loja-dev` de novo.
+- Subdomínios: decididos em G36; falta o registro no DNS do Cloudflare. Por enquanto a API responde em `tone-api.fly.dev`, e o tema da loja de desenvolvimento carrega o loader de lá: na troca, mudar `URL_API` em `apps/api/scripts/loja-dev/loja-dev.ts` e rodar `pnpm loja-dev` de novo.
 - Projeto Sentry da API (org tone-hq): a API já manda erros quando `SENTRY_DSN` estiver nos segredos do Fly.
 - Valores das Faixas (o mercado vai de R$273 a R$2.222/mês nos apps Shopify; ver `docs/pesquisa/concorrentes.md`).
 - CDN dos estáticos (sugestão: Cloudflare na frente do Fly). Até lá a API serve `/l/{loja}.js` e o Widget em `/w/` (issue #19); a troca é só config (`docs/arquitetura.md`, "Infra").
