@@ -56,11 +56,16 @@ export function urlDaFonteGoogle(api: string, familia: string): string {
  * A pilha de `font-family` do Botão e do Widget: a fonte do Google na frente (entre aspas), depois
  * a fonte da página que a Loja informou, depois a reserva.
  */
+const PALAVRA_GLOBAL_CSS = /^(inherit|initial|unset|revert|revert-layer)$/i;
+
 export function pilhaDeFonte(tema: Pick<TemaDoWidget, "fonte" | "fonte_google">, reserva: string): string | null {
   const google = tema.fonte_google && FONTE_GOOGLE.test(tema.fonte_google) ? `"${tema.fonte_google}"` : null;
   const pagina = tema.fonte && FONTE_CSS.test(tema.fonte) ? tema.fonte : null;
   if (!google && !pagina) return null;
-  return [google, pagina, reserva].filter(Boolean).join(", ");
+  // `inherit`, `initial`… não entram numa lista de famílias: com eles, a declaração inteira é inválida
+  // e o navegador cai na fonte padrão (Times). A reserva só entra se for uma família.
+  const reservaValida = PALAVRA_GLOBAL_CSS.test(reserva.trim()) ? null : reserva;
+  return [google, pagina, reservaValida].filter(Boolean).join(", ");
 }
 
 /** Onde o Botão entra quando o tema não reservou espaço: antes ou depois do botão de compra. */

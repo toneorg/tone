@@ -84,9 +84,11 @@ export function Swatch(props: { tom: Pick<TomPublico, "hex" | "swatch_url">; gra
   return <span class={`${classe} vazio`} aria-hidden="true" />;
 }
 
-/** Nome de um Tom para ler em voz alta e na tela: "230 Bege médio". */
-export const nomeDoTom = (t: Pick<TomPublico, "codigo" | "nome">): string =>
-  t.nome ? `${t.codigo} ${t.nome}` : t.codigo;
+/** Nome de um Tom para ler em voz alta e na tela: "230 Bege médio". Nome igual ao código sai uma vez só. */
+export function nomeDoTom(t: Pick<TomPublico, "codigo" | "nome">): string {
+  const nome = t.nome?.trim();
+  return nome && nome.toLowerCase() !== t.codigo.trim().toLowerCase() ? `${t.codigo} ${nome}` : t.codigo;
+}
 
 export function Carregando(props: { texto: string }) {
   return (

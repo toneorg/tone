@@ -55,6 +55,7 @@ export function montarPagina(opcoes: {
   statusAcao?: number;
 }) {
   document.head.innerHTML = "";
+  document.body.removeAttribute("style");
   document.body.innerHTML = opcoes.html ?? PDP;
   document.documentElement.style.overflow = "";
   localStorage.clear();

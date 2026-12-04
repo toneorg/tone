@@ -26,5 +26,12 @@ export function usarFonte(tema: TemaDoWidget, reserva: string): string {
     link.setAttribute(ATRIBUTO, "");
     document.head.appendChild(link);
   }
-  return pilhaDeFonte(tema, reserva) ?? reserva;
+  // "inherit" não vale dentro da lista: a reserva vira a fonte que a página usa de fato.
+  const reservaNaLista = reserva === "inherit" ? fonteDaPagina() || "sans-serif" : reserva;
+  return pilhaDeFonte(tema, reservaNaLista) ?? reserva;
+}
+
+/** A `font-family` do corpo da página, para cair nela se a fonte do Google não carregar. */
+function fonteDaPagina(): string {
+  return document.body ? getComputedStyle(document.body).fontFamily : "";
 }

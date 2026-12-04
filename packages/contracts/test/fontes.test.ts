@@ -29,12 +29,17 @@ describe("pesosParaCarregar", () => {
 
 describe("pilhaDeFonte e urlDaFonteGoogle", () => {
   it("Google na frente, entre aspas; depois a da página; depois a reserva", () => {
-    expect(pilhaDeFonte({ fonte: "Inter, sans-serif", fonte_google: "Playfair Display" }, "inherit")).toBe(
-      '"Playfair Display", Inter, sans-serif, inherit',
+    expect(pilhaDeFonte({ fonte: "Inter, sans-serif", fonte_google: "Playfair Display" }, "Georgia, serif")).toBe(
+      '"Playfair Display", Inter, sans-serif, Georgia, serif',
     );
     expect(pilhaDeFonte({ fonte: null, fonte_google: "Lato" }, "system-ui")).toBe('"Lato", system-ui');
     expect(pilhaDeFonte({ fonte: null, fonte_google: null }, "inherit")).toBeNull();
     expect(pilhaDeFonte({ fonte: null, fonte_google: 'x"; } body {' }, "inherit")).toBeNull();
+  });
+
+  it("palavra global (inherit) fica fora: na lista ela invalida a font-family inteira", () => {
+    expect(pilhaDeFonte({ fonte: null, fonte_google: "Playfair Display" }, "inherit")).toBe('"Playfair Display"');
+    expect(pilhaDeFonte({ fonte: "Inter", fonte_google: null }, " INITIAL ")).toBe("Inter");
   });
 
   it("URL do proxy na API, com a família codificada", () => {
