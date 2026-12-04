@@ -33,10 +33,10 @@ Conferência de 04/12/2026: os códigos de cada Linha comparados com a lista que
 | Revlon ColorStay | revlon.com.br não responde (ECONNRESET) |
 | MAC, Estée Lauder, Lancôme, Dior, Guerlain, Too Faced | os sites BR respondem 403 a robôs |
 | Shiseido Synchro Skin Radiant Lifting | shiseido.com.br responde, mas não tem a página da base |
-| TIRTIR Mask Fit Red Cushion | tirtir.global responde 429. A home fala em 40 Tons e o índice tem 29: **provável falta**, a confirmar |
+| TIRTIR Mask Fit Red Cushion | **Lista oficial lida em 04/12/2026 (tirtir.global, `/products/mask-fit-red-cushion.js`): 40 Tons.** O índice tem 29 e faltam 11: 10C Shell, 13C Fair, 13W Cream, 22C Peach Beige, 22W Sheer Beige, 29C Taupe Beige, 33C Hazel, 34C Amber, 45N Saddle Brown, 45W Chestnut, 55N Espresso. A loja da marca já é a 1ª fonte da Linha, mas o importador recebe 429 desta máquina: coletar quando o limite passar (`pnpm ancoras:coletar --so tirtir-mask-fit-red-cushion`) |
 
 Nenhuma recusa foi contornada: o importador respeita `robots.txt` e 429. Para as Linhas que faltam conferir, a lista oficial precisa ser lida à mão no site da marca (ou com permissão dela), com a data e a URL registradas aqui.
 
 ## Também fica de fora
 
-- **Mari Maria Velvet Skin** (11 Tons na loja da marca): o importador ainda recebe 429. Com ela, o índice passaria a 30 Linhas.
+- **Mari Maria Velvet Skin** (11 Tons na loja da marca, lista lida em 04/12/2026: Baunilha, Bege Claro 1, Bege Claro 2, Nude, Bege Médio, Amêndoa, Caramelo, Bege Escuro, Canela, Chocolate, Cacau): o importador ainda recebe 429 desta máquina. Com ela, o índice passaria a 30 Linhas.

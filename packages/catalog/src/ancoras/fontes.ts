@@ -254,7 +254,12 @@ export const LINHAS_PARA_COLETAR: LinhaParaColetar[] = [
     slug: "tirtir-mask-fit-red-cushion",
     marca: "Tirtir",
     nome: "Mask Fit Red Cushion",
-    fontes: [epoca("base-compacta-tirtir-mask-fit-red-cushion-18g")],
+    // A loja da marca tem os 40 Tons (conferido em 04/12/2026); a Época, 29. Junta pelo número + letra.
+    fontes: [
+      { url: "https://tirtir.global/products/mask-fit-red-cushion", loja: "TIRTIR (loja da marca)" },
+      epoca("base-compacta-tirtir-mask-fit-red-cushion-18g"),
+    ],
+    chave: (codigo) => (codigo.trim().split(/\s+/)[0] ?? codigo).toUpperCase().replace(/W+$/, "W"),
     notas: ['Subtom pela letra [I]: C → frio, N → neutro, W → quente. A Época escreve "24Ww" para o 24W.'],
   },
   {
