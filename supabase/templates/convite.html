@@ -1,7 +1,40 @@
-<!-- Convite para a equipe de uma Loja no painel (API, POST /v1/painel/equipe). Link com token_hash para
-     /auth/confirmar do painel (Site URL do projeto). -->
-<h2>Seu acesso ao painel da tone</h2>
-<p>Alguém da sua marca convidou você para acompanhar a tone no painel da Loja.</p>
-<p><a href="{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=invite">Abrir o painel</a></p>
-<p>Depois, para entrar de novo, use este mesmo e-mail na página de entrada: mandamos um link, sem senha.</p>
-<p>Se você não esperava este convite, pode ignorar este e-mail.</p>
+<!-- Convite para a equipe de uma Loja no painel (API, POST /v1/painel/equipe, ou "Invite user" no
+     dashboard do Supabase). Link com token_hash para /auth/confirmar do painel (Site URL do projeto).
+     Mesmo desenho do e-mail da lista de espera de toneorg/web (src/lib/waitlist-mail.ts): cartão branco
+     sobre o papel, título em serifa, cores de apps/painel/src/app/globals.css. Só estilos inline e
+     tabelas, para ler igual no Gmail, Outlook e Apple Mail. Em produção, o mesmo HTML vai em
+     Authentication → Emails → Invite user. -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Seu acesso ao painel da tone</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f3f2;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Abra o painel e acompanhe sua Loja.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3f3f2">
+<tr><td align="center" style="padding:40px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background:#ffffff;border-radius:28px">
+<tr><td style="padding:40px 36px 32px">
+<p style="margin:0 0 28px;font:500 28px/1 'Crimson Pro',Georgia,'Times New Roman',serif;letter-spacing:-0.04em;color:#292420">tone</p>
+<h1 style="margin:0 0 20px;font:400 34px/1.1 'Crimson Pro',Georgia,'Times New Roman',serif;letter-spacing:-0.015em;color:#292420">Seu acesso ao painel</h1>
+<p style="margin:0 0 16px;font:400 16px/24px 'Host Grotesk',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#56524f">Abra o painel e acompanhe sua Loja.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0">
+<tr><td style="border-radius:999px;background:#ae3e2e">
+<a href="{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=invite" style="display:inline-block;padding:14px 28px;font:600 16px/20px 'Host Grotesk',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#ffffff;text-decoration:none;border-radius:999px">Abrir o painel</a>
+</td></tr>
+</table>
+<p style="margin:0 0 16px;font:400 14px/22px 'Host Grotesk',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#56524f">Para entrar depois, use este e-mail na página de entrada.</p>
+<p style="margin:0;font:400 14px/22px 'Host Grotesk',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#56524f">Não esperava este convite? Ignore este e-mail.</p>
+<p style="margin:28px 0 0;padding-top:20px;border-top:1px solid #e3e2df;font:400 14px/20px 'Host Grotesk',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#56524f">
+<span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:#c54c3a;margin-right:8px"></span><a href="https://heytone.app" style="color:#ae3e2e;text-decoration:underline">heytone.app</a>
+</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
