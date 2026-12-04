@@ -3,7 +3,15 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true, "defaultBranch": "main" },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/dist", "!**/.next", "!test-results", "!playwright-report", "!**/fixtures/**/*.json"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/.next",
+      "!test-results",
+      "!playwright-report",
+      "!**/fixtures/**/*.json",
+      "!apps/painel/public/assets"
+    ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
   "linter": {
