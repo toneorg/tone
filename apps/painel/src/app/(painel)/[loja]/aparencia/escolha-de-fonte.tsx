@@ -16,29 +16,32 @@ const CATEGORIA: Record<string, string> = {
 };
 
 export function EscolhaDeFonte({ valor, aoMudar }: { valor: string; aoMudar: (v: string) => void }) {
+  // A lista fica fora do Campo: o Campo passa a ajuda ao controle por um Slot, que aceita um filho só.
   return (
-    <Campo
-      id="fonte_google"
-      rotulo="Fonte do Google Fonts"
-      ajuda={`Digite para buscar entre as ${FONTES_GOOGLE.length.toLocaleString("pt-BR")} fontes do Google Fonts. O Botão e o Widget carregam a fonte pela tone, sem a sua loja precisar instalar nada. Em branco, vale a fonte abaixo.`}
-    >
-      <Input
+    <>
+      <Campo
         id="fonte_google"
-        name="fonte_google"
-        list="fontes-google"
-        value={valor}
-        onChange={(e) => aoMudar(e.target.value)}
-        maxLength={60}
-        placeholder="Ex.: Playfair Display"
-        autoComplete="off"
-        spellCheck={false}
-        className="max-w-md"
-      />
+        rotulo="Fonte do Google Fonts"
+        ajuda={`Digite para buscar entre as ${FONTES_GOOGLE.length.toLocaleString("pt-BR")} fontes do Google Fonts. O Botão e o Widget carregam a fonte pela tone, sem a sua loja precisar instalar nada. Em branco, vale a fonte abaixo.`}
+      >
+        <Input
+          id="fonte_google"
+          name="fonte_google"
+          list="fontes-google"
+          value={valor}
+          onChange={(e) => aoMudar(e.target.value)}
+          maxLength={60}
+          placeholder="Ex.: Playfair Display"
+          autoComplete="off"
+          spellCheck={false}
+          className="max-w-md"
+        />
+      </Campo>
       <datalist id="fontes-google">
         {FONTES_GOOGLE.map(([familia, categoria]) => (
           <option key={familia} value={familia} label={CATEGORIA[categoria]} />
         ))}
       </datalist>
-    </Campo>
+    </>
   );
 }
