@@ -21,6 +21,11 @@ export type ConfigSessao = {
   /** `fetch` trocável nos testes. */
   buscar?: typeof fetch;
   agora?: () => number;
+  /**
+   * O JWKS do Supabase não veio (HTTP fora de 2xx ou rede). Sem ele, toda sessão vira 401; quem chama
+   * registra, porque aqui o verificador só devolve `null`.
+   */
+  aoFalharJwks?: (motivo: { status: number } | { rede: string }) => void;
 };
 
 /** Por quanto tempo as chaves públicas valem antes de buscar de novo (o Supabase gira sem pressa). */
@@ -30,7 +35,7 @@ const INTERVALO_MINIMO_MS = 60_000;
 
 const Claims = z.object({ sub: z.uuid(), role: z.literal("authenticated") });
 
-function cacheDoJwks(url: string, buscar: typeof fetch, agora: () => number) {
+function cacheDoJwks(url: string, buscar: typeof fetch, agora: () => number, aoFalhar: ConfigSessao["aoFalharJwks"]) {
   let chaves: HonoJsonWebKey[] = [];
   let buscadoEm = Number.NEGATIVE_INFINITY;
   return async (kid: string | undefined): Promise<HonoJsonWebKey[]> => {
@@ -39,8 +44,15 @@ function cacheDoJwks(url: string, buscar: typeof fetch, agora: () => number) {
     const vencido = t - buscadoEm > VALIDADE_JWKS_MS;
     if (vencido || (!conhecida && t - buscadoEm > INTERVALO_MINIMO_MS)) {
       buscadoEm = t;
-      const r = await buscar(`${url}/auth/v1/.well-known/jwks.json`, { signal: AbortSignal.timeout(3000) });
+      let r: Response;
+      try {
+        r = await buscar(`${url}/auth/v1/.well-known/jwks.json`, { signal: AbortSignal.timeout(3000) });
+      } catch (e) {
+        aoFalhar?.({ rede: e instanceof Error ? e.name : "desconhecido" });
+        throw e;
+      }
       if (r.ok) chaves = ((await r.json()) as { keys?: HonoJsonWebKey[] }).keys ?? [];
+      else aoFalhar?.({ status: r.status });
     }
     return chaves;
   };
@@ -49,7 +61,7 @@ function cacheDoJwks(url: string, buscar: typeof fetch, agora: () => number) {
 export function verificadorSupabase(cfg: ConfigSessao): VerificadorDeSessao {
   const url = cfg.url?.replace(/\/+$/, "");
   const verificacao = { aud: "authenticated", ...(url ? { iss: `${url}/auth/v1` } : {}) };
-  const jwks = url ? cacheDoJwks(url, cfg.buscar ?? fetch, cfg.agora ?? Date.now) : undefined;
+  const jwks = url ? cacheDoJwks(url, cfg.buscar ?? fetch, cfg.agora ?? Date.now, cfg.aoFalharJwks) : undefined;
 
   return async (token) => {
     try {

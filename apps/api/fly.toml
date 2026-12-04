@@ -1,6 +1,6 @@
 # API da tone no Fly (ADR 0005). Deploy pela raiz do repo (.github/workflows/deploy.yml):
 #   flyctl deploy . --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
-# Segredos (fly secrets): DATABASE_URL (pooler do Supabase em modo sessão), SENTRY_DSN (opcional),
+# Segredos (fly secrets): DATABASE_URL (pooler do Supabase em modo sessão),
 # SHOPIFY_CLIENT_SECRET (app Shopify, issue #21), SHOPIFY_CHAVE_TOKEN (AES-256 do token, 32 bytes base64)
 # e SUPABASE_CHAVE_SECRETA (chave `sb_secret_…` do projeto: convite de equipe do painel, issue #27).
 # Adaptado de toneorg/extension@3169641:fly.toml.
@@ -25,6 +25,9 @@ kill_timeout = "15s"
   # ORIGENS_TONE para o POST/DELETE dele passar na guarda da Loja.
   URL_WIDGET = "https://tone-api.fly.dev/w/"
   ORIGENS_TONE = "https://tone-api.fly.dev"
+  # Erros e logs da API para o Sentry: projeto tone-api da org tone-ik ("Prevent Storing of IP
+  # Addresses" ligado). DSN público, pode ficar aqui (docs/arquitetura.md, "Observabilidade").
+  SENTRY_DSN = "https://6eb995aa0f7a927f5c3482bed4cb85ac@o4512521756737536.ingest.us.sentry.io/4512545433583616"
   # Erros do loader e do Widget para o Sentry: projeto tone-navegador da org tone-ik (região US,
   # "Prevent Storing of IP Addresses" ligado). DSN público, pode ficar aqui. Vazio = desligado.
   SENTRY_DSN_NAVEGADOR = "https://fbe149054d07cae7be3433496ba0cd89@o4512521756737536.ingest.us.sentry.io/4512544252821504"

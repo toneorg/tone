@@ -1,11 +1,11 @@
 // Cliente das rotas do painel: token no Bearer, Loja na query, contratos conferidos e erros da API
 // viram ErroApi com o código de RespostaErro.
 import { describe, expect, it } from "vitest";
-import { criarClienteApi, ErroApi } from "../src/lib/cliente-api.ts";
+import { criarClienteApi, ErroApi, type RegistroDeChamada } from "../src/lib/cliente-api.ts";
 
 type Pedido = { url: string; init: RequestInit };
 
-function cliente(respostas: Response[]) {
+function cliente(respostas: Response[], registrar?: (r: RegistroDeChamada) => void) {
   const pedidos: Pedido[] = [];
   const buscar = (async (url: string, init: RequestInit) => {
     pedidos.push({ url, init });
@@ -13,7 +13,7 @@ function cliente(respostas: Response[]) {
     if (!r) throw new TypeError("rede");
     return r;
   }) as unknown as typeof fetch;
-  return { api: criarClienteApi({ urlApi: "https://api.tone.test/", token: "tok", buscar }), pedidos };
+  return { api: criarClienteApi({ urlApi: "https://api.tone.test/", token: "tok", buscar, registrar }), pedidos };
 }
 
 const json = (corpo: unknown, status = 200) =>
@@ -55,11 +55,62 @@ describe("criarClienteApi", () => {
       new Response("<html>", { status: 502 }),
       json({ membros: [{ id: 1 }] }),
     ]);
-    await expect(api.convidar("a", "a@b.test")).rejects.toMatchObject({ status: 409, codigo: "ja_na_equipe" });
+    await expect(api.convidar("loja-a", "a@b.test")).rejects.toMatchObject({ status: 409, codigo: "ja_na_equipe" });
     await expect(api.lojas()).rejects.toMatchObject({ status: 502, codigo: "erro_interno" });
-    await expect(api.equipe("a")).rejects.toMatchObject({ status: 200, codigo: "erro_interno" });
+    await expect(api.equipe("loja-a")).rejects.toMatchObject({ status: 200, codigo: "erro_interno" });
     const falha = api.lojas();
     await expect(falha).rejects.toBeInstanceOf(ErroApi);
     await expect(falha).rejects.toMatchObject({ status: 0 });
+  });
+
+  it("manda um x-request-id e registra a chamada com o id que a API devolveu", async () => {
+    const registros: RegistroDeChamada[] = [];
+    const resposta = json({ membros: [membro] });
+    resposta.headers.set("x-request-id", "id-da-api");
+    const { api, pedidos } = cliente([resposta], (r) => registros.push(r));
+    await api.equipe("loja-a");
+    const enviado = new Headers(pedidos[0]?.init.headers).get("x-request-id");
+    expect(enviado).toMatch(/^[0-9a-f-]{36}$/);
+    expect(registros).toEqual([
+      expect.objectContaining({
+        metodo: "GET",
+        rota: "/v1/painel/equipe",
+        loja: "loja-a",
+        status: 200,
+        request_id: "id-da-api",
+      }),
+    ]);
+    expect(registros[0]?.motivo).toBeUndefined();
+  });
+
+  it("contrato quebrado diz quais campos, sem os valores", async () => {
+    const registros: RegistroDeChamada[] = [];
+    const { api } = cliente([json({ membros: [{ ...membro, email: 42 }] })], (r) => registros.push(r));
+    const falha = await api.equipe("loja-a").catch((e: unknown) => e);
+    expect(falha).toBeInstanceOf(ErroApi);
+    expect((falha as ErroApi).registro).toMatchObject({ motivo: "contrato", campos_invalidos: "membros.0.email" });
+    expect((falha as ErroApi).message).toBe("API: contrato 200 (erro_interno) em GET /v1/painel/equipe");
+    expect(JSON.stringify(registros)).not.toContain("a@b.test");
+  });
+
+  it("separa rede de prazo e tira ids da rota", async () => {
+    const registros: RegistroDeChamada[] = [];
+    const prazo = (async () => {
+      throw new DOMException("tempo", "TimeoutError");
+    }) as unknown as typeof fetch;
+    const api = criarClienteApi({
+      urlApi: "https://api.tone.test",
+      token: "t",
+      buscar: prazo,
+      registrar: (r) => registros.push(r),
+    });
+    await expect(api.remover("loja-a", membro.id)).rejects.toMatchObject({ status: 0, codigo: "erro_interno" });
+    expect(registros[0]).toMatchObject({ motivo: "prazo", rota: "/v1/painel/equipe/:id", metodo: "DELETE" });
+  });
+
+  it("slug inválido (ex.: /favicon.ico) é não encontrada, sem chamar a API", async () => {
+    const { api, pedidos } = cliente([]);
+    await expect(api.loja("favicon.ico")).rejects.toMatchObject({ status: 404, codigo: "nao_encontrado" });
+    expect(pedidos).toHaveLength(0);
   });
 });

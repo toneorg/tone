@@ -4,6 +4,7 @@ import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { HTTPException } from "hono/http-exception";
 import { requestId } from "hono/request-id";
+import { routePath } from "hono/route";
 import { secureHeaders } from "hono/secure-headers";
 import { codigoDoStatus, responderErro } from "./erros.ts";
 import type { Campos, Log } from "./log.ts";
@@ -49,7 +50,14 @@ export type Deps = DepsGuarda & {
 const MAX_CORPO = 256 * 1024;
 
 function contextoDaRequisicao(c: Context<AmbienteApi>): ContextoDaRequisicao {
-  return { requestId: c.get("requestId"), metodo: c.req.method, caminho: c.req.path, loja: c.get("loja")?.slug };
+  return {
+    requestId: c.get("requestId"),
+    metodo: c.req.method,
+    caminho: c.req.path,
+    // O padrão da rota que respondeu (`/v1/painel/aparencia`, `/l/:arquivo`): agrupa sem ids.
+    rota: routePath(c, -1) || undefined,
+    loja: (c.get("loja") ?? c.get("lojaAutorizada"))?.slug,
+  };
 }
 
 function camposDoLog({ requestId, ...resto }: ContextoDaRequisicao): Campos {

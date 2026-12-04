@@ -4,7 +4,7 @@ import type { LojaAutorizada } from "./lojas/acesso.ts";
 import type { LojaPublica } from "./lojas/repositorio.ts";
 
 /** O que identifica uma requisição no log e no Sentry. Nunca query string, corpo ou cabeçalho. */
-export type ContextoDaRequisicao = { requestId: string; metodo: string; caminho: string; loja?: string };
+export type ContextoDaRequisicao = { requestId: string; metodo: string; caminho: string; rota?: string; loja?: string };
 
 export type AmbienteApi = {
   Variables: RequestIdVariables & {

@@ -59,3 +59,15 @@ it("não envia valores SQL, causas, variáveis ou metadados arbitrários ao Sent
     await sentry.fechar();
   }
 });
+
+it("leva a rota (padrão, sem ids) como tag e recusa o que não parece rota", async () => {
+  const sentry = iniciarSentry({ dsn: "https://public@example.invalid/1", ambiente: "test", versao: "abc123" });
+  try {
+    const antesDeEnviar = Sentry.getClient()?.getOptions().beforeSend;
+    const evento = (rota: string): Sentry.ErrorEvent => ({ type: undefined, tags: { rota } });
+    expect((await antesDeEnviar?.(evento("/v1/painel/aparencia"), {}))?.tags?.rota).toBe("/v1/painel/aparencia");
+    expect((await antesDeEnviar?.(evento("/x?email=a@b.c"), {}))?.tags?.rota).toBeUndefined();
+  } finally {
+    await sentry.fechar();
+  }
+});
