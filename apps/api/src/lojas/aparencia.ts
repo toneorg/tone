@@ -1,4 +1,4 @@
-// Aparência da Loja (RF-206, RF-804, issue #30): `lojas.aparencia` (cores, fonte, raio, textos) e a
+// Aparência da Loja (RF-206, RF-804, issue #30): `lojas.aparencia` (cores, fontes, raio, textos) e a
 // posição do Botão em `lojas.seletores.posicao`.
 //
 // Leitura tolerante: o jsonb pode ter vindo de antes do painel (Admin tone, `pnpm loja-dev`), então
@@ -12,6 +12,7 @@ import {
   CHAVES_DE_TEXTO,
   type ChaveDeTexto,
   FONTE_CSS,
+  FONTE_GOOGLE,
   MAX_TEXTO,
   POSICAO_PADRAO,
   PosicaoDoBotao,
@@ -30,6 +31,9 @@ const Tema = z.object({
   cor_primaria: Cor.catch(TEMA_PADRAO.cor_primaria),
   cor_texto_primaria: Cor.catch(TEMA_PADRAO.cor_texto_primaria),
   fonte: z.string().trim().regex(FONTE_CSS).nullable().catch(null),
+  // Família que saiu do catálogo depois de salva continua aqui: o proxy recusa e o Botão fica com a
+  // reserva, sem quebrar a Loja.
+  fonte_google: z.string().trim().regex(FONTE_GOOGLE).nullable().catch(null),
   raio_px: z
     .number()
     .int()
@@ -80,11 +84,15 @@ export function aparenciaDoPainel(aparencia: unknown, seletores: unknown): Apare
     cor_primaria: seisDigitos(tema.cor_primaria),
     cor_texto_primaria: seisDigitos(tema.cor_texto_primaria),
     fonte: tema.fonte,
+    fonte_google: tema.fonte_google ?? null,
     raio_px: tema.raio_px,
     textos,
     posicao: seletoresDaLoja(seletores).posicao ?? POSICAO_PADRAO,
   };
 }
+
+/** Sem `fonte_google`, a família salva fica como está (painel de antes do campo). */
+export type AparenciaParaSalvar = Omit<AparenciaDaLoja, "fonte_google"> & { fonte_google?: string | null };
 
 export type RepositorioAparencia = {
   /** A Aparência salva da Loja. */
@@ -93,7 +101,7 @@ export type RepositorioAparencia = {
    * Grava a Aparência (já validada pelo contrato) e devolve como ficou. Os textos fora do painel e os
    * outros seletores (`botao`, `produto`, do Admin tone) ficam como estavam.
    */
-  salvar(loja: string, a: AparenciaDaLoja): Promise<AparenciaDaLoja>;
+  salvar(loja: string, a: AparenciaParaSalvar): Promise<AparenciaDaLoja>;
 };
 
 type Linha = { aparencia: unknown; seletores: unknown };
@@ -107,6 +115,7 @@ export function repositorioAparencia(sql: Sql): RepositorioAparencia {
     },
 
     async salvar(loja, a) {
+      // `sql.json` descarta chave `undefined`: sem `fonte_google`, o `||` mantém a salva.
       const { posicao, textos, ...tema } = a;
       const linhas = await sql<Linha[]>`
         update public.lojas set

@@ -2,7 +2,7 @@
 // problema em frase, o cliente chama as rotas certas e o consumo da Faixa sai em pt-BR.
 import type { RespostaAparencia, RespostaUso } from "@tone/contracts";
 import { describe, expect, it } from "vitest";
-import { FALTA_CONTRASTE, FONTE_INVALIDA } from "../src/app/(painel)/[loja]/aparencia/campos.ts";
+import { FALTA_CONTRASTE, FONTE_GOOGLE_INVALIDA, FONTE_INVALIDA } from "../src/app/(painel)/[loja]/aparencia/campos.ts";
 import { consumoDoMes, formatarMes } from "../src/app/(painel)/[loja]/aparencia/formatar.ts";
 import { aparenciaDoFormulario, conferirAparencia } from "../src/app/(painel)/[loja]/aparencia/formulario.ts";
 import { criarClienteApi } from "../src/lib/cliente-api.ts";
@@ -36,6 +36,11 @@ describe("formulário de Aparência", () => {
       conferirAparencia(aparenciaDoFormulario(formulario({ ...CAMPOS, ...extra })));
     expect(conferir({ cor_texto_primaria: "#8a8a8a" })).toEqual({ ok: false, erro: FALTA_CONTRASTE });
     expect(conferir({ fonte: "Arial; x" })).toEqual({ ok: false, erro: FONTE_INVALIDA });
+    expect(conferir({ fonte_google: "Fonte Inventada" })).toEqual({ ok: false, erro: FONTE_GOOGLE_INVALIDA });
+    expect(conferir({ fonte_google: "Playfair Display" })).toMatchObject({
+      ok: true,
+      corpo: { fonte_google: "Playfair Display" },
+    });
     expect(conferir({ raio_px: "abc" })).toMatchObject({ ok: false });
     expect(conferir({ posicao: "" })).toMatchObject({ ok: false });
   });
@@ -74,6 +79,7 @@ describe("cliente da API", () => {
       cor_primaria: "#292420",
       cor_texto_primaria: "#ffffff",
       fonte: null,
+      fonte_google: null,
       raio_px: 8,
       textos: {},
       posicao: "depois",

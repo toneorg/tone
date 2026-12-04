@@ -3,7 +3,10 @@ import { describe, expect, it, vi } from "vitest";
 import { criarApi, ErroApi } from "../src/api.ts";
 import { falhaDa, SEM_CONEXAO } from "../src/erros.ts";
 import { lerParametros } from "../src/parametros.ts";
-import { aplicarTema, TEMA_PADRAO } from "../src/tema.ts";
+import { aplicarNoDocumento, aplicarTema, TEMA_PADRAO, variaveisDoTema } from "../src/tema.ts";
+
+const TEMA_DO_TESTE = { cor_primaria: "#7a1f3d", cor_texto_primaria: "#ffffff", fonte: null, raio_px: 8, textos: {} };
+
 import { lerTextos, TEXTOS_PADRAO } from "../src/textos.ts";
 
 const LINHA = "0b7c1f7e-2a4b-4c55-9d1e-3f2a1b0c9d8e";
@@ -31,7 +34,35 @@ describe("tema da Loja", () => {
   it("usa o tema quando é válido", () => {
     expect(
       aplicarTema({ cor_primaria: "#7a1f3d", cor_texto_primaria: "#ffffff", fonte: "Lato", raio_px: 20, textos: {} }),
-    ).toEqual({ cor: "#7a1f3d", corTexto: "#ffffff", fonte: "Lato", raio: 20 });
+    ).toEqual({ cor: "#7a1f3d", corTexto: "#ffffff", fonte: "Lato", fonteGoogle: null, raio: 20 });
+  });
+
+  it("fonte do Google: vai na frente da fonte da página, e a folha vem da API uma vez", () => {
+    const t = aplicarTema({
+      cor_primaria: "#7a1f3d",
+      cor_texto_primaria: "#ffffff",
+      fonte: "Lato",
+      fonte_google: "Playfair Display",
+      raio_px: 20,
+      textos: {},
+    });
+    expect(variaveisDoTema(t)["--fonte"]).toBe('"Playfair Display", Lato, system-ui, sans-serif');
+    // Os testes do Widget rodam sem DOM: um documento mínimo basta.
+    const links: { rel?: string; href?: string }[] = [];
+    const doc = {
+      documentElement: { style: { setProperty: () => {} } },
+      head: { appendChild: (l: { rel?: string; href?: string }) => links.push(l) },
+      querySelector: () => links[0] ?? null,
+      createElement: () => ({ setAttribute: () => {} }),
+    } as unknown as Document;
+    aplicarNoDocumento(t, "https://api.tone.test", doc);
+    aplicarNoDocumento(t, "https://api.tone.test", doc);
+    expect(links).toHaveLength(1);
+    expect(links[0]).toMatchObject({
+      rel: "stylesheet",
+      href: "https://api.tone.test/fontes/css?familia=Playfair%20Display",
+    });
+    expect(aplicarTema({ ...TEMA_DO_TESTE, fonte_google: "x;}body{display:none" }).fonteGoogle).toBeNull();
   });
 
   it("descarta valor que poderia virar CSS arbitrário", () => {

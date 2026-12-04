@@ -8,6 +8,7 @@ import { PaginaDaLoja } from "@/componentes/casca/pagina.tsx";
 import { Alert, AlertDescription, AlertTitle } from "@/componentes/ui/alert.tsx";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/componentes/ui/table.tsx";
 import { TabsContent } from "@/componentes/ui/tabs.tsx";
+import { urlApi } from "@/lib/ambiente.ts";
 import { apiDaSessao, lerOuSair } from "@/lib/api.ts";
 import { formatarInteiro, formatarMomento, plural } from "@/lib/formatar.ts";
 import { type AbaDe, abaDaUrl } from "@/lib/navegacao.ts";
@@ -39,7 +40,7 @@ export default async function Aparencia({ params, searchParams }: PageProps<"/[l
       <Abas inicial={inicial} abas={ABAS} rotulo="Partes de Aparência e instalação">
         {/* Sempre montada: trocar de aba não perde o que foi editado e ainda não salvo. */}
         <TabsContent value="aparencia" forceMount className="data-[state=inactive]:hidden">
-          <FormAparencia loja={loja} inicial={aparencia} />
+          <FormAparencia loja={loja} inicial={aparencia} urlApi={urlApi()} />
         </TabsContent>
         <TabsContent value="instalacao" className="flex flex-col gap-10">
           <Instalacao i={instalacao} />

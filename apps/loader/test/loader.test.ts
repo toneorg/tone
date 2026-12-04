@@ -314,6 +314,35 @@ describe("Botão na PDP", () => {
     expect(botaoNaPagina()?.textContent).toContain("Ache seu tom");
   });
 
+  it("fonte do Google: a folha vem da API, uma vez, e vai na frente da fonte da página", async () => {
+    montarPagina({ visitante: visitanteNoGrupo("tone", 0) });
+    await iniciar(
+      config({
+        controle_pct: 0,
+        tema: {
+          cor_primaria: "#aa0000",
+          cor_texto_primaria: "#000",
+          fonte: "Inter, sans-serif",
+          fonte_google: "Playfair Display",
+          raio_px: 4,
+          textos: {},
+        },
+      }),
+    );
+    const links = document.querySelectorAll<HTMLLinkElement>("link[data-tone-fonte]");
+    expect(links).toHaveLength(1);
+    expect(links[0]?.href).toBe("https://api.tone.test/fontes/css?familia=Playfair%20Display");
+    const host = document.querySelector<HTMLElement>("[data-tone-host]")!;
+    expect(host.style.getPropertyValue("--f")).toBe('"Playfair Display", Inter, sans-serif, inherit');
+  });
+
+  it("sem fonte do Google, nenhuma folha entra na página", async () => {
+    montarPagina({ visitante: visitanteNoGrupo("tone", 0) });
+    await iniciar(config({ controle_pct: 0 }));
+    expect(botaoNaPagina()).toBeTruthy();
+    expect(document.querySelector("link[data-tone-fonte]")).toBeNull();
+  });
+
   it("PDP sem Linha mapeada (404): nada aparece e nada é registrado", async () => {
     const chamadas = montarPagina({ visitante: visitanteNoGrupo("tone", 0), respostaProduto: { status: 404 } });
     await iniciar(config({ controle_pct: 0 }));

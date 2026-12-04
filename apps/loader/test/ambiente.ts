@@ -54,6 +54,7 @@ export function montarPagina(opcoes: {
   /** `POST acerto`: padrão 204. */
   statusAcao?: number;
 }) {
+  document.head.innerHTML = "";
   document.body.innerHTML = opcoes.html ?? PDP;
   document.documentElement.style.overflow = "";
   localStorage.clear();

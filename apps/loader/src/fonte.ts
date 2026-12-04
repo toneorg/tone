@@ -1,0 +1,30 @@
+// Fonte do Google da Loja (Aparência, `fonte_google`) no Botão, no Selo e no cartão de acerto. A folha
+// vem da API da tone (`/fontes/css`), não do Google: o IP da Cliente não sai da tone e a página não
+// libera outro host. Só entra na página quando algo da tone vai aparecer (o Grupo de controle sem
+// Botão não baixa nada). O `@font-face` do documento vale dentro do shadow DOM.
+import type { TemaDoWidget } from "@tone/contracts/mensagens";
+import { FONTE_GOOGLE, pilhaDeFonte, urlDaFonteGoogle } from "@tone/contracts/tema";
+
+const ATRIBUTO = "data-tone-fonte";
+let api: string | undefined;
+
+/** A API de onde a folha vem; chamado uma vez pelo `iniciar`. */
+export function prepararFonte(urlApi: string): void {
+  api = urlApi;
+}
+
+/**
+ * A `font-family` do elemento: a fonte do Google (carregada aqui, uma vez por página), a fonte da
+ * página que a Loja informou e a reserva. Falha ao carregar só deixa a reserva.
+ */
+export function usarFonte(tema: TemaDoWidget, reserva: string): string {
+  const familia = tema.fonte_google;
+  if (api && familia && FONTE_GOOGLE.test(familia) && !document.querySelector(`link[${ATRIBUTO}]`)) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = urlDaFonteGoogle(api, familia);
+    link.setAttribute(ATRIBUTO, "");
+    document.head.appendChild(link);
+  }
+  return pilhaDeFonte(tema, reserva) ?? reserva;
+}

@@ -1,10 +1,11 @@
 // Contratos de Aparência e instalação do painel (RF-804, G6, issue #30). Sessão do Supabase Auth
 // (Lojista ou Admin tone); a Loja vem de `?loja={slug}`.
 //
-//   GET|PUT /v1/painel/aparencia   cores, fonte, raio, textos e posição do Botão
+//   GET|PUT /v1/painel/aparencia   cores, fonte (da página ou do Google Fonts), raio, textos e posição do Botão
 //   GET     /v1/painel/instalacao  plataforma, app Shopify, último sinal do loader, PDPs com Botão
 //   GET     /v1/painel/uso         Recomendações cobradas no mês e a Faixa
 import { z } from "zod";
+import { buscarFonteGoogle } from "./catalogo-de-fontes.ts";
 import type { PlataformaDaLoja } from "./loader.ts";
 import { StatusLoja } from "./painel.ts";
 import {
@@ -39,6 +40,17 @@ const Fonte = z
   .nullable()
   .transform((f) => f || null);
 
+/**
+ * Família do Google Fonts, pelo nome exato do catálogo (`@tone/contracts/fontes-google`). Vazio =
+ * nenhuma: vale `fonte` (ou a fonte da página).
+ */
+const FonteGoogle = z
+  .string()
+  .trim()
+  .refine((f) => f === "" || buscarFonteGoogle(f) !== null, { message: "fonte_google_desconhecida" })
+  .nullable()
+  .transform((f) => f || null);
+
 /** Texto vazio volta ao padrão: a chave sai do objeto. */
 const textos = Object.fromEntries(
   CHAVES_DE_TEXTO.map((k) => [k, z.string().trim().max(MAX_TEXTO[k]).optional()]),
@@ -54,6 +66,7 @@ const campos = {
   cor_primaria: Cor,
   cor_texto_primaria: Cor,
   fonte: Fonte,
+  fonte_google: FonteGoogle,
   raio_px: z.number().int().min(0).max(RAIO_MAX_PX),
   textos: Textos,
   posicao: PosicaoDoBotao,
@@ -68,7 +81,8 @@ export type AparenciaDaLoja = z.infer<typeof AparenciaDaLoja>;
  * cor primária (RNF-12): o Botão fica na página da Loja e não troca a cor sozinho.
  */
 export const CorpoAparencia = z
-  .object(campos)
+  // `fonte_google` ausente (painel de antes do campo) mantém a que está salva.
+  .object({ ...campos, fonte_google: FonteGoogle.optional() })
   .strict()
   .refine((a) => contraste(a.cor_primaria, a.cor_texto_primaria) >= CONTRASTE_MINIMO, {
     message: "contraste_insuficiente",

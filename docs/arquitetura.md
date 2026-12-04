@@ -39,6 +39,7 @@ Componentes, fluxos e modelo de dados. Requisitos em `docs/spec/mvp.md`; decisõ
 
 **Runtime público** (CORS pelo domínio da Loja, limite por IP + Loja). A Loja vai na URL (`/v1/lojas/{loja}/…` ou `?loja=`), para que a guarda (`apps/api/src/rotas/guarda-loja.ts`) confira o domínio até no preflight. Erros sempre como `{ erro, request_id }` (`RespostaErro` em `packages/contracts`):
 - `GET /w/` → Widget (`index.html` com CSP por Loja de `?loja=`; `assets/*` imutáveis). Ver "Infra", Estáticos.
+- `GET /fontes/css?familia=` e `GET /fontes/arquivo/*` → fonte do Google Fonts da Aparência (`fonte_google`, G31), repassada pela API: só família do catálogo e só arquivo woff2 do Google; folha com cache de 1 dia, arquivo imutável, CORS aberto.
 - `GET /l/{loja}.js` → loader com a config da Loja embutida (`ConfigDoLoader` em `packages/contracts/src/loader.ts`: `api`, `widget`, `loja` (slug), `loja_id` (uuid, entra no sorteio), `plataforma`, `controle_pct`, `tema` (de `lojas.aparencia`), `seletores`), `public, max-age=300`, gzip. Sem `URL_WIDGET` na API, sai um script que não faz nada.
 Formas exatas (zod) em `packages/contracts/src/runtime.ts`; todas as respostas são `no-store`, menos produto (60 s) e âncoras (5 min).
 - `GET /v1/lojas/{loja}/produto?handle=|id=` → `{linha, tons[{…, variantes[{id, sku, em_estoque}]}]}`, ou 404 `produto_nao_encontrado` (sem Botão).

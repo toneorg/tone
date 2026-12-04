@@ -47,7 +47,7 @@ function tomPrincipal(r: RespostaRecomendacao["resultado"]): string | undefined 
   return undefined;
 }
 
-export function App(props: { parametros: Parametros; api: Api; ponte: Ponte }) {
+export function App(props: { parametros: Parametros; api: Api; ponte: Ponte; urlApi?: string }) {
   const { parametros, api, ponte } = props;
   const [pilha, setPilha] = useState<Tela[]>([{ nome: "abrindo" }]);
   const [textos, setTextos] = useState<Textos>(TEXTOS_PADRAO);
@@ -108,7 +108,7 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte }) {
   // Abre: `pronto` → `iniciar` (tema, tela inicial). O Selo inline abre direto no resultado (#18).
   useEffect(() => {
     ponte.iniciar().then((inicio) => {
-      aplicarNoDocumento(aplicarTema(inicio?.tema));
+      aplicarNoDocumento(aplicarTema(inicio?.tema), props.urlApi);
       setTextos(lerTextos(inicio?.tema.textos));
       if (inicio?.abrir_em !== "resultado") {
         setPilha([{ nome: "inicio" }]);

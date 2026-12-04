@@ -28,6 +28,7 @@ import type { Adapter } from "./adapters/tipos.ts";
 import { hostDoBotao, mostrarBotao, observarVisto } from "./botao.ts";
 import { protegido, relatarErro } from "./erros.ts";
 import { criarEventos, type Eventos, postarTexto } from "./eventos.ts";
+import { prepararFonte } from "./fonte.ts";
 import { esquecerGrupo, grupoGuardado, grupoProvisorio, guardarGrupo } from "./grupo.ts";
 import { corpoDoPedido, type PedidoDaPagina } from "./pedido.ts";
 import { buscar, comPrazo } from "./rede.ts";
@@ -166,6 +167,7 @@ function controlarSelo(o: {
 export async function iniciar(config: ConfigDoLoader): Promise<void> {
   if ((window as unknown as JanelaComTone).tone?.versao) return; // script colado duas vezes
 
+  prepararFonte(config.api);
   const visitante = idDoVisitante();
   const adapter = config.plataforma === "shopify" ? shopify() : generico(config.seletores);
   const cliente = protegido(adapter.cliente)();

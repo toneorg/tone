@@ -8,6 +8,7 @@ import { secureHeaders } from "hono/secure-headers";
 import { codigoDoStatus, responderErro } from "./erros.ts";
 import type { Campos, Log } from "./log.ts";
 import { type DepsDevolucoes, rotasDevolucoes } from "./rotas/devolucoes.ts";
+import { type DepsFontes, rotasFontes } from "./rotas/fontes.ts";
 import { type DepsGuarda, guardaDaLoja } from "./rotas/guarda-loja.ts";
 import { type DepsLoader, rotasLoader } from "./rotas/loader.ts";
 import { type DepsPainel, rotasPainel } from "./rotas/painel.ts";
@@ -38,6 +39,8 @@ export type Deps = DepsGuarda & {
   devolucoes?: DepsDevolucoes["devolucoes"];
   /** Rotas do painel (sessão do Supabase Auth); sem ele, `/v1/painel/*` responde 404. */
   painel?: DepsPainel["painel"];
+  /** Fontes do Google pela API (`fonte_google` da Aparência); sem ele, `/fontes/*` responde 404. */
+  fontes?: DepsFontes;
   /** Manda o erro para o Sentry, quando configurado. */
   relatarErro?: (erro: unknown, contexto: ContextoDaRequisicao) => void;
 };
@@ -93,6 +96,7 @@ export function criarApp(deps: Deps) {
 
   app.route("/", rotasSaude(deps));
   app.route("/", rotasLoader(deps));
+  if (deps.fontes) app.route("/", rotasFontes(deps.fontes));
   app.route("/", rotasWidget({ lojas: deps.lojas, widget: deps.widget ?? { arquivos: null } }));
   if (deps.shopify) app.route("/", rotasShopify({ log: deps.log, shopify: deps.shopify }));
   if (deps.devolucoes) app.route("/v1/devolucoes", rotasDevolucoes({ devolucoes: deps.devolucoes }));

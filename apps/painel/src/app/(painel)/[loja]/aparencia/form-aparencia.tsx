@@ -22,6 +22,7 @@ import { ESTADO_INICIAL } from "@/lib/estado-de-acao.ts";
 import { cn } from "@/lib/utils.ts";
 import { type EstadoAparencia, salvarAparencia } from "./acoes.ts";
 import { campoDoTexto, FALTA_CONTRASTE } from "./campos.ts";
+import { EscolhaDeFonte } from "./escolha-de-fonte.tsx";
 import { Previa, type Rascunho } from "./previa.tsx";
 
 const ROTULO_TEXTO: Record<ChaveDeTexto, string> = {
@@ -41,7 +42,16 @@ const ROTULO_POSICAO: Record<(typeof POSICOES_DO_BOTAO)[number], string> = {
 const razao = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
 /** Aparência da Loja (RF-804, G6): edição com prévia ao vivo. */
-export function FormAparencia({ loja, inicial }: { loja: string; inicial: AparenciaDaLoja }) {
+export function FormAparencia({
+  loja,
+  inicial,
+  urlApi,
+}: {
+  loja: string;
+  inicial: AparenciaDaLoja;
+  /** De onde a prévia carrega a fonte do Google (o mesmo proxy que a loja usa). */
+  urlApi: string;
+}) {
   const [r, setR] = useState<Rascunho>(inicial);
   const [estado, enviar, enviando] = useActionState<EstadoAparencia, FormData>(
     salvarAparencia.bind(null, loja),
@@ -74,10 +84,11 @@ export function FormAparencia({ loja, inicial }: { loja: string; inicial: Aparen
             Contraste <span className="tabular-nums">{razao.format(c)}:1</span>.{" "}
             {legivel ? "Fácil de ler." : FALTA_CONTRASTE}
           </p>
+          <EscolhaDeFonte valor={r.fonte_google ?? ""} aoMudar={(v) => mudar("fonte_google", v)} />
           <Campo
             id="fonte"
-            rotulo="Fonte"
-            ajuda="Uma fonte que a sua loja já carrega (ex.: Host Grotesk, sans-serif). Em branco, o Botão usa a fonte da página."
+            rotulo="Fonte da loja"
+            ajuda="Uma fonte que a sua loja já carrega (ex.: Host Grotesk, sans-serif). Com fonte do Google, ela fica de reserva. Com as duas em branco, o Botão usa a fonte da página."
           >
             <Input
               id="fonte"
@@ -160,7 +171,7 @@ export function FormAparencia({ loja, inicial }: { loja: string; inicial: Aparen
 
       <aside aria-label="Prévia" className="flex flex-col gap-3 lg:sticky lg:top-20 lg:self-start">
         <h2 className="text-sm font-semibold">Prévia</h2>
-        <Previa r={r} />
+        <Previa r={r} urlApi={urlApi} />
       </aside>
     </form>
   );

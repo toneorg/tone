@@ -68,6 +68,7 @@ O rascunho de 30/11 (`docs/historico/2026-11-30-tone-para-lojas-mvp.md`) está s
 | G28 | Nome do repo: `toneorg/tone`. | recomendado |
 | G29 | Arquivar `extension`, `mobile`, `widget` agora (não esperar o novo estar no ar). | escolhido (não o recomendado) |
 | G30 | Parar, não apagar: Fly `tone-server` escalado para 0, projeto Supabase dele pausado, PR na web tirando o B2C. | recomendado |
+| G31 | Fonte do Botão e do Widget: o Lojista escolhe qualquer família do Google Fonts com subconjunto latin (catálogo em `packages/contracts/src/fontes-google.ts`, `pnpm fontes:google`), além da fonte que a página já carrega. A fonte vem pela API da tone (`/fontes/css` e `/fontes/arquivo/*`, que repassam o Google Fonts), nunca direto do Google: o IP da Cliente não vai ao Google (LGPD), a página da Loja não libera outro host (`allowed_sources` da Shopify) e o CSP do Widget segue `font-src 'self'`. Falha da fonte deixa a reserva; nada quebra a Loja. (04/12/2026) | pedido do Gabriel; proxy recomendado |
 | — | Saída do planejamento: docs + backlog no GitHub Project próprio; código depois. | recomendado |
 
 ## Infra no ar
