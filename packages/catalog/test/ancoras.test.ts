@@ -12,7 +12,7 @@ import {
 } from "../src/ancoras/semente.ts";
 import { ARQUIVO_SQL_PADRAO, gerarSql } from "../src/ancoras/sql.ts";
 import { chavePorNumero, chavePorTexto } from "../src/codigo.ts";
-import type { Linha, Tom } from "../src/tipos.ts";
+import type { LinhaPublicada, TomPublicado } from "../src/tipos.ts";
 
 // ── A semente versionada (data/ancoras) ─────────────────────────────────────
 
@@ -138,7 +138,7 @@ describe("reordenar e problemasDaLinha", () => {
 });
 
 describe("juntarLinhas e manterManuais", () => {
-  const tomBruto = (codigo: string, ean: string | null, img: string): Tom => ({
+  const tomBruto = (codigo: string, ean: string | null, img: string): TomPublicado => ({
     codigo,
     nome: codigo,
     rotulo: codigo,
@@ -147,7 +147,7 @@ describe("juntarLinhas e manterManuais", () => {
     hexPublicado: null,
     variantes: [],
   });
-  const linhaBruta = (tons: Tom[], id: string): Linha => ({
+  const linhaBruta = (tons: TomPublicado[], id: string): LinhaPublicada => ({
     nome: "Base",
     marca: "Marca",
     plataforma: "vtex",

@@ -24,7 +24,7 @@ Componentes, fluxos e modelo de dados. Requisitos em `docs/spec/mvp.md`; decisõ
 
 | Pasta | O que é | Semente |
 |---|---|---|
-| `packages/engine` | Puro, sem I/O: cor (sRGB↔Lab, ΔE2000), correção de swatch, match Âncora→Tom, Quiz→2 Tons, Confiança, Sem tom, templates do porquê, correção de Perfil por Pergunta de acerto, sorteio por hash, estatística (Wilson, IC da diferença, Uplift) | `toneorg/widget:core/` (`color.ts`, `match.ts`, `questions.ts`, `assign.ts`, `stats.ts`, `explain.ts`, `rules.ts`) |
+| `packages/engine` | Puro, sem I/O: cor (sRGB↔Lab, ΔE2000), correção de swatch, Recomendação Âncora→Tom, Quiz→2 Tons, Confiança, Sem tom, templates do porquê, correção de Perfil por Pergunta de acerto, sorteio por hash, estatística (Wilson, IC da diferença, Uplift) | `toneorg/widget:core/` (`color.ts`, `match.ts`, `questions.ts`, `assign.ts`, `stats.ts`, `explain.ts`, `rules.ts`) |
 | `packages/catalog` | Importadores (Shopify `products.json`/Admin API, VTEX search, feed XML Google), extração de cor do swatch, normalização de código de Tom | `toneorg/widget:server/catalog/`, `toneorg/extension:apps/server/src/catalog/{vtex,polite}.ts` |
 | `packages/contracts` | Tipos e validação (zod) das rotas públicas, eventos e config da Loja; usados por loader, Widget, API e painel | novo |
 | `apps/loader` | Script da Loja: config, detecção de PDP, Botão, Selo inline, cartão da Pergunta de acerto, sorteio, atributos de carrinho, eventos, `window.tone.ordered` | `toneorg/widget:loader/` (adapters Shopify/VTEX, `visitor.ts`, `button.ts`, `events.ts`) |

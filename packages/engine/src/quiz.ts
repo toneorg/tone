@@ -4,8 +4,8 @@
 // Perguntas e pesos de Subtom adaptados de toneorg/widget@542cd9e:core/questions.ts e core/profile.ts,
 // sem a escala Monk e sem a foto.
 import { corNaPele } from "./cor.ts";
-import { COMPATIBILIDADE_DE_SUBTOM, compararPorId, type OpcoesDoMatch } from "./match.ts";
 import { porqueDoQuiz, porqueSemTomDoQuiz } from "./porque.ts";
+import { COMPATIBILIDADE_DE_SUBTOM, compararPorId, type OpcoesDaRecomendacao } from "./recomendacao.ts";
 import type {
   AjusteDoPerfil,
   DistribuicaoDeSubtom,
@@ -163,7 +163,7 @@ export function distribuicaoDeSubtom(respostas: RespostasDoQuiz, ajuste?: Ajuste
   return p;
 }
 
-export type OpcoesDoQuiz = Pick<OpcoesDoMatch, "escurecimentoSwatch" | "ajuste">;
+export type OpcoesDoQuiz = Pick<OpcoesDaRecomendacao, "escurecimentoSwatch" | "ajuste">;
 
 const semTom = (motivo: MotivoSemTomDoQuiz): RecomendacaoPorQuiz => ({
   tipo: "sem_tom",

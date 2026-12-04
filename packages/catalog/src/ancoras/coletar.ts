@@ -11,7 +11,7 @@ import { prepararLinha } from "../curadoria.ts";
 import { type Buscar, fetchEducado } from "../http/educado.ts";
 import { importar } from "../importar.ts";
 import { semAcento } from "../texto.ts";
-import type { Linha, Tom } from "../tipos.ts";
+import type { LinhaPublicada, TomPublicado } from "../tipos.ts";
 import { type FonteDaLinha, LINHAS_PARA_COLETAR, type LinhaParaColetar } from "./fontes.ts";
 import { escreverIndice, json, lerLinha, PASTA_PADRAO } from "./pasta.ts";
 import { type FonteDaSemente, type LinhaDaSemente, linhaDaSemente, reordenar, type TomSemCor } from "./semente.ts";
@@ -19,10 +19,10 @@ import { type FonteDaSemente, type LinhaDaSemente, linhaDaSemente, reordenar, ty
 type Chave = (codigo: string) => string;
 
 /** Junta as Linhas de várias fontes numa só, pelo código do Tom; o primeiro que aparece manda. */
-export function juntarLinhas(linhas: Linha[], chave: Chave = chavePorTexto): Linha {
+export function juntarLinhas(linhas: LinhaPublicada[], chave: Chave = chavePorTexto): LinhaPublicada {
   const [primeira, ...resto] = linhas;
   if (!primeira) throw new Error("nenhuma Linha para juntar");
-  const porCodigo = new Map<string, Tom>();
+  const porCodigo = new Map<string, TomPublicado>();
   for (const linha of [primeira, ...resto]) {
     for (const tom of linha.tons) {
       const k = chave(tom.codigo);
@@ -45,7 +45,7 @@ export function juntarLinhas(linhas: Linha[], chave: Chave = chavePorTexto): Lin
 }
 
 /** Profundidade pela ordem em que a loja lista os Tons, sem Subtom. */
-const leitorPelaOrdem = (tons: Tom[]): LeitorDeCodigo => {
+const leitorPelaOrdem = (tons: TomPublicado[]): LeitorDeCodigo => {
   const ordem = tons.map((t) => t.codigo);
   return (codigo) => {
     const i = ordem.indexOf(codigo);
@@ -61,7 +61,7 @@ const leitorPeloNumero =
     return { chave: achado ? achado[1] : null, subtom: null };
   };
 
-function leitorDoAlvo(alvo: LinhaParaColetar, tons: Tom[]): LeitorDeCodigo | undefined {
+function leitorDoAlvo(alvo: LinhaParaColetar, tons: TomPublicado[]): LeitorDeCodigo | undefined {
   if (alvo.numeroDaMarca) return leitorPeloNumero(alvo.numeroDaMarca);
   if (alvo.profundidadePelaOrdemDaMarca) return leitorPelaOrdem(tons);
   return undefined;
@@ -89,7 +89,7 @@ async function coletarLinha(
   buscar: Buscar,
 ): Promise<{ linha: LinhaDaSemente; semCor: TomSemCor[]; avisos: string[] }> {
   const coletadoEm = new Date().toISOString();
-  const lidas: Linha[] = [];
+  const lidas: LinhaPublicada[] = [];
   const avisos: string[] = [];
   const lidasDe: FonteDaLinha[] = [];
   // Uma fonte que recusa (429, robots.txt) não derruba a Linha se outra trouxer os Tons: o aviso diz

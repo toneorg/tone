@@ -1,6 +1,6 @@
 // Plano da importação de catálogo do Admin tone (issue #31), sem banco: Tons por código, marca
 // padrão, cor do catálogo, Variante repetida e a URL que a API aceita buscar.
-import type { Linha, ProdutoBruto } from "@tone/catalog/servidor";
+import type { LinhaPublicada, ProdutoBruto } from "@tone/catalog/servidor";
 import { describe, expect, it } from "vitest";
 import { type CatalogoLido, planoDeImportacao, urlDeCatalogoAceita } from "../src/admin/importacao.ts";
 
@@ -24,7 +24,7 @@ const tom = (rotulo: string, codigo: string, variantes: ReturnType<typeof varian
   variantes,
 });
 
-const linha: Linha = {
+const linha: LinhaPublicada = {
   nome: "Base Matte",
   marca: null,
   plataforma: "shopify",

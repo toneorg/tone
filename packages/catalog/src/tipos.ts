@@ -55,7 +55,7 @@ export type Variante = Pick<VarianteBruta, "externoId" | "sku" | "ean" | "dispon
 };
 
 /** Uma cor de uma Linha, como a loja a publica, antes da Curadoria de cor. */
-export interface Tom {
+export interface TomPublicado {
   /** Código do Tom ("01", "MM01N", "Cor 01"): o rótulo até o primeiro traço. */
   codigo: string;
   /** Nome do Tom ("Magnólia"), ou o próprio rótulo quando não há nome à parte. */
@@ -69,13 +69,13 @@ export interface Tom {
   variantes: Variante[];
 }
 
-export interface Linha {
+export interface LinhaPublicada {
   nome: string;
   marca: string | null;
   plataforma: Plataforma;
   url: string;
   produtoExternoIds: string[];
-  tons: Tom[];
+  tons: TomPublicado[];
 }
 
 export interface Importacao {
@@ -83,7 +83,7 @@ export interface Importacao {
   plataforma: Plataforma;
   lidoEm: string;
   produtosLidos: number;
-  linhas: Linha[];
+  linhas: LinhaPublicada[];
   /** Produtos que o filtro de título casou e não viraram Tom (o padrão de código não casou). */
   ignorados: string[];
   /** O que a leitura deixou de fora: limite de páginas, variantes além do teto da consulta. */

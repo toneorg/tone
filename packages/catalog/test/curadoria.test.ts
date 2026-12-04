@@ -4,11 +4,11 @@ import { describe, expect, it } from "vitest";
 import { prepararLinha } from "../src/curadoria.ts";
 import { vtexBusca } from "../src/fontes/vtex.ts";
 import { montarLinhas } from "../src/linhas.ts";
-import type { Linha } from "../src/tipos.ts";
+import type { LinhaPublicada } from "../src/tipos.ts";
 import { fetchFalso, fixtureJson, json } from "./ajuda.ts";
 import { respostaDeImagem, swatchDoDisco, swatchPng } from "./ajuda-cor.ts";
 
-async function vultIconic(): Promise<Linha> {
+async function vultIconic(): Promise<LinhaPublicada> {
   const { buscar } = fetchFalso(() => json(fixtureJson("vtex-epoca-vult.json")));
   const { produtos } = await vtexBusca("https://www.epocacosmeticos.com.br", { buscar }).ler();
   const linha = montarLinhas(produtos, "vtex").linhas[0];
@@ -20,7 +20,7 @@ async function vultIconic(): Promise<Linha> {
 const lDoCodigo = (codigo: string) => 84 - (Number.parseInt(codigo, 10) - 110) * 0.24;
 
 /** Serve o swatch de cada Tom pelo EAN na URL da imagem "_Imagem-2"; `trocar` inverte dois Tons. */
-async function imagensDaLinha(linha: Linha, trocar: [string, string] | null = null) {
+async function imagensDaLinha(linha: LinhaPublicada, trocar: [string, string] | null = null) {
   const porEan = new Map<string, Uint8Array>();
   for (const tom of linha.tons) {
     const real = { "110F": "epoca-vult-iconic-110F.jpg", "330Q": "epoca-vult-iconic-330Q.jpg" }[tom.codigo];
@@ -85,7 +85,7 @@ describe("prepararLinha", () => {
 
   it("usa a cor do catálogo quando a loja publica hex", async () => {
     const linha = await vultIconic();
-    const comHex: Linha = { ...linha, tons: linha.tons.map((t) => ({ ...t, hexPublicado: "#c8a07f" })) };
+    const comHex: LinhaPublicada = { ...linha, tons: linha.tons.map((t) => ({ ...t, hexPublicado: "#c8a07f" })) };
     const { buscar, chamadas } = fetchFalso(() => undefined);
     const preparada = await prepararLinha(comHex, { cor: { buscar } });
     expect(chamadas).toHaveLength(0);
@@ -94,7 +94,10 @@ describe("prepararLinha", () => {
 
   it("aponta Tom sem Profundidade quando o código não diz", async () => {
     const linha = await vultIconic();
-    const semNumero: Linha = { ...linha, tons: [{ ...linha.tons[0]!, codigo: "Bege" }, ...linha.tons.slice(1)] };
+    const semNumero: LinhaPublicada = {
+      ...linha,
+      tons: [{ ...linha.tons[0]!, codigo: "Bege" }, ...linha.tons.slice(1)],
+    };
     const preparada = await prepararLinha(semNumero);
     expect(preparada.tons[0]).toMatchObject({ profundidade: null, suspeitas: ["sem_profundidade"] });
   });
@@ -102,7 +105,7 @@ describe("prepararLinha", () => {
   it("aponta Tons de código repetido, que o banco não aceita na mesma Linha", async () => {
     const linha = await vultIconic();
     const [a, b, ...resto] = linha.tons;
-    const repetida: Linha = { ...linha, tons: [a!, { ...b!, codigo: a!.codigo }, ...resto] };
+    const repetida: LinhaPublicada = { ...linha, tons: [a!, { ...b!, codigo: a!.codigo }, ...resto] };
     const preparada = await prepararLinha(repetida);
     expect(preparada.tons.filter((t) => t.suspeitas.includes("codigo_repetido"))).toHaveLength(2);
     expect((await prepararLinha(linha)).tons.some((t) => t.suspeitas.includes("codigo_repetido"))).toBe(false);

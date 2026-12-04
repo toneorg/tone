@@ -11,14 +11,14 @@ import {
   ErroDeCatalogo,
   escolherFonte,
   fetchEducado,
-  type Linha,
+  type LinhaPublicada,
   leitorDaMarca,
   montarLinhas,
   normalizarCodigos,
   type OpcoesLinhas,
   type Plataforma,
   type ProdutoBruto,
-  type Tom,
+  type TomPublicado,
 } from "@tone/catalog/servidor";
 
 /** De onde ler: uma URL pública (loja, produto ou feed) ou a Admin API da Shopify com o token do app. */
@@ -28,7 +28,7 @@ export type PedidoDeLeitura = OpcoesLinhas & { fonte: FonteDaImportacao };
 
 export type CatalogoLido = {
   produtosLidos: number;
-  linhas: Linha[];
+  linhas: LinhaPublicada[];
   /** Os produtos lidos, por id externo: título e handle do que vira `produtos_loja`. */
   produtos: Map<string, ProdutoBruto>;
   avisos: string[];
@@ -128,7 +128,7 @@ const cortar = (s: string) => s.trim().slice(0, MAX_TEXTO);
 const EAN = /^[0-9]{8,14}$/;
 const chaveDaLinha = (marca: string, nome: string) => `${marca.toLowerCase()}\u0000${nome}`;
 
-type TomNormalizado = Tom & CodigoNormalizado;
+type TomNormalizado = TomPublicado & CodigoNormalizado;
 
 /** O Tom como a importação grava: Cor de referência só do hex publicado; o swatch fica para a Curadoria. */
 function tomDoPlano(tom: TomNormalizado, codigo: string, posicao: number): TomDoPlano {

@@ -1,4 +1,4 @@
-// Match Âncora → Tom (RF-301, RF-303, RF-304). Determinístico: mesma entrada, mesma saída,
+// Recomendação: Âncora → Tom (RF-301, RF-303, RF-304). Determinístico: mesma entrada, mesma saída,
 // qualquer que seja a ordem dos Tons na Linha.
 // Matriz de compatibilidade de Subtom adaptada de toneorg/widget@542cd9e:core/match.ts.
 import { corNaPele, deltaE2000 } from "./cor.ts";
@@ -48,7 +48,7 @@ const REGRAS_DE_CONFIANCA: readonly {
   { nivel: "media", maxDeltaE: 5, minCorDeReferencia: 0.4, minSubtom: 0.6 },
 ];
 
-export type OpcoesDoMatch = {
+export type OpcoesDaRecomendacao = {
   /** L* que a cor de swatch escurece na pele (padrão 9). */
   escurecimentoSwatch?: number;
   /** ΔE2000 acima do qual a Linha não tem Tom para ela (padrão 7). */
@@ -88,7 +88,7 @@ function motivoSemTom(ancora: Lab, candidatos: Candidato[]): MotivoSemTom {
  * alvo é a Âncora deslocada em L* e, se for o caso, com outro Subtom; o porquê segue comparando com
  * a Âncora de verdade.
  */
-export function recomendarPorAncora(ancora: Ancora, linha: Linha, opcoes: OpcoesDoMatch = {}): Recomendacao {
+export function recomendarPorAncora(ancora: Ancora, linha: Linha, opcoes: OpcoesDaRecomendacao = {}): Recomendacao {
   if (linha.tons.length === 0) throw new Error("linha_sem_tons");
   const { escurecimentoSwatch } = opcoes;
   const limite = opcoes.limiteSemTom ?? LIMITE_SEM_TOM_PADRAO;
