@@ -51,7 +51,7 @@ export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
 
   const html = document.documentElement;
   const overflowAntes = html.style.overflow;
-  const focoAntes = document.activeElement as HTMLElement | null;
+  const focoAntes = focoProfundo();
   html.style.overflow = "hidden";
   document.body.append(camada);
 
@@ -93,4 +93,14 @@ export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
   document.addEventListener("keydown", aoTeclar);
 
   return { fechar };
+}
+
+/**
+ * O elemento que tem o foco, descendo pelos shadow roots: o Botão vive num shadow DOM, e
+ * `document.activeElement` daria o host (um `div` que não recebe foco). Ao fechar, o foco volta a ele (WCAG 2.4.3).
+ */
+function focoProfundo(): HTMLElement | null {
+  let el = document.activeElement;
+  while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+  return el as HTMLElement | null;
 }

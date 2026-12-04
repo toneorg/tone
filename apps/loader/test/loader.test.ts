@@ -479,6 +479,18 @@ describe("Widget", () => {
     expect(document.documentElement.style.overflow).toBe("");
   });
 
+  it("ao fechar, o foco volta ao Botão dentro do shadow DOM (WCAG 2.4.3)", async () => {
+    montarPagina({ visitante: "visitante-fixo-1" });
+    await iniciar(config({ controle_pct: 0 }));
+    const botao = botaoNaPagina()!;
+    botao.focus();
+    botao.click();
+    espionarIframe();
+    doWidget({ tone: 1, tipo: "fechar" });
+    const host = document.querySelector("[data-tone-host]")!;
+    expect(host.shadowRoot!.activeElement).toBe(botao);
+  });
+
   it("sem pronto em 8 s, fecha sozinho", async () => {
     await abrir();
     vi.useFakeTimers();
