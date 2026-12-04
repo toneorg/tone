@@ -37,7 +37,7 @@ import {
   snippetDoLoader,
   TAG_TONE,
 } from "./tema.ts";
-import { DESCRICOES, garantirVitrine } from "./vitrine.ts";
+import { DESCRICOES, garantirSwatches, garantirVitrine, ligarSwatchesNoTema } from "./vitrine.ts";
 
 const RAIZ = join(import.meta.dirname, "..", "..", "..", "..");
 // O tema carrega o loader do mesmo app Fly em cujo banco a Loja é registrada.
@@ -283,6 +283,7 @@ async function garantirVitrines(shopify: Shopify, produtos: ProdutoNaShopify[]) 
     const produto = produtos[i];
     if (!produto) continue;
     await garantirVitrine(shopify, produto.handle, produto.linha, config, OPCAO_TOM);
+    garantirSwatches(shopify, produto.handle, produto.linha, OPCAO_TOM);
   }
 }
 
@@ -290,5 +291,6 @@ const shopify = criarShopify(SHOP);
 const produtos = garantirProdutos(shopify);
 await garantirVitrines(shopify, produtos);
 garantirTema(shopify);
+ligarSwatchesNoTema(shopify, TEMA);
 await garantirBiblioteca();
 await registrarNoBanco(produtos);

@@ -171,3 +171,114 @@ async function esperarMidia(shopify: Shopify, produtoId: string): Promise<Map<st
   }
   throw new Error(`mídia do produto ${produtoId} não ficou pronta em 90 s`);
 }
+
+// ── Swatches ────────────────────────────────────────────────────────────────────────────────────
+// A opção "Tom" de cada produto ligada ao metacampo de cor padrão da Shopify (`shopify.color-pattern`):
+// o tema mostra a bolinha com a Cor de referência do Tom (`data/ancoras`). Um metaobjeto por Tom,
+// com handle estável (`upsert`), e a referência de taxonomia que a Shopify exige: Bege nos Tons
+// claros, Marrom nos escuros; padrão "Maciço".
+
+const COR_BEGE = "gid://shopify/TaxonomyValue/6";
+const COR_MARROM = "gid://shopify/TaxonomyValue/7";
+const PADRAO_MACICO = "gid://shopify/TaxonomyValue/2874";
+/** L* abaixo disso conta como Marrom na taxonomia (só serve para os filtros da Shopify). */
+const L_MARROM = 55;
+
+type OpcaoDoProduto = {
+  id: string;
+  name: string;
+  linkedMetafield: { key: string } | null;
+  optionValues: { id: string; name: string; linkedMetafieldValue: string | null }[];
+};
+
+export function garantirSwatches(shopify: Shopify, handle: string, linha: LinhaDaAncora, opcao: string) {
+  const q = `query($h: String!) { productByIdentifier(identifier: { handle: $h }) { id
+    options { id name linkedMetafield { key } optionValues { id name linkedMetafieldValue } } } }`;
+  const produto = shopify.consultar<{ productByIdentifier: { id: string; options: OpcaoDoProduto[] } | null }>(q, {
+    h: handle,
+  }).productByIdentifier;
+  const tom = produto?.options.find((o) => o.name === opcao);
+  if (!produto || !tom) throw new Error(`produto ${handle} sem a opção ${opcao}`);
+  const codigos = new Set(linha.tons.map((t) => t.codigo));
+  const ligados = tom.linkedMetafield?.key === "color-pattern" && tom.optionValues.every((v) => v.linkedMetafieldValue);
+  if (ligados && tom.optionValues.every((v) => codigos.has(v.name))) {
+    console.log(`= ${handle}: swatches já ligados`);
+    return;
+  }
+
+  const porCodigo = new Map(linha.tons.map((t) => [t.codigo, t]));
+  const metaobjetos = new Map<string, string>();
+  for (const v of tom.optionValues) {
+    // Nome antigo, de quando o rótulo levava marca e Linha, também casa.
+    const t = porCodigo.get(v.name) ?? linha.tons.find((x) => v.name === `${linha.marca} ${linha.nome} ${x.codigo}`);
+    if (!t) continue;
+    const r = shopify.consultarMutacao<{
+      metaobjectUpsert: { metaobject: { id: string } | null; userErrors: { message: string }[] };
+    }>(
+      `mutation($h: MetaobjectHandleInput!, $m: MetaobjectUpsertInput!) {
+        metaobjectUpsert(handle: $h, metaobject: $m) { metaobject { id } userErrors { field message } } }`,
+      {
+        h: { type: "shopify--color-pattern", handle: `tom-${linha.slug}-${t.codigo}`.toLowerCase() },
+        m: {
+          fields: [
+            // O rótulo vira o nome do valor da opção: tem de ser o código do Tom (o loader casa por ele).
+            { key: "label", value: t.codigo },
+            { key: "color", value: t.cor.hex },
+            {
+              key: "color_taxonomy_reference",
+              value: JSON.stringify([t.cor.lab.l < L_MARROM ? COR_MARROM : COR_BEGE]),
+            },
+            { key: "pattern_taxonomy_reference", value: PADRAO_MACICO },
+          ],
+        },
+      },
+    ).metaobjectUpsert;
+    if (!r.metaobject)
+      throw new Error(`swatch ${linha.slug} ${t.codigo}: ${r.userErrors.map((e) => e.message).join("; ")}`);
+    metaobjetos.set(v.id, r.metaobject.id);
+  }
+
+  shopify.mutar(
+    `mutation($p: ID!, $o: OptionUpdateInput!, $v: [OptionValueUpdateInput!]) {
+      productOptionUpdate(productId: $p, option: $o, optionValuesToUpdate: $v) { product { id } userErrors { field message } } }`,
+    {
+      p: produto.id,
+      o: { id: tom.id, linkedMetafield: { namespace: "shopify", key: "color-pattern" } },
+      v: [...metaobjetos].map(([id, meta]) => ({ id, linkedMetafieldValue: meta })),
+    },
+    "productOptionUpdate",
+  );
+  console.log(`+ ${handle}: ${metaobjetos.size} swatches com a Cor de referência`);
+}
+
+const TEMPLATE_PRODUTO = "templates/product.json";
+
+/** O seletor de variantes do tema mostra os swatches (no Horizon, `show_swatches` do bloco). */
+export function ligarSwatchesNoTema(shopify: Shopify, tema: string) {
+  const q = `query($tema: ID!, $a: [String!]!) { theme(id: $tema) { files(filenames: $a, first: 1) {
+    nodes { body { ... on OnlineStoreThemeFileBodyText { content } } } } } }`;
+  const r = shopify.consultar<{ theme: { files: { nodes: { body: { content?: string } }[] } } | null }>(q, {
+    tema,
+    a: [TEMPLATE_PRODUTO],
+  });
+  const atual = r.theme?.files.nodes[0]?.body.content ?? "";
+  if (!atual.includes('"show_swatches": false')) {
+    console.log("= tema já mostra os swatches");
+    return;
+  }
+  shopify.mutar(
+    `mutation($tema: ID!, $f: [OnlineStoreThemeFilesUpsertFileInput!]!) {
+      themeFilesUpsert(themeId: $tema, files: $f) { upsertedThemeFiles { filename } userErrors { field message } } }`,
+    {
+      tema,
+      f: [
+        {
+          filename: TEMPLATE_PRODUTO,
+          body: { type: "TEXT", value: atual.replaceAll('"show_swatches": false', '"show_swatches": true') },
+        },
+      ],
+    },
+    "themeFilesUpsert",
+  );
+  console.log("+ tema: swatches no seletor de Tom");
+}
