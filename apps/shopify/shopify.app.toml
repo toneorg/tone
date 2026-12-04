@@ -38,5 +38,16 @@ api_version = "2026-10"
   compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
   uri = "https://tone-api.fly.dev/shopify/webhooks"
 
+[network_access]
+# Obrigatório desde 8/12/2026 para app com app embed. Origens que o código da tone na vitrine usa:
+# a API (loader `/l/{loja}.js`, Recomendação, eventos e o iframe do Widget em /w/) e o ingest do
+# projeto Sentry do navegador (erros do loader, issue #19). Trocar a API por CDN no subdomínio =
+# acrescentar a origem nova aqui antes de mudar URL_WIDGET e o metafield do loader.
+allowed_navigation_hosts = []
+allowed_sources = [
+  "https://tone-api.fly.dev",
+  "https://o4512521756737536.ingest.us.sentry.io",
+]
+
 [pos]
 embedded = false
