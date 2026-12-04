@@ -76,6 +76,7 @@ describe("GET /l/{loja}.js", () => {
         cor_primaria: "#AA0000",
         cor_texto_primaria: "#ffffff",
         fonte: null,
+        fonte_google: null,
         raio_px: 12,
         textos: { botao: "Ache seu tom" },
       },
@@ -144,7 +145,16 @@ describe("Aparência e seletores da Loja", () => {
         raio_px: 500,
         textos: { botao: 1 },
       }),
-    ).toEqual({ cor_primaria: "#292420", cor_texto_primaria: "#000", fonte: null, raio_px: 24, textos: {} });
+    ).toEqual({
+      cor_primaria: "#292420",
+      cor_texto_primaria: "#000",
+      fonte: null,
+      fonte_google: null,
+      raio_px: 24,
+      textos: {},
+    });
+    expect(temaDaAparencia({ fonte_google: "Playfair Display" }).fonte_google).toBe("Playfair Display");
+    expect(temaDaAparencia({ fonte_google: "Inter;x" }).fonte_google).toBeNull();
     expect(temaDaAparencia(null).cor_primaria).toBe("#292420");
     expect(temaDaAparencia({ fonte: "'Host Grotesk', sans-serif" }).fonte).toBe("'Host Grotesk', sans-serif");
   });

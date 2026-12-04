@@ -103,6 +103,7 @@ const app = criarApp({
     erros: config.errosNavegador,
     limite: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),
   },
+  fontes: config.urlApi ? { urlApi: config.urlApi } : undefined,
   lojas,
   limite: {
     porIp: new LimiteDeRequisicoes(config.limitePorMinuto * 5, 60_000),

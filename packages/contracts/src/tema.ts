@@ -8,6 +8,7 @@ export const TEMA_PADRAO: TemaDoWidget = {
   cor_primaria: "#292420",
   cor_texto_primaria: "#ffffff",
   fonte: null,
+  fonte_google: null,
   raio_px: 8,
   textos: {},
 };
@@ -34,6 +35,33 @@ export const RAIO_MAX_PX = 24;
  * a mesma coisa.
  */
 export const FONTE_CSS = /^[A-Za-z0-9 ,'"-]{1,80}$/;
+
+/**
+ * Nome de família do Google Fonts que a Loja escolheu no painel (o catálogo está em
+ * `@tone/contracts/fontes-google`). Loader e Widget só conferem a forma; quem confere se a família
+ * existe é a API, ao salvar e no proxy.
+ */
+export const FONTE_GOOGLE = /^[A-Za-z0-9 ]{1,60}$/;
+
+/**
+ * Folha de estilo da fonte do Google pela API da tone (`GET /fontes/css`), que repassa o Google
+ * Fonts: o navegador da Cliente não fala com o Google (o IP dela não sai da tone) e a página da Loja
+ * não precisa liberar outro host.
+ */
+export function urlDaFonteGoogle(api: string, familia: string): string {
+  return `${api.replace(/\/+$/, "")}/fontes/css?familia=${encodeURIComponent(familia)}`;
+}
+
+/**
+ * A pilha de `font-family` do Botão e do Widget: a fonte do Google na frente (entre aspas), depois
+ * a fonte da página que a Loja informou, depois a reserva.
+ */
+export function pilhaDeFonte(tema: Pick<TemaDoWidget, "fonte" | "fonte_google">, reserva: string): string | null {
+  const google = tema.fonte_google && FONTE_GOOGLE.test(tema.fonte_google) ? `"${tema.fonte_google}"` : null;
+  const pagina = tema.fonte && FONTE_CSS.test(tema.fonte) ? tema.fonte : null;
+  if (!google && !pagina) return null;
+  return [google, pagina, reserva].filter(Boolean).join(", ");
+}
 
 /** Onde o Botão entra quando o tema não reservou espaço: antes ou depois do botão de compra. */
 export const POSICOES_DO_BOTAO = ["antes", "depois"] as const;

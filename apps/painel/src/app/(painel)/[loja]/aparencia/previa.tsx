@@ -2,7 +2,8 @@
 // (apps/loader/src/botao.ts, selo.ts) e o começo do Widget. Sem foto, swatch ou cor de pele: só o
 // tema da Loja. O código "230" é o de um Tom de exemplo.
 import type { AparenciaDaLoja } from "@tone/contracts";
-import { type ChaveDeTexto, TEXTOS_PADRAO } from "@tone/contracts/tema";
+import { buscarFonteGoogle } from "@tone/contracts/fontes-google";
+import { type ChaveDeTexto, pilhaDeFonte, TEXTOS_PADRAO, urlDaFonteGoogle } from "@tone/contracts/tema";
 import type { CSSProperties } from "react";
 
 /** O que a prévia precisa; os textos vazios caem no padrão, como no loader e no Widget. */
@@ -10,8 +11,10 @@ export type Rascunho = Omit<AparenciaDaLoja, "textos"> & { textos: Partial<Recor
 
 const textoDe = (r: Rascunho, chave: ChaveDeTexto) => r.textos[chave]?.trim() || TEXTOS_PADRAO[chave];
 
-export function Previa({ r }: { r: Rascunho }) {
-  const fonte = r.fonte?.trim() || "inherit";
+export function Previa({ r, urlApi }: { r: Rascunho; urlApi: string }) {
+  // Só família do catálogo: enquanto a pessoa digita, a prévia não pede fonte que não existe.
+  const google = buscarFonteGoogle(r.fonte_google?.trim() ?? "")?.familia ?? null;
+  const fonte = pilhaDeFonte({ fonte: r.fonte?.trim() || null, fonte_google: google }, "inherit") ?? "inherit";
   // Igual ao CSS do Botão no loader: 48 px de altura, 600 16px, "por tone" ao lado.
   const botao: CSSProperties = {
     background: r.cor_primaria,
@@ -37,6 +40,8 @@ export function Previa({ r }: { r: Rascunho }) {
 
   return (
     <div className="flex flex-col gap-4">
+      {/* React 19 sobe a folha para o <head> e não repete a mesma URL. */}
+      {google && <link rel="stylesheet" href={urlDaFonteGoogle(urlApi, google)} precedence="default" />}
       <figure className="flex flex-col gap-3 rounded-lg border border-border bg-muted p-4">
         <figcaption className="text-xs text-muted-foreground">Na página de produto</figcaption>
         {r.posicao === "antes" ? botaoTone : compra}

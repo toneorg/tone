@@ -10,6 +10,7 @@ import type { SeletoresDaLoja } from "@tone/contracts/loader";
 import type { TemaDoWidget } from "@tone/contracts/mensagens";
 import { TEXTOS_PADRAO } from "@tone/contracts/tema";
 import { consultar } from "./dom.ts";
+import { usarFonte } from "./fonte.ts";
 
 export const ATRIBUTO_ESPACO = "data-tone-botao";
 const ATRIBUTO_HOST = "data-tone-host";
@@ -47,7 +48,7 @@ export function mostrarBotao(
   s.setProperty("--c", tema.cor_primaria);
   s.setProperty("--t", tema.cor_texto_primaria);
   s.setProperty("--r", `${tema.raio_px}px`);
-  s.setProperty("--f", tema.fonte || "inherit");
+  s.setProperty("--f", usarFonte(tema, "inherit"));
 
   const raiz = host.attachShadow({ mode: "open" });
   const estilo = document.createElement("style");

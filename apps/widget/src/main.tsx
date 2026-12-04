@@ -21,7 +21,7 @@ if (raiz) {
   relatarErrosDaJanela(window, pagina, parametros?.loja);
   render(
     parametros ? (
-      <App parametros={parametros} api={criarApi(API, parametros)} ponte={ponte} />
+      <App parametros={parametros} api={criarApi(API, parametros)} ponte={ponte} urlApi={API} />
     ) : (
       <Falha mensagem={INDISPONIVEL} aoFechar={() => ponte.avisar({ tipo: "fechar" })} />
     ),

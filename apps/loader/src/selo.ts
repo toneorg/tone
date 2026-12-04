@@ -7,6 +7,7 @@
 import type { SeloInline } from "@tone/contracts";
 import type { TemaDoWidget } from "@tone/contracts/mensagens";
 import { TEXTOS_PADRAO } from "@tone/contracts/tema";
+import { usarFonte } from "./fonte.ts";
 
 export const ATRIBUTO_ESPACO_SELO = "data-tone-selo";
 const ATRIBUTO_HOST = "data-tone-selo-host";
@@ -46,7 +47,7 @@ export function mostrarSelo(
   const host = document.createElement("div");
   host.setAttribute(ATRIBUTO_HOST, "");
   host.style.setProperty("--c", tema.cor_primaria);
-  if (tema.fonte) host.style.fontFamily = tema.fonte;
+  if (tema.fonte || tema.fonte_google) host.style.fontFamily = usarFonte(tema, "inherit");
 
   const raiz = host.attachShadow({ mode: "open" });
   const estilo = document.createElement("style");

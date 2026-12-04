@@ -8,7 +8,8 @@
     "./mensagens": "./src/mensagens.ts",
     "./loader": "./src/loader.ts",
     "./erros": "./src/erros.ts",
-    "./tema": "./src/tema.ts"
+    "./tema": "./src/tema.ts",
+    "./fontes-google": "./src/catalogo-de-fontes.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p ."

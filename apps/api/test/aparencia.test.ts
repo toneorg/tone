@@ -84,6 +84,7 @@ const VALIDA: CorpoAparencia = {
   cor_primaria: "#7A1F3D",
   cor_texto_primaria: "#FFFFFF",
   fonte: "  'Host Grotesk', sans-serif ",
+  fonte_google: " Playfair Display ",
   raio_px: 16,
   textos: { botao: " Ache seu tom ", selo: "", lead_inicio: "Leva um minuto." },
   posicao: "antes",
@@ -101,6 +102,7 @@ describe("GET|PUT /v1/painel/aparencia", () => {
         cor_primaria: "#292420",
         cor_texto_primaria: "#ffffff",
         fonte: null,
+        fonte_google: null,
         raio_px: 8,
         textos: {},
         posicao: "depois",
@@ -123,6 +125,7 @@ describe("GET|PUT /v1/painel/aparencia", () => {
         cor_primaria: "#7a1f3d",
         cor_texto_primaria: "#ffffff",
         fonte: "'Host Grotesk', sans-serif",
+        fonte_google: "Playfair Display",
         raio_px: 16,
         textos: { botao: "Ache seu tom", lead_inicio: "Leva um minuto." },
         posicao: "antes",
@@ -140,16 +143,25 @@ describe("GET|PUT /v1/painel/aparencia", () => {
       cor_primaria: "#7a1f3d",
       cor_texto_primaria: "#ffffff",
       fonte: "'Host Grotesk', sans-serif",
+      fonte_google: "Playfair Display",
       raio_px: 16,
       textos: { consentimento: "Texto do Admin", botao: "Ache seu tom", lead_inicio: "Leva um minuto." },
     });
 
+    // Sem `fonte_google` (painel de antes do campo), a família salva fica.
+    const { fonte_google: _, ...semGoogle } = VALIDA;
+    expect((await salvar(token, slug, semGoogle)).status).toBe(200);
+    const [mantida] = await sql<{ aparencia: { fonte_google: unknown } }[]>`
+      select aparencia from public.lojas where id = ${loja}`;
+    expect(mantida!.aparencia.fonte_google).toBe("Playfair Display");
+
     // Apagar um texto volta ao padrão; o do Admin fica.
-    await salvar(token, slug, { ...VALIDA, fonte: null, textos: {} });
-    const [depois] = await sql<{ aparencia: { textos: unknown; fonte: unknown } }[]>`
+    await salvar(token, slug, { ...VALIDA, fonte: null, fonte_google: "", textos: {} });
+    const [depois] = await sql<{ aparencia: { textos: unknown; fonte: unknown; fonte_google: unknown } }[]>`
       select aparencia from public.lojas where id = ${loja}`;
     expect(depois!.aparencia.textos).toEqual({ consentimento: "Texto do Admin" });
     expect(depois!.aparencia.fonte).toBeNull();
+    expect(depois!.aparencia.fonte_google).toBeNull();
   });
 
   it("recusa o que sai do contrato, sem gravar nada", async () => {
@@ -165,6 +177,8 @@ describe("GET|PUT /v1/painel/aparencia", () => {
       { ...VALIDA, raio_px: 4.5 },
       { ...VALIDA, fonte: "Arial; background:url(x)" },
       { ...VALIDA, fonte: "Lató" },
+      { ...VALIDA, fonte_google: "Fonte Que Nao Existe" },
+      { ...VALIDA, fonte_google: "playfair display" }, // o nome do catálogo, exato
       { ...VALIDA, textos: { botao: "x".repeat(41) } },
       { ...VALIDA, textos: { consentimento: "Sem pedir" } },
       { ...VALIDA, posicao: "meio" },
@@ -207,6 +221,7 @@ describe("aparenciaDoPainel", () => {
       cor_primaria: "#cc3333",
       cor_texto_primaria: "#ffffff",
       fonte: null,
+      fonte_google: null,
       raio_px: 24,
       textos: { selo: "Oi" },
       posicao: "depois",

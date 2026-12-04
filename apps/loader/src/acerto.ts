@@ -10,6 +10,7 @@ import type { AcaoNoAcerto, OpcaoDeAcerto, RespostaAcertoPendente } from "@tone/
 import type { TemaDoWidget } from "@tone/contracts/mensagens";
 import { protegido } from "./erros.ts";
 import { enviar, postarTexto } from "./eventos.ts";
+import { usarFonte } from "./fonte.ts";
 import { buscar, comPrazo } from "./rede.ts";
 import { CLIENTE, UUID } from "./validar.ts";
 
@@ -108,7 +109,7 @@ export function mostrarCartaoDeAcerto(
   host.style.cssText = POSICAO;
   host.style.setProperty("--c", tema.cor_primaria);
   host.style.setProperty("--r", `${tema.raio_px}px`);
-  host.style.setProperty("--f", tema.fonte || "system-ui,sans-serif");
+  host.style.setProperty("--f", usarFonte(tema, "system-ui,sans-serif"));
 
   let respondida = false;
   let timer: ReturnType<typeof setTimeout> | undefined;

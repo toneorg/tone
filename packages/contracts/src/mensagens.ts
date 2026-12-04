@@ -14,6 +14,11 @@ export interface TemaDoWidget {
   cor_primaria: string;
   cor_texto_primaria: string;
   fonte: string | null;
+  /**
+   * Família do Google Fonts (`FONTE_GOOGLE`), carregada pela API da tone. Vai na frente de `fonte`.
+   * Opcional: `/l/{loja}.js` em cache de antes do campo não o traz.
+   */
+  fonte_google?: string | null;
   raio_px: number;
   /** Textos que a Loja pode trocar; chave ausente usa o texto padrão do Widget. */
   textos: Partial<Record<string, string>>;
