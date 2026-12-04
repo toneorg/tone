@@ -3,6 +3,7 @@
 // dizer se a Loja de outro existe).
 import "server-only";
 import { notFound, redirect } from "next/navigation";
+import { cache } from "react";
 import { urlApi } from "./ambiente.ts";
 import { type ClienteApi, criarClienteApi, ErroApi } from "./cliente-api.ts";
 import { supabaseDoServidor } from "./supabase/servidor.ts";
@@ -27,3 +28,9 @@ export async function lerOuSair<T>(leitura: Promise<T>): Promise<T> {
     throw e;
   }
 }
+
+/**
+ * A Loja aberta (nome, status, papel), lida uma vez por requisição: o layout da Loja confere o
+ * acesso com ela e cada página tira dela o nome para a trilha.
+ */
+export const lerLoja = cache(async (slug: string) => lerOuSair((await apiDaSessao()).loja(slug)));

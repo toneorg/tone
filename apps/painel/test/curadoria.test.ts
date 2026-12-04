@@ -4,7 +4,7 @@
 import type { RespostaLinhaDaCuradoria } from "@tone/contracts";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { conferirTom } from "../src/app/admin/curadoria/formulario.ts";
+import { conferirTom } from "../src/app/(painel)/admin/curadoria/formulario.ts";
 import { criarClienteApi } from "../src/lib/cliente-api.ts";
 import { corDoSwatch, corDosPixels, ipInterno, urlDeImagemAceita } from "../src/lib/swatch.ts";
 

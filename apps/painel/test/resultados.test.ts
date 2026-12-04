@@ -11,7 +11,7 @@ import {
   formatarMoeda,
   formatarMoedaComSinal,
   formatarPontos,
-} from "../src/app/[loja]/resultados/formatar.ts";
+} from "../src/app/(painel)/[loja]/resultados/formatar.ts";
 import { criarClienteApi } from "../src/lib/cliente-api.ts";
 
 const vazio: RespostaResultados = {
