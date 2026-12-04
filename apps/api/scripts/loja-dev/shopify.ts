@@ -31,6 +31,9 @@ export function criarShopify(shop: string) {
 
   return {
     consultar: <T>(query: string, variaveis?: Record<string, unknown>): T => executar<T>(query, variaveis, false),
+    /** Mutation que devolve dados além das `userErrors` (quem chama confere os erros). */
+    consultarMutacao: <T>(mutation: string, variaveis: Record<string, unknown>): T =>
+      executar<T>(mutation, variaveis, true),
     /** Roda a mutation e falha com as `userErrors` de `data[campo]`, se houver. */
     mutar(mutation: string, variaveis: Record<string, unknown>, campo: string): void {
       const data = executar<Record<string, { userErrors?: UserErrors }>>(mutation, variaveis, true);

@@ -3,6 +3,8 @@
 //
 //   1. Shopify: um produto por Linha de `data/ancoras` (uma Variante por Tom, opção "Tom", SKU = código
 //      do Tom, estoque > 0 menos nos Tons de `semEstoque`), publicado na loja virtual, com a tag `tone`.
+//      Vitrine (vitrine.ts): foto do frasco de cada Tom, texto de produto, categoria "Bases" e preço
+//      "de/por", para a loja de desenvolvimento parecer uma loja de verdade na demonstração.
 //   2. Tema: espaço reservado do Botão junto do formulário de compra (só nos produtos com a tag). O
 //      loader vem do app embed do app Shopify (apps/shopify, issue #21): com o embed ligado, o snippet
 //      antigo que carregava `/l/tone-dev.js` sai do layout; sem ele, o snippet fica como reserva.
@@ -35,6 +37,7 @@ import {
   snippetDoLoader,
   TAG_TONE,
 } from "./tema.ts";
+import { DESCRICOES, garantirVitrine } from "./vitrine.ts";
 
 const RAIZ = join(import.meta.dirname, "..", "..", "..", "..");
 // O tema carrega o loader do mesmo app Fly em cujo banco a Loja é registrada.
@@ -50,13 +53,19 @@ const LOJA: LojaDev = {
 const TEMA = "gid://shopify/OnlineStoreTheme/170079125701"; // Horizon, papel MAIN
 const ESTOQUE = 25;
 
-type ProdutoDaLoja = { ancora: string; preco: string; semEstoque: string[] };
+/** `precoDe` é o preço riscado ("de R$ … por R$ …"); preços de vitrine de 04/12/2026. */
+type ProdutoDaLoja = { ancora: string; preco: string; precoDe?: string; semEstoque: string[] };
 
 /** Linhas de `data/ancoras` que a loja vende. Os Tons de `semEstoque` ficam com estoque 0. */
 const PRODUTOS: ProdutoDaLoja[] = [
-  { ancora: "maybelline-fit-me-matte", preco: "69.90", semEstoque: ["330"] },
-  { ancora: "eudora-niina-secrets-hidra-glow", preco: "89.90", semEstoque: ["45"] },
-  { ancora: "catharine-hill-angel-wings", preco: "54.90", semEstoque: [] },
+  { ancora: "maybelline-fit-me-matte", preco: "69.90", precoDe: "89.49", semEstoque: ["330"] },
+  { ancora: "eudora-niina-secrets-hidra-glow", preco: "83.05", precoDe: "88.99", semEstoque: ["45"] },
+  { ancora: "catharine-hill-angel-wings", preco: "69.26", precoDe: "94.68", semEstoque: [] },
+  { ancora: "vizzela-fix", preco: "79.90", semEstoque: [] },
+  { ancora: "bruna-tavares-bt-air-skin", preco: "152.90", semEstoque: [] },
+  { ancora: "vult-iconic-matte", preco: "43.25", precoDe: "59.99", semEstoque: [] },
+  { ancora: "fran-base-matte", preco: "35.19", precoDe: "59.90", semEstoque: [] },
+  { ancora: "mari-maria-hype-up", preco: "39.90", semEstoque: [] },
 ];
 
 /**
@@ -109,7 +118,7 @@ function criarProduto(shopify: Shopify, linha: LinhaDaAncora, config: ProdutoDaL
     productType: "Base",
     status: "ACTIVE",
     tags: [TAG_TONE],
-    descriptionHtml: `<p>Produto de demonstração da tone na loja de desenvolvimento. Tons e cores de <code>data/ancoras/${linha.slug}.json</code>.</p>`,
+    descriptionHtml: DESCRICOES[linha.slug] ?? "",
     productOptions: [{ name: OPCAO_TOM, position: 1, values: linha.tons.map((t) => ({ name: t.codigo })) }],
     variants: linha.tons.map((t) => ({
       optionValues: [{ optionName: OPCAO_TOM, name: t.codigo }],
@@ -269,8 +278,17 @@ async function registrarNoBanco(produtos: ProdutoNaShopify[]) {
   console.table(r.resultado);
 }
 
+async function garantirVitrines(shopify: Shopify, produtos: ProdutoNaShopify[]) {
+  for (const [i, config] of PRODUTOS.entries()) {
+    const produto = produtos[i];
+    if (!produto) continue;
+    await garantirVitrine(shopify, produto.handle, produto.linha, config, OPCAO_TOM);
+  }
+}
+
 const shopify = criarShopify(SHOP);
 const produtos = garantirProdutos(shopify);
+await garantirVitrines(shopify, produtos);
 garantirTema(shopify);
 await garantirBiblioteca();
 await registrarNoBanco(produtos);
