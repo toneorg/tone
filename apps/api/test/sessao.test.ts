@@ -51,6 +51,23 @@ describe("verificadorSupabase", () => {
     ).toBeNull();
   });
 
+  it("avisa quando o JWKS não vem (HTTP ou rede), sem lançar", async () => {
+    const k = await parDeChaves("k");
+    const token = await Jwt.sign(claims(), k.privada, "ES256");
+    const falhas: unknown[] = [];
+    const fora = (async () => new Response("indisponível", { status: 503 })) as unknown as typeof fetch;
+    expect(
+      await verificadorSupabase({ url: URL_SUPABASE, buscar: fora, aoFalharJwks: (m) => falhas.push(m) })(token),
+    ).toBeNull();
+    const semRede = (async () => {
+      throw new TypeError("fetch failed");
+    }) as unknown as typeof fetch;
+    expect(
+      await verificadorSupabase({ url: URL_SUPABASE, buscar: semRede, aoFalharJwks: (m) => falhas.push(m) })(token),
+    ).toBeNull();
+    expect(falhas).toEqual([{ status: 503 }, { rede: "TypeError" }]);
+  });
+
   it("não aceita HS256 sem segredo nem assimétrico sem URL", async () => {
     const k = await parDeChaves("k");
     expect(

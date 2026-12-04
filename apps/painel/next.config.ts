@@ -8,6 +8,11 @@ const config: NextConfig = {
   // Sem o selo do Next no canto em desenvolvimento: ele cobre a conta no rodapé da barra lateral.
   devIndicators: false,
   typedRoutes: true,
+  // Para o Sentry (`lib/observabilidade.ts`) saber onde e em qual versão está, no servidor e no navegador.
+  env: {
+    NEXT_PUBLIC_AMBIENTE: process.env.VERCEL_ENV ?? "development",
+    NEXT_PUBLIC_VERSAO: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? "dev",
+  },
 };
 
 export default config;

@@ -2,7 +2,7 @@ import { RespostaErro, RespostaSaude } from "@tone/contracts";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
 import { criarApp, type Deps } from "../src/app.ts";
 import { bancoResponde, conectar } from "../src/banco.ts";
-import type { Campos } from "../src/log.ts";
+import { type Campos, vaiParaOSentry } from "../src/log.ts";
 import { repositorioLojas } from "../src/lojas/repositorio.ts";
 import { guardaDaLoja } from "../src/rotas/guarda-loja.ts";
 import { dadosRuntime } from "../src/runtime/dados.ts";
@@ -81,7 +81,12 @@ describe("erros", () => {
     expect(corpo).not.toMatch(/segredo/);
     expect(JSON.parse(corpo)).toEqual({ erro: "erro_interno", request_id: "req-2" });
     expect(erros).toHaveLength(1);
-    expect(erros[0]?.contexto).toMatchObject({ requestId: "req-2", metodo: "GET", caminho: "/explode" });
+    expect(erros[0]?.contexto).toMatchObject({
+      requestId: "req-2",
+      metodo: "GET",
+      caminho: "/explode",
+      rota: "/explode",
+    });
     expect(linhas).toContainEqual(
       expect.objectContaining({ nivel: "erro", msg: "erro_nao_tratado", request_id: "req-2" }),
     );
@@ -108,6 +113,8 @@ describe("log por requisição", () => {
       status: 404,
       loja: "app-ativa",
     });
+    // O padrão da rota (sem ids) agrupa no Sentry; aqui, a guarda da Loja foi a última a casar.
+    expect(linha?.rota).toMatch(/^\/v1\/lojas\/:loja/);
     expect(typeof linha?.ms).toBe("number");
     expect(JSON.stringify(linhas)).not.toMatch(/v-123/);
   });
@@ -201,5 +208,16 @@ describe("guarda do runtime público", () => {
     const r = await montar().app.request("/v1/lojas/app-ativa/nada");
     expect(r.headers.get("vary")).toBe("Origin");
     expect((await preflight("https://encerrada.com.br")).headers.get("vary")).toBe("Origin");
+  });
+});
+
+describe("o que o log manda ao Sentry", () => {
+  it("erros e eventos sempre; requisição só com 5xx ou lenta", () => {
+    expect(vaiParaOSentry("erro", "erro_nao_tratado")).toBe(true);
+    expect(vaiParaOSentry("info", "painel_aparencia", { loja: "x" })).toBe(true);
+    expect(vaiParaOSentry("info", "requisicao", { status: 200, ms: 12 })).toBe(false);
+    expect(vaiParaOSentry("info", "requisicao", { status: 404, ms: 3 })).toBe(false);
+    expect(vaiParaOSentry("info", "requisicao", { status: 503, ms: 3 })).toBe(true);
+    expect(vaiParaOSentry("info", "requisicao", { status: 200, ms: 1500 })).toBe(true);
   });
 });

@@ -1,7 +1,13 @@
-// Sentry (RNF-15), só quando SENTRY_DSN está definido. Sem dados pessoais: nada de IP, cabeçalho,
-// corpo ou query string; o erro vai com request_id, rota e Loja.
+// Sentry (RNF-15), só quando SENTRY_DSN está definido (projeto tone-api da org tone-ik). Sem dados
+// pessoais: nada de IP, cabeçalho, corpo ou query string; o erro vai com request_id, rota e Loja.
+// Os logs estruturados (`log.ts`) que importam vão também para o Sentry Logs, que guarda por mais
+// tempo que o buffer do `fly logs`: os campos deles já seguem a mesma regra (nada pessoal).
 import * as Sentry from "@sentry/node";
+import type { Campos } from "./log.ts";
 import type { ContextoDaRequisicao } from "./tipos.ts";
+
+/** Padrão da rota no Hono (`/v1/painel/aparencia`, `/l/:arquivo`): sem ids, serve de tag. */
+const ROTA = /^[A-Za-z0-9/:_.*{}+?-]{1,120}$/;
 
 export function iniciarSentry(opcoes: { dsn: string; ambiente: string; versao: string }) {
   Sentry.init({
@@ -36,6 +42,8 @@ export function iniciarSentry(opcoes: { dsn: string; ambiente: string; versao: s
         tags.caminho =
           caminho === "/health" ? caminho : caminho.startsWith("/v1/lojas/") ? "/v1/lojas/:loja/*" : "outra";
       }
+      const rota = evento.tags?.rota;
+      if (typeof rota === "string" && ROTA.test(rota)) tags.rota = rota;
       const loja = evento.tags?.loja;
       if (typeof loja === "string" && /^[a-z0-9-]{1,80}$/.test(loja)) tags.loja = loja;
       return {
@@ -71,9 +79,16 @@ export function iniciarSentry(opcoes: { dsn: string; ambiente: string; versao: s
           request_id: contexto.requestId,
           metodo: contexto.metodo,
           caminho: contexto.caminho,
+          rota: contexto.rota,
           loja: contexto.loja,
         },
       });
+    },
+    /** Uma linha do log estruturado no Sentry Logs, com os mesmos campos. */
+    espelharLog(nivel: "info" | "erro", msg: string, campos: Campos = {}) {
+      const atributos = Object.fromEntries(Object.entries(campos).filter(([, v]) => v !== undefined && v !== null));
+      if (nivel === "erro") Sentry.logger.error(msg, atributos);
+      else Sentry.logger.info(msg, atributos);
     },
     fechar: () => Sentry.close(2000),
   };

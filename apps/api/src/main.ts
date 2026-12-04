@@ -10,7 +10,7 @@ import { bancoResponde, conectar } from "./banco.ts";
 import { lerConfig } from "./config.ts";
 import { repositorioDevolucoes } from "./devolucoes/repositorio.ts";
 import { caminhosDoLoader, lerLoader } from "./loader.ts";
-import { criarLog } from "./log.ts";
+import { criarLog, vaiParaOSentry } from "./log.ts";
 import { repositorioAcesso } from "./lojas/acesso.ts";
 import { repositorioAparencia } from "./lojas/aparencia.ts";
 import { authAdminDoSupabase } from "./lojas/auth-admin.ts";
@@ -34,10 +34,17 @@ import { tokenValido } from "./shopify/tokens.ts";
 import { lerWidget, pastasDoWidget } from "./widget.ts";
 
 const config = lerConfig();
-const log = criarLog();
 const sentry = config.sentryDsn
   ? iniciarSentry({ dsn: config.sentryDsn, ambiente: config.ambiente, versao: config.versao })
   : undefined;
+const log = criarLog(
+  undefined,
+  sentry
+    ? (nivel, msg, campos) => {
+        if (vaiParaOSentry(nivel, msg, campos)) sentry.espelharLog(nivel, msg, campos);
+      }
+    : undefined,
+);
 const sql = conectar(config.urlBanco, { max: config.maxConexoes });
 
 const dados = dadosRuntime(sql);
@@ -82,7 +89,13 @@ const reconciliacao = shopify
 
 const acesso = repositorioAcesso(sql);
 const lojas = comCache(repositorioLojas(sql), 60_000);
-const sessao = config.supabaseAuth ? verificadorSupabase(config.supabaseAuth) : undefined;
+const sessao = config.supabaseAuth
+  ? verificadorSupabase({
+      ...config.supabaseAuth,
+      // Sem as chaves públicas, ninguém entra no painel: vale alerta, não só um 401 a mais.
+      aoFalharJwks: (motivo) => log.erro("sessao_jwks_falhou", motivo),
+    })
+  : undefined;
 
 const app = criarApp({
   log,
