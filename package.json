@@ -21,6 +21,7 @@
     "ancoras:coletar": "tsx packages/catalog/src/ancoras/coletar.ts && biome format --write data/ancoras",
     "ancoras:validar": "tsx packages/catalog/src/ancoras/validar.ts",
     "ancoras:indice": "tsx packages/catalog/src/ancoras/validar.ts --indice && biome format --write data/ancoras",
+    "ancoras:fotos": "tsx packages/catalog/src/ancoras/fotos.ts && biome format --write data/ancoras",
     "ancoras:sql": "tsx packages/catalog/src/ancoras/sql.ts",
     "ancoras:conferir": "tsx packages/catalog/src/ancoras/pudding.ts",
     "fontes:google": "node scripts/fontes-google.mjs"

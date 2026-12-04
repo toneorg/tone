@@ -106,6 +106,7 @@ describe("GET|PUT /v1/painel/aparencia", () => {
         raio_px: 8,
         textos: {},
         posicao: "depois",
+        fotos_das_ancoras: false,
       },
     });
   });
@@ -129,6 +130,7 @@ describe("GET|PUT /v1/painel/aparencia", () => {
         raio_px: 16,
         textos: { botao: "Ache seu tom", lead_inicio: "Leva um minuto." },
         posicao: "antes",
+        fotos_das_ancoras: false,
       },
     };
     expect(await res.json()).toEqual(esperada);
@@ -146,7 +148,19 @@ describe("GET|PUT /v1/painel/aparencia", () => {
       fonte_google: "Playfair Display",
       raio_px: 16,
       textos: { consentimento: "Texto do Admin", botao: "Ache seu tom", lead_inicio: "Leva um minuto." },
+      fotos_das_ancoras: false,
     });
+
+    // Fotos das Âncoras (G37): ligar fica salvo; sem o campo (painel de antes dele), fica como está.
+    expect((await salvar(token, slug, { ...VALIDA, fotos_das_ancoras: true })).status).toBe(200);
+    expect(
+      ((await (await pedir(token, `/aparencia?loja=${slug}`)).json()) as RespostaAparencia).aparencia.fotos_das_ancoras,
+    ).toBe(true);
+    const { fotos_das_ancoras: __, ...semFotos } = { ...VALIDA, fotos_das_ancoras: true };
+    expect((await salvar(token, slug, semFotos)).status).toBe(200);
+    expect(
+      ((await (await pedir(token, `/aparencia?loja=${slug}`)).json()) as RespostaAparencia).aparencia.fotos_das_ancoras,
+    ).toBe(true);
 
     // Sem `fonte_google` (painel de antes do campo), a família salva fica.
     const { fonte_google: _, ...semGoogle } = VALIDA;
@@ -225,6 +239,7 @@ describe("aparenciaDoPainel", () => {
       raio_px: 24,
       textos: { selo: "Oi" },
       posicao: "depois",
+      fotos_das_ancoras: false,
     });
   });
 });

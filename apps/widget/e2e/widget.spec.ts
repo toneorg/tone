@@ -81,8 +81,8 @@ test("Âncora → resultado com porquê, Confiança e alternativas → carrinho"
   await alvosGrandes(w);
 
   await w.getByRole("checkbox", { name: /guardar minhas respostas/ }).check();
-  await w.getByRole("button", { name: "Começar" }).click();
-  await tituloComFoco(w, "Qual base você já usa e gosta?");
+  await w.getByRole("button", { name: /^Já uso uma base/ }).click();
+  await tituloComFoco(w, "Qual base você já usa?");
   await w.getByLabel("Marca ou nome da base").fill("fit");
   await expect(w.getByRole("status").filter({ hasText: "1 base encontrada." })).toBeVisible();
   await w.getByRole("button", { name: /Fit Me Matte/ }).click();
@@ -94,13 +94,14 @@ test("Âncora → resultado com porquê, Confiança e alternativas → carrinho"
   await w.getByRole("radio", { name: "220 Natural Beige" }).check();
   await w.getByRole("button", { name: "Ver meu tom" }).click();
 
-  await tituloComFoco(w, "Seu tom nesta base");
-  await expect(w.locator(".cartao.principal")).toContainText("230 Bege médio");
+  await tituloComFoco(w, "Seu tom na Base Teste");
+  await expect(w.locator(".tom-grande")).toHaveText("230");
+  await expect(w.locator(".tom-nome-grande")).toHaveText("Bege médio");
   await expect(w.getByText("Confiança alta")).toBeVisible();
   await expect(w.getByText("Baseado na sua Fit Me 220")).toBeVisible();
   await expect(w.getByText("Também pode servir")).toBeVisible();
   await expect(w.getByText("Se você prefere mais claro.")).toBeVisible();
-  await expect(w.getByText("Sem estoque agora")).toBeVisible();
+  await expect(w.getByText("Sem estoque nesta loja")).toBeVisible();
   await semViolacoes(page);
   await alvosGrandes(w);
   await soCoresDeProduto(w);
@@ -113,7 +114,8 @@ test("Âncora → resultado com porquê, Confiança e alternativas → carrinho"
   });
 
   await w.getByRole("button", { name: /^Adicionar ao carrinho ?: tom 230 Bege médio$/ }).click();
-  await expect(w.getByRole("status").filter({ hasText: "Adicionado ao carrinho." })).toBeVisible();
+  await expect(w.getByRole("status").filter({ hasText: "230 Bege médio adicionado ao carrinho" })).toBeVisible();
+  await expect(w.getByRole("button", { name: "Ir para o carrinho" })).toBeVisible();
   const ms = await mensagens(page);
   expect(ms.map((m) => m.tipo)).toEqual(["pronto", "recomendacao", "carrinho"]);
   expect(ms[1]).toMatchObject({ recomendacao: POR_ANCORA.id, tom: TOM_230.id });
@@ -126,8 +128,8 @@ test("Quiz sem consentimento → dois tons com Confiança baixa", async ({ page,
   const chamadas = await simularApi(page, { recomendacao: POR_QUIZ });
   const w = await abrirLoja(page, baseURL as string);
 
-  await w.getByRole("button", { name: "Não uso base" }).click();
-  await expect(w.getByText("Pergunta 1 de 5")).toBeVisible();
+  await w.getByRole("button", { name: /^Responder 5 perguntas/ }).click();
+  await expect(w.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "Pergunta 1 de 5");
   await semViolacoes(page);
   await alvosGrandes(w);
   await soCoresDeProduto(w);
@@ -141,7 +143,7 @@ test("Quiz sem consentimento → dois tons com Confiança baixa", async ({ page,
   await w.getByRole("button", { name: /Mista/ }).click();
   await w.getByRole("button", { name: /^Leve/ }).click();
 
-  await expect(w.getByRole("heading", { name: "Seus dois tons mais prováveis" })).toBeVisible();
+  await expect(w.getByRole("heading", { name: "Seus dois tons mais prováveis na Base Teste" })).toBeVisible();
   await expect(w.getByText("Confiança baixa")).toBeVisible();
   await expect(w.getByText("Mais provável")).toBeVisible();
   await semViolacoes(page);
@@ -156,7 +158,7 @@ test("Quiz sem consentimento → dois tons com Confiança baixa", async ({ page,
     },
   });
 
-  await w.getByRole("button", { name: "Refazer" }).click();
+  await w.getByRole("button", { name: "Começar de novo" }).click();
   await expect(w.getByRole("heading", { name: "Descubra seu tom nesta base" })).toBeVisible();
   // O consentimento continua desmarcado (RF-201): abrir pelo Selo não decide por ela.
   await expect(w.getByRole("checkbox", { name: /guardar minhas respostas/ })).not.toBeChecked();
@@ -165,14 +167,15 @@ test("Quiz sem consentimento → dois tons com Confiança baixa", async ({ page,
 test("Sem tom diz que a base não tem tom e sugere outra Linha", async ({ page, baseURL }) => {
   await simularApi(page, { recomendacao: SEM_TOM });
   const w = await abrirLoja(page, baseURL as string);
-  await w.getByRole("button", { name: "Começar" }).click();
+  await w.getByRole("button", { name: /^Já uso uma base/ }).click();
   await w.getByLabel("Marca ou nome da base").fill("maybelline");
   await w.getByRole("button", { name: /Fit Me Matte/ }).click();
-  await w.getByText("120 Classic Ivory").click();
+  await w.getByRole("radio", { name: "120 Classic Ivory" }).check();
   await w.getByRole("button", { name: "Ver meu tom" }).click();
   await expect(w.getByRole("heading", { name: "Esta base não tem um tom para você" })).toBeVisible();
-  await expect(w.getByText("Cover Up")).toBeVisible();
+  await expect(w.locator(".sugestao")).toContainText("Cover Up");
   await expect(w.getByRole("button", { name: /Adicionar ao carrinho/ })).toHaveCount(0);
+  await expect(w.getByRole("button", { name: "Ver a Cover Up" })).toBeVisible();
   await semViolacoes(page);
   expect((await mensagens(page)).find((m) => m.tipo === "recomendacao")).toMatchObject({ recomendacao: SEM_TOM.id });
 });
@@ -180,11 +183,11 @@ test("Sem tom diz que a base não tem tom e sugere outra Linha", async ({ page, 
 test("Selo abre no resultado pelo Perfil; apagar meus dados avisa o loader", async ({ page, baseURL }) => {
   const chamadas = await simularApi(page);
   const w = await abrirLoja(page, baseURL as string, "resultado");
-  await expect(w.getByRole("heading", { name: /Seu tom nesta base/ })).toBeVisible();
+  await expect(w.getByRole("heading", { name: "Seu tom na Base Teste" })).toBeVisible();
   expect(chamadas.find((c) => c.caminho === "/recomendacoes")?.corpo).toMatchObject({ entrada: { tipo: "perfil" } });
 
   await w.getByRole("button", { name: "Apagar meus dados" }).click();
-  await expect(w.getByText("Apagar o que você respondeu")).toBeVisible();
+  await expect(w.getByText("Apagar suas respostas")).toBeVisible();
   await expect
     .poll(() => w.locator("body").evaluate(() => document.activeElement?.getAttribute("aria-describedby")))
     .toBe("tone-confirmar");
@@ -212,11 +215,25 @@ test("teclado: Tab fica na janela e Esc fecha", async ({ page, baseURL }, info) 
   for (let i = 0; i < 8; i++) {
     await page.keyboard.press("Tab");
     visitados.add(
-      await w.locator(":focus").evaluate((el) => el.textContent?.trim() || el.getAttribute("aria-label") || el.tagName),
+      await w
+        .locator(":focus")
+        .evaluate(
+          (el) =>
+            el.querySelector("strong")?.textContent?.trim() ||
+            el.textContent?.trim() ||
+            el.getAttribute("aria-label") ||
+            el.tagName,
+        ),
     );
   }
   expect([...visitados].sort()).toEqual(
-    ["Começar", "Fechar", "INPUT", "Não uso base", "Política de privacidade (abre em nova aba)"].sort(),
+    [
+      "Já uso uma base e gosto dela",
+      "Fechar",
+      "INPUT",
+      "Responder 5 perguntas",
+      "Política de privacidade (abre em nova aba)",
+    ].sort(),
   );
   await page.keyboard.press("Escape");
   await expect.poll(async () => (await mensagens(page)).map((m) => m.tipo)).toContain("fechar");

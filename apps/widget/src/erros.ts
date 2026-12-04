@@ -20,7 +20,7 @@ export function falhaDa(erro: unknown): Falha {
       return { mensagem: INDISPONIVEL, acao: null };
     case "ancora_nao_encontrada":
       return {
-        mensagem: "Não conseguimos usar essa base como referência. Escolha outra ou responda as perguntas.",
+        mensagem: "Essa base não pode ser usada como referência agora. Escolha outra ou responda às perguntas.",
         acao: "escolher_outra",
       };
     case "limite_de_requisicoes":

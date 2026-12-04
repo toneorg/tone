@@ -28,7 +28,9 @@ export function usarFonte(tema: TemaDoWidget, reserva: string): string {
   }
   // "inherit" não vale dentro da lista: a reserva vira a fonte que a página usa de fato.
   const reservaNaLista = reserva === "inherit" ? fonteDaPagina() || "sans-serif" : reserva;
-  return pilhaDeFonte(tema, reservaNaLista) ?? reserva;
+  // Sem fonte da Loja, "inherit" também não serve: dentro do atalho `font` ele invalida a declaração
+  // inteira e o Botão cai no Times. Fica a família da página.
+  return pilhaDeFonte(tema, reservaNaLista) ?? reservaNaLista;
 }
 
 /** A `font-family` do corpo da página, para cair nela se a fonte do Google não carregar. */

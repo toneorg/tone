@@ -70,6 +70,11 @@ const campos = {
   raio_px: z.number().int().min(0).max(RAIO_MAX_PX),
   textos: Textos,
   posicao: PosicaoDoBotao,
+  /**
+   * Mostrar, na busca da Âncora, a foto das bases de outras marcas (G37). Desligado por padrão: a
+   * Loja escolhe se quer embalagem de outra marca na página de produto dela.
+   */
+  fotos_das_ancoras: z.boolean(),
 };
 
 /** A Aparência como a API devolve (o que está salvo, já normalizado). */
@@ -81,8 +86,8 @@ export type AparenciaDaLoja = z.infer<typeof AparenciaDaLoja>;
  * cor primária (RNF-12): o Botão fica na página da Loja e não troca a cor sozinho.
  */
 export const CorpoAparencia = z
-  // `fonte_google` ausente (painel de antes do campo) mantém a que está salva.
-  .object({ ...campos, fonte_google: FonteGoogle.optional() })
+  // `fonte_google` ou `fotos_das_ancoras` ausente (painel de antes do campo) mantém o que está salvo.
+  .object({ ...campos, fonte_google: FonteGoogle.optional(), fotos_das_ancoras: z.boolean().optional() })
   .strict()
   .refine((a) => contraste(a.cor_primaria, a.cor_texto_primaria) >= CONTRASTE_MINIMO, {
     message: "contraste_insuficiente",

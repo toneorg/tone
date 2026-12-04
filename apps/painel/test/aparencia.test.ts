@@ -83,6 +83,7 @@ describe("cliente da API", () => {
       raio_px: 8,
       textos: {},
       posicao: "depois",
+      fotos_das_ancoras: false,
     };
     const pedidos: { url: string; init: RequestInit }[] = [];
     const respostas = [

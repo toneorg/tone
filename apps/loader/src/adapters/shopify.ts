@@ -19,9 +19,14 @@ type JanelaShopify = {
 const janela = () => window as unknown as JanelaShopify;
 const meta = (): Meta | undefined => janela().ShopifyAnalytics?.meta;
 
+/** `Shopify.routes.root` com barra no fim: lojas com idioma ou mercado no caminho (`/en/`). */
+const raiz = (): string => {
+  const r = janela().Shopify?.routes?.root ?? "/";
+  return r.endsWith("/") ? r : `${r}/`;
+};
+
 const postar = (caminho: string, corpo: unknown): Promise<Response> => {
-  const raiz = janela().Shopify?.routes?.root ?? "/";
-  return fetch(`${raiz.endsWith("/") ? raiz : `${raiz}/`}${caminho}`, {
+  return fetch(`${raiz()}${caminho}`, {
     method: "POST",
     credentials: "same-origin",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -51,6 +56,13 @@ export function shopify(): Adapter {
     idDoCarrinho: () => /(?:^|;\s*)cart=([^;]*)/.exec(document.cookie)?.[1] ?? "",
 
     ancoraPadrao: 'form[action*="/cart/add"]',
+
+    url: (d) =>
+      d.tipo === "carrinho"
+        ? `${raiz()}cart`
+        : /^[\w.-]{1,255}$/.test(d.handle)
+          ? `${raiz()}products/${d.handle}`
+          : null,
 
     async adicionar(pedido, visitante): Promise<ResultadoDoCarrinho> {
       const { variante, quantidade, recomendacao } = pedido;

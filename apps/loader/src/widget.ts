@@ -3,11 +3,13 @@
 // `carrinho_resultado`; `fechar`; `perfil_apagado`. Só aceita mensagens da origem do Widget e do
 // próprio iframe. Adaptado de toneorg/widget@542cd9e:loader/src/panel.ts (sem foto, sem histórico).
 import {
+  type DestinoDoWidget,
   ehMensagemDoWidget,
   type MensagemDoLoader,
   type MensagemDoWidget,
   type MensagemIniciar,
   PROTOCOLO_TONE,
+  type ProdutoDaPagina,
   type TemaDoWidget,
 } from "@tone/contracts/mensagens";
 
@@ -25,9 +27,12 @@ export type OpcoesDoWidget = {
   tema: TemaDoWidget;
   /** Tela em que o Widget abre: o Selo inline abre no resultado (#18). */
   abrirEm: MensagemIniciar["abrir_em"];
+  /** O produto da página, que o Widget mostra (nome da Linha e foto principal). */
+  produto: ProdutoDaPagina;
   /** Mensagens do Widget depois de `pronto` (o loader responde `carrinho` por `responder`). */
   aoReceber(msg: MensagemDoWidget, responder: (m: MensagemDoLoader) => void): void;
-  aoFechar(): void;
+  /** Ao fechar; `destino` quando ela pediu para ir ao carrinho ou a outro produto. */
+  aoFechar(destino?: DestinoDoWidget): void;
 };
 
 export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
@@ -40,7 +45,7 @@ export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
 
   const camada = document.createElement("div");
   camada.setAttribute(ATRIBUTO, "");
-  camada.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.35)";
+  camada.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.35)";
   const frame = document.createElement("iframe");
   frame.title = o.tema.textos.botao || "tone";
   frame.src = src.toString();
@@ -59,7 +64,7 @@ export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
   let pronto = false;
   const responder = (m: MensagemDoLoader) => frame.contentWindow?.postMessage(m, origem);
 
-  const fechar = (): void => {
+  const fechar = (destino?: DestinoDoWidget): void => {
     if (!aberto) return;
     aberto = false;
     clearTimeout(espera);
@@ -68,7 +73,7 @@ export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
     camada.remove();
     html.style.overflow = overflowAntes;
     focoAntes?.focus?.();
-    o.aoFechar();
+    o.aoFechar(destino);
   };
 
   const aoMensagem = (e: MessageEvent): void => {
@@ -79,16 +84,16 @@ export function abrirWidget(o: OpcoesDoWidget): { fechar(): void } {
       clearTimeout(espera);
       // O Widget desenha o próprio fundo a partir daqui.
       camada.style.background = "transparent";
-      responder({ tone: PROTOCOLO_TONE, tipo: "iniciar", tema: o.tema, abrir_em: o.abrirEm });
+      responder({ tone: PROTOCOLO_TONE, tipo: "iniciar", tema: o.tema, abrir_em: o.abrirEm, produto: o.produto });
       frame.focus();
-    } else if (msg.tipo === "fechar") fechar();
+    } else if (msg.tipo === "fechar") fechar(msg.ir);
     else if (pronto) o.aoReceber(msg, responder); // nada de carrinho antes do `iniciar`
   };
   // Esc com o foco ainda na página (antes do Widget pegar o foco).
   const aoTeclar = (e: KeyboardEvent): void => {
     if (e.key === "Escape") fechar();
   };
-  const espera = setTimeout(fechar, ESPERA_PRONTO_MS);
+  const espera = setTimeout(() => fechar(), ESPERA_PRONTO_MS);
   addEventListener("message", aoMensagem);
   document.addEventListener("keydown", aoTeclar);
 
@@ -103,4 +108,17 @@ function focoProfundo(): HTMLElement | null {
   let el = document.activeElement;
   while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
   return el as HTMLElement | null;
+}
+
+/**
+ * A foto principal que a PDP publica para compartilhamento (`og:image`): na Shopify e na maioria das
+ * plataformas, a capa da galeria do produto. Só https (a Shopify ainda escreve `http:` em temas
+ * antigos); sem foto, `null` e o Widget mostra só o nome.
+ */
+export function fotoDaPagina(): string | null {
+  const meta = (p: string) => document.querySelector<HTMLMetaElement>(`meta[property="${p}"]`)?.content?.trim();
+  let url = meta("og:image:secure_url") || meta("og:image") || "";
+  if (url.startsWith("//")) url = `https:${url}`;
+  else if (url.startsWith("http://")) url = `https://${url.slice(7)}`;
+  return /^https:\/\/[^\s"'<>]+$/.test(url) && url.length <= 2000 ? url : null;
 }

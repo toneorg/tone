@@ -213,7 +213,13 @@ describe("POST recomendacoes", () => {
     expect(corpo.resultado).toEqual({
       tipo: "sem_tom",
       porque: expect.stringContaining("não tem um tom para você"),
-      outra_linha: { id: ESCURA, nome: "Cobertura Noite", marca: "Marca RT", handle: "base-cobertura-noite" },
+      outra_linha: {
+        id: ESCURA,
+        nome: "Cobertura Noite",
+        marca: "Marca RT",
+        handle: "base-cobertura-noite",
+        imagem: null,
+      },
     });
     const [rec] = await sql`select sem_tom, tom_id, confianca from public.recomendacoes where id = ${corpo.id}`;
     expect(rec).toEqual({ sem_tom: true, tom_id: null, confianca: null });

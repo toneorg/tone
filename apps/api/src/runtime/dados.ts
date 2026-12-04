@@ -27,14 +27,14 @@ const MAX_LINHAS_NA_BUSCA = 10;
 
 type VarianteDoBanco = { id: string; sku: string | null; em_estoque: boolean };
 type TomComVariantes = TomDoBanco & { variantes: VarianteDoBanco[] };
-type LinhaDoBanco = LinhaPublica & { handle: string | null; tons: TomComVariantes[] };
+type LinhaDoBanco = LinhaPublica & { handle: string | null; imagem: string | null; tons: TomComVariantes[] };
 
 /** Tom pronto para a resposta: o que se mostra, a Variante para o carrinho e o estoque (RF-305). */
 export type TomNaLoja = TomPublico & { variante: { id: string; sku: string | null } | null; em_estoque: boolean };
 
 /** Uma Linha da Loja com o que o motor usa e o que a resposta mostra. */
 export type LinhaDaLoja = {
-  publica: LinhaPublica & { handle: string | null };
+  publica: LinhaPublica & { handle: string | null; imagem: string | null };
   motor: Linha;
   tons: Map<string, TomNaLoja>;
 };
@@ -90,7 +90,7 @@ function tomNaLoja(t: TomComVariantes): TomNaLoja {
 
 function linhaDaLoja(l: LinhaDoBanco): LinhaDaLoja {
   return {
-    publica: { id: l.id, nome: l.nome, marca: l.marca, handle: l.handle },
+    publica: { id: l.id, nome: l.nome, marca: l.marca, handle: l.handle, imagem: l.imagem },
     motor: linhaDoBanco(l, l.tons),
     tons: new Map(l.tons.map((t) => [t.id, tomNaLoja(t)])),
   };
@@ -140,6 +140,9 @@ export function dadosRuntime(sql: Sql) {
         (select p.handle from public.produtos_loja p
           where p.loja_id = l.loja_id and p.linha_id = l.id and p.handle is not null
           order by p.criado_em limit 1) as handle,
+        (select p.imagem_url from public.produtos_loja p
+          where p.loja_id = l.loja_id and p.linha_id = l.id and p.imagem_url is not null
+          order by p.criado_em limit 1) as imagem,
         coalesce((
           select json_agg(json_build_object(${colunasDoTom(sql)},
             'variantes', coalesce((
@@ -208,6 +211,9 @@ export function dadosRuntime(sql: Sql) {
         .map((p) => `%${p.replace(/[\\%_]/g, "\\$&")}%`);
       const linhas = await sql<RespostaAncoras["linhas"]>`
         select l.id, l.nome, m.nome as marca,
+          coalesce(l.imagem_url, (select p.imagem_url from public.produtos_loja p
+            where p.loja_id = ${lojaId} and p.linha_id = l.id and p.imagem_url is not null
+            order by p.criado_em limit 1)) as imagem,
           coalesce((
             select json_agg(json_build_object(
               'id', t.id, 'codigo', t.codigo, 'nome', t.nome, 'hex', t.hex, 'swatch_url', t.swatch_url)

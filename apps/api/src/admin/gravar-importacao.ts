@@ -61,16 +61,18 @@ async function gravar(tx: Transacao, loja: string, plano: PlanoDeImportacao) {
        coalesce(tons.swatch_url, excluded.swatch_url), coalesce(tons.lab_l, excluded.lab_l))`;
 
   await tx`
-    insert into public.produtos_loja (loja_id, externo_id, handle, titulo, linha_id)
-    select ${loja}, v.externo_id, v.handle, v.titulo, l.id
+    insert into public.produtos_loja (loja_id, externo_id, handle, titulo, imagem_url, linha_id)
+    select ${loja}, v.externo_id, v.handle, v.titulo, v.imagem_url, l.id
     from jsonb_to_recordset(${json(tx, plano.produtos)}) as v (externo_id text, handle text, titulo text,
-      marca text, linha text)
+      imagem_url text, marca text, linha text)
     left join public.marcas m on lower(m.nome) = lower(v.marca)
     left join public.linhas l on l.loja_id = ${loja} and l.marca_id = m.id and l.nome = v.linha
     on conflict (loja_id, externo_id) do update set
       handle = excluded.handle,
-      titulo = excluded.titulo
-    where (produtos_loja.handle, produtos_loja.titulo) is distinct from (excluded.handle, excluded.titulo)`;
+      titulo = excluded.titulo,
+      imagem_url = excluded.imagem_url
+    where (produtos_loja.handle, produtos_loja.titulo, produtos_loja.imagem_url)
+      is distinct from (excluded.handle, excluded.titulo, excluded.imagem_url)`;
 
   // O Tom sai da Linha que o produto tem agora (a do mapeamento, se o Admin tone trocou), pelo código.
   await tx`

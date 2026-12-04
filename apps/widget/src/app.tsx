@@ -7,7 +7,7 @@ import { useEffect, useState } from "preact/hooks";
 import { type Api, ErroApi } from "./api.ts";
 import { falhaDa } from "./erros.ts";
 import type { Parametros } from "./parametros.ts";
-import type { Ponte } from "./ponte.ts";
+import type { DestinoDoWidget, Ponte } from "./ponte.ts";
 import { Ancora } from "./telas/Ancora.tsx";
 import { Abrindo, Apagado, Calculo, Falha } from "./telas/Estados.tsx";
 import { Inicio } from "./telas/Inicio.tsx";
@@ -15,6 +15,7 @@ import { Quiz, TOTAL_DE_PERGUNTAS } from "./telas/Quiz.tsx";
 import { Resultado } from "./telas/Resultado.tsx";
 import { aplicarNoDocumento, aplicarTema } from "./tema.ts";
 import { lerTextos, TEXTOS_PADRAO, type Textos } from "./textos.ts";
+import { Contexto, type ContextoDoWidget } from "./ui.tsx";
 
 type Tela =
   | { nome: "abrindo" }
@@ -53,6 +54,7 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte; url
   const [textos, setTextos] = useState<Textos>(TEXTOS_PADRAO);
   const [consentimento, setConsentimento] = useState(false);
   const [respostas, setRespostas] = useState<RespostasDoQuiz>({});
+  const [contexto, setContexto] = useState<ContextoDoWidget>({ produto: null, fotosDasAncoras: false });
 
   const tela = pilha[pilha.length - 1] as Tela; // a pilha nunca fica vazia
   const ir = (t: Tela) => setPilha((p) => [...p, t]);
@@ -62,7 +64,9 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte; url
     setRespostas({});
     setPilha([{ nome: "inicio" }]);
   };
-  const fechar = () => ponte.avisar({ tipo: "fechar" });
+  /** Fecha; com destino, o loader leva a Cliente ao carrinho ou à página de outra Linha da Loja. */
+  const fechar = (destino?: DestinoDoWidget) => ponte.avisar({ tipo: "fechar", ...(destino ? { ir: destino } : {}) });
+  const soFechar = () => fechar();
 
   const avisarRecomendacao = (resposta: RespostaRecomendacao) => {
     const tom = tomPrincipal(resposta.resultado);
@@ -110,6 +114,7 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte; url
     ponte.iniciar().then((inicio) => {
       aplicarNoDocumento(aplicarTema(inicio?.tema), props.urlApi);
       setTextos(lerTextos(inicio?.tema.textos));
+      setContexto({ produto: inicio?.produto ?? null, fotosDasAncoras: inicio?.tema.fotos_das_ancoras === true });
       if (inicio?.abrir_em !== "resultado") {
         setPilha([{ nome: "inicio" }]);
         return;
@@ -131,7 +136,7 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte; url
     const aoTeclar = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        fechar();
+        soFechar();
         return;
       }
       if (e.key !== "Tab") return;
@@ -182,58 +187,68 @@ export function App(props: { parametros: Parametros; api: Api; ponte: Ponte; url
     return true;
   };
 
-  switch (tela.nome) {
-    case "abrindo":
-      return <Abrindo aoFechar={fechar} />;
-    case "inicio":
-      return (
-        <Inicio
-          textos={textos}
-          consentimento={consentimento}
-          aoConsentir={setConsentimento}
-          aoComecar={() => ir({ nome: "ancora" })}
-          aoSemBase={() => ir({ nome: "quiz", indice: 0 })}
-          aoFechar={fechar}
-        />
-      );
-    case "ancora":
-      return (
-        <Ancora
-          api={api}
-          aoEscolher={(tom) => recomendar({ tipo: "ancora", tom })}
-          aoQuiz={() => ir({ nome: "quiz", indice: 0 })}
-          aoVoltar={voltar}
-          aoFechar={fechar}
-        />
-      );
-    case "quiz":
-      return (
-        <Quiz
-          indice={tela.indice}
-          respostas={respostas}
-          aoResponder={(id, valor) => responder(id, valor, tela.indice)}
-          aoVoltar={voltar}
-          aoFechar={fechar}
-        />
-      );
-    case "calculo":
-      return <Calculo aoFechar={fechar} />;
-    case "resultado":
-      return (
-        <Resultado
-          resposta={tela.resposta}
-          textoCarrinho={textos.botao_carrinho}
-          aoCarrinho={(tom) => carrinho(tela.resposta, tom)}
-          aoRefazer={recomecar}
-          aoApagar={apagar}
-          aoFechar={fechar}
-        />
-      );
-    case "apagado":
-      return <Apagado aoFechar={fechar} aoRecomecar={recomecar} />;
-    case "falha":
-      return (
-        <Falha mensagem={tela.mensagem} aoTentar={tela.aoTentar} rotuloTentar={tela.rotuloTentar} aoFechar={fechar} />
-      );
+  return <Contexto.Provider value={contexto}>{telaAtual()}</Contexto.Provider>;
+
+  function telaAtual() {
+    switch (tela.nome) {
+      case "abrindo":
+        return <Abrindo aoFechar={soFechar} />;
+      case "inicio":
+        return (
+          <Inicio
+            textos={textos}
+            consentimento={consentimento}
+            aoConsentir={setConsentimento}
+            aoComecar={() => ir({ nome: "ancora" })}
+            aoSemBase={() => ir({ nome: "quiz", indice: 0 })}
+            aoFechar={soFechar}
+          />
+        );
+      case "ancora":
+        return (
+          <Ancora
+            api={api}
+            aoEscolher={(tom) => recomendar({ tipo: "ancora", tom })}
+            aoQuiz={() => ir({ nome: "quiz", indice: 0 })}
+            aoVoltar={voltar}
+            aoFechar={soFechar}
+          />
+        );
+      case "quiz":
+        return (
+          <Quiz
+            indice={tela.indice}
+            respostas={respostas}
+            aoResponder={(id, valor) => responder(id, valor, tela.indice)}
+            aoVoltar={voltar}
+            aoFechar={soFechar}
+          />
+        );
+      case "calculo":
+        return <Calculo aoFechar={soFechar} />;
+      case "resultado":
+        return (
+          <Resultado
+            resposta={tela.resposta}
+            textoCarrinho={textos.botao_carrinho}
+            aoCarrinho={(tom) => carrinho(tela.resposta, tom)}
+            aoRefazer={recomecar}
+            aoApagar={apagar}
+            aoFechar={soFechar}
+            aoIr={fechar}
+          />
+        );
+      case "apagado":
+        return <Apagado aoFechar={soFechar} aoRecomecar={recomecar} />;
+      case "falha":
+        return (
+          <Falha
+            mensagem={tela.mensagem}
+            aoTentar={tela.aoTentar}
+            rotuloTentar={tela.rotuloTentar}
+            aoFechar={soFechar}
+          />
+        );
+    }
   }
 }

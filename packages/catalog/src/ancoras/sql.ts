@@ -6,6 +6,7 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { type Capas, lerCapas } from "./fotos.ts";
 import { lerSemente, PASTA_PADRAO } from "./pasta.ts";
 import { type LinhaDaSemente, problemasDaSemente, type TomDaSemente } from "./semente.ts";
 
@@ -64,8 +65,26 @@ on conflict (linha_id, codigo) do update set ${atualiza}
 where not exists (select 1 from public.linhas a where a.id = tons.linha_id and a.ativa);`;
 }
 
+/** A capa de cada Linha (`pnpm ancoras:fotos`, G37) em `linhas.imagem_url`; sem capa, nada muda. */
+function sqlDasCapas(linhas: LinhaDaSemente[], capas: Capas): string {
+  const comCapa = linhas.flatMap((l) => {
+    const capa = capas[l.slug];
+    return capa ? [{ l, url: capa.url }] : [];
+  });
+  if (comCapa.length === 0) return "";
+  return `
+-- Capas das embalagens (G37): o Widget só mostra quando a Loja liga "fotos das âncoras".
+update public.linhas l set imagem_url = v.url
+from (values
+${comCapa.map(({ l, url }) => `  ${tupla([l.marca, l.nome, url])}`).join(",\n")}
+) as v (marca, nome, url), public.marcas m
+where l.loja_id is null and l.nome = v.nome and m.id = l.marca_id and lower(m.nome) = lower(v.marca)
+  and l.imagem_url is distinct from v.url;
+`;
+}
+
 /** O SQL inteiro da semente, determinístico (mesma semente, mesmo texto). */
-export function gerarSql(linhas: LinhaDaSemente[]): string {
+export function gerarSql(linhas: LinhaDaSemente[], capas: Capas = {}): string {
   const marcas = [...new Set(linhas.map((l) => l.marca))];
   const tons = linhas.reduce((n, l) => n + l.tons.length, 0);
   return `-- Biblioteca de âncoras: ${linhas.length} Linhas, ${tons} Tons, de data/ancoras (issue #12).
@@ -84,7 +103,7 @@ join public.marcas m on lower(m.nome) = lower(v.marca)
 on conflict (loja_id, marca_id, nome) do nothing;
 
 ${linhas.map(sqlDosTons).join("\n\n")}
-`;
+${sqlDasCapas(linhas, capas)}`;
 }
 
 function principal(): void {
@@ -95,7 +114,7 @@ function principal(): void {
     process.exitCode = 1;
     return;
   }
-  writeFileSync(ARQUIVO_SQL_PADRAO, gerarSql(semente.linhas));
+  writeFileSync(ARQUIVO_SQL_PADRAO, gerarSql(semente.linhas, lerCapas(PASTA_PADRAO)));
   console.error(`${ARQUIVO_SQL_PADRAO}: ${semente.linhas.length} Linhas`);
 }
 

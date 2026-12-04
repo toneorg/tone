@@ -76,13 +76,26 @@ describe("Cartão da Pergunta de acerto: quando aparece", () => {
       "Ficou certo",
       "Mais clara que minha pele",
       "Mais escura que minha pele",
+      "Subtom estranho",
       "Amarelado",
       "Rosado",
       "Acinzentado",
       "Ainda não usei",
     ]);
-    expect(cartao?.querySelector("fieldset legend")?.textContent).toBe("Subtom estranho:");
+    // "Subtom estranho" abre as três respostas no lugar dele, com o foco na primeira.
+    const grupo = cartao?.querySelector("fieldset");
+    expect(grupo?.hidden).toBe(true);
+    expect(grupo?.querySelector("legend")?.textContent).toBe("Que subtom ficou?");
     expect(cartao?.querySelectorAll("fieldset button")).toHaveLength(3);
+    const abrir = [...(cartao?.querySelectorAll("button") ?? [])].find((b) => b.textContent === "Subtom estranho");
+    abrir?.click();
+    expect(grupo?.hidden).toBe(false);
+    expect(abrir?.isConnected).toBe(false);
+    expect(
+      cartao?.ownerDocument && grupo?.getRootNode() instanceof ShadowRoot
+        ? (grupo.getRootNode() as ShadowRoot).activeElement?.textContent
+        : null,
+    ).toBe("Amarelado");
     // Alvos de toque de 44 px e foco visível com a cor da Loja.
     const css =
       document.querySelector("[data-tone-acerto-host]")?.shadowRoot?.querySelector("style")?.textContent ?? "";

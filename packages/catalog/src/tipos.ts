@@ -34,6 +34,12 @@ export interface ProdutoBruto {
   marca: string | null;
   /** Tipo ou primeira categoria do produto na loja. */
   tipo: string;
+  /**
+   * A foto principal do produto (a primeira da galeria, que a Loja escolhe como capa), só https. É a
+   * que o Widget mostra da Linha da Loja. Nunca a foto de uma variante: em base, ela costuma ser o tom
+   * passado na pele. Só a Shopify tem galeria do produto; as outras fontes não preenchem.
+   */
+  imagem?: string | null;
   variantes: VarianteBruta[];
 }
 

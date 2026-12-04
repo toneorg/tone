@@ -24,12 +24,12 @@ async function recomendarPelaAncora(page: Page): Promise<FrameLocator> {
   const w = widget(page);
   await expect(w.getByRole("heading", { name: "Descubra seu tom nesta base" })).toBeVisible();
   await w.getByRole("checkbox", { name: /guardar minhas respostas/ }).check();
-  await w.getByRole("button", { name: "Começar" }).click();
+  await w.getByRole("button", { name: /^Já uso uma base/ }).click();
   await w.getByLabel("Marca ou nome da base").fill("pele perf");
   await w.getByRole("button", { name: new RegExp(ANCORA.linhaNome) }).click();
   await w.getByRole("radio", { name: `${ANCORA.tom.codigo} ${ANCORA.tom.nome}` }).check();
   await w.getByRole("button", { name: "Ver meu tom" }).click();
-  await expect(w.getByRole("heading", { name: "Seu tom nesta base" })).toBeVisible();
+  await expect(w.getByRole("heading", { name: /^Seu tom na / })).toBeVisible();
   return w;
 }
 
@@ -50,11 +50,14 @@ test("Botão → consentimento → Âncora → resultado → carrinho com _tone_
 
   await expect(botao(page)).toBeVisible();
   const w = await recomendarPelaAncora(page);
-  await expect(w.locator(".cartao.principal")).toContainText(`${TOM_ESPERADO.codigo} ${TOM_ESPERADO.nome}`);
+  await expect(w.locator(".tom-grande")).toHaveText(TOM_ESPERADO.codigo);
+  await expect(w.locator(".tom-nome-grande")).toHaveText(TOM_ESPERADO.nome);
   await expect(w.getByText("Confiança alta")).toBeVisible();
 
   await w.getByRole("button", { name: new RegExp(`^Adicionar ao carrinho.*${TOM_ESPERADO.codigo}`) }).click();
-  await expect(w.getByRole("status").filter({ hasText: "Adicionado ao carrinho." })).toBeVisible();
+  await expect(
+    w.getByRole("status").filter({ hasText: `${TOM_ESPERADO.codigo} ${TOM_ESPERADO.nome} adicionado ao carrinho` }),
+  ).toBeVisible();
 
   // A Recomendação gravada, cobrada, com a Âncora (houve consentimento) e o Perfil salvo.
   const recs = await banco`
@@ -101,8 +104,8 @@ test("Selo inline em outra Linha depois da Recomendação abre o Widget no resul
 
   await selo(page).click();
   const w = widget(page);
-  await expect(w.getByRole("heading", { name: "Seu tom nesta base" })).toBeVisible();
-  await expect(w.locator(".cartao.principal")).toContainText(codigo as string);
+  await expect(w.getByRole("heading", { name: /^Seu tom na / })).toBeVisible();
+  await expect(w.locator(".tom-grande")).toHaveText(codigo as string);
   await expect(w.getByRole("heading", { name: "Descubra seu tom nesta base" })).toHaveCount(0);
 
   // A Recomendação na Base Glow saiu do Perfil (a Âncora da primeira), com o mesmo Tom do Selo.

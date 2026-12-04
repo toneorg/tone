@@ -86,7 +86,14 @@ describe("planoDeImportacao", () => {
       ["v3", "20", false],
     ]);
     expect(plano.produtos).toEqual([
-      { externo_id: "p1", handle: "base-matte", titulo: "Base Matte", marca: "Minha Marca", linha: "Base Matte" },
+      {
+        externo_id: "p1",
+        handle: "base-matte",
+        titulo: "Base Matte",
+        marca: "Minha Marca",
+        linha: "Base Matte",
+        imagem_url: null,
+      },
     ]);
   });
 });

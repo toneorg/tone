@@ -3,7 +3,10 @@
 import { type AparenciaDaLoja, CHAVES_DE_TEXTO, type CorpoAparencia, CorpoAparencia as Esquema } from "@tone/contracts";
 import { campoDoTexto, FALTA_CONTRASTE, FONTE_GOOGLE_INVALIDA, FONTE_INVALIDA } from "./campos.ts";
 
-type CorpoValido = Omit<AparenciaDaLoja, "fonte_google"> & { fonte_google?: string | null };
+type CorpoValido = Omit<AparenciaDaLoja, "fonte_google" | "fotos_das_ancoras"> & {
+  fonte_google?: string | null;
+  fotos_das_ancoras?: boolean;
+};
 
 const CONFIRA = "Confira os campos e tente de novo.";
 
@@ -22,6 +25,7 @@ export function aparenciaDoFormulario(dados: FormData): CorpoAparencia {
     raio_px: Number(texto(dados, "raio_px")),
     textos: Object.fromEntries(CHAVES_DE_TEXTO.map((k) => [k, texto(dados, campoDoTexto(k))])),
     posicao: texto(dados, "posicao") as CorpoAparencia["posicao"],
+    fotos_das_ancoras: dados.get("fotos_das_ancoras") === "sim",
   };
 }
 

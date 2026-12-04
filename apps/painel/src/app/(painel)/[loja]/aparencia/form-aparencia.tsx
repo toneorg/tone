@@ -15,6 +15,7 @@ import { useActionState, useState } from "react";
 import { Campo, GrupoDeCampos } from "@/componentes/campo.tsx";
 import { ErroDoFormulario, useRetorno } from "@/componentes/retorno.tsx";
 import { Button } from "@/componentes/ui/button.tsx";
+import { Checkbox } from "@/componentes/ui/checkbox.tsx";
 import { Input } from "@/componentes/ui/input.tsx";
 import { Label } from "@/componentes/ui/label.tsx";
 import { RadioGroup, RadioGroupItem } from "@/componentes/ui/radio-group.tsx";
@@ -139,6 +140,22 @@ export function FormAparencia({
               </Label>
             ))}
           </RadioGroup>
+        </GrupoDeCampos>
+
+        <GrupoDeCampos
+          titulo="Busca da base que ela já usa"
+          descricao="As cores dos tons de cada base aparecem sempre. A foto da embalagem é de outra marca: mostre só se quiser."
+        >
+          <Label htmlFor="fotos-das-ancoras" className="flex min-h-9 items-center gap-3 font-normal">
+            <Checkbox
+              id="fotos-das-ancoras"
+              name="fotos_das_ancoras"
+              value="sim"
+              checked={r.fotos_das_ancoras}
+              onCheckedChange={(v) => mudar("fotos_das_ancoras", v === true)}
+            />
+            Mostrar a foto das bases de outras marcas
+          </Label>
         </GrupoDeCampos>
 
         <GrupoDeCampos titulo="Textos" descricao="Em branco, fica o texto padrão da tone, que aparece no campo.">

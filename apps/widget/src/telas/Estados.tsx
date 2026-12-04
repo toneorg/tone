@@ -1,6 +1,6 @@
 // Telas curtas: abrindo, cálculo (RF-205), dados apagados (RF-404) e falha.
 // `Apagado` e `Falha` adaptadas de toneorg/widget@542cd9e:journey/src/screens/Privacy.tsx.
-import { Carregando, ID_TITULO, Moldura, Titulo } from "../ui.tsx";
+import { Carregando, ID_TITULO, Moldura, Titulo, useContexto } from "../ui.tsx";
 
 export function Abrindo(props: { aoFechar: () => void }) {
   return (
@@ -13,11 +13,17 @@ export function Abrindo(props: { aoFechar: () => void }) {
   );
 }
 
+/** Fica na altura cheia: vem depois da busca, dos Tons ou do Quiz, e a gaveta não encolhe no meio. */
 export function Calculo(props: { aoFechar: () => void }) {
+  const { produto } = useContexto();
   return (
-    <Moldura aoFechar={props.aoFechar}>
-      <Titulo>Procurando seu tom</Titulo>
-      <Carregando texto="Comparando com os tons desta base…" />
+    <Moldura altura="cheia" aoFechar={props.aoFechar}>
+      <div class="centro">
+        <Titulo>Procurando seu tom</Titulo>
+        <Carregando
+          texto={produto ? `Comparando com os tons da ${produto.nome}…` : "Comparando com os tons desta base…"}
+        />
+      </div>
     </Moldura>
   );
 }
